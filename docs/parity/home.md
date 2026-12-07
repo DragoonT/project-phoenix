@@ -29,7 +29,7 @@ No real-data compare ran for this pass: the user's Discord was on a guild channe
 
 | component | state | source | our code | status |
 |---|---|---|---|---|
-| Header bar (icon, title, dot) | rest | friends-online #1066 / #1074 | ui/home/friends.rs `header` | ✅ |
+| Header bar (icon, title, dot) | rest | friends-online #1066 / #1074 | ui/home/friends.rs `header` | ✅ measured 2026-12-07: measured against reference dump vanilla-home-friends.json (x, y, w, h, style of 1 elements, 1 dumps) |
 | Online / All / Pending tabs | idle `--text-subtle`, selected `--background-mod-strong` + `--text-strong` | #1125–#1127 `topPill_ .themed_` | ui/home/friends.rs `header` | ✅ (this pass, it used to use palette colours) |
 | Tabs | hover `--background-mod-subtle`, active `--background-mod-strong` | `.topPill_6zZYhF .themed_.item_:hover/:active` | ui/home/friends.rs | ✅ (this pass) |
 | Pending tab badge | count > 0 | dump | ui/home/friends.rs | ✅ |

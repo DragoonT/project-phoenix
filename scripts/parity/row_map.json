@@ -1059,6 +1059,194 @@
         "h",
         "style"
       ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| search options | search-popout #2",
+      "dumps": [
+        "search-popout-vanilla.json",
+        "vanilla-search-popout.json",
+        "vanilla-search-popout-2.json"
+      ],
+      "elements": [
+        "search-options-popout"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| member in voice | vanilla-menu-member",
+      "dumps": [
+        "vanilla-menu-member.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| Roles submenu |",
+      "dumps": [
+        "vanilla-menu-member-roles.json"
+      ],
+      "elements": [
+        "menu-sub",
+        "menu-item-*"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| submenu stacking (27/11) |",
+      "dumps": [
+        "vanilla-menu-channel-notify.json",
+        "vanilla-menu-member-roles.json"
+      ],
+      "elements": [
+        "menu-sub"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| sidebar label | `Cz07t8`",
+      "dumps": [
+        "vanilla-settings-01-Compte.json",
+        "vanilla-settings-02-Donnesetconfid.json",
+        "vanilla-settings-03-Permissionsdem.json",
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-nav-nav-Permissions de messagerie"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Appearance « Thème » header |",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json",
+        "vanilla-settings-08b-Apparence.json"
+      ],
+      "elements": [
+        "heading-thème",
+        "button-theme-preview"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Connexions lead |",
+      "dumps": [
+        "vanilla-settings-14-Applicationsco.json",
+        "vanilla-settings-14b-Connexions-top.json"
+      ],
+      "elements": [
+        "heading-connexions"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Send message colour | #3421 |",
+      "dumps": [
+        "vanilla-settings-profile-editor-activity.json",
+        "vanilla-settings-profile-editor-scrolled.json",
+        "vanilla-settings-profile-editor-switcher.json"
+      ],
+      "elements": [
+        "button-pe-msg"
+      ],
+      "check": [
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Header bar (icon, title, dot) | rest | friends-online",
+      "dumps": [
+        "vanilla-home-friends.json"
+      ],
+      "elements": [
+        "channel-header"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| user panel | 718878 `container_g6VwXp` |",
+      "dumps": [
+        "vanilla-guild-text.json",
+        "vanilla-account-popout.json",
+        "vanilla-home-friends.json"
+      ],
+      "elements": [
+        "user-panel"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
     }
   ]
 }

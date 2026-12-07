@@ -178,7 +178,7 @@ Source: `~/discord-phoenix-ref/current-client/css/`, using the default density (
 | server tag | 234017 `chipletContainerInner_k8jyN7` | bg / radius / padding / line-height | `--background-mod-strong` / 4 / 0 4 / 16 | voice_panel.rs `server_tag` | ✅ |
 | server tag | `chipletParent_kQORUk` | gap to name | padding-start 4 | voice_panel.rs `server_tag` | ✅ |
 | panels card | 795186 `panels_pog62O` | inset / radius / border / bg | `--space-xs` / `--radius-sm` / 1px `--border-muted` / `--background-base-low` | sidebar.rs `panels_card` | ✅ |
-| user panel | 718878 `container_g6VwXp` | height / padding / gap | 56 / 12 (`--custom-guild-list-padding - --custom-panels-spacing + 4`) / `--space-xs` | sidebar.rs `user_panel` | ✅ |
+| user panel | 718878 `container_g6VwXp` | height / padding / gap | 56 / 12 (`--custom-guild-list-padding - --custom-panels-spacing + 4`) / `--space-xs` | sidebar.rs `user_panel` | ✅ measured 2026-12-07: measured against reference dump vanilla-account-popout.json (x, y, w, h of 3 elements, 3 dumps) |
 | account button | 718878 `accountPopoutButtonWrapper` | margin / padding / radius / gap / min-width | -4 / 5 4 / `--radius-xs` / 8 / 112 | sidebar.rs `user_panel` | ✅ |
 | account button | 718878 `accountPopoutButtonWrapper:hover` | bg | `--background-mod-normal` | sidebar.rs `user_panel` | ✅ |
 | name | 718878 `panelTitleContainer` | margin | -1 top, 2 bottom | sidebar.rs `user_panel` | ✅ |
