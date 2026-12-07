@@ -546,7 +546,18 @@
      "wait": 0.8
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "button-gn-done",
+     "dump": {
+      "cls": "button_F7qvhY",
+      "within": [
+       719,
+       721
+      ]
+     }
+    }
+   ],
    "view": "Guild notification settings modal",
    "note": "ui_tree does not expose this surface yet; pairs will be added when uitree-detail lands"
   },
@@ -1930,6 +1941,16 @@
      "delta_y": 3000,
      "wait": 0.6
     }
+   ],
+   "pairs": [
+    {
+     "phoenix": "heading-modes-de-paiement",
+     "dump": {
+      "tag": "h2",
+      "text": "Modes de paiement",
+      "climb": "stack_"
+     }
+    }
    ]
   },
   "vanilla-settings-07-VoixVido.json": {
@@ -2306,7 +2327,18 @@
      "wait": 0.6
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "button-pe-add-widget",
+     "dump": {
+      "cls": "button_F7qvhY",
+      "within": [
+       147,
+       149
+      ]
+     }
+    }
+   ],
    "view": "User Settings > Profiles editor",
    "note": "profile editor; switcher/activity/scroll sub-states not reproduced yet"
   },
@@ -2326,7 +2358,18 @@
      "wait": 0.6
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "button-pe-add-widget",
+     "dump": {
+      "cls": "button_F7qvhY",
+      "within": [
+       147,
+       149
+      ]
+     }
+    }
+   ],
    "view": "User Settings > Profiles editor",
    "note": "profile editor; switcher/activity/scroll sub-states not reproduced yet"
   },
@@ -2872,7 +2915,7 @@
     {
      "phoenix": "acct-edit",
      "dump": {
-      "cls": "menuItemContent_nitlyF",
+      "cls": "menuItemInner_nitlyF",
       "within": [
        429,
        430
@@ -2882,7 +2925,7 @@
     {
      "phoenix": "acct-status",
      "dump": {
-      "cls": "menuItemContent_nitlyF",
+      "cls": "menuItemInner_nitlyF",
       "within": [
        478,
        479
@@ -2892,7 +2935,7 @@
     {
      "phoenix": "acct-badges",
      "dump": {
-      "cls": "menuItemContent_nitlyF",
+      "cls": "menuItemInner_nitlyF",
       "within": [
        527,
        528
@@ -2926,7 +2969,7 @@
     {
      "phoenix": "acct-edit",
      "dump": {
-      "cls": "menuItemContent_nitlyF",
+      "cls": "menuItemInner_nitlyF",
       "within": [
        429,
        430
@@ -2936,7 +2979,7 @@
     {
      "phoenix": "acct-status",
      "dump": {
-      "cls": "menuItemContent_nitlyF",
+      "cls": "menuItemInner_nitlyF",
       "within": [
        478,
        479
@@ -2946,7 +2989,7 @@
     {
      "phoenix": "acct-badges",
      "dump": {
-      "cls": "menuItemContent_nitlyF",
+      "cls": "menuItemInner_nitlyF",
       "within": [
        527,
        528

@@ -1908,6 +1908,340 @@
       "elements": [
         "menu-item-*"
       ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| data-improve |",
+      "dumps": [
+        "vanilla-settings-02-Donnesetconfid.json"
+      ],
+      "elements": [
+        "switch-sw-knob-data-improve",
+        "setting-row-utiliser-les-données-pour-améliorer-discord"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| data-personalize |",
+      "dumps": [
+        "vanilla-settings-02-Donnesetconfid.json"
+      ],
+      "elements": [
+        "switch-sw-knob-data-personalize",
+        "setting-row-utiliser-mes-données-pour-personnaliser-mon-expérience-sur-discord"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| data-sponsored |",
+      "dumps": [
+        "vanilla-settings-02-Donnesetconfid.json"
+      ],
+      "elements": [
+        "switch-sw-knob-data-sponsored",
+        "setting-row-utiliser-mon-activité-discord-pour-personnaliser-du-contenu-sponsorisé"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| data-third |",
+      "dumps": [
+        "vanilla-settings-02-Donnesetconfid.json"
+      ],
+      "elements": [
+        "switch-sw-knob-data-third"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| age-cmds |",
+      "dumps": [
+        "vanilla-settings-03-Permissionsdem.json"
+      ],
+      "elements": [
+        "switch-sw-knob-age-cmds"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| age-ios |",
+      "dumps": [
+        "vanilla-settings-03-Permissionsdem.json"
+      ],
+      "elements": [
+        "switch-sw-knob-age-ios",
+        "setting-row-autoriser-l-accès-aux-serveurs-soumis-à-une-limite-d-âge-sur-ios"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| desktop-notif |",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "switch-sw-knob-desktop-notif",
+        "setting-row-activer-les-notifications-sur-le-bureau"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| n-stream |",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "switch-sw-knob-n-stream"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| n-anniv |",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "switch-sw-knob-n-anniv",
+        "setting-row-un-e-ami-e-et-moi-célébrons-un-anniversaire-de-notre-amitié"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| n-online |",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "switch-sw-knob-n-online",
+        "setting-row-des-ami-e-s-se-connectent-en-ligne"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| n-event |",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "switch-sw-knob-n-event",
+        "setting-row-un-événement-aura-bientôt-lieu-dans-un-serveur"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| n-profile |",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "switch-sw-knob-n-profile",
+        "setting-row-des-ami-e-s-mettent-leur-profil-à-jour"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| theme-sync |",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json",
+        "vanilla-settings-08b-Apparence.json"
+      ],
+      "elements": [
+        "switch-sw-knob-theme-sync",
+        "setting-row-identique-au-thème-de-l-appareil"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| underline |",
+      "dumps": [
+        "vanilla-settings-09-Accessibilit.json"
+      ],
+      "elements": [
+        "switch-sw-knob-underline",
+        "setting-row-toujours-souligner-les-liens"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| startup |",
+      "dumps": [
+        "vanilla-settings-10-Systme.json"
+      ],
+      "elements": [
+        "switch-sw-knob-startup",
+        "setting-row-ouvrir-automatiquement-discord-lorsque-ton-ordinateur-démarre"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| tray |",
+      "dumps": [
+        "vanilla-settings-10-Systme.json"
+      ],
+      "elements": [
+        "switch-sw-knob-tray",
+        "setting-row-réduire-discord-dans-la-barre-des-tâches"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| hwaccel |",
+      "dumps": [
+        "vanilla-settings-10-Systme.json"
+      ],
+      "elements": [
+        "switch-sw-knob-hwaccel",
+        "setting-row-activer-l-accélération-matérielle"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| act-share |",
+      "dumps": [
+        "vanilla-settings-13-Confidentialit.json"
+      ],
+      "elements": [
+        "switch-sw-knob-act-share",
+        "setting-row-partager-mon-activité"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| act-online |",
+      "dumps": [
+        "vanilla-settings-13-Confidentialit.json"
+      ],
+      "elements": [
+        "switch-sw-knob-act-online",
+        "setting-row-partager-quand-je-me-connecte-en-ligne"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| act-stream |",
+      "dumps": [
+        "vanilla-settings-13-Confidentialit.json"
+      ],
+      "elements": [
+        "switch-sw-knob-act-stream",
+        "setting-row-partager-quand-je-commence-à-streamer"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| dev-mode |",
+      "dumps": [
+        "vanilla-settings-15-Dveloppeur.json"
+      ],
+      "elements": [
+        "setting-row-mode-développeur"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| app-test |",
+      "dumps": [
+        "vanilla-settings-15-Dveloppeur.json"
+      ],
+      "elements": [
+        "setting-row-mode-de-test-d-application"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Gift redeem field |",
+      "dumps": [
+        "vanilla-settings-16-3.json"
+      ],
+      "elements": [
+        "button-gift-redeem",
+        "heading-utiliser-des-codes"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Registered games « Jeu actuel » box |",
+      "dumps": [
+        "vanilla-settings-12-Jeuxenregistrs.json"
+      ],
+      "elements": [
+        "heading-jeu-actuel",
+        "heading-jeux-ajoutés"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Appearance « Thème » header |",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json"
+      ],
+      "elements": [
+        "heading-thème",
+        "button-theme-preview"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| profile editor tiles 98 vs 100, theme tile missing |",
+      "dumps": [
+        "vanilla-settings-profile-editor.json"
+      ],
+      "elements": [
+        "pe-tile-avatar",
+        "pe-tile-banner",
+        "pe-tile-decoration",
+        "pe-tile-effect",
+        "pe-tile-frame",
+        "pe-tile-name-style",
+        "pe-tile-nameplate",
+        "pe-tile-theme"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| member list | 831130 `container_86es0b` | background |",
+      "dumps": [
+        "vanilla-guild-text.json",
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "members"
+      ],
+      "check": [
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| member list | 831130 `container_86es0b` | border-inline-start |",
+      "dumps": [
+        "vanilla-guild-text.json",
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| member list | 831130 `members_86es0b` | padding-bottom |",
+      "dumps": [
+        "vanilla-guild-text.json",
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| account popout (user panel) |",
+      "dumps": [
+        "vanilla-account-popout.json"
+      ],
+      "elements": [
+        "account-popout"
+      ]
     }
   ]
 }
