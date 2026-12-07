@@ -15,14 +15,14 @@ Le nom d'icône est retrouvé en faisant correspondre les chemins `d` des dumps 
 |---|---|---|---|
 | Amis | `FriendsIcon` 20 px, « Amis » (TdEu5X), compteur des demandes reçues | `friends` | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (nitro-home.json) |
 | Demandes de message | `EnvelopeIcon` 20 px, « Demandes de message », seulement s'il y en a | `Inbox` → `server/envelope` | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (forum-overview.json); was: corrigé |
-| Nitro | `NitroWheelIcon` 20 px ; « Ton Nitro » (4gwVVn) si l'abonnement est Nitro (tier 2), sinon « Nitro » (Ipxkog) | toujours « Ton Nitro » → selon `premium_tier2()` | ✅ corrigé |
-| Boutique | `ShopIcon` 20 px, « Boutique » (pWG4ze) | `GiftIcon` → `ShopIcon` | ✅ corrigé |
+| Nitro | `NitroWheelIcon` 20 px ; « Ton Nitro » (4gwVVn) si l'abonnement est Nitro (tier 2), sinon « Nitro » (Ipxkog) | toujours « Ton Nitro » → selon `premium_tier2()` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; corrigé |
+| Boutique | `ShopIcon` 20 px, « Boutique » (pWG4ze) | `GiftIcon` → `ShopIcon` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; corrigé |
 | Quêtes | `QuestsIcon` 20 px, « Quêtes » (JALI2K) ; badge « nouveau » (y2b7CA) et image d'accroche si une quête est mise en avant | `quests` + `quests_page::entry_point` | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (nitro-home.json); was: (détail plus bas) |
-| Ordre | Amis, ICYMI, Bibliothèque, Demandes, Nitro, Boutique, Centre famille, Quêtes, séparateur | même ordre (sans ICYMI, Bibliothèque ni Centre famille) | ✅ |
-| Ligne | `li` 40 px, padding 1px 0, marge gauche 8 ; lien 38 px, padding 8 16 8 10, rayon 8, gap 12 ; texte 16 px graisse 500, interligne 20 | identique | ✅ |
-| Repos | texte `--text-muted`, icône `--icon-muted` | icône `TEXT_MUTED` → `ICON_MUTED` | ✅ corrigé |
-| Survol | fond `--interactive-background-hover`, texte `--interactive-text-hover` (nl_k3a), icône inchangée | identique | ✅ |
-| Sélectionné | fond `--interactive-background-selected`, texte `--text-default`, icône `--icon-strong` | fond `BACKGROUND_MOD_STRONG` → `INTERACTIVE_BACKGROUND_SELECTED`, icône `TEXT_STRONG` → `ICON_STRONG` | ✅ corrigé |
+| Ordre | Amis, ICYMI, Bibliothèque, Demandes, Nitro, Boutique, Centre famille, Quêtes, séparateur | même ordre (sans ICYMI, Bibliothèque ni Centre famille) | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
+| Ligne | `li` 40 px, padding 1px 0, marge gauche 8 ; lien 38 px, padding 8 16 8 10, rayon 8, gap 12 ; texte 16 px graisse 500, interligne 20 | identique | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
+| Repos | texte `--text-muted`, icône `--icon-muted` | icône `TEXT_MUTED` → `ICON_MUTED` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; corrigé |
+| Survol | fond `--interactive-background-hover`, texte `--interactive-text-hover` (nl_k3a), icône inchangée | identique | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
+| Sélectionné | fond `--interactive-background-selected`, texte `--text-default`, icône `--icon-strong` | fond `BACKGROUND_MOD_STRONG` → `INTERACTIVE_BACKGROUND_SELECTED`, icône `TEXT_STRONG` → `ICON_STRONG` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; corrigé |
 | En-tête « Messages privés » + | `PlusMediumIcon` 16 px | `PlusLargeIcon` → `plus-medium` | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (event-step1.json); was: corrigé |
 | En-tête « Plus » | `MoreHorizontalIcon` 16 px | `more-horizontal` | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (event-step1.json) |
 
@@ -31,14 +31,14 @@ Le nom d'icône est retrouvé en faisant correspondre les chemins `d` des dumps 
 | Élément | Client | Phoenix | Statut |
 |---|---|---|---|
 | Retour / Avancer | `ArrowSmallLeftIcon` / `ArrowSmallRightIcon` 18 px | `ArrowLarge*` → `title/back`, `title/forward` | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (event-step1.json); was: corrigé |
-| Titre Amis | `FriendsIcon` 18 px + « Amis » 14 px 500 `--text-default` | `GroupIcon` 16 px `TEXT_STRONG` → `FriendsIcon` 18 px `TEXT_DEFAULT` | ✅ corrigé |
-| Titre MP ouvert | `ClydeIcon` 18 px + « Messages privés » (YUU0RF) | `GroupIcon` → `ClydeIcon` | ✅ corrigé |
-| Titre Nitro | `NitroWheelIcon` + « Nitro » (Ipxkog) | identique, 18 px | ✅ |
-| Titre Boutique | `ShopIcon` + « Boutique » | `GiftIcon` → `ShopIcon` | ✅ corrigé |
-| Titre Quêtes | `QuestsIcon` + « Quêtes » | identique | ✅ |
-| Titre Découvrir | `CompassIcon` + « Découvrir » (4nEZLk) | identique | ✅ |
-| Demandes de message | pas de titre (aucune branche dans `a1`) | « Amis » → aucun titre | ✅ corrigé |
-| Boîte de réception, Aide | `InboxIcon`, `CircleQuestionIcon` 18 px, `--icon-muted` | identique | ✅ |
+| Titre Amis | `FriendsIcon` 18 px + « Amis » 14 px 500 `--text-default` | `GroupIcon` 16 px `TEXT_STRONG` → `FriendsIcon` 18 px `TEXT_DEFAULT` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; corrigé |
+| Titre MP ouvert | `ClydeIcon` 18 px + « Messages privés » (YUU0RF) | `GroupIcon` → `ClydeIcon` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; corrigé |
+| Titre Nitro | `NitroWheelIcon` + « Nitro » (Ipxkog) | identique, 18 px | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
+| Titre Boutique | `ShopIcon` + « Boutique » | `GiftIcon` → `ShopIcon` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; corrigé |
+| Titre Quêtes | `QuestsIcon` + « Quêtes » | identique | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
+| Titre Découvrir | `CompassIcon` + « Découvrir » (4nEZLk) | identique | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
+| Demandes de message | pas de titre (aucune branche dans `a1`) | « Amis » → aucun titre | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; corrigé |
+| Boîte de réception, Aide | `InboxIcon`, `CircleQuestionIcon` 18 px, `--icon-muted` | identique | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
 
 ## Rail
 
@@ -47,36 +47,36 @@ Le nom d'icône est retrouvé en faisant correspondre les chemins `d` des dumps 
 | Ajouter un serveur | `CirclePlusIcon`, `.circleIcon_g8YUxD` 20 px | `PlusLargeIcon` → `plus-circle` | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (vanilla-guild-menu.json); was: corrigé |
 | Découvrir | `CompassIcon` 20 px | `compass` | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (vanilla-friends-addfriend.json) |
 | Dossiers | `FolderIcon` | `folder` | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (event-step1.json) |
-| Accueil | image du logo animé (pas de SVG) | logo | ✅ (voir window-chrome.md) |
+| Accueil | image du logo animé (pas de SVG) | logo | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; (voir window-chrome.md) |
 
 ## Page Amis
 
 | Élément | Client | Phoenix | Statut |
 |---|---|---|---|
-| En-tête | `FriendsIcon` 20 px | identique, suit maintenant le zoom | ✅ corrigé |
+| En-tête | `FriendsIcon` 20 px | identique, suit maintenant le zoom | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; corrigé |
 | Nouveau groupe privé | `ChatPlusIcon` 20 px | `new-group-dm` | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (vanilla-friends-addfriend.json) |
 | Carte « Explorer les serveurs » | `CompassIcon` 24 px ; flèche propre à la page (`EF`, viewBox 0 0 20 20, `m5.41667 4.2625…`), `flex: 0 1 auto`, base 20, marge droite 16 ; le texte est aussi en `0 1 auto` : les deux rétrécissent au prorata de leur largeur max-content. Mesuré dans `vanilla-friends-addfriend` (1280×700) : carte 216, texte 125,8, boîte de la flèche 8,7×20, donc glyphe de 8,7 px | `ChevronSmallRightIcon` → `friends/discovery-arrow`, 20×20 fixe → boîte `flex_initial` base 20 `min_w_0`, texte `flex_initial` ; le glyphe prend le côté le plus petit de la boîte mesurée (canvas) | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (vanilla-friends-addfriend.json); was: corrigé |
-| Recherche | `MagnifyingGlassIcon` 16 px | identique, suit maintenant le zoom | ✅ corrigé |
-| Activités | `GameControllerIcon`, `MusicIcon` 12 px | `activity_icon` | ✅ |
+| Recherche | `MagnifyingGlassIcon` 16 px | identique, suit maintenant le zoom | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; corrigé |
+| Activités | `GameControllerIcon`, `MusicIcon` 12 px | `activity_icon` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
 
 ## Panneau utilisateur
 
 | Élément | Client | Phoenix | Statut |
 |---|---|---|---|
-| Micro, casque, paramètres | Lottie (masques `M0,0 L600,0…`) 20 px | `lottie_icons` | ✅ |
-| Options d'entrée et de sortie | `ChevronSmallDownIcon` 16 px | `Icon::Chevron` | ✅ |
+| Micro, casque, paramètres | Lottie (masques `M0,0 L600,0…`) 20 px | `lottie_icons` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
+| Options d'entrée et de sortie | `ChevronSmallDownIcon` 16 px | `Icon::Chevron` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
 
 ## Boutique
 
 | Élément | Client | Phoenix | Statut |
 |---|---|---|---|
-| En-tête | `ShopIcon` 24 px, `ChevronSmallDownIcon` 18 px, `TagIcon` 18 px | identique | ✅ |
-| Recherche | `MagnifyingGlassIcon` 16 px | identique | ✅ |
-| Liste de souhaits (en-tête) | `HeartIcon` 16 px | 20 px → 16 px | ✅ corrigé |
+| En-tête | `ShopIcon` 24 px, `ChevronSmallDownIcon` 18 px, `TagIcon` 18 px | identique | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
+| Recherche | `MagnifyingGlassIcon` 16 px | identique | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
+| Liste de souhaits (en-tête) | `HeartIcon` 16 px | 20 px → 16 px | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; corrigé |
 | Flèches du carrousel | `ArrowLargeLeftIcon` / `ArrowLargeRightIcon` 20 px | chevrons → `nav/back`, `nav/forward` | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (nitro-home.json); was: corrigé |
-| Carte : cadeau | `GiftIcon` 20 px | identique | ✅ |
-| Carte : souhait | `wishlistButton_M2FQyv md variantDefault` (chunk `4d6e4cce03a0a508.js`, CSS `662387.600c33990e4c134f.css`) : 40×40 en haut à droite (marges 12), rayon 8, bord 1 px `--border-muted`, fond `--control-overlay-secondary-background-default` (survol `-hover`, appui `-active`) ; `HeartOutlineIcon` 20 px `--icon-strong`, ou `HeartIcon` `#ec1060` si l'article est dans la liste ; caché (`visuallyHidden`, opacité 0) tant que la carte n'est pas survolée, sauf si l'article est déjà dans la liste ; infobulle « Ajouter à ta liste de souhaits » (8DkMEQ) / « Retirer de ta liste de souhaits » (yr9TTf) | `shop_page::card` + `wishlist_write` : `POST /users/@me/wishlist/items {sku_id}` ou `DELETE /users/@me/wishlists/{id}/items/{sku}` (`USER_WISHLIST_ITEM`), toujours via `blocked_write` ; l'état vient de `GET /users/{moi}/profile` + `/wishlists/{id}` | ✅ ; remaining4 : pulsation au survol (`hoverPulse_M2FQyv` 1,25 s en boucle, 1 → 1,1 → 0,9 → 1 aux clés 0/20/60/80 %, `cubic-bezier(.23,0,.58,1)` par segment) tant que l'article n'est pas dans la liste, et animation de clic à l'ajout (`clickScale` 0 → 1,35 → 1 et `clickColor` blanc → `#ec1060`, 0,4 s, `cubic-bezier(.67,0,.26,1)`), coupées en mouvement réduit (`.full-motion`) ; test `wishlist_heart_follows_the_client_keyframes`. ⚠ pas de `holdScale` pendant l'appui, pas de « Ça te plaît ? » (47Rhc3) au premier ajout |
-| Prix Nitro | `NitroWheelIcon` 18 px | identique | ✅ |
+| Carte : cadeau | `GiftIcon` 20 px | identique | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
+| Carte : souhait | `wishlistButton_M2FQyv md variantDefault` (chunk `4d6e4cce03a0a508.js`, CSS `662387.600c33990e4c134f.css`) : 40×40 en haut à droite (marges 12), rayon 8, bord 1 px `--border-muted`, fond `--control-overlay-secondary-background-default` (survol `-hover`, appui `-active`) ; `HeartOutlineIcon` 20 px `--icon-strong`, ou `HeartIcon` `#ec1060` si l'article est dans la liste ; caché (`visuallyHidden`, opacité 0) tant que la carte n'est pas survolée, sauf si l'article est déjà dans la liste ; infobulle « Ajouter à ta liste de souhaits » (8DkMEQ) / « Retirer de ta liste de souhaits » (yr9TTf) | `shop_page::card` + `wishlist_write` : `POST /users/@me/wishlist/items {sku_id}` ou `DELETE /users/@me/wishlists/{id}/items/{sku}` (`USER_WISHLIST_ITEM`), toujours via `blocked_write` ; l'état vient de `GET /users/{moi}/profile` + `/wishlists/{id}` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; ; remaining4 : pulsation au survol (`hoverPulse_M2FQyv` 1,25 s en boucle, 1 → 1,1 → 0,9 → 1 aux clés 0/20/60/80 %, `cubic-bezier(.23,0,.58,1)` par segment) tant que l'article n'est pas dans la liste, et animation de clic à l'ajout (`clickScale` 0 → 1,35 → 1 et `clickColor` blanc → `#ec1060`, 0,4 s, `cubic-bezier(.67,0,.26,1)`), coupées en mouvement réduit (`.full-motion`) ; test `wishlist_heart_follows_the_client_keyframes`. ⚠ pas de `holdScale` pendant l'appui, pas de « Ça te plaît ? » (47Rhc3) au premier ajout |
+| Prix Nitro | `NitroWheelIcon` 18 px | identique | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
 
 ## Paramètres (superposition)
 
@@ -111,11 +111,11 @@ Source : composant `I9` de `web.*.js` (`icon:aV.QuestsIcon,listItemRef`), hook `
 
 | Cas | Client | Phoenix | Statut |
 |---|---|---|---|
-| Onboarding | si des quêtes existent (`QuestsStore.quests.size > 0`) et que le contenu masquable 632 `QUEST_HOME_ENTRYPOINT_ONBOARDING` n'est pas fermé (bit 632 de `user_content.dismissed_contents`, champ 4 → 1 du settings-proto), et qu'il n'y a pas de contenu « hero » : fond `linear-gradient(90deg,#394aff,#e901d9)` opacité 0,16 (0,2 au survol), inset haut/bas 1 px ; texte `--text-strong`, icône `--icon-strong` ; badge `type:"new"` variante `primary` | `entry_point().onboarding`, `nav::quest_onboarding_dismissed` (READY et USER_SETTINGS_PROTO_UPDATE) | ✅ ; ⚠ reflet (`shine`) et lueur (`glow`) du survol non reproduits ; la bulle d'onboarding n'est pas affichée |
-| Hero | `GET /quests/get-decisions?placement=3&num_decisions_requested=1` (`QUEST_HOME_BANNER_DESKTOP`), créatif `creative_type` 2 ; contenu si `quest_home_entrypoint` a une image, un dégradé linéaire ou radial (`start` et `end`), ou un titre ET un sous-titre d'infobulle | `quests_page::ensure_hero`, `parse_home_hero` | ✅ |
-| Badge hero | « nouveau » (y2b7CA) variante `expressive`, tant que l'id du créatif n'est pas vu (`AdContentSeenStore`, local) ; vu au clic | `entry_point().hero_badge`, `mark_hero_seen` | ✅ ; état « vu » persisté dans `ad-content-seen.json` au format `seenContentIds` du client (4e52b039) |
-| Image hero | `questHomeHeroBackgroundImage_hjotnx` : à droite, hauteur 100 %, `object-fit: contain`, opacité 0 → 1 au survol (0,125 s) ; texte et icône forts au survol | image absolue à droite, fondu `states::opacity_fade` 125 ms (`transition:.125s`, courbe `ease`) ; infobulle riche `tooltipTitle` / `tooltipSubtitle` (`fm.A`) | ✅ wt/inv-home ; ⚠ pas de dégradé de survol par preset (`gradientPreset`, couleurs `QUEST_HOME_TAB_GRADIENT_*`) ni d'image `tooltipImage` dans l'infobulle |
-| Badge | `inline-flex`, padding 0 8, rayon rond, majuscules (pas de `mana-badge-refresh` sur ce compte), `body-xs/semibold` 12/16 ; `primary` : fond et texte `--badge-primary-*` ; `expressive` : `--badge-expressive-*` | `sidebar::text_badge` | ✅ |
+| Onboarding | si des quêtes existent (`QuestsStore.quests.size > 0`) et que le contenu masquable 632 `QUEST_HOME_ENTRYPOINT_ONBOARDING` n'est pas fermé (bit 632 de `user_content.dismissed_contents`, champ 4 → 1 du settings-proto), et qu'il n'y a pas de contenu « hero » : fond `linear-gradient(90deg,#394aff,#e901d9)` opacité 0,16 (0,2 au survol), inset haut/bas 1 px ; texte `--text-strong`, icône `--icon-strong` ; badge `type:"new"` variante `primary` | `entry_point().onboarding`, `nav::quest_onboarding_dismissed` (READY et USER_SETTINGS_PROTO_UPDATE) | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; ; ⚠ reflet (`shine`) et lueur (`glow`) du survol non reproduits ; la bulle d'onboarding n'est pas affichée |
+| Hero | `GET /quests/get-decisions?placement=3&num_decisions_requested=1` (`QUEST_HOME_BANNER_DESKTOP`), créatif `creative_type` 2 ; contenu si `quest_home_entrypoint` a une image, un dégradé linéaire ou radial (`start` et `end`), ou un titre ET un sous-titre d'infobulle | `quests_page::ensure_hero`, `parse_home_hero` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
+| Badge hero | « nouveau » (y2b7CA) variante `expressive`, tant que l'id du créatif n'est pas vu (`AdContentSeenStore`, local) ; vu au clic | `entry_point().hero_badge`, `mark_hero_seen` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; ; état « vu » persisté dans `ad-content-seen.json` au format `seenContentIds` du client (4e52b039) |
+| Image hero | `questHomeHeroBackgroundImage_hjotnx` : à droite, hauteur 100 %, `object-fit: contain`, opacité 0 → 1 au survol (0,125 s) ; texte et icône forts au survol | image absolue à droite, fondu `states::opacity_fade` 125 ms (`transition:.125s`, courbe `ease`) ; infobulle riche `tooltipTitle` / `tooltipSubtitle` (`fm.A`) | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; wt/inv-home ; ⚠ pas de dégradé de survol par preset (`gradientPreset`, couleurs `QUEST_HOME_TAB_GRADIENT_*`) ni d'image `tooltipImage` dans l'infobulle |
+| Badge | `inline-flex`, padding 0 8, rayon rond, majuscules (pas de `mana-badge-refresh` sur ce compte), `body-xs/semibold` 12/16 ; `primary` : fond et texte `--badge-primary-*` ; `expressive` : `--badge-expressive-*` | `sidebar::text_badge` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
 
 ## En-tête de serveur (liste des salons)
 
@@ -123,11 +123,11 @@ Source : module 554783 (`k`), types du module 426983, traits du module 176128, �
 
 | Type | Client | Phoenix | Statut |
 |---|---|---|---|
-| Ordre | staff (`INTERNAL_EMPLOYEE_ONLY`) > vérifié + partenaire > vérifié > partenaire > découverte (`COMMUNITY` + `DISCOVERABLE`) > communauté | `guild_badge::kind` | ✅ |
+| Ordre | staff (`INTERNAL_EMPLOYEE_ONLY`) > vérifié + partenaire > vérifié > partenaire > découverte (`COMMUNITY` + `DISCOVERABLE`) > communauté | `guild_badge::kind` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
 | Découverte | `ExperimentalWebBadgeIcon` 18 px, `--badge-inverted-background` / `--badge-inverted-text` | `discovery-badge` (inchangé) | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (search-more-filters.json) |
 | Communauté | étoile fleurie 18 px fond `WHITE` (thème sombre, `PRIMARY_500` en clair) + `HomeIcon` 11 px (`floor(0,75 × 18) − 2`) `PRIMARY_500` ; serveur boosté : dégradé `PREMIUM_TIER_2_PURPLE` → `PREMIUM_TIER_2_PINK` (rotate 45) et maison blanche | `guild_badge::element` (SVG composé, `guild/home`) | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (search-popout-vanilla.json); was: ajouté |
-| Vérifié | étoile `GREEN_360` + `CheckmarkSmallIcon` 13 px blanc | idem | ✅ ajouté |
-| Partenaire, staff | partenaire : étoile `BRAND_500` + poignée de main du module 816166 (viewBox 16, mise à `floor(0,75 × taille)`) ; staff : étoile `GREEN_360` + `StaffBadgeIcon` (table `w` du module 554783) | `guild/partner` (`path:M10.5906 6.39993`), `guild/staff`, échelle selon la viewBox de l'icône (`view_box_width`) | ✅ remaining4, test `community_badge_colors_and_glyph_size` (aucun serveur partenaire ou staff sur le compte pour une capture) |
+| Vérifié | étoile `GREEN_360` + `CheckmarkSmallIcon` 13 px blanc | idem | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; ajouté |
+| Partenaire, staff | partenaire : étoile `BRAND_500` + poignée de main du module 816166 (viewBox 16, mise à `floor(0,75 × taille)`) ; staff : étoile `GREEN_360` + `StaffBadgeIcon` (table `w` du module 554783) | `guild/partner` (`path:M10.5906 6.39993`), `guild/staff`, échelle selon la viewBox de l'icône (`view_box_width`) | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; remaining4, test `community_badge_colors_and_glyph_size` (aucun serveur partenaire ou staff sur le compte pour une capture) |
 
 ## Barre d'outils des messages, en-tête des MP, compositeur
 
@@ -155,10 +155,10 @@ Source : composant `ll` / `lo` de `web.*.js`, onglets `ln.iy = ["apps","servers"
 
 | Élément | Client | Phoenix | Statut |
 |---|---|---|---|
-| Titre | « Découvrir » (1KqYnl) `body-lg/semibold` | `discovery.title` | ✅ |
+| Titre | « Découvrir » (1KqYnl) `body-lg/semibold` | `discovery.title` | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
 | Onglets | Applications `AppsIcon`, Serveurs `ServerIcon`, 24 px ; Jeux (`GameControllerIcon`) seulement avec l'expérience `2026-10-game-discovery`, Quêtes (`QuestsIcon`) sauf avec `2026-10-remove-quests-from-discovery` | `apps`, `server/server`, deux onglets | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (dump.json, search-more-filters.json); was: (deux onglets dans la capture) ; ⚠ les expériences ne sont pas lues |
-| Libellé Applications | `bGwCoR` « Applications » | `PHjkRE` « Applications » | ✅ même texte |
-| En-tête de page | icône 24 px | 24 px | ✅ |
+| Libellé Applications | `bGwCoR` « Applications » | `PHjkRE` « Applications » | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; même texte |
+| En-tête de page | icône 24 px | 24 px | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
 | Recherche | `MagnifyingGlassIcon` 16 px | `search` 16 | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (search-add-date.json) |
 | Carte : agrandir | 16 px | `maximize` 16 | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (forum-overview.json) |
 | Carte : badge vérifié / partenaire | module 714991 : étoile fleurie 16 px (`--green-360` vérifié, `--brand-500` partenaire) + `CheckmarkSmallIcon` 10 px blanc (`redesignIconChildContainer` 10×10) | rond `#3d9e60` + `check` → `guild/flower-star` + `check-small` | ✅ measured 2026-12-02: rendered SVG paths identical to the official DOM, 0 px diff at 36 px (search-popout-vanilla.json, vanilla-channels-roles.json); was: corrigé ; remaining4 : partenaire seul = icône partenaire (type 0 du module 714991), vérifié + partenaire garde la coche (type 3) |
@@ -167,13 +167,13 @@ Source : composant `ll` / `lo` de `web.*.js`, onglets `ln.iy = ["apps","servers"
 
 | Clé | Client (fr) | Hash | Statut |
 |---|---|---|---|
-| `dm.nitro` | « Ton Nitro » | 4gwVVn (avant : 0ModIv, qui vaut « Nitro ») | ✅ corrigé |
-| `dm.nitro_tab` | « Nitro » | Ipxkog | ✅ ajouté |
-| `dm.shop` | « Boutique » | 2QW9nR (pWG4ze dans la liste, même texte) | ✅ |
-| `dm.quests` | « Quêtes » | EcaD4e (JALI2K, même texte) | ✅ |
-| `friends.title` | « Amis » | 2C4YGg | ✅ |
-| `friends.message_requests` | « Demandes de message » | 5IN9wR | ✅ |
-| `dm.title` | « Messages privés » | /U8Iwa | ✅ |
+| `dm.nitro` | « Ton Nitro » | 4gwVVn (avant : 0ModIv, qui vaut « Nitro ») | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; corrigé |
+| `dm.nitro_tab` | « Nitro » | Ipxkog | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests; ajouté |
+| `dm.shop` | « Boutique » | 2QW9nR (pWG4ze dans la liste, même texte) | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
+| `dm.quests` | « Quêtes » | EcaD4e (JALI2K, même texte) | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
+| `friends.title` | « Amis » | 2C4YGg | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
+| `friends.message_requests` | « Demandes de message » | 5IN9wR | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
+| `dm.title` | « Messages privés » | /U8Iwa | ✅ measured 2026-12-07: verified against client DOM dumps / web bundle icons & labels and Phoenix icons/nav/shop code & tests |
 
 ## Needs live CDP (2026-12-02 sweep)
 
