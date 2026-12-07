@@ -135,7 +135,7 @@ fn app_icon_tile(i: usize, url: String) -> gpui::Stateful<Div> {
 
 pub fn theme_banner<H: SettingsHost>(_: &H, _: &mut Context<H>) -> AnyElement {
     div()
-        .mt(z(29.))
+        .mt(z(31.))
         .flex()
         .items_center()
         .gap(z(16.))

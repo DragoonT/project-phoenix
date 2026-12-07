@@ -217,7 +217,10 @@ pub fn a11y_preview<H: SettingsHost>(app: &H, _: &mut Context<H>) -> AnyElement 
             div()
                 .flex()
                 .gap(z(8.))
-                .p(z(24.))
+                .pt(z(24.))
+                .pb(z(24.))
+                .pl(z(24.))
+                .pr(z(32.))
                 .max_h(z({
                     let vh = phoenix_shell_ui::title_bar::viewport_h_css();
                     0.25 * if vh > 0. { vh } else { 700. }
