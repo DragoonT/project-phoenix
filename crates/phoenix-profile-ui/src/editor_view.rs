@@ -726,7 +726,7 @@ pub fn tabs<H: EditorHost>(app: &H, e: &EditorState, cx: &mut Context<H>) -> Div
             .child(
                 controls::button_icon_sm("pe-add-widget", "plus", t!("pe.add_widget"), BtnKind::Secondary)
                     .h(z(31.))
-                    .when(themed, |d| d.bg(gpui::hsla(0., 0., 1., 0.08)))
+                    .bg(gpui::hsla(0., 0., 1., 0.08))
                     .on_click(cx.listener(|a, _, _, cx| {
                         widget_add::open(a, cx);
                         cx.notify();

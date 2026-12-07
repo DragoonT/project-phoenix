@@ -202,5 +202,5 @@ fn render_inner<H: StatusViewHost>(app: &H, window: &mut Window, cx: &mut Contex
                 .child(phoenix_ui_kit::scrollbar::host(phoenix_ui_kit::scrollbar::Bar::Thin).flex_1().min_h_0().child(body).children(phoenix_ui_kit::scrollbar::bar_for("acct-body", phoenix_ui_kit::scrollbar::Bar::Thin))),
         );
 
-    div().absolute().left(px(10.)).bottom(px(76.)).child(card).into_any_element()
+    div().absolute().left(px(8.)).bottom(px(74.)).child(card).into_any_element()
 }
