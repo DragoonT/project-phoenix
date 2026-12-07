@@ -963,7 +963,7 @@
    "steps": [
     {
      "tool": "right_click",
-     "id": "message-accessories-10000206",
+     "id": "message-content-19000001",
      "wait": 0.6
     }
    ],
@@ -1121,7 +1121,7 @@
    "steps": [
     {
      "tool": "right_click",
-     "id": "message-content-10000210",
+     "id": "message-content-19000001",
      "wait": 0.6
     },
     {
@@ -1145,12 +1145,12 @@
    "steps": [
     {
      "tool": "right_click",
-     "id": "message-content-10000210",
+     "id": "message-content-19000001",
      "wait": 0.6
     },
     {
      "tool": "hover",
-     "id": "menu-item-menu-sub-9",
+     "id": "menu-item-menu-sub-10",
      "wait": 0.8
     }
    ],
@@ -1169,7 +1169,7 @@
    "steps": [
     {
      "tool": "right_click",
-     "id": "message-content-10000210",
+     "id": "message-content-19000001",
      "wait": 0.6
     }
    ],
@@ -2454,7 +2454,7 @@
     },
     {
      "tool": "sleep",
-     "id": "shop-hero-0",
+     "id": "shop-header",
      "wait": 2
     }
    ],
@@ -2538,7 +2538,7 @@
     },
     {
      "tool": "sleep",
-     "id": "shop-hero-0",
+     "id": "shop-header",
      "wait": 2
     }
    ],
