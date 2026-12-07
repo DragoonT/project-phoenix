@@ -86,7 +86,10 @@ impl<H: PagesHost> Pages<H> {
     pub const DATA: &'static [B<H>] = &[
         B::Title("sp.data.t1"),
         B::Custom("sp.data.core", |_, _| {
-            item(tr("sp.data.core"), Some(crate::widgets::linked_desc(tr("sp.data.core_d"))), None, false).into_any_element()
+            item(tr("sp.data.core"), Some(crate::widgets::linked_desc(tr("sp.data.core_d"))), None, false)
+                .mx(z(-12.))
+                .px(z(12.))
+                .into_any_element()
         }),
         B::Switch("data-improve", "sp.data.improve", "sp.data.improve_d", Bind::Proto),
         B::Switch("data-personalize", "sp.data.personalize", "sp.data.personalize_d", Bind::Proto),

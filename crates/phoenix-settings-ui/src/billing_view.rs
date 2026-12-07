@@ -76,7 +76,7 @@ fn sources<H: SettingsHost>(_: &H, _: &mut Context<H>) -> AnyElement {
         let key = format!("country.{cc}");
         let name = tr(&key);
         let name = if *name == *key { cc.to_owned().into() } else { name };
-        div().mt(z(4.)).child(desc_text(phoenix_i18n::t!("sp.bl.country", name = name)))
+        div().mt(z(4.)).flex().items_start().child(desc_text(phoenix_i18n::t!("sp.bl.country", name = name)))
     });
     div()
         .flex()
