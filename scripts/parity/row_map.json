@@ -608,6 +608,45 @@
    "elements": [
     "threads-popout"
    ]
+  },
+  {
+   "doc": "docs/parity/settings.md",
+   "contains": "| Apparence \"Thèmes par défaut\" |",
+   "dumps": [
+    "vanilla-settings-08b-Apparence.json"
+   ],
+   "elements": [
+    "setting-row-identique-au-thème-de-l-appareil",
+    "switch-sw-knob-theme-sync",
+    "button-theme-preview"
+   ],
+   "check": [
+    "x",
+    "y",
+    "w",
+    "h",
+    "style"
+   ]
+  },
+  {
+   "doc": "docs/parity/settings.md",
+   "contains": "| Nitro / Facturation |",
+   "dumps": [
+    "vanilla-settings-06c-Facturation-real.json"
+   ],
+   "elements": [
+    "heading-historique-des-transactions",
+    "button-billing-edit-0",
+    "button-billing-redeem",
+    "button-billing-add"
+   ],
+   "check": [
+    "x",
+    "y",
+    "w",
+    "h",
+    "style"
+   ]
   }
  ]
 }
