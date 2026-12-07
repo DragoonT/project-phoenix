@@ -25,7 +25,6 @@ pub const LOGO: &str = "https://discord.com/assets/131c318dd45b7aa4.svg";
 pub const QR_LOGO: &str = "https://discord.com/assets/dd05fd1ea37e7747.png";
 
 const CARD_W: f32 = 784.;
-const FORM_W: f32 = 416.;
 const QR_W: f32 = 240.;
 const QR_BOX: f32 = 176.;
 const QR_SIDE: f32 = 160.;
@@ -44,6 +43,8 @@ pub fn label(text: SharedString) -> impl IntoElement {
 pub fn error_line(error: Option<&str>) -> Option<impl IntoElement> {
     error.map(|e| {
         div()
+            .w_full()
+            .min_w_0()
             .mt(z(4.))
             .flex()
             .items_start()
@@ -58,6 +59,9 @@ pub fn error_line(error: Option<&str>) -> Option<impl IntoElement> {
             )
             .child(
                 div()
+                    .flex_1()
+                    .min_w_0()
+                    .overflow_hidden()
                     .text_size(z(12.))
                     .line_height(z(16.))
                     .text_color(c(tok(idx::TEXT_FEEDBACK_CRITICAL)))
@@ -274,18 +278,19 @@ pub fn render<H: LoginHost>(app: &H, window: &mut Window, cx: &mut Context<H>) -
     .on_click(cx.listener(|a, _, _, cx| toggle_token(a, cx)));
     let show_toggle = app.login().with_token;
     let form = div()
-        .w(z(FORM_W))
-        .flex_none()
+        .flex_1()
+        .min_w_0()
         .flex()
         .flex_col()
         .justify_center()
         .child(header)
-        .child(div().mt(z(20.)).flex().flex_col().child(fields).child(submit).child(footer).when(show_toggle, |d| d.child(div().flex().child(toggle))));
+        .child(div().w_full().min_w_0().mt(z(20.)).flex().flex_col().child(fields).child(submit).child(footer).when(show_toggle, |d| d.child(div().flex().child(toggle))));
 
     backdrop()
         .child(
             div()
                 .w(z(CARD_W))
+                .max_w_full()
                 .p(z(32.))
                 .rounded(z(8.))
                 .bg(c(tok(idx::MODAL_BACKGROUND)))
@@ -297,6 +302,7 @@ pub fn render<H: LoginHost>(app: &H, window: &mut Window, cx: &mut Context<H>) -
                     inset: false,
                 }])
                 .flex()
+                .items_center()
                 .gap(z(64.))
                 .child(form)
                 .child(qr_panel(app, cx)),
