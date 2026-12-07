@@ -6350,6 +6350,852 @@
         "composer",
         "members"
       ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| toolbar separator |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| toolbar position |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| toolbar buttons |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| edited |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| new divider |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| headings |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| lists |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| blockquote |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| inline code |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| code block |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| subtext |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| timestamp pill |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| mention pill |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| links |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| embed |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| autocomplete list |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer",
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| autocomplete row |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer",
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| row selected / hover |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer",
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| row icon |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer",
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| row secondary text |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer",
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| section title |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer",
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| user row avatar |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer",
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| / slash commands popup |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer",
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| sticker suggestions |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer",
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| autocomplete triggers |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer",
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| upload tray |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer",
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| upload card |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer",
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| guild icon hover/selected |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| acronym |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| rail badges cut-out |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| rail DM voice badge |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| DM list typing avatar |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| rail badges animation |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| count badge |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| icon badge |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| avatar status cut-out |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| badge |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| add / discover |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| add / discover hover |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| rail |",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| rail Nitro row |",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| rail pill |",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| top server emoji |",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| top section header / rail |",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| POPULAIRES badge |",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| newly added sub-block |",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| GIF requests |",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| HC borders |",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| Light selected emoji |",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| \"All\" tags button |",
+      "dumps": [
+        "vanilla-forum.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "hdr-members",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| post title |",
+      "dumps": [
+        "vanilla-forum.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "hdr-members",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| title colour read/unread |",
+      "dumps": [
+        "vanilla-forum.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "hdr-members",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| preview author |",
+      "dumps": [
+        "vanilla-forum.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "hdr-members",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| OP tag |",
+      "dumps": [
+        "vanilla-forum.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "hdr-members",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| forum post action bar |",
+      "dumps": [
+        "vanilla-forum.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "hdr-members",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| thread sidebar header toolbar, forum post |",
+      "dumps": [
+        "vanilla-forum-post-sidebar.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| inline new post form |",
+      "dumps": [
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "hdr-members",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Close tooltip \"Close DM\" / \"Leave Group\" |",
+      "dumps": [
+        "vanilla-home-friends.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "chat",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Row action tooltips |",
+      "dumps": [
+        "vanilla-home-friends.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "chat",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Voice card (face pile, \"In a voice channel\") |",
+      "dumps": [
+        "vanilla-home-friends.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "chat",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Game card (icon, elapsed time) |",
+      "dumps": [
+        "vanilla-home-friends.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "chat",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Stream card with \"LIVE\" badge and preview |",
+      "dumps": [
+        "vanilla-home-friends.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "chat",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Message Requests list |",
+      "dumps": [
+        "vanilla-home-friends.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "chat",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| message: View Interaction Info (app messages) |",
+      "dumps": [
+        "voice-channel-context-menu.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "menu"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| image (right-click on an image) |",
+      "dumps": [
+        "voice-channel-context-menu.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "menu"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| voice participant, self |",
+      "dumps": [
+        "voice-channel-context-menu.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "menu"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| user mention |",
+      "dumps": [
+        "voice-channel-context-menu.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "menu"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| bot, system and pinned message |",
+      "dumps": [
+        "voice-channel-context-menu.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "menu"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| voice message |",
+      "dumps": [
+        "voice-channel-context-menu.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "menu"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| text selection in a message |",
+      "dumps": [
+        "voice-channel-context-menu.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "menu"
+      ]
     }
   ]
 }
