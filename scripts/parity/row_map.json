@@ -5606,6 +5606,750 @@
         "members",
         "profile-modal"
       ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| legend |",
+      "dumps": [
+        "vanilla-settings-01-Compte.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content",
+        "heading-infos-du-compte",
+        "heading-mot-de-passe-et-sécurité"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| unsaved bar |",
+      "dumps": [
+        "vanilla-settings-profile-editor.json"
+      ],
+      "elements": [
+        "pe-tile-nameplate",
+        "pe-tile-avatar",
+        "pe-tile-decoration",
+        "pe-tile-banner"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| themed backdrop |",
+      "dumps": [
+        "vanilla-settings-profile-editor.json"
+      ],
+      "elements": [
+        "pe-tile-theme",
+        "pe-tile-effect",
+        "pe-tile-frame"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| card bio / note |",
+      "dumps": [
+        "vanilla-settings-profile-editor.json"
+      ],
+      "elements": [
+        "pe-tile-avatar",
+        "pe-tile-name-style",
+        "pe-tile-theme"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| switch off |",
+      "dumps": [
+        "vanilla-settings-02-Donnesetconfid.json"
+      ],
+      "elements": [
+        "switch-sw-knob-data-improve",
+        "switch-sw-knob-data-personalize",
+        "switch-sw-knob-data-sponsored"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| slider grabber |",
+      "dumps": [
+        "vanilla-settings-09-Accessibilit.json"
+      ],
+      "elements": [
+        "settings-content",
+        "setting-row-taille-du-texte-dans-le-chat",
+        "setting-desc-ajuste-la-taille-de-la-police-du-chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| marker slider grabber |",
+      "dumps": [
+        "vanilla-settings-09-Accessibilit.json"
+      ],
+      "elements": [
+        "settings-content",
+        "setting-row-taille-du-texte-dans-le-chat-title",
+        "button-a11y-sample"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| input / select |",
+      "dumps": [
+        "vanilla-settings-11-Langueetheure.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content",
+        "setting-desc-choisis-la-langue-que-tu-veux-que-discord-utilis"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| switch / button |",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json"
+      ],
+      "elements": [
+        "setting-row-identique-au-thème-de-l-appareil",
+        "switch-sw-knob-theme-sync",
+        "button-theme-preview",
+        "button-theme-banner-try"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Permissions |",
+      "dumps": [
+        "vanilla-settings-03-Permissionsdem.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content",
+        "heading-filtres-de-contenu",
+        "switch-sw-knob-age-cmds",
+        "switch-sw-knob-age-ios"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| data-discovery |",
+      "dumps": [
+        "vanilla-settings-02-Donnesetconfid.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content",
+        "heading-comment-discord-utilise-mes-données"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| data-clips |",
+      "dumps": [
+        "vanilla-settings-02-Donnesetconfid.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content",
+        "switch-sw-knob-data-improve"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| share-profile |",
+      "dumps": [
+        "vanilla-settings-02-Donnesetconfid.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content",
+        "setting-row-utiliser-les-données-pour-que-discord-fonctionne"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| spam |",
+      "dumps": [
+        "vanilla-settings-03-Permissionsdem.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content",
+        "heading-filtres-de-contenu"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| server-dms |",
+      "dumps": [
+        "vanilla-settings-03-Permissionsdem.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content",
+        "switch-sw-knob-age-cmds"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| msg-requests |",
+      "dumps": [
+        "vanilla-settings-03-Permissionsdem.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content",
+        "switch-sw-knob-age-ios"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| n-react |",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content",
+        "heading-vue-d-ensemble",
+        "switch-sw-knob-desktop-notif"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| notif-sounds |",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content",
+        "setting-row-activer-les-notifications-sur-le-bureau"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| badge |",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content",
+        "switch-sw-knob-n-online"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| time-format |",
+      "dumps": [
+        "vanilla-settings-11-Langueetheure.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content",
+        "setting-desc-choisis-la-langue-que-tu-veux-que-discord-utilis"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| menu icon / caret |",
+      "dumps": [
+        "voice-channel-context-menu.json"
+      ],
+      "elements": [
+        "menu",
+        "menu-item-menu-sub-2",
+        "menu-item-menu-sub-11",
+        "menu-item-menu-sub-13"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| dot spacer |",
+      "dumps": [
+        "vanilla-profile-popout.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "avatar-2"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| server tag pill |",
+      "dumps": [
+        "vanilla-profile-popout.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "avatar-2"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| role pill |",
+      "dumps": [
+        "vanilla-profile-popout.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "avatar-2"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| role icon |",
+      "dumps": [
+        "vanilla-profile-popout.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "avatar-2"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| activity card |",
+      "dumps": [
+        "vanilla-profile-modal-tab1.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "profile-modal"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| message input |",
+      "dumps": [
+        "vanilla-self-popout.json"
+      ],
+      "elements": [
+        "account-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| modal system bar |",
+      "dumps": [
+        "vanilla-modal-custom-status.json"
+      ],
+      "elements": [
+        "modal-card",
+        "button-cstatus-save"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| modal close button |",
+      "dumps": [
+        "vanilla-modal-custom-status.json"
+      ],
+      "elements": [
+        "modal-card",
+        "button-cstatus-save"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| modal member since |",
+      "dumps": [
+        "vanilla-profile-modal-tab1.json"
+      ],
+      "elements": [
+        "profile-modal"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| submenu placement |",
+      "dumps": [
+        "vanilla-menu-category.json"
+      ],
+      "elements": [
+        "menu-item-menu-sub-5",
+        "menu-item-menu-sub-6",
+        "menu-item-menu-sub-8"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| keyboard |",
+      "dumps": [
+        "vanilla-menu-channel.json"
+      ],
+      "elements": [
+        "menu-item-menu-sub-2",
+        "menu-item-menu-item-4",
+        "menu-item-menu-item-5",
+        "menu-item-menu-item-6"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| Home button |",
+      "dumps": [
+        "vanilla-dm.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| image |",
+      "dumps": [
+        "vanilla-menu-link.json"
+      ],
+      "elements": [
+        "menu-item-menu-sub-1",
+        "menu-item-menu-item-2",
+        "menu-item-menu-item-4"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| user / DM / message: Apps > |",
+      "dumps": [
+        "vanilla-menu-dm.json"
+      ],
+      "elements": [
+        "menu-item-menu-item-2",
+        "menu-item-menu-sub-3",
+        "menu-item-menu-item-5"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| Timeout / Kick / Ban |",
+      "dumps": [
+        "vanilla-menu-member.json"
+      ],
+      "elements": [
+        "menu-item-menu-item-0",
+        "menu-item-menu-item-1",
+        "menu-item-menu-item-2"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| voice local checkboxes (Mute, Deafen, Soundboard, Disable Video) |",
+      "dumps": [
+        "voice-channel-context-menu.json"
+      ],
+      "elements": [
+        "menu",
+        "menu-item-menu-check-9"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| `textarea-context` |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/search.md",
+      "contains": "| filter keys |",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "hdr-search"
+      ]
+    },
+    {
+      "doc": "docs/parity/search.md",
+      "contains": "| has: values |",
+      "dumps": [
+        "search-more-filters.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/search.md",
+      "contains": "| authorType: values |",
+      "dumps": [
+        "search-more-filters.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/search.md",
+      "contains": "| pinned: |",
+      "dumps": [
+        "search-more-filters.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "hdr-pin"
+      ]
+    },
+    {
+      "doc": "docs/parity/search.md",
+      "contains": "| dates (`j()`) |",
+      "dumps": [
+        "search-add-date.json"
+      ],
+      "elements": [
+        "user-panel",
+        "channel-header"
+      ]
+    },
+    {
+      "doc": "docs/parity/search.md",
+      "contains": "| group dividers |",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "channel-header",
+        "hdr-search",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Close button, plated |",
+      "dumps": [
+        "vanilla-dm.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "hdr-dm-profile"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Blocked tab |",
+      "dumps": [
+        "vanilla-friends-all.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Row action buttons (Message, More) |",
+      "dumps": [
+        "vanilla-friends-online.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Empty \"It's quiet for now…\" |",
+      "dumps": [
+        "vanilla-home-friends.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header",
+        "chat",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Shop sale countdown |",
+      "dumps": [
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "shop-header",
+        "shop-wishlist"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Quest Home tabs |",
+      "dumps": [
+        "vanilla-nitro-home.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "nitro-nav",
+        "nitro-wishlist",
+        "nitro-hero"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| title bar title |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "channel-header",
+        "hdr-search",
+        "hdr-pin",
+        "hdr-threads",
+        "hdr-bell",
+        "hdr-members"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| title bar trailing |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "channel-header",
+        "hdr-search",
+        "hdr-pin",
+        "hdr-threads",
+        "hdr-bell",
+        "hdr-members"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| guild item |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| guild icon (acronym) |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar",
+        "channel-header"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| Member row typing avatar |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| names in system messages |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| hover bg |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| mention |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| replying |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| hover toolbar |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header",
+        "chat",
+        "composer",
+        "members"
+      ]
     }
   ]
 }
