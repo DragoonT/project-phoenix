@@ -19,7 +19,7 @@ use phoenix_ui_kit::{
 };
 
 use crate::{
-    card::{card, close_action},
+    card::{card_sized, close_action},
     create_channel::icon_for,
     host::ModalsHost,
     settings_form::{OnPick, dropdown},
@@ -224,7 +224,7 @@ pub fn render<H: NotifyHost>(app: &H, s: &State, cx: &mut Context<H>) -> AnyElem
     let community_visible = sees_raid_alerts(app.backend().guild_permissions(s.guild));
     let body = div()
         .id("gn-body")
-        .max_h(z(560.))
+        .max_h(z(584.))
         .overflow_y_scroll()
         .track_scroll(&scrollbar::handle("gn-body"))
         .flex()
@@ -242,7 +242,7 @@ pub fn render<H: NotifyHost>(app: &H, s: &State, cx: &mut Context<H>) -> AnyElem
         move |_, w, cx| close(w, cx)
     });
     let body = scrollbar::host(scrollbar::Bar::Auto).mr(z(-24.)).pr(z(24.)).child(body).children(scrollbar::bar_for("gn-body", scrollbar::Bar::Auto));
-    card(480., phoenix_i18n::t!("menu.notify_settings"), None, body.into_any_element(), Some(footer.into_any_element()), cx)
+    card_sized(480., 728., phoenix_i18n::t!("menu.notify_settings"), None, body.into_any_element(), Some(footer.into_any_element()), close_action(cx))
 }
 
 fn mute_window<H: NotifyHost>(s: &State, cx: &mut Context<H>) -> AnyElement {

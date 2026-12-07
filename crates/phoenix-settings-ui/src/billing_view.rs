@@ -2,7 +2,7 @@ use std::marker::PhantomData;
 
 use gpui::{AnyElement, Context, Div, FontWeight, IntoElement, ParentElement, SharedString, Styled, div, prelude::*};
 use phoenix_theme::{c, generated::idx, tok, z};
-use phoenix_ui_kit::controls::{self, BtnKind};
+use phoenix_ui_kit::{controls::{self, BtnKind}, tag::Tag as _};
 
 use crate::blocks::{B, desc_text, eid, tr};
 use crate::host::SettingsHost;
@@ -11,7 +11,6 @@ pub struct Billing<H>(PhantomData<H>);
 
 impl<H: SettingsHost> Billing<H> {
     pub const PAGE: &'static [B<H>] = &[
-        B::Title("sp.bl.t1"),
         B::Custom("sp.bl.t1", sources::<H>),
         B::Divider,
         B::Title("sp.bl.t2"),
@@ -64,16 +63,25 @@ fn sources<H: SettingsHost>(_: &H, _: &mut Context<H>) -> AnyElement {
                 .on_click(|_, _, cx| cx.open_url(crate::subscriptions::DISCORD_BILLING)))
             .into_any_element()
     });
+    let title = tr("sp.bl.t1");
+    let heading_id = phoenix_ui_kit::tag::id_for(|| format!("heading-{}", phoenix_ui_kit::tag::slug(&title)));
+    let heading = div()
+        .node_opt("heading", heading_id)
+        .text_size(z(24.))
+        .line_height(z(32.))
+        .font_weight(FontWeight::MEDIUM)
+        .text_color(c(tok(idx::TEXT_STRONG)))
+        .child(title);
     let country = data.country.as_deref().map(|cc| {
         let key = format!("country.{cc}");
         let name = tr(&key);
         let name = if *name == *key { cc.to_owned().into() } else { name };
-        div().mt(z(-20.)).child(desc_text(phoenix_i18n::t!("sp.bl.country", name = name)))
+        div().mt(z(4.)).child(desc_text(phoenix_i18n::t!("sp.bl.country", name = name)))
     });
     div()
-        .mt(z(-1.))
         .flex()
         .flex_col()
+        .child(heading)
         .children(country)
         .children(source_rows)
         .when(has_sources, |d| d.child(line().mt(z(16.))))

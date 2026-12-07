@@ -723,10 +723,15 @@ pub fn tabs<H: EditorHost>(app: &H, e: &EditorState, cx: &mut Context<H>) -> Div
             .items_center()
             .justify_between()
             .child(div().text_size(z(14.)).line_height(z(18.)).font_weight(FontWeight::SEMIBOLD).text_color(dim).child(t!("pe.widgets")))
-            .child(controls::button_icon("pe-add-widget", "plus", t!("pe.add_widget"), BtnKind::Secondary).h(z(31.)).min_w(z(0.)).px(z(11.)).text_size(z(14.)).line_height(z(18.)).on_click(cx.listener(|a, _, _, cx| {
-                widget_add::open(a, cx);
-                cx.notify();
-            }))),
+            .child(
+                controls::button_icon_sm("pe-add-widget", "plus", t!("pe.add_widget"), BtnKind::Secondary)
+                    .h(z(31.))
+                    .when(themed, |d| d.bg(gpui::hsla(0., 0., 1., 0.08)))
+                    .on_click(cx.listener(|a, _, _, cx| {
+                        widget_add::open(a, cx);
+                        cx.notify();
+                    })),
+            ),
         1 => {
             let current = app.editor_current_activity(e.scope, voice::Colors { header: strong, strong, subtle: dim, card: wcol.card, themed, popout: false, header_size: 12. }, cx);
             let recent = (!e.recent.is_empty()).then(|| {
@@ -754,7 +759,7 @@ pub fn tabs<H: EditorHost>(app: &H, e: &EditorState, cx: &mut Context<H>) -> Div
         .flex_col()
         .pt(z(20.))
         .child(div().pl(z(32.)).pr(z(16.)).child(bar))
-        .child(div().pt(z(17.)).pl(z(32.)).pr(z(16.)).flex().flex_col().gap(z(12.)).child(panel).children(board))
+        .child(div().pt(z(15.)).pl(z(32.)).pr(z(16.)).flex().flex_col().gap(z(12.)).child(panel).children(board))
 }
 
 fn editor_unsaved_bar<H: EditorHost>(e: &EditorState, cx: &mut Context<H>) -> Div {

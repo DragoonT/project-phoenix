@@ -115,8 +115,8 @@ fn popout_card_inner<H: ProfileViewHost>(app: &H, uid: Id, guild: Option<Id>, cx
             div()
                 .id(("profile-avatar", uid.0))
                 .absolute()
-                .left(z(10.))
-                .top(z(55.))
+                .left(z(8.))
+                .top(z(53.))
                 .cursor_pointer()
                 .on_click(card::open_profile_click(e.clone(), uid))
                 .child(avatar_block::<H>(&i, 80., 6., bg)),
