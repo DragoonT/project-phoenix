@@ -630,6 +630,9 @@ pub fn button(id: impl Into<ElementId>, label: impl Into<SharedString>, kind: Bt
         .max_w_full()
         .node_opt("button", nid)
         .map(|d| {
+            if label.is_empty() {
+                return d;
+            }
             let text = div().relative().min_w_0().truncate().child(label);
             if fading {
                 d.child(crate::hover::eased_fade(k, MANA_HOVER_MS, crate::hover::EASE_OUT, text, move |d, t| {
@@ -642,6 +645,19 @@ pub fn button(id: impl Into<ElementId>, label: impl Into<SharedString>, kind: Bt
 }
 
 pub fn button_icon(id: impl Into<ElementId>, icon: &'static str, label: impl Into<SharedString>, kind: BtnKind) -> gpui::Stateful<Div> {
+    button_icon_sized(id, icon, 20., label, kind)
+}
+
+pub fn button_icon_sm(id: impl Into<ElementId>, icon: &'static str, label: impl Into<SharedString>, kind: BtnKind) -> gpui::Stateful<Div> {
+    button_icon_sized(id, icon, 16., label, kind)
+        .h(z(32.))
+        .min_w(z(0.))
+        .px(z(11.))
+        .text_size(z(14.))
+        .line_height(z(18.))
+}
+
+fn button_icon_sized(id: impl Into<ElementId>, icon: &'static str, icon_px: f32, label: impl Into<SharedString>, kind: BtnKind) -> gpui::Stateful<Div> {
     let fg = match kind {
         BtnKind::Secondary => idx::CONTROL_SECONDARY_TEXT_DEFAULT,
         BtnKind::Primary => idx::CONTROL_PRIMARY_TEXT_DEFAULT,
@@ -658,7 +674,7 @@ pub fn button_icon(id: impl Into<ElementId>, icon: &'static str, label: impl Int
         crate::tag::note_text(&n, &label);
     }
     let b = button(id, SharedString::default(), kind);
-    b.gap(z(4.)).child(gpui::svg().path(phoenix_theme::icons::path(icon)).flex_none().size(z(20.)).text_color(c(tok(fg)))).child(label)
+    b.gap(z(4.)).child(gpui::svg().path(phoenix_theme::icons::path(icon)).flex_none().size(z(icon_px)).text_color(c(tok(fg)))).child(label)
 }
 
 pub fn button_sm(id: impl Into<ElementId>, label: impl Into<SharedString>, kind: BtnKind) -> gpui::Stateful<Div> {

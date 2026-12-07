@@ -153,7 +153,7 @@ pub fn overlays(app: &PhoenixApp, window: &mut Window, cx: &mut Context<PhoenixA
                     div()
                         .id("profile-popout")
                         .tag(|| "user-popout".into())
-                        .w(px(POPOUT_W + if app.people.profiles.get(&p.user).is_some_and(|x| x.theme.is_some()) { 4. } else { 0. }))
+                        .w(px(POPOUT_W))
                         .max_h(vp.height - px(20.))
                         .flex()
                         .flex_col()

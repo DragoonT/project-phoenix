@@ -531,12 +531,8 @@ pub fn card<H: EditorHost>(app: &H, e: &EditorState, bio_focused: bool, cx: &mut
                 .flex()
                 .gap(z(8.))
                 .child(
-                    controls::button_icon("pe-msg", "chat", t!("pe.send_message"), BtnKind::Primary)
+                    controls::button_icon_sm("pe-msg", "chat", t!("pe.send_message"), BtnKind::Primary)
                         .h(z(31.))
-                        .min_w(z(0.))
-                        .px(z(11.))
-                        .text_size(z(14.))
-                        .line_height(z(18.))
                         .opacity(0.5)
                         .when_some(e.theme, |b, t| b.bg(hex(gradient_button_color(t.0)))),
                 )
