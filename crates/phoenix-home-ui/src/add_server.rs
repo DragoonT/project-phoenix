@@ -561,13 +561,14 @@ pub fn render_step<H: AddServerHost>(app: &H, window: &mut Window, cx: &mut Cont
 
 fn sample_chip(text: &'static str) -> gpui::Div {
     div()
-        .px(z(6.))
+        .px(z(4.))
         .py(z(4.))
         .rounded(z(4.))
         .bg(c(Palette::BG_SECONDARY))
         .border_1()
         .border_color(ca(0xFFFFFF14))
-        .text_size(z(13.))
+        .text_size(z(14.))
+        .line_height(z(18.))
         .text_color(c(Palette::TEXT_NORMAL))
         .child(text)
 }
@@ -610,9 +611,9 @@ fn render_join_step<H: AddServerHost>(app: &H, cx: &mut Context<H>) -> gpui::Div
         .child(
             div()
                 .mb(z(8.))
-                .text_size(z(12.))
-                .line_height(z(16.))
-                .font_weight(FontWeight::BOLD)
+                .text_size(z(16.))
+                .line_height(z(20.))
+                .font_weight(FontWeight::MEDIUM)
                 .text_color(c(if is_err { Palette::RED } else { Palette::TEXT_MUTED }))
                 .child(phoenix_i18n::t!("invite.link")),
         )
@@ -646,7 +647,7 @@ fn render_join_step<H: AddServerHost>(app: &H, cx: &mut Context<H>) -> gpui::Div
             )
             .child(
                 div()
-                    .py(z(8.))
+                    .py(z(12.))
                     .flex()
                     .flex_wrap()
                     .gap(z(8.))
@@ -689,10 +690,10 @@ fn render_join_step<H: AddServerHost>(app: &H, cx: &mut Context<H>) -> gpui::Div
                     .min_w_0()
                     .flex()
                     .flex_col()
-                    .gap(z(2.))
                     .child(
                         div()
-                            .text_size(z(15.))
+                            .text_size(z(16.))
+                            .line_height(z(20.))
                             .font_weight(FontWeight::SEMIBOLD)
                             .text_color(c(Palette::TEXT_HEADER))
                             .child(phoenix_i18n::t!("add_server.no_invite_title")),
@@ -700,6 +701,7 @@ fn render_join_step<H: AddServerHost>(app: &H, cx: &mut Context<H>) -> gpui::Div
                     .child(
                         div()
                             .text_size(z(12.))
+                            .line_height(z(16.))
                             .text_color(c(Palette::TEXT_MUTED))
                             .child(phoenix_i18n::t!("add_server.no_invite_sub")),
                     ),
