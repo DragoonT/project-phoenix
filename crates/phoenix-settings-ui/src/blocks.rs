@@ -146,8 +146,8 @@ pub fn item_full(title: SharedString, desc: Option<AnyElement>, trailing: Option
     let Some(below) = below else {
         return row
             .node_opt("setting-row", nid)
-            .when(top, |d| d.py(z(10.)).min_h(z(48.)))
-            .when(!top, |d| d.py(z(12.)).min_h(z(48.)))
+            .py(z(10.))
+            .min_h(z(48.))
             .rounded(z(16.));
     };
     div().node_opt("setting-row", nid).flex().flex_col().gap(z(8.)).py(z(10.)).rounded(z(16.)).child(row).child(below)
