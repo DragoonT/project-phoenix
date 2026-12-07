@@ -49,8 +49,7 @@ pub fn tile(id: &str, w: f32, h: f32, locked: bool) -> Stateful<Div> {
         .justify_center()
         .cursor_pointer()
         .hover(|s| s.bg(c(tok(idx::BACKGROUND_MOD_NORMAL))))
-        .border_1()
-        .border_color(c(tok(idx::BORDER_MUTED)))
+        .child(div().absolute().inset_0().rounded(z(8.)).border_1().border_color(c(tok(idx::BORDER_MUTED))))
         .when(locked, |d| d.opacity(0.5))
         .tag(|| format!("pe-tile-{id}"))
 }
