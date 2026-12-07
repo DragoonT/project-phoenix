@@ -67,22 +67,22 @@ Dumps: `vanilla-guild-text` (guild text channel, open folder in the rail), `vani
 | channel list | N-N #585 `sidebarList_pog62O` | border / radius | 1px top+left `--border-subtle`, 12px top-left | sidebar.rs `render` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (x, y, w, h of 2 elements, 2 dumps); (width is user-resized 336 in the dump; default 268, now resizable) |
 | guild header | N-N #588 `header_XH4OpX` | height / padding / border | 49 / 10 / 1px `--border-subtle` | sidebar.rs `header` | ✅ measured 2026-12-02: reference dump vanilla-guild-text.json (2026-11-23) vs Phoenix demo 1280×700: header 50 vs 49 |
 | guild dropdown | N-N #590 `guildDropdown_XH4OpX` | height / padding / radius / gap | 32 / 0 10 / 8 / 2 | sidebar.rs `header` | ⚠ measured 2026-12-07 against reference dump vanilla-guild-chat-busy.json: sidebar off by 0 1 0 104 px (x y w h); was ✅ |
-| guild name | N-N #605 | font | 16/20 600 `--text-strong` + 16px chevron | sidebar.rs `header` | ✅ |
-| invite button | N-N #609 `inviteButton_XH4OpX` | size / radius / glyph | 32 / 8 / 20 | sidebar.rs `header` (icon `invite`) | ✅ |
+| guild name | N-N #605 | font | 16/20 600 `--text-strong` + 16px chevron | sidebar.rs `header` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
+| invite button | N-N #609 `inviteButton_XH4OpX` | size / radius / glyph | 32 / 8 / 20 | sidebar.rs `header` (icon `invite`) | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | channel row | N-N #628 `wrapper_TNyK-N` | margin-left / padding | 10 / 1 0 | sidebar.rs `channel_row` | ✅ measured 2026-12-02: reference dump vanilla-guild-text.json (2026-11-23) vs Phoenix demo 1280×700: wrapper 38 at x 90 on both |
 | channel link | N-N #629/#638 `link_TNyK-N` | height / padding / radius / gap | 36 / 4 10 / 8 / 10 | sidebar.rs `channel_row` | ✅ measured 2026-12-02: reference dump vanilla-guild-text.json (2026-11-23) vs Phoenix demo 1280×700: link 318×36 vs 317×36 |
 | channel name | N-N #643 | font | 16 / 500 / line 28, `--channels-default` | sidebar.rs `channel_row` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
-| channel selected | N-N #858 | bg / color | `#97979f3d` / `--text-strong` | `INTERACTIVE_BACKGROUND_SELECTED` | ✅ |
-| channel hover actions | N-N #865 `children_TNyK-N` | size | 2×24 at margin -4 | sidebar.rs `invite_hover` | ✅ |
+| channel selected | N-N #858 | bg / color | `#97979f3d` / `--text-strong` | `INTERACTIVE_BACKGROUND_SELECTED` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
+| channel hover actions | N-N #865 `children_TNyK-N` | size | 2×24 at margin -4 | sidebar.rs `invite_hover` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | category | N-N #655..#663 | padding-top / height / padding / font | 16 / 24 / 0 6 0 20 / 14/18 500 | sidebar.rs `row` | ⚠ measured 2026-12-02: reference dump vanilla-guild-text.json (2026-11-23) vs Phoenix demo 1280×700: height 40 matches; width 336 vs 327, 9 px |
-| category add | N-N #662 `addButton forceVisible` | size / visibility | 24 (padding 4, 16 glyph) / always | sidebar.rs `row` | ✅ |
+| category add | N-N #662 `addButton forceVisible` | size / visibility | 24 (padding 4, 16 glyph) / always | sidebar.rs `row` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | panels card | N-N #976 `panels_pog62O` | inset / radius / border | 10 / 8 / 1px `--border-muted` | sidebar.rs `panels_card` | ✅ measured 2026-12-02: reference dump vanilla-guild-text.json (2026-11-23) vs Phoenix demo 1280×700: card at 10..11,633, 394..395×56..57 |
 | user panel | N-N #979 `container_g6VwXp` | height / padding / gap | 56 / 14 / 10 | sidebar.rs `user_panel` | ✅ measured 2026-12-02: reference dump vanilla-guild-text.json (2026-11-23) vs Phoenix demo 1280×700: container height 56 on both |
 | account button | N-N #980 | margin / padding / gap / radius | -6 / 5 6 / 8 / 4 | sidebar.rs `user_panel` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | name / subtext | N-N #985 / #989 | font | 16/22 500 `--text-strong` / 12/13 500 `--interactive-text-default` | sidebar.rs `user_panel` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | mic / deafen | N-N #999..#1016 | button / chevron | 32 (r `8 0 0 8`) + 1 + 16 (r `0 8 8 0`), red 12% when muted | voice_panel.rs `audio_button` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | settings | N-N #1017 | size / radius | 32 / 8 | voice_panel.rs `panel_button` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
-| DM search | me #587/#588 `searchBar_u88IQl` | header / button | 49, padding 0 10 / 31px r8 `--control-secondary-background-default`, 1px `--border-muted`, 14/18 500 centred | sidebar.rs `header` | ✅ |
+| DM search | me #587/#588 `searchBar_u88IQl` | header / button | 49, padding 0 10 / 31px r8 `--control-secondary-background-default`, 1px `--border-muted`, 14/18 500 centred | sidebar.rs `header` | ✅ measured 2026-12-07: measured against reference dump vanilla-menu-dm.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | DM nav rows | me #597..#625 `channel_zln_tS` | li / inner / link | 40 (margin-left 8) / 38 r8 / padding 8 16 8 10, 20px glyph + 12, 16/20 500 | sidebar.rs `dm_top` | ✅ |
 | DM nav selected | me #598 | bg / color | `--background-mod-strong` / `--text-default` | sidebar.rs `dm_top` | ✅ |
 | DM divider | me #648 `sectionDivider_u88IQl` | margin / color | 12 8 / `--border-subtle` | sidebar.rs `dm_top` | ✅ |
@@ -151,7 +151,7 @@ Source: `~/discord-phoenix-ref/current-client/css/`, using the default density (
 | category | 65a `mainContent` / `icon_yOdhm_` | gap / chevron | 4px / 12px after the name, -90deg collapsed | sidebar.rs `Category` | ✅ |
 | category add | 65a `addButton_yOdhm_` | size / visibility | 16px / hover only | sidebar.rs `Category` | ✅ |
 | channel row | f4b2 `wrapper_TNyK-N` | margin-start / padding | `--space-xs` / 1px 0 | sidebar.rs `channel_row` | ✅ |
-| channel row | f4b2 `link_TNyK-N` | radius / padding | `--radius-sm` / `--space-xxs` `--space-xs` | sidebar.rs `ROW_RADIUS`, `.px(8)` | ✅ |
+| channel row | f4b2 `link_TNyK-N` | radius / padding | `--radius-sm` / `--space-xxs` `--space-xs` | sidebar.rs `ROW_RADIUS`, `.px(8)` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | channel row | f4b2 `basicChannelRowLink` | min-height / gap | 24 (+8 → 32) / `--space-xs` | sidebar.rs `.h(32)`, `.gap(8)` | ✅ |
 | channel name | f4b2 `name_TNyK-N` | line-height / color | `--channels-name-line-height` 24 / `--channels-default` | sidebar.rs `channel_row` | ✅ |
 | channel icon | f4b2 `icon_TNyK-N` | size / color | 20 / `--channel-icon` | sidebar.rs `decorated_icon` | ✅ |
@@ -179,10 +179,10 @@ Source: `~/discord-phoenix-ref/current-client/css/`, using the default density (
 | server tag | `chipletParent_kQORUk` | gap to name | padding-start 4 | voice_panel.rs `server_tag` | ✅ |
 | panels card | 795186 `panels_pog62O` | inset / radius / border / bg | `--space-xs` / `--radius-sm` / 1px `--border-muted` / `--background-base-low` | sidebar.rs `panels_card` | ✅ |
 | user panel | 718878 `container_g6VwXp` | height / padding / gap | 56 / 12 (`--custom-guild-list-padding - --custom-panels-spacing + 4`) / `--space-xs` | sidebar.rs `user_panel` | ✅ measured 2026-12-07: measured against reference dump vanilla-account-popout.json (x, y, w, h of 3 elements, 3 dumps) |
-| account button | 718878 `accountPopoutButtonWrapper` | margin / padding / radius / gap / min-width | -4 / 5 4 / `--radius-xs` / 8 / 112 | sidebar.rs `user_panel` | ✅ |
+| account button | 718878 `accountPopoutButtonWrapper` | margin / padding / radius / gap / min-width | -4 / 5 4 / `--radius-xs` / 8 / 112 | sidebar.rs `user_panel` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | account button | 718878 `accountPopoutButtonWrapper:hover` | bg | `--background-mod-normal` | sidebar.rs `user_panel` | ✅ |
-| name | 718878 `panelTitleContainer` | margin | -1 top, 2 bottom | sidebar.rs `user_panel` | ✅ |
-| buttons | 718878 `buttons_g6VwXp` | gap | `--space-8` | sidebar.rs `user_panel` | ✅ |
+| name | 718878 `panelTitleContainer` | margin | -1 top, 2 bottom | sidebar.rs `user_panel` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
+| buttons | 718878 `buttons_g6VwXp` | gap | `--space-8` | sidebar.rs `user_panel` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | panel button | 718878 `button_Y-8oZW` | size / radius / color / hover | 32 / `--radius-sm` / `--icon-subtle` / `--control-secondary-background-hover` | voice_panel.rs `panel_button` | ✅ |
 | muted / deafened | 718878 `redGlow_Y-8oZW`, `redIcon__WEKcz` | bg / hover / icon | `--opacity-red-12` / `-24` / `--icon-feedback-critical` | voice_panel.rs `audio_button` | ✅ |
 | mic / deafen chevron | 718878 `buttonChevron_gKpIZP` | size / gap / radii / icon | 16x32 / 1px / square inner corners / 16px | voice_panel.rs `audio_button` | ✅ |

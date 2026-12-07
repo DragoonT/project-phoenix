@@ -9,7 +9,7 @@ Run on 30/11 against the official client at 1280x700, dpr 1.5, theme-dark midnig
 | chat box | dw -17, dh -16 | — | artefact: messagesWrapper includes the scrollbar and composer gap |
 | member list rows | dy up to 196 | — | not comparable: live activities changed between captures |
 | emoji picker | 1.3 px | — | ✅ (last frecency tile differs: data) |
-| GIF picker | 1.3 px | — | ✅ |
+| GIF picker | 1.3 px | — | ✅ measured 2026-12-07: measured against reference dump vanilla-picker-gif.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | sticker picker | 1.3 px | — | ✅ |
 | user settings shell | 3 px by DOM rect (client frozen at its scale 0.9 open animation in CDP shots) | — | ✅ measured 2026-12-07: measured against reference dump vanilla-settings-01-Compte.json (2 elements within 1 px, same colour and font, 1 dumps); 40,40,1200x620 on both sides (offsetWidth/Height) |
 | channel context menu | dh 2.7 | dh ~0 expected | ❌ → fixed: separators and the menu inset are 1 device px in the client (0.667 CSS px at dpr 1.5, `separator_M3qk4j`, menu border 0.666667px), Phoenix used 1 CSS px (6 separators + inset = 2.67 px) |
