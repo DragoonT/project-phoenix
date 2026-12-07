@@ -268,7 +268,7 @@
     {
      "phoenix": "account-popout",
      "dump": {
-      "cls": "accountPopout_g6VwXp"
+      "cls": "outer_P1YEjQ"
      }
     }
    ],
@@ -560,7 +560,7 @@
     },
     {
      "tool": "click",
-     "id": "menu-item-menu-item-9",
+     "id": "menu-item-menu-item-10",
      "wait": 0.8
     }
    ],
@@ -2847,7 +2847,7 @@
     {
      "phoenix": "account-popout",
      "dump": {
-      "cls": "accountPopout_g6VwXp"
+      "cls": "outer_P1YEjQ"
      }
     },
     {

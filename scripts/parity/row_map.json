@@ -1,696 +1,1064 @@
 {
- "rows": [
-  {
-   "doc": "docs/parity/navigation.md",
-   "contains": "| channel list | #610",
-   "dumps": [
-    "vanilla-guild-*",
-    "vanilla-account-popout.json",
-    "search-popout-vanilla.json",
-    "threads-popout-live.json"
-   ],
-   "elements": [
-    "sidebar"
-   ]
-  },
-  {
-   "doc": "docs/parity/navigation.md",
-   "contains": "| panels card |",
-   "dumps": [
-    "*"
-   ],
-   "elements": [
-    "user-panel"
-   ]
-  },
-  {
-   "doc": "docs/parity/chat.md",
-   "contains": "| channel header | 436803",
-   "dumps": [
-    "vanilla-guild-*",
-    "vanilla-account-popout.json",
-    "search-popout-vanilla.json",
-    "threads-popout-live.json"
-   ],
-   "elements": [
-    "channel-header"
-   ]
-  },
-  {
-   "doc": "docs/parity/chat.md",
-   "contains": "| guild toolbar order |",
-   "dumps": [
-    "vanilla-guild-*",
-    "vanilla-account-popout.json",
-    "search-popout-vanilla.json",
-    "threads-popout-live.json"
-   ],
-   "elements": [
-    "hdr-threads",
-    "hdr-bell",
-    "hdr-pin",
-    "hdr-members"
-   ]
-  },
-  {
-   "doc": "docs/parity/chat.md",
-   "contains": "| search bar | #1063",
-   "dumps": [
-    "vanilla-guild-*",
-    "vanilla-account-popout.json",
-    "search-popout-vanilla.json",
-    "threads-popout-live.json"
-   ],
-   "elements": [
-    "hdr-search"
-   ]
-  },
-  {
-   "doc": "docs/parity/chat.md",
-   "contains": "| text area | #1435",
-   "dumps": [
-    "vanilla-guild-*",
-    "vanilla-account-popout.json",
-    "search-popout-vanilla.json",
-    "threads-popout-live.json"
-   ],
-   "elements": [
-    "composer"
-   ]
-  },
-  {
-   "doc": "docs/parity/chat.md",
-   "contains": "| DM header | vanilla-dm",
-   "dumps": [
-    "vanilla-dm*"
-   ],
-   "elements": [
-    "channel-header",
-    "hdr-dm-call",
-    "hdr-dm-video",
-    "hdr-dm-add",
-    "hdr-dm-profile"
-   ]
-  },
-  {
-   "doc": "docs/parity/settings.md",
-   "contains": "| sidebar sections |",
-   "dumps": [
-    "vanilla-settings-*"
-   ],
-   "elements": [
-    "settings-sidebar"
-   ]
-  },
-  {
-   "doc": "docs/parity/settings.md",
-   "contains": "| modal card |",
-   "dumps": [
-    "vanilla-settings-*"
-   ],
-   "elements": [
-    "settings-content"
-   ]
-  },
-  {
-   "doc": "docs/parity/chat.md",
-   "contains": "| DM toolbar order | me #1101",
-   "dumps": [
-    "vanilla-dm*"
-   ],
-   "elements": [
-    "hdr-dm-call",
-    "hdr-dm-video",
-    "hdr-pin",
-    "hdr-dm-add",
-    "hdr-dm-profile"
-   ]
-  },
-  {
-   "doc": "docs/parity/chat.md",
-   "contains": "| group DM toolbar | vanilla-group-dm",
-   "dumps": [
-    "vanilla-group-dm.json"
-   ],
-   "elements": [
-    "hdr-dm-call",
-    "hdr-dm-video",
-    "hdr-pin",
-    "hdr-search"
-   ]
-  },
-  {
-   "doc": "docs/parity/chat.md",
-   "contains": "| thread toolbar order |",
-   "dumps": [
-    "vanilla-thread-channel.json"
-   ],
-   "elements": [
-    "hdr-bell",
-    "hdr-pin",
-    "hdr-members"
-   ]
-  },
-  {
-   "doc": "docs/parity/chat.md",
-   "contains": "| forum header | vanilla-forum #1280",
-   "dumps": [
-    "vanilla-forum.json",
-    "vanilla-forum-new-post.json"
-   ],
-   "elements": [
-    "channel-header",
-    "hdr-bell",
-    "hdr-members",
-    "hdr-search"
-   ]
-  },
-  {
-   "doc": "docs/parity/settings.md",
-   "contains": "| switch | `switchIndicator_9AraPt` | position |",
-   "dumps": [
-    "vanilla-settings-*"
-   ],
-   "elements": [
-    "switch-*"
-   ],
-   "match": [
-    "detail"
-   ],
-   "check": [
-    "x",
-    "y"
-   ]
-  },
-  {
-   "doc": "docs/parity/context-menus.md",
-   "contains": "| rows | item_M3qk4j |",
-   "dumps": [
-    "vanilla-menu-*",
-    "voice-channel-context-menu.json"
-   ],
-   "elements": [
-    "menu-item-*"
-   ],
-   "match": [
-    "detail"
-   ],
-   "check": [
-    "x",
-    "h",
-    "style"
-   ]
-  },
-  {
-   "doc": "docs/parity/popouts.md",
-   "contains": "| popout avatar | 875762 `avatar_WRLIGC` |",
-   "dumps": [
-    "vanilla-profile-popout.json"
-   ],
-   "elements": [
-    "avatar-*"
-   ],
-   "match": [
-    "detail"
-   ],
-   "check": [
-    "x",
-    "y"
-   ]
-  },
-  {
-   "doc": "docs/parity/context-menus.md",
-   "contains": "| text / announcement / forum channel |",
-   "dumps": [
-    "vanilla-menu-channel.json"
-   ],
-   "elements": [
-    "menu-item-*"
-   ],
-   "match": [
-    "detail"
-   ],
-   "check": [
-    "x",
-    "y",
-    "w",
-    "h",
-    "style"
-   ]
-  },
-  {
-   "doc": "docs/parity/popouts.md",
-   "contains": "| geometry | `root_ZhNJfE` (CSS f4f30bf7",
-   "dumps": [
-    "vanilla-profile-modal-tab*"
-   ],
-   "elements": [
-    "profile-modal"
-   ]
-  },
-  {
-   "doc": "docs/parity/settings.md",
-   "contains": "| collectible pickers |",
-   "dumps": [
-    "vanilla-profile-picker-*"
-   ],
-   "elements": [
-    "collectible-picker"
-   ]
-  },
-  {
-   "doc": "docs/parity/settings.md",
-   "contains": "| row title | `label.body-md/medium_RAOoio` |",
-   "dumps": [
-    "vanilla-settings-0*"
-   ],
-   "elements": [
-    "setting-row-*"
-   ],
-   "match": [
-    "detail"
-   ],
-   "check": [
-    "style"
-   ]
-  },
-  {
-   "doc": "docs/parity/context-menus.md",
-   "contains": "| custom emoji / sticker in a message |",
-   "dumps": [
-    "vanilla-menu-custom-emoji*"
-   ],
-   "elements": [
-    "menu-item-*"
-   ],
-   "match": [
-    "detail"
-   ],
-   "check": [
-    "w",
-    "h",
-    "style"
-   ]
-  },
-  {
-   "doc": "docs/parity/context-menus.md",
-   "contains": "| link in a message |",
-   "dumps": [
-    "vanilla-menu-link*"
-   ],
-   "elements": [
-    "menu-item-*"
-   ],
-   "match": [
-    "detail"
-   ],
-   "check": [
-    "x",
-    "y",
-    "w",
-    "h",
-    "style"
-   ]
-  },
-  {
-   "doc": "docs/parity/home.md",
-   "contains": "| Nitro home (`/store`) |",
-   "dumps": [
-    "vanilla-nitro-home.json",
-    "nitro-home.json"
-   ],
-   "elements": [
-    "nitro-nav",
-    "nitro-wishlist",
-    "nitro-hero",
-    "nitro-card-*"
-   ],
-   "check": [
-    "x",
-    "y",
-    "w",
-    "h"
-   ]
-  },
-  {
-   "doc": "docs/parity/home.md",
-   "contains": "| Shop (`/shop`) |",
-   "dumps": [
-    "vanilla-shop*.json"
-   ],
-   "elements": [
-    "shop-header",
-    "shop-wishlist",
-    "shop-card-*"
-   ],
-   "check": [
-    "x",
-    "y",
-    "w",
-    "h"
-   ]
-  },
-  {
-   "doc": "docs/parity/home.md",
-   "contains": "| Shop « En ce moment » feed |",
-   "dumps": [
-    "vanilla-shop*.json"
-   ],
-   "elements": [
-    "shop-hero-0",
-    "shop-marketing-1"
-   ],
-   "check": [
-    "x",
-    "y",
-    "w",
-    "h"
-   ]
-  },
-  {
-   "doc": "docs/parity/popouts.md",
-   "contains": "| member list | theme `--custom-member-list-width`",
-   "dumps": [
-    "vanilla-guild-*",
-    "vanilla-members.json"
-   ],
-   "elements": [
-    "members"
-   ],
-   "check": [
-    "x",
-    "w"
-   ]
-  },
-  {
-   "doc": "docs/parity/settings.md",
-   "contains": "| Inventaire des cadeaux | `container_VhFsFg` | redeem codes",
-   "dumps": [
-    "vanilla-settings-16-3.json"
-   ],
-   "elements": [
-    "button-gift-redeem"
-   ]
-  },
-  {
-   "doc": "docs/parity/settings.md",
-   "contains": "| category title | `heading-xl/medium_RAOoio` | font |",
-   "dumps": [
-    "vanilla-settings-01*",
-    "vanilla-settings-02*",
-    "vanilla-settings-03*",
-    "vanilla-settings-04*",
-    "vanilla-settings-07*",
-    "vanilla-settings-09*",
-    "vanilla-settings-10*",
-    "vanilla-settings-13*",
-    "vanilla-settings-16-3*"
-   ],
-   "elements": [
-    "heading-*"
-   ],
-   "match": [
-    "detail"
-   ],
-   "check": [
-    "x",
-    "y",
-    "w",
-    "style"
-   ]
-  },
-  {
-   "doc": "docs/parity/settings.md",
-   "contains": "| row | `baseControlItem_FiiQ6I` | box |",
-   "dumps": [
-    "vanilla-settings-01*"
-   ],
-   "elements": [
-    "setting-row-*"
-   ],
-   "match": [
-    "detail"
-   ]
-  },
-  {
-   "doc": "docs/parity/settings.md",
-   "contains": "| Compte | #2684–#2729 |",
-   "dumps": [
-    "vanilla-settings-01*"
-   ],
-   "elements": [
-    "heading-*",
-    "setting-row-*"
-   ],
-   "match": [
-    "detail"
-   ]
-  },
-  {
-   "doc": "docs/parity/settings.md",
-   "contains": "| switch rows | #2688 `baseSettingWrapper_4Z`",
-   "dumps": [
-    "vanilla-settings-02*",
-    "vanilla-settings-03*",
-    "vanilla-settings-04*",
-    "vanilla-settings-08*",
-    "vanilla-settings-13*",
-    "vanilla-settings-15*"
-   ],
-   "elements": [
-    "setting-row-*"
-   ],
-   "match": [
-    "detail"
-   ],
-   "check": [
-    "y",
-    "h"
-   ]
-  },
-  {
-   "doc": "docs/parity/settings.md",
-   "contains": "| switch rows | `.baseSettingWrapper_4Z2WJy{min-height:48px}`",
-   "dumps": [
-    "vanilla-settings-02*",
-    "vanilla-settings-03*",
-    "vanilla-settings-04*",
-    "vanilla-settings-08*",
-    "vanilla-settings-13*",
-    "vanilla-settings-15*"
-   ],
-   "elements": [
-    "setting-row-*"
-   ],
-   "match": [
-    "detail"
-   ],
-   "check": [
-    "y",
-    "h"
-   ]
-  },
-  {
-   "doc": "docs/parity/settings.md",
-   "contains": "| Data & Privacy title |",
-   "dumps": [
-    "vanilla-settings-02*"
-   ],
-   "elements": [
-    "heading-comment-discord-utilise-mes-données"
-   ],
-   "match": [
-    "detail"
-   ],
-   "check": [
-    "x",
-    "y",
-    "w",
-    "style"
-   ]
-  },
-  {
-   "doc": "docs/parity/settings.md",
-   "contains": "| page lead | `body-sm/normal`",
-   "dumps": [
-    "vanilla-settings-09*",
-    "vanilla-settings-11*"
-   ],
-   "elements": [
-    "setting-desc-*"
-   ],
-   "match": [
-    "detail"
-   ],
-   "check": [
-    "x",
-    "y",
-    "h",
-    "style"
-   ]
-  },
-  {
-   "doc": "docs/parity/context-menus.md",
-   "contains": "| category | vanilla-menu-category",
-   "dumps": [
-    "vanilla-menu-category.json"
-   ],
-   "elements": [
-    "menu-item-menu-check-2",
-    "menu-item-menu-item-3",
-    "menu-item-menu-sub-5",
-    "menu-item-menu-sub-6",
-    "menu-item-menu-sub-8",
-    "menu-item-menu-item-13"
-   ],
-   "check": [
-    "x",
-    "y",
-    "w",
-    "h",
-    "style"
-   ]
-  },
-  {
-   "doc": "docs/parity/context-menus.md",
-   "contains": "| DM | vanilla-menu-dm",
-   "dumps": [
-    "vanilla-menu-dm.json"
-   ],
-   "elements": [
-    "menu-item-menu-item-2",
-    "menu-item-menu-sub-3",
-    "menu-item-menu-item-5",
-    "menu-item-menu-item-7",
-    "menu-item-menu-item-8",
-    "menu-item-menu-item-9",
-    "menu-item-menu-sub-11",
-    "menu-item-menu-sub-12",
-    "menu-item-menu-item-13",
-    "menu-item-menu-item-14",
-    "menu-item-menu-item-15"
-   ],
-   "check": [
-    "x",
-    "y",
-    "w",
-    "h",
-    "style"
-   ]
-  },
-  {
-   "doc": "docs/parity/context-menus.md",
-   "contains": "| member | vanilla-menu-member-2/-5",
-   "dumps": [
-    "vanilla-menu-member-2.json"
-   ],
-   "elements": [
-    "menu-item-menu-item-0",
-    "menu-item-menu-item-1",
-    "menu-item-menu-item-2",
-    "menu-item-menu-item-4",
-    "menu-item-menu-item-5"
-   ],
-   "check": [
-    "x",
-    "y",
-    "w",
-    "h",
-    "style"
-   ]
-  },
-  {
-   "doc": "docs/parity/popouts.md",
-   "contains": "| threads | threads #2606",
-   "dumps": [
-    "vanilla-threads.json"
-   ],
-   "elements": [
-    "threads-popout"
-   ]
-  },
-  {
-   "doc": "docs/parity/settings.md",
-   "contains": "| Apparence \"Thèmes par défaut\" |",
-   "dumps": [
-    "vanilla-settings-08b-Apparence.json"
-   ],
-   "elements": [
-    "setting-row-identique-au-thème-de-l-appareil",
-    "switch-sw-knob-theme-sync",
-    "button-theme-preview"
-   ],
-   "check": [
-    "x",
-    "y",
-    "w",
-    "h",
-    "style"
-   ]
-  },
-  {
-   "doc": "docs/parity/settings.md",
-   "contains": "| Nitro / Facturation |",
-   "dumps": [
-    "vanilla-settings-06c-Facturation-real.json"
-   ],
-   "elements": [
-    "heading-historique-des-transactions",
-    "button-billing-edit-0",
-    "button-billing-redeem",
-    "button-billing-add"
-   ],
-   "check": [
-    "x",
-    "y",
-    "w",
-    "h",
-    "style"
-   ]
-  },
-  {
-   "doc": "docs/parity/home.md",
-   "contains": "| Nitro home layout (28/11 live, 1280×700) |",
-   "dumps": [
-    "nitro-home.json"
-   ],
-   "elements": [
-    "nitro-nav",
-    "nitro-hero",
-    "nitro-card-1",
-    "nitro-card-2",
-    "nitro-card-3"
-   ]
-  },
-  {
-   "doc": "docs/parity/home.md",
-   "contains": "| heart | wishlist button",
-   "dumps": [
-    "nitro-home.json"
-   ],
-   "elements": [
-    "nitro-wishlist"
-   ]
-  },
-  {
-   "doc": "docs/parity/popouts.md",
-   "contains": "| profile modal | f4f30b",
-   "dumps": [
-    "vanilla-profile-modal-tab*.json"
-   ],
-   "elements": [
-    "profile-modal"
-   ]
-  },
-  {
-   "doc": "docs/parity/popouts.md",
-   "contains": "| threads popout | vanilla-threads-lrer",
-   "dumps": [
-    "vanilla-threads.json"
-   ],
-   "elements": [
-    "threads-popout"
-   ]
-  }
- ]
+  "rows": [
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| channel list | #610",
+      "dumps": [
+        "vanilla-guild-*",
+        "vanilla-account-popout.json",
+        "search-popout-vanilla.json",
+        "threads-popout-live.json"
+      ],
+      "elements": [
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| panels card |",
+      "dumps": [
+        "*"
+      ],
+      "elements": [
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| channel header | 436803",
+      "dumps": [
+        "vanilla-guild-*",
+        "vanilla-account-popout.json",
+        "search-popout-vanilla.json",
+        "threads-popout-live.json"
+      ],
+      "elements": [
+        "channel-header"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| guild toolbar order |",
+      "dumps": [
+        "vanilla-guild-*",
+        "vanilla-account-popout.json",
+        "search-popout-vanilla.json",
+        "threads-popout-live.json"
+      ],
+      "elements": [
+        "hdr-threads",
+        "hdr-bell",
+        "hdr-pin",
+        "hdr-members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| search bar | #1063",
+      "dumps": [
+        "vanilla-guild-*",
+        "vanilla-account-popout.json",
+        "search-popout-vanilla.json",
+        "threads-popout-live.json"
+      ],
+      "elements": [
+        "hdr-search"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| text area | #1435",
+      "dumps": [
+        "vanilla-guild-*",
+        "vanilla-account-popout.json",
+        "search-popout-vanilla.json",
+        "threads-popout-live.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| DM header | vanilla-dm",
+      "dumps": [
+        "vanilla-dm*"
+      ],
+      "elements": [
+        "channel-header",
+        "hdr-dm-call",
+        "hdr-dm-video",
+        "hdr-dm-add",
+        "hdr-dm-profile"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| sidebar sections |",
+      "dumps": [
+        "vanilla-settings-*"
+      ],
+      "elements": [
+        "settings-sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| modal card |",
+      "dumps": [
+        "vanilla-settings-*"
+      ],
+      "elements": [
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| DM toolbar order | me #1101",
+      "dumps": [
+        "vanilla-dm*"
+      ],
+      "elements": [
+        "hdr-dm-call",
+        "hdr-dm-video",
+        "hdr-pin",
+        "hdr-dm-add",
+        "hdr-dm-profile"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| group DM toolbar | vanilla-group-dm",
+      "dumps": [
+        "vanilla-group-dm.json"
+      ],
+      "elements": [
+        "hdr-dm-call",
+        "hdr-dm-video",
+        "hdr-pin",
+        "hdr-search"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| thread toolbar order |",
+      "dumps": [
+        "vanilla-thread-channel.json"
+      ],
+      "elements": [
+        "hdr-bell",
+        "hdr-pin",
+        "hdr-members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| forum header | vanilla-forum #1280",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "hdr-bell",
+        "hdr-members",
+        "hdr-search"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| switch | `switchIndicator_9AraPt` | position |",
+      "dumps": [
+        "vanilla-settings-*"
+      ],
+      "elements": [
+        "switch-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| rows | item_M3qk4j |",
+      "dumps": [
+        "vanilla-menu-*",
+        "voice-channel-context-menu.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| popout avatar | 875762 `avatar_WRLIGC` |",
+      "dumps": [
+        "vanilla-profile-popout.json"
+      ],
+      "elements": [
+        "avatar-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| text / announcement / forum channel |",
+      "dumps": [
+        "vanilla-menu-channel.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| geometry | `root_ZhNJfE` (CSS f4f30bf7",
+      "dumps": [
+        "vanilla-profile-modal-tab*"
+      ],
+      "elements": [
+        "profile-modal"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| collectible pickers |",
+      "dumps": [
+        "vanilla-profile-picker-*"
+      ],
+      "elements": [
+        "collectible-picker"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| row title | `label.body-md/medium_RAOoio` |",
+      "dumps": [
+        "vanilla-settings-0*"
+      ],
+      "elements": [
+        "setting-row-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| custom emoji / sticker in a message |",
+      "dumps": [
+        "vanilla-menu-custom-emoji*"
+      ],
+      "elements": [
+        "menu-item-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| link in a message |",
+      "dumps": [
+        "vanilla-menu-link*"
+      ],
+      "elements": [
+        "menu-item-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Nitro home (`/store`) |",
+      "dumps": [
+        "vanilla-nitro-home.json",
+        "nitro-home.json"
+      ],
+      "elements": [
+        "nitro-nav",
+        "nitro-wishlist",
+        "nitro-hero",
+        "nitro-card-*"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Shop (`/shop`) |",
+      "dumps": [
+        "vanilla-shop*.json"
+      ],
+      "elements": [
+        "shop-header",
+        "shop-wishlist",
+        "shop-card-*"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Shop « En ce moment » feed |",
+      "dumps": [
+        "vanilla-shop*.json"
+      ],
+      "elements": [
+        "shop-hero-0",
+        "shop-marketing-1"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| member list | theme `--custom-member-list-width`",
+      "dumps": [
+        "vanilla-guild-*",
+        "vanilla-members.json"
+      ],
+      "elements": [
+        "members"
+      ],
+      "check": [
+        "x",
+        "w"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Inventaire des cadeaux | `container_VhFsFg` | redeem codes",
+      "dumps": [
+        "vanilla-settings-16-3.json"
+      ],
+      "elements": [
+        "button-gift-redeem"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| category title | `heading-xl/medium_RAOoio` | font |",
+      "dumps": [
+        "vanilla-settings-01*",
+        "vanilla-settings-02*",
+        "vanilla-settings-03*",
+        "vanilla-settings-04*",
+        "vanilla-settings-07*",
+        "vanilla-settings-09*",
+        "vanilla-settings-10*",
+        "vanilla-settings-13*",
+        "vanilla-settings-16-3*"
+      ],
+      "elements": [
+        "heading-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| row | `baseControlItem_FiiQ6I` | box |",
+      "dumps": [
+        "vanilla-settings-01*"
+      ],
+      "elements": [
+        "setting-row-*"
+      ],
+      "match": [
+        "detail"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Compte | #2684–#2729 |",
+      "dumps": [
+        "vanilla-settings-01*"
+      ],
+      "elements": [
+        "heading-*",
+        "setting-row-*"
+      ],
+      "match": [
+        "detail"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| switch rows | #2688 `baseSettingWrapper_4Z`",
+      "dumps": [
+        "vanilla-settings-02*",
+        "vanilla-settings-03*",
+        "vanilla-settings-04*",
+        "vanilla-settings-08*",
+        "vanilla-settings-13*",
+        "vanilla-settings-15*"
+      ],
+      "elements": [
+        "setting-row-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "y",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| switch rows | `.baseSettingWrapper_4Z2WJy{min-height:48px}`",
+      "dumps": [
+        "vanilla-settings-02*",
+        "vanilla-settings-03*",
+        "vanilla-settings-04*",
+        "vanilla-settings-08*",
+        "vanilla-settings-13*",
+        "vanilla-settings-15*"
+      ],
+      "elements": [
+        "setting-row-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "y",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Data & Privacy title |",
+      "dumps": [
+        "vanilla-settings-02*"
+      ],
+      "elements": [
+        "heading-comment-discord-utilise-mes-données"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| page lead | `body-sm/normal`",
+      "dumps": [
+        "vanilla-settings-09*",
+        "vanilla-settings-11*"
+      ],
+      "elements": [
+        "setting-desc-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| category | vanilla-menu-category",
+      "dumps": [
+        "vanilla-menu-category.json"
+      ],
+      "elements": [
+        "menu-item-menu-check-2",
+        "menu-item-menu-item-3",
+        "menu-item-menu-sub-5",
+        "menu-item-menu-sub-6",
+        "menu-item-menu-sub-8",
+        "menu-item-menu-item-13"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| DM | vanilla-menu-dm",
+      "dumps": [
+        "vanilla-menu-dm.json"
+      ],
+      "elements": [
+        "menu-item-menu-item-2",
+        "menu-item-menu-sub-3",
+        "menu-item-menu-item-5",
+        "menu-item-menu-item-7",
+        "menu-item-menu-item-8",
+        "menu-item-menu-item-9",
+        "menu-item-menu-sub-11",
+        "menu-item-menu-sub-12",
+        "menu-item-menu-item-13",
+        "menu-item-menu-item-14",
+        "menu-item-menu-item-15"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| member | vanilla-menu-member-2/-5",
+      "dumps": [
+        "vanilla-menu-member-2.json"
+      ],
+      "elements": [
+        "menu-item-menu-item-0",
+        "menu-item-menu-item-1",
+        "menu-item-menu-item-2",
+        "menu-item-menu-item-4",
+        "menu-item-menu-item-5"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| threads | threads #2606",
+      "dumps": [
+        "vanilla-threads.json"
+      ],
+      "elements": [
+        "threads-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Apparence \"Thèmes par défaut\" |",
+      "dumps": [
+        "vanilla-settings-08b-Apparence.json"
+      ],
+      "elements": [
+        "setting-row-identique-au-thème-de-l-appareil",
+        "switch-sw-knob-theme-sync",
+        "button-theme-preview"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Nitro / Facturation |",
+      "dumps": [
+        "vanilla-settings-06c-Facturation-real.json"
+      ],
+      "elements": [
+        "heading-historique-des-transactions",
+        "button-billing-edit-0",
+        "button-billing-redeem",
+        "button-billing-add"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Nitro home layout (28/11 live, 1280×700) |",
+      "dumps": [
+        "nitro-home.json"
+      ],
+      "elements": [
+        "nitro-nav",
+        "nitro-hero",
+        "nitro-card-1",
+        "nitro-card-2",
+        "nitro-card-3"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| heart | wishlist button",
+      "dumps": [
+        "nitro-home.json"
+      ],
+      "elements": [
+        "nitro-wishlist"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| profile modal | f4f30b",
+      "dumps": [
+        "vanilla-profile-modal-tab*.json"
+      ],
+      "elements": [
+        "profile-modal"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| threads popout | vanilla-threads-lrer",
+      "dumps": [
+        "vanilla-threads.json"
+      ],
+      "elements": [
+        "threads-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| developer page | vanilla-settings-15 |",
+      "dumps": [
+        "vanilla-settings-15-Dveloppeur.json"
+      ],
+      "elements": [
+        "setting-row-mode-développeur",
+        "setting-row-mode-de-test-d-application"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| registered games | vanilla-settings-12 |",
+      "dumps": [
+        "vanilla-settings-12-Jeuxenregistrs.json"
+      ],
+      "elements": [
+        "heading-jeu-actuel",
+        "heading-jeux-ajoutés"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| voice & video | vanilla-settings-07 #2702–#2777 |",
+      "dumps": [
+        "vanilla-settings-07*.json"
+      ],
+      "elements": [
+        "heading-voix",
+        "button-vs-mic-test"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Système | vanilla-settings-10 |",
+      "dumps": [
+        "vanilla-settings-10-Systme.json"
+      ],
+      "elements": [
+        "heading-général",
+        "setting-row-*",
+        "switch-sw-knob-*",
+        "setting-desc-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| tiles | #3195/#3231 `tile_HhFoZE` |",
+      "dumps": [
+        "vanilla-settings-profile-editor.json"
+      ],
+      "elements": [
+        "pe-tile-*"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| theme tile | #3281 `gradient_Z2TFt5`, #3284 `swatchInner_` |",
+      "dumps": [
+        "vanilla-settings-profile-editor.json"
+      ],
+      "elements": [
+        "pe-tile-theme"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Abonnements | `container_pmhtZL nitro-pink_pmhtZL",
+      "dumps": [
+        "vanilla-settings-16-2.json"
+      ],
+      "elements": [
+        "button-squad-leave"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Inventaire des cadeaux | `container_J9WkLo` |",
+      "dumps": [
+        "vanilla-settings-16-3.json"
+      ],
+      "elements": [
+        "heading-utiliser-des-codes",
+        "button-gift-store-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| top | `top_` min-h 100, padding 16 24, gap 16; logo 110×88",
+      "dumps": [
+        "vanilla-settings-14-Applicationsco.json",
+        "vanilla-settings-14b-Connexions-top.json"
+      ],
+      "elements": [
+        "button-rewards-xbox-cta"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| folder | CDP 27/11 `guild-context` on a folder",
+      "dumps": [
+        "vanilla-menu-folder.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| voice / stage channel |",
+      "dumps": [
+        "voice-channel-context-menu.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| notification submenu | vanilla-menu-channel-notify |",
+      "dumps": [
+        "vanilla-menu-channel-notify.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| group DM | vanilla-menu-group-dm |",
+      "dumps": [
+        "vanilla-menu-group-dm.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| own user | vanilla-menu-member-1",
+      "dumps": [
+        "vanilla-menu-member-1.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| panel | menu_M3qk4j |",
+      "dumps": [
+        "vanilla-menu-*",
+        "voice-channel-context-menu.json"
+      ],
+      "elements": [
+        "menu"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| account popout | vanilla-account-popout #3643–#3794 |",
+      "dumps": [
+        "vanilla-account-popout.json"
+      ],
+      "elements": [
+        "account-popout"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| inbox popout | unreads #5 `container_uTMZTY` |",
+      "dumps": [
+        "vanilla-inbox-*.json"
+      ],
+      "elements": [
+        "inbox-popout"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| profile popout | 253781 `outer_P1YEjQ.user-profile-popout` |",
+      "dumps": [
+        "vanilla-profile-popout.json"
+      ],
+      "elements": [
+        "user-popout"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| pins popout | pins #0 `messagesPopoutWrap_6bgemo` |",
+      "dumps": [
+        "vanilla-pins.json"
+      ],
+      "elements": [
+        "pins-popout"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    }
+  ]
 }
