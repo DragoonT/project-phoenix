@@ -503,7 +503,7 @@ fn label_box(label: SharedString) -> gpui::Div {
 fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuItem>, dismiss: Dismiss) -> gpui::Stateful<gpui::Div> {
     let hl = if depth == 0 { HL_ROOT.with(|c| c.get()) } else { HL_SUB.with(|c| c.get()) };
     let open_sub = if depth == 0 { OPEN_SUB.with(|c| c.get()) } else { None };
-    let max_h = VIEW_H.with(|v| v.get()) - VIEWPORT_PAD * 2.;
+    let max_h = (VIEW_H.with(|v| v.get()) - 96.).max(160.);
     let scroll = crate::scrollbar::handle(id);
     let mut list = div()
         .id(SharedString::from(format!("{id}-scroller")))
@@ -511,7 +511,7 @@ fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuI
         .flex_col()
         .py(z(8.))
         .px(z(8.))
-        .max_h(z(max_h - 2.))
+        .max_h(z(max_h - 1.))
         .overflow_y_scroll()
         .track_scroll(&scroll);
     let mut sub_panel = None;
