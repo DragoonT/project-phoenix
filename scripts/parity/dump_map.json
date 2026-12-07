@@ -2101,6 +2101,16 @@
      "wait": 0.6
     }
    ],
+   "pairs": [
+    {
+     "phoenix": "setting-row-styles-de-pseudonymes",
+     "dump": {
+      "cls": "label_VhFsFg",
+      "text": "Styles de pseudonymes",
+      "climb": "baseSettingWrapper_4Z2WJy"
+     }
+    }
+   ],
    "rows": []
   },
   "vanilla-settings-10-Systme.json": {
