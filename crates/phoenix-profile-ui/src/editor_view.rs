@@ -724,9 +724,8 @@ pub fn tabs<H: EditorHost>(app: &H, e: &EditorState, cx: &mut Context<H>) -> Div
             .justify_between()
             .child(div().text_size(z(14.)).line_height(z(18.)).font_weight(FontWeight::SEMIBOLD).text_color(dim).child(t!("pe.widgets")))
             .child(
-                controls::button_icon_sm("pe-add-widget", "plus", t!("pe.add_widget"), BtnKind::Secondary)
+                controls::button_icon_sm_bg("pe-add-widget", "plus", t!("pe.add_widget"), BtnKind::Secondary, gpui::hsla(0., 0., 1., 0.08))
                     .h(z(31.))
-                    .bg(gpui::hsla(0., 0., 1., 0.08))
                     .on_click(cx.listener(|a, _, _, cx| {
                         widget_add::open(a, cx);
                         cx.notify();
