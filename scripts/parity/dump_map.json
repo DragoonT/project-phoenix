@@ -2026,6 +2026,15 @@
      "wait": 0.6
     }
    ],
+   "pairs": [
+    {
+     "phoenix": "heading-thème",
+     "dump": {
+      "tag": "h2",
+      "text": "Thème"
+     }
+    }
+   ],
    "rows": []
   },
   "vanilla-settings-08b-Apparence.json": {
@@ -2268,6 +2277,16 @@
     }
    ],
    "pairs": [],
+   "detail": [
+    {
+     "glob": "button-pe-msg",
+     "by": "text",
+     "dump": {
+      "tag": "span",
+      "climb": "button_"
+     }
+    }
+   ],
    "view": "User Settings > Profiles editor",
    "note": "profile editor; switcher/activity/scroll sub-states not reproduced yet"
   },

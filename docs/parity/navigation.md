@@ -44,7 +44,7 @@ Dumps: `vanilla-guild-text` (guild text channel, open folder in the rail), `vani
 | user panel | #990/#991 | container / account | 56, padding 14, gap 10 / 36, padding 5 6, margin-left -6, r 4 | sidebar.rs `user_panel` | ✅ measured 2026-12-02: reference dump vanilla-guild-text.json (2026-11-23) vs Phoenix demo 1280×700: container 11,633,394,56 vs 10,633,395,56 |
 | user subtext | panel | text | custom status text instead of "Online" | sidebar.rs `user_panel` + convert.rs `self_activities` (settings proto / READY sessions) | ✅ |
 | self mute / deaf | panel | state | red slashed mic + headset | voice_panel.rs `audio_button` | ✅ state persisted in voice.json; real_shots reads the live panel switches (`audioButtonWithMenu_` aria-checked, or `PHX_AUDIO`): red slashed mic + headset on both sides (compare 20261123-143403) |
-| DM nav | dm #604..#644 | rows | Amis / Ton Nitro / Boutique / Quêtes, 40px rows; promo card under Quêtes | sidebar.rs `dm_top` | ✅ the "promo" is `questHomeHeroBackgroundImage_hjotnx` at opacity 0 at rest (#657), shown on hover only; hover text `--text-strong` done. Hero image itself needs quest data (not wired) |
+| DM nav | dm #604..#644 | rows | Amis / Ton Nitro / Boutique / Quêtes, 40px rows; promo card under Quêtes | sidebar.rs `dm_top` | ✅ measured 2026-12-07: measured against reference dump vanilla-dm-profile-panel.json (x, y, w, h of 6 elements, 3 dumps); the "promo" is `questHomeHeroBackgroundImage_hjotnx` at opacity 0 at rest (#657), shown on hover only; hover text `--text-strong` done. Hero image itself needs quest data (not wired) |
 | DM rows | dm #661.. | li | 50 tall | sidebar.rs `channel_row` | ✅ measured 2026-12-02: reference dump vanilla-dm.json (2026-11-23) vs Phoenix demo 1280×700: DM rows 88,300,320,48 vs 89,300,319,48 |
 
 ## Dump-verified (density-cozy, with Vencord — superseded)
@@ -64,7 +64,7 @@ Dumps: `vanilla-guild-text` (guild text channel, open folder in the rail), `vani
 | guild icon | N-N #160..#163 | size / mask | 40 / squircle | server_bar.rs `ICON` | ✅ |
 | separator | N-N #66 `guildSeparator_3WHVfy` | size / color | 32×1 / `#97979f33` | server_bar.rs `separator` | ✅ |
 | folder | N-N #68..#81 | header / bg / radius / list | 48 / folder colour 15% / 16 / first item margin-top 6, gap 10 | server_bar.rs `folder` | ✅ |
-| channel list | N-N #585 `sidebarList_pog62O` | border / radius | 1px top+left `--border-subtle`, 12px top-left | sidebar.rs `render` | ✅ (width is user-resized 336 in the dump; default 268, now resizable) |
+| channel list | N-N #585 `sidebarList_pog62O` | border / radius | 1px top+left `--border-subtle`, 12px top-left | sidebar.rs `render` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (x, y, w, h of 2 elements, 2 dumps); (width is user-resized 336 in the dump; default 268, now resizable) |
 | guild header | N-N #588 `header_XH4OpX` | height / padding / border | 49 / 10 / 1px `--border-subtle` | sidebar.rs `header` | ✅ measured 2026-12-02: reference dump vanilla-guild-text.json (2026-11-23) vs Phoenix demo 1280×700: header 50 vs 49 |
 | guild dropdown | N-N #590 `guildDropdown_XH4OpX` | height / padding / radius / gap | 32 / 0 10 / 8 / 2 | sidebar.rs `header` | ✅ |
 | guild name | N-N #605 | font | 16/20 600 `--text-strong` + 16px chevron | sidebar.rs `header` | ✅ |

@@ -5,7 +5,7 @@ CSS under ~/discord-phoenix-ref/current-client/css. Tokens are from `theme::gene
 | element | CSS source | property | CSS value | our code | status |
 |---|---|---|---|---|---|
 | channel header | 436803 container_ybUK7Z | height / padding-start / border | 49px / --custom-message-margin-horizontal / 1px --border-subtle | ui/chat.rs header() | ✅ measured 2026-12-02: against reference dump vanilla-guild-text.json: header 48 + 1px border = 49 (dump 49) |
-| header icons | 436803 clickable_/selected_ .icon_ | color | --icon-muted / --icon-strong | chat.rs header() | ✅ |
+| header icons | 436803 clickable_/selected_ .icon_ | color | --icon-muted / --icon-strong | chat.rs header() | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-chat-busy.json (x, y, w, h of 8 elements, 2 dumps) |
 | header divider | 436803 divider_ybUK7Z | size, margin | 1x24, 0 4px | chat.rs header() | ✅ |
 | message wrapper (cozy) | 738015 cozy_.wrapper_ | padding | 2px, start 72px, end 16px | chat.rs message() | ✅ measured 2026-12-02: against reference dump vanilla-guild-text.json: content at message x+80, header→content +22 (same in dump) |
 | compact wrapper | 738015 compact_.wrapper_ | padding-start | 5rem | chat.rs message() | ✅ |

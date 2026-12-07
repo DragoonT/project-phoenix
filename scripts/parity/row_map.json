@@ -1247,6 +1247,351 @@
         "w",
         "h"
       ]
+    },
+    {
+      "doc": "docs/parity/inventory.md",
+      "contains": "| Boutique | `/shop` |",
+      "dumps": [
+        "vanilla-shop.json",
+        "vanilla-shop-hover.json"
+      ],
+      "elements": [
+        "shop-header",
+        "shop-wishlist"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| profiles page | profile editor modal",
+      "dumps": [
+        "vanilla-settings-profile-editor.json"
+      ],
+      "elements": [
+        "pe-tile-nameplate",
+        "pe-tile-avatar",
+        "pe-tile-decoration",
+        "pe-tile-name-style",
+        "pe-tile-theme",
+        "pe-tile-banner",
+        "pe-tile-effect",
+        "pe-tile-frame"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/themes.md",
+      "contains": "| channel header | `.theme-midnight .container_ybUK7Z` |",
+      "dumps": [
+        "vanilla-guild-text.json",
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "channel-header"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| header icons | 436803 clickable_/selected_ .icon_ |",
+      "dumps": [
+        "vanilla-guild-text.json",
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "hdr-pin",
+        "hdr-threads",
+        "hdr-bell",
+        "hdr-members"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| channel list | N-N #585 `sidebarList_pog62O` |",
+      "dumps": [
+        "vanilla-guild-text.json",
+        "vanilla-dm.json",
+        "vanilla-forum.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "sidebar"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| DM nav | dm #604..#644 |",
+      "dumps": [
+        "vanilla-dm.json",
+        "vanilla-dm-start.json",
+        "vanilla-dm-profile-panel.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| 1:1 DM intro (avatar, name, description) |",
+      "dumps": [
+        "vanilla-dm.json",
+        "vanilla-dm-start.json",
+        "vanilla-dm-profile-panel.json"
+      ],
+      "elements": [
+        "channel-header",
+        "hdr-dm-call",
+        "hdr-dm-video",
+        "hdr-dm-add",
+        "hdr-dm-profile",
+        "hdr-pin",
+        "composer"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| GIF tiles | result_H8nOze |",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| thread sidebar header | container_ybUK7Z |",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "hdr-members",
+        "members"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/a11y.md",
+      "contains": "| Members | `list` \"Members\", one item per member |",
+      "dumps": [
+        "vanilla-guild-text.json",
+        "vanilla-guild-chat-busy.json",
+        "vanilla-forum.json"
+      ],
+      "elements": [
+        "members"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| message | vanilla-menu-message, menus-a/msg-other",
+      "dumps": [
+        "vanilla-menu-message.json",
+        "vanilla-menu-message-reminder.json",
+        "vanilla-menu-message-addreaction.json"
+      ],
+      "elements": [
+        "chat",
+        "composer",
+        "channel-header",
+        "hdr-search"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| sidebar sub-nav | `subnav_8qMUr2` under the active item |",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json",
+        "vanilla-settings-09-Accessibilit.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-nav-nav-Compte",
+        "settings-nav-nav-Notifications",
+        "settings-nav-nav-Nitro"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| slider markers | `markValue_OnqacX` (vanilla-settings-09) |",
+      "dumps": [
+        "vanilla-settings-09-Accessibilit.json"
+      ],
+      "elements": [
+        "setting-row-taille-du-texte-dans-le-chat",
+        "setting-row-taille-du-texte-dans-le-chat-title",
+        "setting-desc-ajuste-la-taille-de-la-police-du-chat",
+        "button-a11y-sample"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| switch on | hover |",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json",
+        "vanilla-settings-09-Accessibilit.json"
+      ],
+      "elements": [
+        "switch-sw-knob-*"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| legend | `legend.body-md/semibold_RAOoio` |",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json",
+        "vanilla-settings-09-Accessibilit.json"
+      ],
+      "elements": [
+        "heading-thème",
+        "heading-lisibilité-du-texte"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/themes.md",
+      "contains": "| high contrast toggle | Accessibility \"Enable High Contrast mode\" |",
+      "dumps": [
+        "vanilla-settings-09-Accessibilit.json"
+      ],
+      "elements": [
+        "setting-row-toujours-souligner-les-liens",
+        "switch-sw-knob-underline"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/themes.md",
+      "contains": "| presets | `web.*.js` module 385803",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json"
+      ],
+      "elements": [
+        "heading-thème",
+        "button-theme-preview",
+        "button-theme-banner-try",
+        "setting-row-identique-au-thème-de-l-appareil"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/search.md",
+      "contains": "| filter mode (cursor in `key:value`) |",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "hdr-search"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
     }
   ]
 }
