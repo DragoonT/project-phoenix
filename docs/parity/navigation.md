@@ -176,16 +176,16 @@ Source: `~/discord-phoenix-ref/current-client/css/`, using the default density (
 | server mute | 880186 `iconServer_YUoOxm` | color | `--icon-feedback-critical` | voice_panel.rs `voice_user_row` | ✅ |
 | LIVE | 880186 `liveIcon_YUoOxm` | bg / color | `--background-feedback-notification` / white | voice_panel.rs `voice_user_row` | ✅ |
 | server tag | 234017 `chipletContainerInner_k8jyN7` | bg / radius / padding / line-height | `--background-mod-strong` / 4 / 0 4 / 16 | voice_panel.rs `server_tag` | ✅ |
-| server tag | `chipletParent_kQORUk` | gap to name | padding-start 4 | voice_panel.rs `server_tag` | ✅ |
+| server tag | `chipletParent_kQORUk` | gap to name | padding-start 4 | voice_panel.rs `server_tag` | ⚠ measured 2026-12-07 against reference dump vanilla-guild-chat-busy.json: user-panel off by 0 104 0 -104 px (x y w h); was ✅ |
 | panels card | 795186 `panels_pog62O` | inset / radius / border / bg | `--space-xs` / `--radius-sm` / 1px `--border-muted` / `--background-base-low` | sidebar.rs `panels_card` | ✅ |
 | user panel | 718878 `container_g6VwXp` | height / padding / gap | 56 / 12 (`--custom-guild-list-padding - --custom-panels-spacing + 4`) / `--space-xs` | sidebar.rs `user_panel` | ✅ measured 2026-12-07: measured against reference dump vanilla-account-popout.json (x, y, w, h of 3 elements, 3 dumps) |
 | account button | 718878 `accountPopoutButtonWrapper` | margin / padding / radius / gap / min-width | -4 / 5 4 / `--radius-xs` / 8 / 112 | sidebar.rs `user_panel` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
-| account button | 718878 `accountPopoutButtonWrapper:hover` | bg | `--background-mod-normal` | sidebar.rs `user_panel` | ✅ |
+| account button | 718878 `accountPopoutButtonWrapper:hover` | bg | `--background-mod-normal` | sidebar.rs `user_panel` | ⚠ measured 2026-12-07 against reference dump vanilla-guild-chat-busy.json: user-panel off by 0 104 0 -104 px (x y w h); was ✅ |
 | name | 718878 `panelTitleContainer` | margin | -1 top, 2 bottom | sidebar.rs `user_panel` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | buttons | 718878 `buttons_g6VwXp` | gap | `--space-8` | sidebar.rs `user_panel` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
-| panel button | 718878 `button_Y-8oZW` | size / radius / color / hover | 32 / `--radius-sm` / `--icon-subtle` / `--control-secondary-background-hover` | voice_panel.rs `panel_button` | ✅ |
-| muted / deafened | 718878 `redGlow_Y-8oZW`, `redIcon__WEKcz` | bg / hover / icon | `--opacity-red-12` / `-24` / `--icon-feedback-critical` | voice_panel.rs `audio_button` | ✅ |
-| mic / deafen chevron | 718878 `buttonChevron_gKpIZP` | size / gap / radii / icon | 16x32 / 1px / square inner corners / 16px | voice_panel.rs `audio_button` | ✅ |
+| panel button | 718878 `button_Y-8oZW` | size / radius / color / hover | 32 / `--radius-sm` / `--icon-subtle` / `--control-secondary-background-hover` | voice_panel.rs `panel_button` | ⚠ measured 2026-12-07 against reference dump vanilla-guild-chat-busy.json: user-panel off by 0 104 0 -104 px (x y w h); was ✅ |
+| muted / deafened | 718878 `redGlow_Y-8oZW`, `redIcon__WEKcz` | bg / hover / icon | `--opacity-red-12` / `-24` / `--icon-feedback-critical` | voice_panel.rs `audio_button` | ⚠ measured 2026-12-07 against reference dump vanilla-guild-chat-busy.json: user-panel off by 0 104 0 -104 px (x y w h); was ✅ |
+| mic / deafen chevron | 718878 `buttonChevron_gKpIZP` | size / gap / radii / icon | 16x32 / 1px / square inner corners / 16px | voice_panel.rs `audio_button` | ⚠ measured 2026-12-07 against reference dump vanilla-guild-chat-busy.json: user-panel off by 0 104 0 -104 px (x y w h); was ✅ |
 | chevron hover | 718878 `audioButtonParent:hover` | bg | `--background-mod-muted` for both, hovered part `--control-secondary-background-hover` | voice_panel.rs `audio_button` | ✅ |
 | voice panel | 593586 `container_9U6LUN` | padding / gap / border | 12 / 12 / 1px `--border-muted` bottom | voice_panel.rs `voice_panel` | ✅ |
 | status line | 593586 `connection_9U6LUN`, 587669 `rtcConnectionStatus` | height | 32 | voice_panel.rs `voice_panel` | ✅ |

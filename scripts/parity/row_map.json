@@ -8931,6 +8931,819 @@
       "elements": [
         "composer"
       ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| inbox controls | #10–#19 `controls_`",
+      "dumps": [
+        "vanilla-inbox-0.json"
+      ],
+      "elements": [
+        "inbox-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| tab | #23 |",
+      "dumps": [
+        "vanilla-inbox-0.json"
+      ],
+      "elements": [
+        "inbox-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| tab label | #25/#28 |",
+      "dumps": [
+        "vanilla-inbox-0.json"
+      ],
+      "elements": [
+        "inbox-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| unreads empty | #38–#44 `container_FgrH4y`",
+      "dumps": [
+        "vanilla-inbox-0.json"
+      ],
+      "elements": [
+        "inbox-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| mention card | mentions #39 `box_0JZW4Z`",
+      "dumps": [
+        "vanilla-inbox-1.json"
+      ],
+      "elements": [
+        "inbox-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| mention head | #41 `channelHeader_8ZcKCk`",
+      "dumps": [
+        "vanilla-inbox-1.json"
+      ],
+      "elements": [
+        "inbox-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| mention buttons | #53–#61 `buttonGroup_`",
+      "dumps": [
+        "vanilla-inbox-1.json"
+      ],
+      "elements": [
+        "inbox-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| mention message | #63 `singleMessage_ cozy_`",
+      "dumps": [
+        "vanilla-inbox-1.json"
+      ],
+      "elements": [
+        "inbox-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| scroller | #38 `scroller_0JZW4Z`",
+      "dumps": [
+        "vanilla-inbox-0.json"
+      ],
+      "elements": [
+        "inbox-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| saved / reminders / scheduled empty |",
+      "dumps": [
+        "vanilla-inbox-2.json",
+        "vanilla-inbox-3.json",
+        "vanilla-inbox-4.json"
+      ],
+      "elements": [
+        "inbox-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| inbox | inbox-0 #2620 `container_uTMZTY`",
+      "dumps": [
+        "vanilla-inbox-0.json"
+      ],
+      "elements": [
+        "inbox-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| pins | pins #2595 `messagesPopoutWrap_6bgemo`",
+      "dumps": [
+        "vanilla-pins.json"
+      ],
+      "elements": [
+        "pins-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| pinned message | pins-list-hover #1417 `messageGroupWrapper_6bgemo`",
+      "dumps": [
+        "vanilla-pins.json"
+      ],
+      "elements": [
+        "pins-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| pinned message | #1418 `messageGroupCozy_`",
+      "dumps": [
+        "vanilla-pins.json"
+      ],
+      "elements": [
+        "pins-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| pin actions | #1438–#1443 `actionButtons_`",
+      "dumps": [
+        "vanilla-pins.json"
+      ],
+      "elements": [
+        "pins-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| expression picker | picker-emoji #2494 `contentWrapper_58b0l2`",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| inbox (title bar) | closes, press swallowed",
+      "dumps": [
+        "vanilla-inbox-0.json"
+      ],
+      "elements": [
+        "inbox-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| pinned messages | closes, press swallowed",
+      "dumps": [
+        "vanilla-pins.json"
+      ],
+      "elements": [
+        "pins-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| threads browser | closes, press swallowed",
+      "dumps": [
+        "threads-popout-live.json",
+        "vanilla-threads.json",
+        "vanilla-threads-lrer.json"
+      ],
+      "elements": [
+        "threads-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| channel notification menu (bell) | closes, press swallowed",
+      "dumps": [
+        "vanilla-menu-channel-notify.json"
+      ],
+      "elements": [
+        "menu"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| search options popout | closes, the press goes through",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "search-options-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| custom status | same `container_rmCN9_ editable_rmCN9_`",
+      "dumps": [
+        "vanilla-self-popout.json"
+      ],
+      "elements": [
+        "account-popout",
+        "acct-status"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| bio | `markup_ku1OHH bio_qjJ3Wv`",
+      "dumps": [
+        "vanilla-self-popout.json"
+      ],
+      "elements": [
+        "account-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| widget card | `overlay_P1YEjQ container_p5e8gn card_M2WrKU`",
+      "dumps": [
+        "vanilla-self-popout.json"
+      ],
+      "elements": [
+        "account-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| copy username | `copyButton_hpQ_E_`",
+      "dumps": [
+        "vanilla-self-popout.json"
+      ],
+      "elements": [
+        "account-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| Orbs row | `menuItem_nitlyF` after Badges",
+      "dumps": [
+        "vanilla-self-popout.json"
+      ],
+      "elements": [
+        "account-popout",
+        "acct-badges"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| voice / activities | the popout lists the user's activities",
+      "dumps": [
+        "vanilla-self-popout.json"
+      ],
+      "elements": [
+        "account-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| backdrop | outer `linear-gradient(primary 105px, secondary 100%)`",
+      "dumps": [
+        "vanilla-self-popout.json"
+      ],
+      "elements": [
+        "account-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| popout sections | live client popout (Noxa, dpr 1.5)",
+      "dumps": [
+        "vanilla-profile-popout.json"
+      ],
+      "elements": [
+        "user-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| avatar, decoration, server tag in popout |",
+      "dumps": [
+        "vanilla-profile-popout.json"
+      ],
+      "elements": [
+        "avatar-2"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| bio colour in popout | 442228",
+      "dumps": [
+        "vanilla-profile-popout.json"
+      ],
+      "elements": [
+        "user-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| popout footer | module 74525",
+      "dumps": [
+        "vanilla-profile-popout.json"
+      ],
+      "elements": [
+        "user-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| banner buttons | popout #2008–#2019",
+      "dumps": [
+        "vanilla-profile-popout.json"
+      ],
+      "elements": [
+        "user-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| status bubble | `container_rmCN9_`",
+      "dumps": [
+        "vanilla-profile-popout.json"
+      ],
+      "elements": [
+        "user-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| modale | entrée : `opacity` 0 → 1",
+      "dumps": [
+        "vanilla-modal-custom-status.json"
+      ],
+      "elements": [
+        "modal-card"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| DM avatar | me #1092 |",
+      "dumps": [
+        "vanilla-dm.json",
+        "vanilla-dm-start.json"
+      ],
+      "elements": [
+        "channel-header"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| avatar | #1200 |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| reply line | #1185 |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| reply spine | #1186 |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| server tag chip | #1190 (reply) / #1206 (header) |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| cozy timestamp | #1215 |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| alt timestamp | #1252 |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| mention highlight | #1184 .mentioned_ |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| day divider | #1181/#1182 |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| image attachment | #1388–#1394 |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| typing | CSS base_U9Tvvz |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| reply order | #1280..#1291 |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| reply \"@\" | #1287 |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| reply placeholder | #1291 `repliedTextPlaceholder_` |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| edited marker | #1211 `edited_2i8Bfm` |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| reactions | #1275 `reactionBtn_ forceShow_` |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| reaction pill | `reaction_` |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| server tag (message, reply) | vanilla-dm #1270",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| role dot (« À côté des noms ») |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| server tag | `chipletParent_kQORUk` |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| account button | 718878 `accountPopoutButtonWrapper:hover` |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| panel button | 718878 `button_Y-8oZW` |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| muted / deafened | 718878 `redGlow_Y-8oZW`",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| mic / deafen chevron | 718878 `buttonChevron_gKpIZP` |",
+      "dumps": [
+        "vanilla-guild-chat-busy.json"
+      ],
+      "elements": [
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| card click | opens the product details modal",
+      "dumps": [
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "shop-card-1",
+        "shop-card-2",
+        "shop-card-3"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| card Buy / Gift, details Buy / Gift |",
+      "dumps": [
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "shop-card-1",
+        "shop-card-2",
+        "shop-card-3"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| collection page | breadcrumb",
+      "dumps": [
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "shop-header"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Orbs tab | its own feed:",
+      "dumps": [
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "shop-header",
+        "shop-hero-0"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Group DM intro (80px icon,",
+      "dumps": [
+        "vanilla-group-dm.json"
+      ],
+      "elements": [
+        "channel-header"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Group DM intro buttons: Invite to Group DM",
+      "dumps": [
+        "vanilla-group-dm.json"
+      ],
+      "elements": [
+        "channel-header"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| « Rétablir les notifications » subtext |",
+      "dumps": [
+        "vanilla-menu-channel-notify.json"
+      ],
+      "elements": [
+        "menu"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| muted category collapses |",
+      "dumps": [
+        "vanilla-menu-channel-notify.json"
+      ],
+      "elements": [
+        "menu"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| select field | open / focus | `selectField_vWC4bk:focus-within`",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json"
+      ],
+      "elements": [
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Privacy Settings | label/description opacity |",
+      "dumps": [
+        "vanilla-settings-03-Permissionsdem.json"
+      ],
+      "elements": [
+        "settings-content",
+        "heading-filtres-de-contenu"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| locked sticker | `.stickerLocked_5z8c5P` |",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| sticker cell | sticker_5z8c5P |",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| sticker frequent | stickerCategoryGeneric (#2731) |",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| add date button | button_F7qvhY md secondary, full width |",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "search-options-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| date row | dateFilter_R726Px |",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "search-options-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| type select | selectField_vWC4bk + listBox_b5PEJH |",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "search-options-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| date field | container_tafmhI |",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "search-options-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| remove | removeDateFilterButton_R726Px |",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "search-options-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| clear count | textButton_nJgowo |",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "search-options-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| calendar shell | .calendarPicker_7yAVe6 .react-datepicker |",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "search-options-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| month title | __current-month |",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "search-options-popout"
+      ]
     }
   ]
 }
