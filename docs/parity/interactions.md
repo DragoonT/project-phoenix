@@ -8,20 +8,20 @@ Rappel CSS : `ease` = `cubic-bezier(.25,.1,.25,1)`, `ease-out` = `cubic-bezier(0
 
 | Élément | Client (règle) | Phoenix | État |
 |---|---|---|---|
-| Pastille du rail `item__o8_Xq` | `.full-motion` height/opacity/transform .2s ease-out | `server_bar::pill`, 200 ms | ✅ measured 2026-12-07: verified `server_bar::pill` 200ms against `item__o8_Xq` CSS |
-| Tuiles Accueil / Ajouter / Découvrir `childWrapper_JJ-hgR` | scale, background-color, color .15s **ease-out** | `states::fade_to(…, 150, EASE_OUT, …)` (était l'ease-out quadratique) | ✅ measured 2026-12-07: verified `phoenix-ui-kit/src/hover.rs::fade_to` 150ms `EASE_OUT` against `childWrapper_JJ-hgR` CSS |
-| Icône de serveur | masque squircle fixe `svg_hqZPsU`, aucun morphing rond → carré dans la refonte 2026 | `ICON_RADIUS` fixe | ✅ measured 2026-12-07: verified fixed `ICON_RADIUS` against `svg_hqZPsU` CSS |
-| Boutons du panneau utilisateur `button_Y-8oZW` | background-color .2s **ease** | `fade_layer(…, 200, EASE, …)` | ✅ measured 2026-12-07: verified `fade_layer` 200ms `EASE` against `button_Y-8oZW` CSS |
-| Boutons du compositeur `button_hfM7yP:not(.noHover)` | `transition-duration:.2s` seul, donc `all` .2s **ease** | `fade_layer(…, 200, EASE, …)` | ✅ measured 2026-12-07: verified `fade_layer` 200ms `EASE` against `button_hfM7yP` CSS |
-| Réactions `reaction_MmKct8` | background-color, border-color .1s ease | `fade_layer_pressed(…, 100, EASE, …)` | ✅ measured 2026-12-07: verified `fade_layer_pressed` 100ms `EASE` against `reaction_MmKct8` CSS |
-| Barre latérale des paramètres `item_xyJHva.active` | background-color .3s ease, `:hover:not(.active)` transition none | `fade_to(…, 300, EASE, …)` | ✅ measured 2026-12-07: verified `fade_to` 300ms `EASE` against `item_xyJHva.active` CSS |
-| Ami du sélecteur de groupe `friend_45OTue` | `.full-motion` background-color .2s ease | `fade_layer(…, 200, EASE, …)` | ✅ measured 2026-12-07: verified `fade_layer` 200ms `EASE` against `friend_45OTue` CSS |
-| Boutons Mana `button_F7qvhY` (primaire, secondaire, danger, connecté, expressif) | `:hover{transition:background-color,color,border-color,opacity .15s ease-out}` : fondu à l'entrée seulement, sortie et appui instantanés | `controls::button` : calque de fond 150 ms `EASE_OUT` pendant l'entrée, puis styles `:hover` / `:active` normaux | ✅ measured 2026-12-07: verified `controls::button` 150ms `EASE_OUT` entry fade against `button_F7qvhY` CSS |
-| Salons, membres, icônes d'en-tête, boutons de la barre d'actions | aucune transition de fond | instantané | ✅ measured 2026-12-07: verified instant hover background matching client CSS |
-| Barre d'actions des messages, icône | transform .4s cubic-bezier(.16,1,.3,1), scale 1.1 | `message_ext::tool_button` | ✅ measured 2026-12-07: verified `message_ext::tool_button` against client CSS (see hover-animations.md) |
-| Dossier ouvert, icône `folderIcon_RTMSuZ` | hover `--background-mod-subtle`, background-color `--custom-folder-item-animation-duration` (150ms) ease-out ; `folderButtonContent` transform 150ms ease-out | `server_bar::folder`, `fade_to(…, 150, EASE_OUT, …)` (était instantané, sur `GUILD_ICON_BG`) | ✅ measured 2026-12-07: verified `server_bar::folder` 150ms `EASE_OUT` against `folderIcon_RTMSuZ` CSS |
-| Boutons Mana : couleur du texte et de la bordure | fondues avec le fond (.15s ease-out) | `states::eased_fade` sur le libellé et sur un calque de bordure pendant l'entrée | ✅ measured 2026-12-07: verified `eased_fade` 150ms `EASE_OUT` on label & border against `button_F7qvhY` CSS |
-| Tuiles Accueil / Favoris / Ajouter / Découvrir : couleur du glyphe | color .15s ease-out | `states::eased_fade` sur le glyphe, même clé que le fond | ✅ measured 2026-12-07: verified `eased_fade` 150ms `EASE_OUT` on glyph against `childWrapper_JJ-hgR` CSS |
+| Pastille du rail `item__o8_Xq` | `.full-motion` height/opacity/transform .2s ease-out | `server_bar::pill`, 200 ms | ✅ |
+| Tuiles Accueil / Ajouter / Découvrir `childWrapper_JJ-hgR` | scale, background-color, color .15s **ease-out** | `states::fade_to(…, 150, EASE_OUT, …)` (était l'ease-out quadratique) | ✅ corrigé |
+| Icône de serveur | masque squircle fixe `svg_hqZPsU`, aucun morphing rond → carré dans la refonte 2026 | `ICON_RADIUS` fixe | ✅ |
+| Boutons du panneau utilisateur `button_Y-8oZW` | background-color .2s **ease** | `fade_layer(…, 200, EASE, …)` | ✅ corrigé (courbe) |
+| Boutons du compositeur `button_hfM7yP:not(.noHover)` | `transition-duration:.2s` seul, donc `all` .2s **ease** | `fade_layer(…, 200, EASE, …)` | ✅ corrigé (courbe) |
+| Réactions `reaction_MmKct8` | background-color, border-color .1s ease | `fade_layer_pressed(…, 100, EASE, …)` | ✅ corrigé (courbe) |
+| Barre latérale des paramètres `item_xyJHva.active` | background-color .3s ease, `:hover:not(.active)` transition none | `fade_to(…, 300, EASE, …)` | ✅ corrigé (courbe) |
+| Ami du sélecteur de groupe `friend_45OTue` | `.full-motion` background-color .2s ease | `fade_layer(…, 200, EASE, …)` | ✅ corrigé (courbe) |
+| Boutons Mana `button_F7qvhY` (primaire, secondaire, danger, connecté, expressif) | `:hover{transition:background-color,color,border-color,opacity .15s ease-out}` : fondu à l'entrée seulement, sortie et appui instantanés | `controls::button` : calque de fond 150 ms `EASE_OUT` pendant l'entrée, puis styles `:hover` / `:active` normaux | ✅ ajouté |
+| Salons, membres, icônes d'en-tête, boutons de la barre d'actions | aucune transition de fond | instantané | ✅ |
+| Barre d'actions des messages, icône | transform .4s cubic-bezier(.16,1,.3,1), scale 1.1 | `message_ext::tool_button` | ✅ (voir hover-animations.md) |
+| Dossier ouvert, icône `folderIcon_RTMSuZ` | hover `--background-mod-subtle`, background-color `--custom-folder-item-animation-duration` (150ms) ease-out ; `folderButtonContent` transform 150ms ease-out | `server_bar::folder`, `fade_to(…, 150, EASE_OUT, …)` (était instantané, sur `GUILD_ICON_BG`) | ✅ corrigé |
+| Boutons Mana : couleur du texte et de la bordure | fondues avec le fond (.15s ease-out) | `states::eased_fade` sur le libellé et sur un calque de bordure pendant l'entrée | ✅ corrigé |
+| Tuiles Accueil / Favoris / Ajouter / Découvrir : couleur du glyphe | color .15s ease-out | `states::eased_fade` sur le glyphe, même clé que le fond | ✅ corrigé |
 
 ## Interrupteur Mana (`data-mana-component="switch"`, module 489718)
 
@@ -34,7 +34,7 @@ Source JS : un seul ressort `state` avec `config:{duration: reducedMotion ? 200 
 | Position du rond (`left` du svg) | plein mouvement `[0,.1,.4,.6,.9,1]` → `1,1,1,24,24,24` ; réduit `[0,.1,.9,1]` → `1,1,24,24` | `switch_thumb_left` |
 | Rond (rect x, y, w, h, rx) | décoché : plage `[0,.1,.2,.5,.7,1]`, x `4,4,2.5,1,2.5,4`, y `4,7,2.5,7,2.5,4`, w `16,16,19,22,19,16`, h `16,10,19,10,19,16`, rx `8,5,9.5,5,9.5,8` ; coché : plage `[0,.3,.5,.8,.9,1]`, sorties inversées ; réduit : 16×16 fixe | `switch_thumb_rect` |
 | Appui | rond aplati (état .1 ou .9 : 16×10, rx 5) et fond actif si coché | `group_active` sur le rond et le fond, sans les 30 ms de transition |
-| Icônes (réglage « icônes des interrupteurs ») | morphing des chemins `d` sur `[0,.1,.9,1]` : croix → tiret → tiret → coche, couleur `SWITCH_THUMB_ICON_DEFAULT` → `_ACTIVE` | `controls::switch_icon` : les deux quadrilatères sont interpolés point par point et peints en `canvas` | ✅ measured 2026-12-07: verified `phoenix-ui-kit/src/controls.rs:302-314` (`switch_icon_points`, `switch_icon`) against mod 489718 |
+| Icônes (réglage « icônes des interrupteurs ») | morphing des chemins `d` sur `[0,.1,.9,1]` : croix → tiret → tiret → coche, couleur `SWITCH_THUMB_ICON_DEFAULT` → `_ACTIVE` | `controls::switch_icon` : les deux quadrilatères sont interpolés point par point et peints en `canvas` | ✅ corrigé |
 
 GIF après (démo, rendu hors écran à ~18 i/s) au changelog du dashboard le 29/11. Avant : le rond sautait d'un côté à l'autre, sans animation. Après : 300 ms linéaires, le rond s'étire puis se recompresse et le fond passe par `BLURPLE_65`.
 
@@ -42,17 +42,17 @@ GIF après (démo, rendu hors écran à ~18 i/s) au changelog du dashboard le 29
 
 | Élément | Client | Phoenix | État |
 |---|---|---|---|
-| Salon (`link_TNyK-N`) | `pointer`, y compris sélectionné (le `cursor:default` de `.modeSelected` est sur le conteneur, le lien garde `pointer`) | `pointer` | ✅ measured 2026-12-07: verified `cursor_pointer` on channel link against `link_TNyK-N` CSS |
+| Salon (`link_TNyK-N`) | `pointer`, y compris sélectionné (le `cursor:default` de `.modeSelected` est sur le conteneur, le lien garde `pointer`) | `pointer` | ✅ |
 | Salon verrouillé `modeLocked_TNyK-N` | `not-allowed` | pas de salon « verrouillé » distinct dans Phoenix | ➖ |
-| Membre `clickable_J1Adu_` | `pointer` au survol | `pointer` | ✅ measured 2026-12-07: verified `cursor_pointer` on member row against `clickable_J1Adu_` CSS |
+| Membre `clickable_J1Adu_` | `pointer` au survol | `pointer` | ✅ |
 | Barre d'actions, bouton désactivé `disabled_Z0MHyc` | `default`, opacité .5 | — | ❌ non vérifié |
 | Bouton du compositeur désactivé `disabled_hfM7yP` | `not-allowed`, opacité .5 | — | ❌ non vérifié |
 | Réaction en lecture seule `reactionReadOnly_MmKct8` | `not-allowed` | — | ❌ non vérifié |
-| Élément de menu non interactif / désactivé `nonInteractive_M3qk4j`, `disabled_M3qk4j` | `default` (désactivé : opacité .5, sans pointer-events) | `MenuItem::Disabled` sans `cursor_pointer` | ✅ measured 2026-12-07: verified `MenuItem::Disabled` omits `cursor_pointer` matching `disabled_M3qk4j` CSS |
-| Onglet de la boîte de réception sélectionné `selected_6zZYhF` | `default` (désactivé en haut : `not-allowed`) | `default` quand l'onglet est actif (`inbox::tab_bar`) | ✅ measured 2026-12-07: verified `inbox::tab_bar` active tab cursor against `selected_6zZYhF` CSS |
+| Élément de menu non interactif / désactivé `nonInteractive_M3qk4j`, `disabled_M3qk4j` | `default` (désactivé : opacité .5, sans pointer-events) | `MenuItem::Disabled` sans `cursor_pointer` | ✅ |
+| Onglet de la boîte de réception sélectionné `selected_6zZYhF` | `default` (désactivé en haut : `not-allowed`) | `default` quand l'onglet est actif (`inbox::tab_bar`) | ✅ corrigé |
 | Case à cocher désactivée `checkboxOption_vTUVyc[data-disabled]` | `not-allowed`, opacité .5 | — | ❌ non vérifié |
 | Ancien curseur à poignée `grabber_p3RiOL` | `ew-resize` | le curseur Mana de Phoenix (`marker_slider`) est un rond, `pointer` | ➖ autre composant |
-| Carte produit de la boutique `productCardContainer_UGbKo5` | `pointer` ; `.hovered` : aperçu translateY(-6px) .25s ease, bordure `--border-subtle` .2s, pied (prix ↔ boutons) .25s | aperçu : `states::eased_fade` 250 ms `EASE` (était instantané) ; bordure et pied encore instantanés | ✅ measured 2026-12-07: verified preview `eased_fade` 250ms `EASE` against `productCardContainer_UGbKo5` CSS (❌ border & footer still instant) |
+| Carte produit de la boutique `productCardContainer_UGbKo5` | `pointer` ; `.hovered` : aperçu translateY(-6px) .25s ease, bordure `--border-subtle` .2s, pied (prix ↔ boutons) .25s | aperçu : `states::eased_fade` 250 ms `EASE` (était instantané) ; bordure et pied encore instantanés | ✅ aperçu, ❌ bordure et pied |
 | Carte de la boutique `shopCard_lmQhFf` | `pointer`, `.shopCardAnimation:hover` top -4px (1s), box-shadow .5s | ancienne carte, non utilisée par la page Boutique 2026 de Phoenix | ➖ |
 | Tuile d'appel `tile_7NOr2f` | `pointer`, `inherit` quand inactive | non vérifié | ❌ |
 
