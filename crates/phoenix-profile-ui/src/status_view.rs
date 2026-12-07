@@ -143,7 +143,7 @@ fn render_inner<H: StatusViewHost>(app: &H, window: &mut Window, cx: &mut Contex
         .overflow_y_scroll()
         .track_scroll(&phoenix_ui_kit::scrollbar::handle("acct-body"))
         .pt(z(4.))
-        .pr(z(8.))
+        .pr(z(16.))
         .pb(z(16.))
         .pl(z(16.))
         .flex()
