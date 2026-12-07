@@ -372,7 +372,7 @@ impl MenuItem {
 pub const MENU_W: f32 = 220.;
 const MENU_MIN_W: f32 = 188.;
 const MENU_MAX_W: f32 = 320.;
-const VIEWPORT_PAD: f32 = 12.;
+const VIEWPORT_PAD: f32 = 8.;
 pub const EMOJI_ICON: &str = "emoji:";
 pub const KBD: &str = "kbd:";
 const SUB_OVERLAP: f32 = 5.;
