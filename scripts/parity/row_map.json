@@ -2242,6 +2242,374 @@
       "elements": [
         "account-popout"
       ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| sidebar sub-nav | #2510/",
+      "dumps": [
+        "vanilla-settings-01-Compte.json",
+        "vanilla-settings-02-Donnesetconfid.json",
+        "vanilla-settings-03-Permissionsdem.json",
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-nav-nav-Compte",
+        "settings-nav-nav-Données et confidentialité",
+        "settings-nav-nav-Permissions de messagerie",
+        "settings-nav-nav-Notifications"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Voix & Vidéo breadcrumb |",
+      "dumps": [
+        "vanilla-settings-07-VoixVido.json"
+      ],
+      "elements": [
+        "heading-voix"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Activity tab | `vanilla-settings-profile-editor-activity`",
+      "dumps": [
+        "vanilla-settings-profile-editor-activity.json"
+      ],
+      "elements": [
+        "button-pe-msg"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| app widget | #3498-#3539",
+      "dumps": [
+        "vanilla-settings-profile-editor-scrolled.json"
+      ],
+      "elements": [
+        "button-pe-add-widget"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Privacy Settings | `actionBar_dvN-MP` | footer |",
+      "dumps": [
+        "vanilla-guild-privacy-modal.json"
+      ],
+      "elements": [
+        "button-priv-done"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Gift card promo |",
+      "dumps": [
+        "vanilla-settings-16-3.json"
+      ],
+      "elements": [
+        "button-gift-store-sp.gi.s1",
+        "button-gift-store-sp.gi.s2",
+        "button-gift-store-sp.gi.s3",
+        "button-gift-store-sp.gi.s4"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Subscriptions | Nitro Squad card and credits |",
+      "dumps": [
+        "vanilla-settings-16-2.json"
+      ],
+      "elements": [
+        "button-squad-leave"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| footer | upsell without an Xbox connection:",
+      "dumps": [
+        "vanilla-settings-14-Applicationsco.json"
+      ],
+      "elements": [
+        "button-rewards-xbox-cta"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| 09 Accessibility | preview box |",
+      "dumps": [
+        "vanilla-settings-09-Accessibilit.json"
+      ],
+      "elements": [
+        "button-a11y-sample"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Connexions (comptes liés) |",
+      "dumps": [
+        "vanilla-settings-14-Applicationsco.json"
+      ],
+      "elements": [
+        "heading-connexions"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| server header (right click) |",
+      "dumps": [
+        "vanilla-menu-guild.json",
+        "vanilla-menu-guild-other.json",
+        "vanilla-menu-guild-other2.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| category, collapsed or not |",
+      "dumps": [
+        "vanilla-menu-category.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| own user | Profile, Mention",
+      "dumps": [
+        "vanilla-menu-member.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| member list (member, bot, role group header) |",
+      "dumps": [
+        "vanilla-menu-member-1.json",
+        "vanilla-menu-member-2.json",
+        "vanilla-menu-member-5.json",
+        "vanilla-menu-member-roles.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| DM list and group DM |",
+      "dumps": [
+        "vanilla-menu-dm.json",
+        "vanilla-menu-group-dm.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| message (right-click) |",
+      "dumps": [
+        "vanilla-menu-message.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| favorite emoji / sticker |",
+      "dumps": [
+        "vanilla-menu-custom-emoji.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| attachment link in text |",
+      "dumps": [
+        "vanilla-menu-link.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| search popout | vanilla-search-popout-2",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "search-options-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| custom status modal preview |",
+      "dumps": [
+        "vanilla-modal-custom-status.json"
+      ],
+      "elements": [
+        "button-cstatus-save"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| profile popout | live `outer_P1YEjQ`",
+      "dumps": [
+        "vanilla-profile-popout.json"
+      ],
+      "elements": [
+        "user-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| profile toolbar (status) |",
+      "dumps": [
+        "vanilla-self-popout.json",
+        "vanilla-self-popout-status-hover.json"
+      ],
+      "elements": [
+        "acct-status"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| own profile buttons |",
+      "dumps": [
+        "vanilla-self-popout.json"
+      ],
+      "elements": [
+        "acct-edit",
+        "acct-badges"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| themed popout / modal corners |",
+      "dumps": [
+        "vanilla-profile-modal-board.json"
+      ],
+      "elements": [
+        "profile-modal"
+      ],
+      "check": [
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Start Voice Call / Start Video Call |",
+      "dumps": [
+        "vanilla-dm.json",
+        "vanilla-dm-start.json",
+        "vanilla-dm-profile-panel.json"
+      ],
+      "elements": [
+        "hdr-dm-call",
+        "hdr-dm-video"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Add Friends to DM / to Group DM |",
+      "dumps": [
+        "vanilla-dm.json",
+        "vanilla-dm-start.json"
+      ],
+      "elements": [
+        "hdr-dm-add"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Shop bundle cards |",
+      "dumps": [
+        "vanilla-shop.json",
+        "vanilla-shop-hover.json"
+      ],
+      "elements": [
+        "shop-card-1",
+        "shop-card-2",
+        "shop-card-3"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Shop header overflow and Game Shops |",
+      "dumps": [
+        "vanilla-shop.json",
+        "vanilla-shop-hover.json"
+      ],
+      "elements": [
+        "shop-header",
+        "shop-wishlist"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Shop decoration card |",
+      "dumps": [
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "shop-hero-0",
+        "shop-marketing-1"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| What's New cards |",
+      "dumps": [
+        "nitro-home.json",
+        "vanilla-nitro-home.json"
+      ],
+      "elements": [
+        "nitro-card-1",
+        "nitro-card-2",
+        "nitro-card-3"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Nitro tenure badge |",
+      "dumps": [
+        "nitro-home.json",
+        "vanilla-nitro-home.json"
+      ],
+      "elements": [
+        "nitro-hero",
+        "nitro-nav",
+        "nitro-wishlist"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| en-tête du salon : champ de recherche |",
+      "dumps": [
+        "vanilla-guild-text.json",
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "hdr-search"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| guild header | 65a `header__xoAVS` |",
+      "dumps": [
+        "vanilla-guild-text.json",
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "channel-header"
+      ]
     }
   ]
 }
