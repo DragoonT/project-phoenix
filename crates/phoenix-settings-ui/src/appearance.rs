@@ -136,7 +136,7 @@ fn app_icon_tile(i: usize, url: String) -> gpui::Stateful<Div> {
 
 pub fn theme_banner<H: SettingsHost>(_: &H, _: &mut Context<H>) -> AnyElement {
     div()
-        .mt(z(32.))
+        .mt(z(30.))
         .min_h(z(104.))
         .flex()
         .items_center()
@@ -237,12 +237,11 @@ pub fn theme_title<H: SettingsHost>(_: &H, _: &mut Context<H>) -> AnyElement {
     let title = tr("sp.ap.t1");
     let hid = phoenix_ui_kit::tag::id_for(|| format!("heading-{}", phoenix_ui_kit::tag::slug(&title)));
     div()
-        .node_opt("heading", hid)
         .flex()
         .items_center()
         .justify_between()
         .pb(z(15.))
-        .child(div().text_size(z(24.)).line_height(z(32.)).font_weight(FontWeight::MEDIUM).text_color(c(tok(idx::TEXT_STRONG))).child(title))
+        .child(div().node_opt("heading", hid).text_size(z(24.)).line_height(z(32.)).font_weight(FontWeight::MEDIUM).text_color(c(tok(idx::TEXT_STRONG))).child(title))
         .child(controls::button(eid("theme-preview"), tr("sp.ap.theme_preview"), BtnKind::Secondary))
         .into_any_element()
 }

@@ -35,6 +35,8 @@ pub fn category_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyElem
         .items_center()
         .justify_between()
         .cursor_pointer()
+        .text_size(z(14.))
+        .font_weight(FontWeight::MEDIUM)
         .text_color(t(rest))
         .hover(|s| s.text_color(t(idx::INTERACTIVE_TEXT_HOVER)))
         .on_click(move |_, _, cx| e.update(cx, |a, cx| a.toggle_category(id, cx)))

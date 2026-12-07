@@ -164,6 +164,8 @@ pub fn channel_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyEleme
                 .items_center()
                 .gap(z(if is_dm { 12. } else { 10. }))
                 .cursor_pointer()
+                .text_size(z(16.))
+                .font_weight(FontWeight::MEDIUM)
                 .text_color(fg)
                 .when(selected, |d| d.bg(t(idx::INTERACTIVE_BACKGROUND_SELECTED)))
                 .when(!selected, |d| {
