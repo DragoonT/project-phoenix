@@ -142,8 +142,8 @@ pub fn render_picker<H: PickerHost>(app: &H, window: &mut Window, cx: &mut Conte
             (x, y)
         }
         (None, None) => {
-            let right = 34. + app.picker_side_width();
-            ((vw - right - PICKER_W).max(8.), (vh - 75. - ph).max(8.))
+            let right = 29. + app.picker_side_width();
+            ((vw - right - PICKER_W).max(8.), (vh - 73. - ph).max(8.))
         }
     };
     let nav = has_tabs.then(|| {

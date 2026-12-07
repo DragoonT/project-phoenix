@@ -215,7 +215,6 @@ pub fn header<H: ChatHeaderHost>(app: &H, cx: &mut Context<H>, in_voice_panel: b
         .and_then(|c| app.hdr_nav_thread_parent(c.id).or_else(|| app.backend().thread_info(c.id).and_then(|i| i.parent)))
         .and_then(|p| app.channel(p));
     let thread_info = thread_parent.and(ch).and_then(|c| app.backend().thread_info(c.id));
-    let parent_is_forum = thread_parent.is_some_and(|p| p.kind == ChannelKind::Forum);
     let kind = thread_parent.or(ch).map(|c| c.kind).unwrap_or(ChannelKind::Text);
     let locked = ch.is_some_and(|c| app.hdr_locked(c.id));
     let discoverable = !is_dm && !locked && thread_parent.is_none() && guild_discoverable(app);
@@ -464,7 +463,7 @@ pub fn header<H: ChatHeaderHost>(app: &H, cx: &mut Context<H>, in_voice_panel: b
                         })
                 })
                 .when(!is_dm, |d| {
-                    d.when(!parent_is_forum && !is_forum, |d| d.child(hdr_button::<H>("threads", Icon::Threads, ic, HDR_ICON).on_click(cx.listener(|a, _, _, cx| a.hdr_toggle_threads(cx)))))
+                    d.when(thread_parent.is_none() && !is_forum, |d| d.child(hdr_button::<H>("threads", Icon::Threads, ic, HDR_ICON).on_click(cx.listener(|a, _, _, cx| a.hdr_toggle_threads(cx)))))
                         .map(|d| {
                             let slashed = ch.is_some_and(|c| {
                                 thread_info.as_ref().is_some_and(|i| !i.joined || i.member_muted || i.notify_level() != 2)
