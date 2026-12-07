@@ -52,9 +52,9 @@ CSS under ~/discord-phoenix-ref/current-client/css. Tokens are from `theme::gene
 | reaction states | 17256 :hover / reactionMe_ | colors | --reaction-background-hover/--reaction-border-hover; --reaction-*-reacted-default | message_ext.rs | ✅ |
 | component buttons | --custom-button-button-sm-* | size | 32 x min 60, r 8 | ui/components.rs button | ✅ |
 | composer | 264141 form_, 962953 channelTextArea_ | pad/bg/border/radius | --space-xs (8px), --chat-background-default, 1px --border-muted, 8px | chat/composer.rs | ✅ measured 2026-12-02: against reference dump vanilla-guild-text.json: box 56 vs 57 high, inset 11 vs 10 (≤1px) |
-| composer inner | 962953 inner_/attachButton_/buttons_/button_ | spacing | pl 15, attach -14/10, gap 8, mr 6, 32px buttons, 20px icons | composer.rs | ✅ (icons were 24) |
+| composer inner | 962953 inner_/attachButton_/buttons_/button_ | spacing | pl 15, attach -14/10, gap 8, mr 6, 32px buttons, 20px icons | composer.rs | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-chat-busy.json (1 elements within 1 px, same colour and font, 2 dumps); (icons were 24) |
 | placeholder | 962953 textArea_::placeholder | color | --text-muted | composer.rs | ✅ |
-| reply bar | 841136 replyBar_, closeButton_, mentionButton_, separator_ | bg/pad | transparent, text ml 16, pad 8 12, sep 1x20 --border-subtle | composer.rs | ✅ |
+| reply bar | 841136 replyBar_, closeButton_, mentionButton_, separator_ | bg/pad | transparent, text ml 16, pad 8 12, sep 1x20 --border-subtle | composer.rs | ⚠ measured 2026-12-07 against reference dump vanilla-reply-bar.json: composer off by -0.2 37.8 -0.7 -37.7 px (x y w h); was ✅ |
 | typing | 56501 base_U9Tvvz | font/color | 12px/16px 500, --text-subtle, h 24, gap 4, dots gap 2 | composer.rs typing | ✅ |
 | welcome | 274698 container_/emptyChannelIcon_/description_ | margin/icon/color | 16px; 68px mt16 --background-mod-muted; --text-default | chat.rs intro | ✅ |
 
@@ -70,12 +70,12 @@ indices in the dump JSON (`tools/tree.py <dump> <index>` in ~/discord-phoenix-re
 
 | element | dump node | values | our code | status |
 |---|---|---|---|---|
-| header section | -channels-N-N+ #1040, -channels-me-N+ #1088 | padding 8 8 8 20, h 49, border-bottom --border-subtle | chat.rs header() | ✅ |
+| header section | -channels-N-N+ #1040, -channels-me-N+ #1088 | padding 8 8 8 20, h 49, border-bottom --border-subtle | chat.rs header() | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-chat-busy.json (1 elements within 1 px, same colour and font, 2 dumps) |
 | channel icon | #1043/#1044 | 20px glyph in 20×32, margin 0 11 0 -1, --channel-icon | header() | ✅ |
 | DM avatar | me #1092 | 20px, margin-inline-end 8px | header() | ✅ |
 | title | #1047 | 16px/20px medium, --text-strong, mr 8 | header() | ✅ (was semibold, --header-primary) |
 | topic dot + topic | #1049, #1050 | dot 4px m 0 4; topic ml 8, 14px/18px medium --text-muted | header() | ✅ (was a 1×24 divider) |
-| toolbar | #1054 | gap 10, padding-left 10, 32px buttons, 20px icons | header() | ✅ |
+| toolbar | #1054 | gap 10, padding-left 10, 32px buttons, 20px icons | header() | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-chat-busy.json (4 elements within 1 px, same colour and font, 2 dumps) |
 | guild toolbar order | #1055–#1061 | threads, notifications, pins, member list | header() | ✅ measured 2026-12-02: measured against reference dump threads-popout-live.json (4 elements within 1 px, same colour and font, 8 dumps) |
 | DM toolbar order | me #1101–#1109 | voice call, video call, pins, add to DM, user profile (selected) | header() (icons `phone-call`, `video-call`, `add-to-dm`, `user-profile`) | ✅ measured 2026-12-02: measured against reference dump vanilla-dm-profile-panel.json (5 elements within 1 px, same colour and font, 3 dumps); (icons need provider names) |
 | search bar | #1063–#1073 | ml 4, 244×32, r 8, --input-background-default, 1px --input-border-default, editor px 6 14px/22px medium, 24px icon box p 4 | header() | ⚠ measured 2026-12-02 against reference dump threads-popout-live.json: hdr-search off by 1 1 -2 -2 px (x y w h); was ✅ (was 160px); 2026-12-07 vanilla-account-popout.json: hdr-search background rgba(0, 0, 0, 0.122) vs rgba(0, 0, 0, 0); hdr-search radius 8px vs 0px |
@@ -90,7 +90,7 @@ indices in the dump JSON (`tools/tree.py <dump> <index>` in ~/discord-phoenix-re
 | mention highlight | #1184 .mentioned_ | --message-mentioned-background-default | message() | ✅ |
 | day divider | #1181/#1182 | margin 24 14 8 16, content 12px/13px semibold p 2 4 r 8 --text-muted | day_divider() | ✅ |
 | image attachment | #1388–#1394 | container gap 4 padding 2 0; media radius 8 | attachment() | ✅ |
-| composer form | #1432 | padding-inline --space-xs (10) | composer.rs | ✅ (was 8) |
+| composer form | #1432 | padding-inline --space-xs (10) | composer.rs | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-chat-busy.json (1 elements within 1 px, same colour and font, 2 dumps); (was 8) |
 | text area | #1435/#1437 | h 56, r 8, --chat-background-default, 1px --border-muted, mb 10 | composer.rs | ⚠ measured 2026-12-02 against reference dump threads-popout-live.json: composer off by 1 1 -3 -2 px (x y w h); was ✅ (was 44); 2026-12-02 search-popout-vanilla.json: composer off by 2 22 -3 -23 px (x y w h); 2026-12-02 search-popout-vanilla.json: composer off by 0.8 21.8 -0.7 -21.7 px (x y w h) |
 | attach button | #1438–#1442 | inner pl 15, wrapper p 12 14, 32px r 8 margin 0 10 0 -16, PlusLargeIcon 20 | composer.rs | ✅ (was CirclePlus) |
 | text placeholder | #1445 | padding 17 0, 16px/22px, --channel-text-area-placeholder | composer.rs | ✅ |

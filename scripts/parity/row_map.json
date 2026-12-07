@@ -1592,6 +1592,322 @@
         "h",
         "style"
       ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| header section | -channels-N-N+ #1040",
+      "dumps": [
+        "vanilla-guild-*",
+        "vanilla-dm*"
+      ],
+      "elements": [
+        "channel-header"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| toolbar | #1054 |",
+      "dumps": [
+        "vanilla-guild-*"
+      ],
+      "elements": [
+        "hdr-threads",
+        "hdr-bell",
+        "hdr-pin",
+        "hdr-members"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| composer form | #1432 |",
+      "dumps": [
+        "vanilla-guild-*"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| composer inner | 962953",
+      "dumps": [
+        "vanilla-guild-*"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| reply bar | 841136",
+      "dumps": [
+        "vanilla-reply-bar.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Nitro wishlist heart |",
+      "dumps": [
+        "nitro-home.json",
+        "vanilla-nitro-home.json"
+      ],
+      "elements": [
+        "nitro-wishlist"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Shop header promotion tab |",
+      "dumps": [
+        "vanilla-shop.json",
+        "vanilla-shop-hover.json"
+      ],
+      "elements": [
+        "shop-header"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Shop card prices |",
+      "dumps": [
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "shop-card-1",
+        "shop-card-2",
+        "shop-card-3"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| marketing tile \"Take me there\", shelf \"see all\" |",
+      "dumps": [
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "shop-marketing-1"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| profile popout | 253781 `inner_P1YEjQ` |",
+      "dumps": [
+        "vanilla-profile-popout.json"
+      ],
+      "elements": [
+        "user-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| modal profile card | 8e8ecc `profile_s3DB6Y` |",
+      "dumps": [
+        "vanilla-profile-modal-tab1.json",
+        "vanilla-profile-modal-tab2.json"
+      ],
+      "elements": [
+        "profile-modal"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| badges | 352421 `headerTag_NOlkhE` |",
+      "dumps": [
+        "vanilla-self-popout.json",
+        "vanilla-self-popout-status-hover.json"
+      ],
+      "elements": [
+        "acct-badges"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Abonnements | `content_NedsCW` |",
+      "dumps": [
+        "vanilla-settings-05-Nitro.json",
+        "vanilla-settings-06-Facturation.json"
+      ],
+      "elements": [
+        "settings-nav-nav-Abonnements",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Inventaire des cadeaux | `container_qZFuGA` |",
+      "dumps": [
+        "vanilla-settings-05-Nitro.json",
+        "vanilla-settings-06-Facturation.json"
+      ],
+      "elements": [
+        "settings-nav-nav-Inventaire des cadeaux",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Facturation | `cN` / `cC`",
+      "dumps": [
+        "vanilla-settings-06c-Facturation-real.json"
+      ],
+      "elements": [
+        "settings-nav-nav-Facturation",
+        "heading-modes-de-paiement"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Profil → Ajouter un widget |",
+      "dumps": [
+        "vanilla-settings-profile-editor-scrolled.json",
+        "vanilla-settings-profile-editor-switcher.json"
+      ],
+      "elements": [
+        "button-pe-add-widget"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Profil → crayons de l'aperçu (bannière, avatar) |",
+      "dumps": [
+        "vanilla-settings-profile-editor.json"
+      ],
+      "elements": [
+        "pe-tile-avatar",
+        "pe-tile-banner"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Nitro locks | n/a (account has Nitro) |",
+      "dumps": [
+        "vanilla-settings-profile-editor.json"
+      ],
+      "elements": [
+        "pe-tile-decoration",
+        "pe-tile-effect",
+        "pe-tile-frame",
+        "pe-tile-name-style",
+        "pe-tile-nameplate",
+        "pe-tile-theme"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Apparence → thèmes Nitro, Vice City, thème personnalisé |",
+      "dumps": [
+        "vanilla-settings-08b-Apparence.json"
+      ],
+      "elements": [
+        "button-theme-banner-try"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Notification Settings | `container_dvN-MP`",
+      "dumps": [
+        "vanilla-guild-notifications-modal.json"
+      ],
+      "elements": [
+        "button-gn-done"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| message: Add Reaction > |",
+      "dumps": [
+        "vanilla-menu-message-addreaction.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| reminder submenu |",
+      "dumps": [
+        "vanilla-menu-message-reminder.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| voice participant (sidebar, other, bot) |",
+      "dumps": [
+        "voice-channel-context-menu.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| other user (chat avatar) |",
+      "dumps": [
+        "vanilla-menu-member-2.json",
+        "vanilla-menu-member-5.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| own message (image + reactions, admin) |",
+      "dumps": [
+        "vanilla-menu-message.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| other's message |",
+      "dumps": [
+        "vanilla-menu-message.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| `user-context` |",
+      "dumps": [
+        "vanilla-menu-member.json",
+        "vanilla-menu-member-1.json",
+        "vanilla-menu-member-2.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| `message` | message, image, link, emoji, sticker |",
+      "dumps": [
+        "vanilla-menu-message.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| `channel-context` / `thread-context`",
+      "dumps": [
+        "vanilla-menu-channel.json",
+        "voice-channel-context-menu.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ]
     }
   ]
 }
