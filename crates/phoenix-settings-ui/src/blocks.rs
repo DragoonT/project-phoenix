@@ -138,7 +138,7 @@ pub fn item_full(title: SharedString, desc: Option<AnyElement>, trailing: Option
     let row = div()
         .flex()
         .gap(z(12.))
-        .child(div().flex_1().min_w_0().flex().flex_col().when(top_no_desc, |d| d.pt(z(2.))).when(!top_no_desc, |d| d.justify_center()).when(top, |d| d.items_start()).gap(z(4.)).child(title_text(title).when(dim, |d| d.opacity(0.5)).node_opt("title", tid)).children(desc.map(|d| div().when(top, |d| d.max_w(z(572.))).node_opt("description", did).child(d))))
+        .child(div().flex_1().min_w_0().flex().flex_col().when(top_no_desc, |d| d.pt(z(2.))).when(!top_no_desc, |d| d.justify_center()).gap(z(4.)).child(title_text(title).when(dim, |d| d.opacity(0.5)).node_opt("title", tid)).children(desc.map(|d| div().when(top, |d| d.max_w(z(572.))).node_opt("description", did).child(d))))
         .children(trailing.map(|t| {
             let d = div().flex_none().flex();
             if top { d.items_start().child(t) } else { d.items_center().child(t) }
@@ -407,7 +407,7 @@ pub fn render_block<H: SettingsHost>(app: &H, b: &'static B<H>, out: &mut Vec<An
         B::Legend(t) => out.push(
             div()
                 .pt(z(10.))
-                .pb(z(7.))
+                .pb(z(6.))
                 .text_size(z(16.))
                 .line_height(z(20.))
                 .font_weight(FontWeight::SEMIBOLD)
