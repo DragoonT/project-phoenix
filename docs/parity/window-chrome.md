@@ -7,16 +7,16 @@ CSS: ~/discord-phoenix-ref/current-client/css/300559.*.css. Dump: vanilla-guild-
 | window | Electron `frame: false` | decorations | frameless | lib.rs window_options `WindowDecorations::Client` | ⚠ live CDP 2026-12-02: the client is frameless (web drawn `winButton_3zSH5d` 32×32 at x 1176 / 1212 / 1248, y 0, no system frame); the Phoenix offscreen automation host has no real window and draws no window buttons, so the Phoenix side is not observable there |
 | top bar | `bar_3zSH5d` | height | `--custom-app-top-bar-height` 32px | title_bar.rs render | ✅ measured 2026-12-02: live CDP guild route, guild list and channel list start at y 32 in the client and in Phoenix `ui_tree` (`guilds` region y 32, `channel-header` y 32.67 vs header toolbar y 40.67 on both) |
 | top bar | `bar_3zSH5d` | `-webkit-app-region` | drag | window_chrome::drag_region (move on drag, dblclick = maximize) | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-chat-busy.json (1 elements within 1 px, same colour and font, 5 dumps) |
-| bar buttons | `clickable_` / `winButtons_` | `-webkit-app-region` / pointer-events | no-drag / auto | `.occlude()` | ✅ |
+| bar buttons | `clickable_` / `winButtons_` | `-webkit-app-region` / pointer-events | no-drag / auto | `.occlude()` | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | win buttons | `winButtons_3zSH5d` | gap | `--space-4` 4px | win_buttons | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-chat-busy.json (1 elements within 1 px, same colour and font, 5 dumps) |
-| divider | `winButtonsWithDivider_:before` | border / height / margin-inline | 1px `--border-subtle` / 32-12 / 4px | win_buttons | ✅ |
+| divider | `winButtonsWithDivider_:before` | border / height / margin-inline | 1px `--border-subtle` / 32-12 / 4px | win_buttons | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | button | `winButton_3zSH5d` | size | 32×32 | win_buttons btn | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-chat-busy.json (1 elements within 1 px, same colour and font, 5 dumps) |
-| glyph | dump #48/#50/#52 | box | 12×12 | glyph_box | ✅ |
+| glyph | dump #48/#50/#52 | box | 12×12 | glyph_box | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | minimize glyph | dump #48 | shape | 10×1 rect at (1,6) | win-min-g | ✅ |
 | maximize glyph | dump #50 | shape | 9×9 rect at 1.5, 1px stroke | win-max-g (10×10 border) | ✅ |
 | update button | `aT` render (web.55063002, AutoUpdateStore `UPDATE_AVAILABLE`/`UPDATE_DOWNLOADED`/`UPDATE_MANUALLY`) | component / icon color / tooltip | same header-bar icon as Inbox and Help (`an.A`, gray `--background-mod-normal` hover), `color: GREEN_360`, `DownloadIcon`, tooltip `u18OXF` "Update Ready!" | `bar_button_tinted("title-update", Download, ICON_FEEDBACK_WARNING)`: same gray background; the icon stays yellow on purpose (user decision 28/11: yellow = Phoenix update, green = Discord update) | ✅ (28/11, deliberate icon color difference) |
 | close glyph | dump #52 | shape | 10×10 cross | assets `icons/window/close.svg` (own drawing) | ✅ |
-| color | `winButtons_` | color | `--interactive-text-default` | fg | ✅ |
+| color | `winButtons_` | color | `--interactive-text-default` | fg | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | min/max hover | `winButtonMinMax_:hover` | bg / color | `--interactive-background-hover` / `--interactive-text-hover` | hover + group_hover | ✅ |
 | min/max active | `winButtonMinMax_:active` | bg / color | `--interactive-background-active` / `--interactive-text-active` | active + group_active | ✅ |
 | close hover | `winButtonClose_:hover` | bg / color | `--control-critical-primary-background-default` / `-icon-default` | hover + group_hover | ✅ |

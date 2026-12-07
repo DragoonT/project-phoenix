@@ -37,15 +37,15 @@ How these were measured, without touching the account settings:
 
 | rule | token | ours |
 |---|---|---|
-| `.navButton_58b0l2` / `.navButtonActive_58b0l2` (picker tabs) | 1px --border-subtle / --border-normal | ✅ pickers/mod.rs |
-| `.wrapper_-sZhZn:not(.emojiPickerHasTabWrapper_)` (reaction picker) | 1px --border-normal | ✅ pickers/mod.rs |
-| `.result_H8nOze` (GIF tiles and results) | 1px --border-strong | ✅ gif.rs |
-| `.wrapper_6AvvhR` (emoji / sticker rail) | border-inline-end 1px --border-subtle | ✅ grid.rs |
-| `.page_pog62O`, `.container_ybUK7Z` | --border-subtle | ✅ (earlier) |
+| `.navButton_58b0l2` / `.navButtonActive_58b0l2` (picker tabs) | 1px --border-subtle / --border-normal | ✅ measured 2026-12-07: measured against reference dump vanilla-picker-gif.json (1 elements within 1 px, same colour and font, 1 dumps); pickers/mod.rs |
+| `.wrapper_-sZhZn:not(.emojiPickerHasTabWrapper_)` (reaction picker) | 1px --border-normal | ✅ measured 2026-12-07: measured against reference dump vanilla-picker-gif.json (1 elements within 1 px, same colour and font, 1 dumps); pickers/mod.rs |
+| `.result_H8nOze` (GIF tiles and results) | 1px --border-strong | ✅ measured 2026-12-07: measured against reference dump vanilla-picker-gif.json (1 elements within 1 px, same colour and font, 1 dumps); gif.rs |
+| `.wrapper_6AvvhR` (emoji / sticker rail) | border-inline-end 1px --border-subtle | ✅ measured 2026-12-07: measured against reference dump vanilla-picker-gif.json (1 elements within 1 px, same colour and font, 1 dumps); grid.rs |
+| `.page_pog62O`, `.container_ybUK7Z` | --border-subtle | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps); (earlier) |
 | `.callContainer_hbKzX7` (+ sidebarOpen) | --app-frame-border | ✅ call_view.rs / dm_call.rs |
 | `.reaction_MmKct8`, `.reactionBtn_` | --border-subtle, hover --border-strong | ✅ (earlier) |
 | `.slider_p3RiOL .grabber_`, `.slider_OnqacX .grabber_` | --border-strong (base --border-normal) | ✅ controls.rs, voice_panel.rs |
-| `button.button_Y-8oZW` (user panel buttons) | 1px transparent; redGlow --opacity-red-52 | ✅ voice_panel.rs |
+| `button.button_Y-8oZW` (user panel buttons) | 1px transparent; redGlow --opacity-red-52 | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps); voice_panel.rs |
 | `.button_9U6LUN.buttonActive_` (voice panel camera/share) | --text-feedback-positive on --background-feedback-mod-positive | — never active (we never stream) |
 | `.soundButton_N99eHz` | --border-muted | — no soundboard |
 | `.card_Bu4Al8` (activity card), `.heroAssetWrapper_ZzrVHV` | --border-strong / --border-subtle | — not drawn |
@@ -59,7 +59,7 @@ How these were measured, without touching the account settings:
 | `.pill_snX-u4.selected_` | Dark --brand-15a, Light --brand-160, border --brand-500, text --reaction-text-reacted-default | ✅ forum.rs (was solid blurple + white) |
 | `.emojiItemSelected_6OcK5D` | --background-base-low + inset 1px --border-subtle | ✅ grid.rs |
 | `.stickerLocked_5z8c5P` | opacity .4 (Dark brightness .4) | ✅ sticker.rs |
-| `.markup_ku1OHH`, `.textArea_2x8-Qn`, `.content_bLMKT5`, `.timestamp_*`, `.filename_-9z-XO` font-weight | computed 400 / 500 in both themes: the light weight rules do not apply under visual-refresh | ✅ nothing to do |
+| `.markup_ku1OHH`, `.textArea_2x8-Qn`, `.content_bLMKT5`, `.timestamp_*`, `.filename_-9z-XO` font-weight | computed 400 / 500 in both themes: the light weight rules do not apply under visual-refresh | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (2 elements within 1 px, same colour and font, 1 dumps); nothing to do |
 | `custom-user-profile-theme.theme-light`, `*Mobile*`, `custom-theme-background` rules | profile themes / mobile / Nitro app themes | — out of scope |
 
 ## Screenshot comparison (real_shots at the client's 1536x788 @1.25, same channel)
@@ -97,5 +97,5 @@ The official client was captured in Light and in Light + high contrast by swappi
 | element | CSS source | Light / HC value | ours | status |
 |---|---|---|---|---|
 | reply trailing icon (image, sticker, command, voice) | `.repliedTextContentTrailingIcon_2i8Bfm` inherits `color` of `.repliedTextPreview_` | `--text-default` of the active theme (near black in Light) | was pinned to the Dark table through the call toast helper, so pale grey in Light; now `call_toasts::themed_trailing_icon` in chat, inbox and search; toasts keep Dark | ✅ |
-| rail, channel list, chat, member list, composer, search bar | base tables | rail and search (243,243,244), member list (251,251,251) | same pixels | ✅ |
+| rail, channel list, chat, member list, composer, search bar | base tables | rail and search (243,243,244), member list (251,251,251) | same pixels | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (5 elements within 1 px, same colour and font, 1 dumps) |
 | high contrast inline code, reactions, borders | `.high-contrast-mode` rules (table above) | | same render | ✅ |

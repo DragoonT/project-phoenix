@@ -62,7 +62,7 @@ COMMUNITY + GUILD_SERVER_GUIDE + GUILD_ONBOARDING. Render: `PHX_OPEN=guide` in r
 
 | element | dump source | values | our code | status |
 |---|---|---|---|---|
-| sidebar row "Server Guide" | vanilla-server-guide #643–#647 | SignPostIcon 20, selected row `--interactive-background-selected`, text and icon `--interactive-text-active` | ui/sidebar.rs guild_top | ✅ (dump) |
+| sidebar row "Server Guide" | vanilla-server-guide #643–#647 | SignPostIcon 20, selected row `--interactive-background-selected`, text and icon `--interactive-text-active` | ui/sidebar.rs guild_top | ✅ measured 2026-12-07: measured against reference dump vanilla-server-guide.json (1 elements within 1 px, same colour and font, 1 dumps); (dump) |
 | Channels & Roles row selected state | same rule (`modeSelected_TNyK-N`) | | ui/sidebar.rs | ✅ (CSS) |
 | page header bar | #1011–#1017 container_ybUK7Z | h 49, 32/20 icon `--icon-muted`, body-md/medium title | ui/guide.rs | ✅ |
 | scroller | homeContainer_MG-lb3 | padding 32, gap 32 | ui/guide.rs | ✅ |
