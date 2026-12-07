@@ -510,7 +510,7 @@ pub fn header<H: ChatHeaderHost>(app: &H, cx: &mut Context<H>, in_voice_panel: b
                 .child(
                     div()
                         .id("hdr-search")
-                        .debug_selector(|| "hdr-search".to_owned()).tag(|| "hdr-search".to_owned())
+                        .debug_selector(|| "hdr-search".to_owned())
                         .cursor(gpui::CursorStyle::IBeam)
                         .on_click(cx.listener(|a, _, w, cx| a.hdr_open_search(w, cx)))
                         .ml(z(4.))
@@ -521,6 +521,7 @@ pub fn header<H: ChatHeaderHost>(app: &H, cx: &mut Context<H>, in_voice_panel: b
                         .bg(tk(idx::INPUT_BACKGROUND_DEFAULT))
                         .border_1()
                         .border_color(tk(idx::INPUT_BORDER_DEFAULT))
+                        .tag(|| "hdr-search".to_owned())
                         .flex()
                         .items_center()
                         .child(
