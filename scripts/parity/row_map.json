@@ -647,6 +647,50 @@
     "h",
     "style"
    ]
+  },
+  {
+   "doc": "docs/parity/home.md",
+   "contains": "| Nitro home layout (28/11 live, 1280×700) |",
+   "dumps": [
+    "nitro-home.json"
+   ],
+   "elements": [
+    "nitro-nav",
+    "nitro-hero",
+    "nitro-card-1",
+    "nitro-card-2",
+    "nitro-card-3"
+   ]
+  },
+  {
+   "doc": "docs/parity/home.md",
+   "contains": "| heart | wishlist button",
+   "dumps": [
+    "nitro-home.json"
+   ],
+   "elements": [
+    "nitro-wishlist"
+   ]
+  },
+  {
+   "doc": "docs/parity/popouts.md",
+   "contains": "| profile modal | f4f30b",
+   "dumps": [
+    "vanilla-profile-modal-tab*.json"
+   ],
+   "elements": [
+    "profile-modal"
+   ]
+  },
+  {
+   "doc": "docs/parity/popouts.md",
+   "contains": "| threads popout | vanilla-threads-lrer",
+   "dumps": [
+    "vanilla-threads.json"
+   ],
+   "elements": [
+    "threads-popout"
+   ]
   }
  ]
 }
