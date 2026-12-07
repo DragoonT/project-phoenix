@@ -575,7 +575,15 @@
      "wait": 0.8
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "button-priv-done",
+     "dump": {
+      "tag": "button",
+      "cls": "primary_F7qvhY"
+     }
+    }
+   ],
    "view": "Guild privacy modal",
    "note": "ui_tree does not expose this surface yet; pairs will be added when uitree-detail lands"
   },
@@ -3018,6 +3026,13 @@
      "phoenix": "modal-card",
      "dump": {
       "cls": "container_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "button-cstatus-save",
+     "dump": {
+      "tag": "button",
+      "cls": "primary_F7qvhY"
      }
     }
    ],

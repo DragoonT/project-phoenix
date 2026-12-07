@@ -3071,6 +3071,536 @@
         "sidebar",
         "channel-header"
       ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Divider | rest | `sectionDivider_u88IQl`",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "vanilla-dm.json"
+      ],
+      "elements": [
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| \"Direct Messages\" header | rest | #652",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "vanilla-dm.json"
+      ],
+      "elements": [
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| \"Direct Messages\" header | hover:",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "vanilla-dm.json"
+      ],
+      "elements": [
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Header \"More\" button |",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "vanilla-dm.json"
+      ],
+      "elements": [
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Header \"Create DM\" button |",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "vanilla-dm.json"
+      ],
+      "elements": [
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| DM row server tag |",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "vanilla-dm.json"
+      ],
+      "elements": [
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Group DM row | face pile 32px",
+      "dumps": [
+        "vanilla-group-dm.json"
+      ],
+      "elements": [
+        "hdr-dm-call",
+        "hdr-dm-video"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Close button | display:none until the row is hovered",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "vanilla-dm.json"
+      ],
+      "elements": [
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Unread pill (left 4×8) |",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "vanilla-dm.json"
+      ],
+      "elements": [
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Mention badge | mentions > 0 |",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "vanilla-dm.json"
+      ],
+      "elements": [
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Online / All / Pending tabs |",
+      "dumps": [
+        "vanilla-home-friends.json"
+      ],
+      "elements": [
+        "hdr-dm-call",
+        "hdr-dm-video",
+        "hdr-dm-add",
+        "hdr-dm-profile"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| \"New Group DM\" toolbar button |",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "vanilla-dm.json"
+      ],
+      "elements": [
+        "hdr-dm-add"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Gift Nitro modal |",
+      "dumps": [
+        "nitro-home.json",
+        "vanilla-nitro-home.json"
+      ],
+      "elements": [
+        "nitro-nav",
+        "nitro-wishlist",
+        "nitro-hero",
+        "nitro-card-1",
+        "nitro-card-2",
+        "nitro-card-3"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| channel name | #667 |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| row actions | #691..#696",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| category add | #722 |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| open folder | #74 `folderGroupBackground`",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| folder header | #78 |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| sidebar search | `searchBar` input",
+      "dumps": [
+        "vanilla-settings-01-Compte.json"
+      ],
+      "elements": [
+        "settings-sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| select | `selectButton_vWC4bk`",
+      "dumps": [
+        "vanilla-settings-11-Langueetheure.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| related settings | `heading-sm/semibold`",
+      "dumps": [
+        "vanilla-settings-01-Compte.json"
+      ],
+      "elements": [
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| related settings | #2733 `icon_W6yko_`",
+      "dumps": [
+        "vanilla-settings-13-Confidentialit.json"
+      ],
+      "elements": [
+        "settings-content",
+        "heading-quelle-activité-je-partage"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| profile switcher | #3178 `header_cuaHiV`",
+      "dumps": [
+        "vanilla-settings-profile-editor.json"
+      ],
+      "elements": [
+        "pe-tile-avatar",
+        "pe-tile-banner"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| switcher popout | `-switcher` dump |",
+      "dumps": [
+        "vanilla-settings-profile-editor.json"
+      ],
+      "elements": [
+        "pe-tile-nameplate",
+        "pe-tile-decoration"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| themed card | #3330 `profile_s3DB6Y`",
+      "dumps": [
+        "vanilla-settings-profile-editor.json"
+      ],
+      "elements": [
+        "pe-tile-theme",
+        "pe-tile-effect",
+        "pe-tile-frame"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| card name/tag/badges | #3387",
+      "dumps": [
+        "vanilla-settings-profile-editor.json"
+      ],
+      "elements": [
+        "pe-tile-name-style"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| switch off | hover | border alpha",
+      "dumps": [
+        "vanilla-settings-02-Donnesetconfid.json",
+        "vanilla-settings-08-Apparence.json"
+      ],
+      "elements": [
+        "switch-sw-knob-data-improve",
+        "switch-sw-knob-theme-sync"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Boost de serveur | #2742",
+      "dumps": [
+        "vanilla-settings-16-1.json"
+      ],
+      "elements": [
+        "settings-nav-nav-Boost de serveur"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Inventaire des cadeaux | — | gifts purchased",
+      "dumps": [
+        "vanilla-settings-16-3.json"
+      ],
+      "elements": [
+        "heading-utiliser-des-codes",
+        "button-gift-redeem"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| theme-devices | Sync theme across my devices |",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json"
+      ],
+      "elements": [
+        "setting-row-identique-au-thème-de-l-appareil",
+        "switch-sw-knob-theme-sync"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| theme-profiles | Apply theme to other users",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json"
+      ],
+      "elements": [
+        "button-theme-preview",
+        "button-theme-banner-try"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| act-where | Share my activity automatically",
+      "dumps": [
+        "vanilla-settings-13-Confidentialit.json"
+      ],
+      "elements": [
+        "setting-row-partager-mon-activité",
+        "switch-sw-knob-act-share"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| act-friends | Allow my friends to join my game |",
+      "dumps": [
+        "vanilla-settings-13-Confidentialit.json"
+      ],
+      "elements": [
+        "setting-row-partager-quand-je-me-connecte-en-ligne",
+        "switch-sw-knob-act-online"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings-wiring.md",
+      "contains": "| act-voice | Allow voice channel participants",
+      "dumps": [
+        "vanilla-settings-13-Confidentialit.json"
+      ],
+      "elements": [
+        "setting-row-partager-quand-je-commence-à-streamer"
+      ]
+    },
+    {
+      "doc": "docs/parity/a11y.md",
+      "contains": "| Composer | `textbox` named by its placeholder",
+      "dumps": [
+        "vanilla-guild-text.json",
+        "vanilla-dm.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/a11y.md",
+      "contains": "| Settings layer | `dialog`, search `searchbox`",
+      "dumps": [
+        "vanilla-settings-01-Compte.json",
+        "vanilla-settings-09-Accessibilit.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/a11y.md",
+      "contains": "| Buttons, selects | `button`, `combobox`",
+      "dumps": [
+        "vanilla-settings-09-Accessibilit.json"
+      ],
+      "elements": [
+        "button-a11y-sample",
+        "switch-sw-knob-underline"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| search focused | live GIF picker 2026-11-25",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| GIF search placeholder | intl `T1Frnm`",
+      "dumps": [
+        "vanilla-picker-gif.json"
+      ],
+      "elements": [
+        "expression-picker"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| group header | screenshot (Text variant, no CSS)",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| member row | 40791 `memberInner_Iy0c7A`",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| member row | 121046 `avatar_TBNqol`",
+      "dumps": [
+        "vanilla-profile-popout.json"
+      ],
+      "elements": [
+        "avatar-2"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| owner crown | 40791 `ownerIcon_Iy0c7A`",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| bot tag | 40791 `botTag_Iy0c7A`",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| member row | 121046 `subText_TBNqol`",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| member row | 40791 `offline_Iy0c7A`",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| server tag | 40791 `clanTag_Iy0c7A`",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| edge nudging | web.*.js nudgeTopAlignment |",
+      "dumps": [
+        "vanilla-menu-dm.json",
+        "vanilla-menu-link.json"
+      ],
+      "elements": [
+        "menu-item-menu-item-2"
+      ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| submenu placement | web.*.js `MenuSubmenuItem`",
+      "dumps": [
+        "vanilla-menu-dm.json",
+        "vanilla-menu-category.json"
+      ],
+      "elements": [
+        "menu-item-menu-sub-3",
+        "menu-item-menu-sub-5"
+      ]
     }
   ]
 }
