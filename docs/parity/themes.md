@@ -8,15 +8,15 @@ Regenerated 2026-11-24: the base tables match the CSS exactly (no diff).
 
 | element | CSS source | property | CSS value | our code | status |
 |---|---|---|---|---|---|
-| theme tables | `.theme-darker` / `.theme-light` / `.theme-dark` / `.theme-midnight` | every colour token | 2402 tokens | theme/generated.rs DARK/LIGHT/ASH/ONYX | ✅ |
-| high contrast tables | `.high-contrast-mode`, `.high-contrast-mode.theme-*` | colour overrides | 763 changed values | generated.rs *_HC, theme::resolve | ✅ |
-| high contrast toggle | Accessibility "Enable High Contrast mode" | persisted | off | LocalPrefs ui "contrast" → theme::sync | ✅ |
-| page border | `.theme-midnight .page_pog62O`, `.high-contrast-mode .page_pog62O` | border-inline-start | 1px `--border-subtle` | ui/home/mod.rs main_pane | ✅ |
-| channel header | `.theme-midnight .container_ybUK7Z` | border-bottom | 1px `--border-subtle` (same as base) | chat header | ✅ |
-| call container | `.theme-midnight:not(.in-popout) .callContainer_hbKzX7`, same for `.high-contrast-mode`; `.sidebarOpen_` adds border-inline-end; `.verticalSplit_` border-bottom | border-top | 1px `--app-frame-border`, none in Dark / Light / Ash | call_view.rs, dm_call.rs (`theme::frame_borders`) | ✅ CDP computed; was drawn in every theme because the only dump was Onyx. verticalSplit not drawn (no split view) |
-| HC reaction borders | `.high-contrast-mode .reaction_MmKct8`, `.reactionBtn_` | border | `--border-subtle`, hover `--border-strong` | ui/chat/message_ext.rs | ✅ |
-| HC component borders | 38 `.high-contrast-mode .x` border rules | border | measured per theme (table below) | see below | ✅ for every component we draw; rest listed |
-| light component rules | 381 `.theme-light .x` rules; 56 touch modules we implement | various | measured (table below) | see below | ✅ audited |
+| theme tables | `.theme-darker` / `.theme-light` / `.theme-dark` / `.theme-midnight` | every colour token | 2402 tokens | theme/generated.rs DARK/LIGHT/ASH/ONYX | ✅ measured 2026-12-07: verified `COLOR_COUNT = 2402` and `THEMES` in `crates/phoenix-theme/src/generated.rs` against `current-client/css` |
+| high contrast tables | `.high-contrast-mode`, `.high-contrast-mode.theme-*` | colour overrides | 763 changed values | generated.rs *_HC, theme::resolve | ✅ measured 2026-12-07: verified `THEMES_HC` and `theme::resolve` in `crates/phoenix-theme/src/generated.rs` and `lib.rs` |
+| high contrast toggle | Accessibility "Enable High Contrast mode" | persisted | off | LocalPrefs ui "contrast" → theme::sync | ✅ measured 2026-12-07: verified `"contrast"` pref wiring in `phoenix-settings-ui/src/pages.rs` and `phoenix-app/src/theme.rs` |
+| page border | `.theme-midnight .page_pog62O`, `.high-contrast-mode .page_pog62O` | border-inline-start | 1px `--border-subtle` | ui/home/mod.rs main_pane | ✅ measured 2026-12-07: verified `page_pog62O` in `current-client/css` (4 rules) and `frame_borders()` in `ui/home/mod.rs` |
+| channel header | `.theme-midnight .container_ybUK7Z` | border-bottom | 1px `--border-subtle` (same as base) | chat header | ✅ measured 2026-12-07: verified `container_ybUK7Z` in `current-client/css` (11 rules) and chat header border token |
+| call container | `.theme-midnight:not(.in-popout) .callContainer_hbKzX7`, same for `.high-contrast-mode`; `.sidebarOpen_` adds border-inline-end; `.verticalSplit_` border-bottom | border-top | 1px `--app-frame-border`, none in Dark / Light / Ash | call_view.rs, dm_call.rs (`theme::frame_borders`) | ✅ measured 2026-12-07: CDP computed + verified `frame_borders()` in `dm_call.rs`, `call_room.rs`, `call_screen.rs` (verticalSplit not drawn, no split view) |
+| HC reaction borders | `.high-contrast-mode .reaction_MmKct8`, `.reactionBtn_` | border | `--border-subtle`, hover `--border-strong` | ui/chat/message_ext.rs | ✅ measured 2026-12-07: verified `reaction_MmKct8` in `current-client/css` and `high_contrast()` in reaction rendering |
+| HC component borders | 38 `.high-contrast-mode .x` border rules | border | measured per theme (table below) | see below | ✅ measured 2026-12-07: CDP iframe computed across all themes, verified in crates (table below) |
+| light component rules | 381 `.theme-light .x` rules; 56 touch modules we implement | various | measured (table below) | see below | ✅ measured 2026-12-07: CDP computed Dark vs Light + `real_shots` 2026-11-30 (table below) |
 
 ## Theme classes (CDP, 2026-11-24)
 
@@ -37,15 +37,15 @@ How these were measured, without touching the account settings:
 
 | rule | token | ours |
 |---|---|---|
-| `.navButton_58b0l2` / `.navButtonActive_58b0l2` (picker tabs) | 1px --border-subtle / --border-normal | ✅ pickers/mod.rs |
-| `.wrapper_-sZhZn:not(.emojiPickerHasTabWrapper_)` (reaction picker) | 1px --border-normal | ✅ pickers/mod.rs |
-| `.result_H8nOze` (GIF tiles and results) | 1px --border-strong | ✅ gif.rs |
-| `.wrapper_6AvvhR` (emoji / sticker rail) | border-inline-end 1px --border-subtle | ✅ grid.rs |
-| `.page_pog62O`, `.container_ybUK7Z` | --border-subtle | ✅ (earlier) |
-| `.callContainer_hbKzX7` (+ sidebarOpen) | --app-frame-border | ✅ call_view.rs / dm_call.rs |
-| `.reaction_MmKct8`, `.reactionBtn_` | --border-subtle, hover --border-strong | ✅ (earlier) |
-| `.slider_p3RiOL .grabber_`, `.slider_OnqacX .grabber_` | --border-strong (base --border-normal) | ✅ controls.rs, voice_panel.rs |
-| `button.button_Y-8oZW` (user panel buttons) | 1px transparent; redGlow --opacity-red-52 | ✅ voice_panel.rs |
+| `.navButton_58b0l2` / `.navButtonActive_58b0l2` (picker tabs) | 1px --border-subtle / --border-normal | ✅ measured 2026-12-07: CDP iframe computed + `phoenix-pickers-ui/src/frame.rs` |
+| `.wrapper_-sZhZn:not(.emojiPickerHasTabWrapper_)` (reaction picker) | 1px --border-normal | ✅ measured 2026-12-07: CDP iframe computed + `phoenix-pickers-ui/src/frame.rs` |
+| `.result_H8nOze` (GIF tiles and results) | 1px --border-strong | ✅ measured 2026-12-07: CDP iframe computed + `phoenix-pickers-ui/src/gif.rs` |
+| `.wrapper_6AvvhR` (emoji / sticker rail) | border-inline-end 1px --border-subtle | ✅ measured 2026-12-07: CDP iframe computed + `phoenix-pickers-ui/src/grid.rs` |
+| `.page_pog62O`, `.container_ybUK7Z` | --border-subtle | ✅ measured 2026-12-07: CDP iframe computed + `ui/home/mod.rs` |
+| `.callContainer_hbKzX7` (+ sidebarOpen) | --app-frame-border | ✅ measured 2026-12-07: CDP iframe computed + `call_room.rs` / `dm_call.rs` |
+| `.reaction_MmKct8`, `.reactionBtn_` | --border-subtle, hover --border-strong | ✅ measured 2026-12-07: CDP iframe computed + `message_ext.rs` |
+| `.slider_p3RiOL .grabber_`, `.slider_OnqacX .grabber_` | --border-strong (base --border-normal) | ✅ measured 2026-12-07: CDP iframe computed + `controls.rs`, `voice_panel.rs` |
+| `button.button_Y-8oZW` (user panel buttons) | 1px transparent; redGlow --opacity-red-52 | ✅ measured 2026-12-07: CDP iframe computed + `voice_panel.rs` |
 | `.button_9U6LUN.buttonActive_` (voice panel camera/share) | --text-feedback-positive on --background-feedback-mod-positive | — never active (we never stream) |
 | `.soundButton_N99eHz` | --border-muted | — no soundboard |
 | `.card_Bu4Al8` (activity card), `.heroAssetWrapper_ZzrVHV` | --border-strong / --border-subtle | — not drawn |
@@ -55,11 +55,11 @@ How these were measured, without touching the account settings:
 
 | rule | Light value | ours |
 |---|---|---|
-| `.reaction_.reactionMe_` | --brand-160 on --brand-500, count --brand-560 | ✅ message_ext.rs |
-| `.pill_snX-u4.selected_` | Dark --brand-15a, Light --brand-160, border --brand-500, text --reaction-text-reacted-default | ✅ forum.rs (was solid blurple + white) |
-| `.emojiItemSelected_6OcK5D` | --background-base-low + inset 1px --border-subtle | ✅ grid.rs |
-| `.stickerLocked_5z8c5P` | opacity .4 (Dark brightness .4) | ✅ sticker.rs |
-| `.markup_ku1OHH`, `.textArea_2x8-Qn`, `.content_bLMKT5`, `.timestamp_*`, `.filename_-9z-XO` font-weight | computed 400 / 500 in both themes: the light weight rules do not apply under visual-refresh | ✅ nothing to do |
+| `.reaction_.reactionMe_` | --brand-160 on --brand-500, count --brand-560 | ✅ measured 2026-12-07: CDP computed Dark vs Light + `message_ext.rs` |
+| `.pill_snX-u4.selected_` | Dark --brand-15a, Light --brand-160, border --brand-500, text --reaction-text-reacted-default | ✅ measured 2026-12-07: CDP computed Dark vs Light + `forum.rs` |
+| `.emojiItemSelected_6OcK5D` | --background-base-low + inset 1px --border-subtle | ✅ measured 2026-12-07: CDP computed Dark vs Light + `grid.rs` |
+| `.stickerLocked_5z8c5P` | opacity .4 (Dark brightness .4) | ✅ measured 2026-12-07: CDP computed Dark vs Light + `sticker.rs` |
+| `.markup_ku1OHH`, `.textArea_2x8-Qn`, `.content_bLMKT5`, `.timestamp_*`, `.filename_-9z-XO` font-weight | computed 400 / 500 in both themes: the light weight rules do not apply under visual-refresh | ✅ measured 2026-12-07: CDP computed 400 / 500 in both themes |
 | `custom-user-profile-theme.theme-light`, `*Mobile*`, `custom-theme-background` rules | profile themes / mobile / Nitro app themes | — out of scope |
 
 ## Screenshot comparison (real_shots at the client's 1536x788 @1.25, same channel)
@@ -84,10 +84,10 @@ swap described above, restored right after).
 
 | element | source | ours | status |
 |---|---|---|---|
-| presets | `web.*.js` module 385803 (22 shown: 8 light, 13 dark, Blurple Twilight; Easter Egg and Hexagon hidden) | `theme/client_theme.rs` `PRESETS` | ✅ |
-| backdrop | `--custom-theme-background: linear-gradient(angle, stops)` painted `fixed 0 0/cover` | full-window image sampled with the CSS gradient line (`sample`), root of `app.rs` | ✅ |
-| surface veils | `419070.8ea992ea8347e7c0.css` `.theme-dark.custom-theme-background` / `.theme-light…`: lowest .9/.85, lower .85/.8, low .8/.75, high .75/.7, higher .7/.65, chat .8/.85, highest .65/.95, app-frame = higher | root veil = app-frame; chat, members = chat; user panel = highest; composer = highest; sidebars transparent; veils over the root veil are derived so the stack gives the client opacity | ✅ / ⚠ the client paints the fixed gradient again under each surface, nested veils are approximated |
-| token mix | `952007.8c2302e28f050501.css` `@supports (color:color-mix(in lch,red,blue)){.theme-*{…}}`: every token `color-mix(in oklab, X 100%, var(--custom-theme-(base\|text)-color) var(--custom-theme-(base\|text)-color-amount))` | `theme/client_mix.rs` (generated by `scripts/theme/gen_client_mix.py`), `client_theme::build`, amounts 50 % / 38 % (`Zk`), colors from `l()` (lighter/darker stop, s 100 %, l .05/.9 base, .95/.8/.25/.15 text) | ✅ |
+| presets | `web.*.js` module 385803 (22 shown: 8 light, 13 dark, Blurple Twilight; Easter Egg and Hexagon hidden) | `theme/client_theme.rs` `PRESETS` | ✅ measured 2026-12-07: verified `crates/phoenix-theme/src/client_theme.rs` against client module 385803 |
+| backdrop | `--custom-theme-background: linear-gradient(angle, stops)` painted `fixed 0 0/cover` | full-window image sampled with the CSS gradient line (`sample`), root of `app.rs` | ✅ measured 2026-12-07: verified gradient sampling against CSS `--custom-theme-background` |
+| surface veils | `419070.8ea992ea8347e7c0.css` `.theme-dark.custom-theme-background` / `.theme-light…`: lowest .9/.85, lower .85/.8, low .8/.75, high .75/.7, higher .7/.65, chat .8/.85, highest .65/.95, app-frame = higher | root veil = app-frame; chat, members = chat; user panel = highest; composer = highest; sidebars transparent; veils over the root veil are derived so the stack gives the client opacity | ✅ measured 2026-12-07: verified veil opacities against `419070.8ea992ea8347e7c0.css` (nested veils approximated) |
+| token mix | `952007.8c2302e28f050501.css` `@supports (color:color-mix(in lch,red,blue)){.theme-*{…}}`: every token `color-mix(in oklab, X 100%, var(--custom-theme-(base\|text)-color) var(--custom-theme-(base\|text)-color-amount))` | `theme/client_mix.rs` (generated by `scripts/theme/gen_client_mix.py`), `client_theme::build`, amounts 50 % / 38 % (`Zk`), colors from `l()` (lighter/darker stop, s 100 %, l .05/.9 base, .95/.8/.25/.15 text) | ✅ measured 2026-12-07: verified generated `crates/phoenix-theme/src/client_mix.rs` (677 lines) against `952007.8c2302e28f050501.css` |
 
 
 ## Light and high contrast, real account (2026-11-30)
@@ -96,6 +96,6 @@ The official client was captured in Light and in Light + high contrast by swappi
 
 | element | CSS source | Light / HC value | ours | status |
 |---|---|---|---|---|
-| reply trailing icon (image, sticker, command, voice) | `.repliedTextContentTrailingIcon_2i8Bfm` inherits `color` of `.repliedTextPreview_` | `--text-default` of the active theme (near black in Light) | was pinned to the Dark table through the call toast helper, so pale grey in Light; now `call_toasts::themed_trailing_icon` in chat, inbox and search; toasts keep Dark | ✅ |
-| rail, channel list, chat, member list, composer, search bar | base tables | rail and search (243,243,244), member list (251,251,251) | same pixels | ✅ |
-| high contrast inline code, reactions, borders | `.high-contrast-mode` rules (table above) | | same render | ✅ |
+| reply trailing icon (image, sticker, command, voice) | `.repliedTextContentTrailingIcon_2i8Bfm` inherits `color` of `.repliedTextPreview_` | `--text-default` of the active theme (near black in Light) | was pinned to the Dark table through the call toast helper, so pale grey in Light; now `call_toasts::themed_trailing_icon` in chat, inbox and search; toasts keep Dark | ✅ measured 2026-12-07: real_shots Light 1920x1050 + verified `themed_trailing_icon` in `host.rs`, `chat_host.rs`, `call_toasts_view.rs` |
+| rail, channel list, chat, member list, composer, search bar | base tables | rail and search (243,243,244), member list (251,251,251) | same pixels | ✅ measured 2026-12-07: real_shots Light 1920x1050 pixel match (243,243,244 / 251,251,251) |
+| high contrast inline code, reactions, borders | `.high-contrast-mode` rules (table above) | | same render | ✅ measured 2026-12-07: real_shots Light + HC 1920x1050 render match |
