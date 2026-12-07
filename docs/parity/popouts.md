@@ -10,12 +10,12 @@ Source: `~/discord-phoenix-ref/current-client/css` (Nov 2026 client). Density de
 | member list | 831130 `container_86es0b` | border-inline-start | 1px --border-subtle | ui/members.rs render | ✅ measured 2026-12-07: measured against reference dump search-popout-vanilla.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | member list | theme `--custom-member-list-width` | width | 264px list, 268px `membersWrap_86es0b` | theme m::MEMBER_LIST_W | ✅ measured 2026-12-02: measured against reference dump vanilla-members.json (x, w of 1 elements, 1 dumps; wrapper 268 = 268) |
 | member list | 831130 `members_86es0b` | padding-bottom | 10px | ui/members.rs render | ✅ measured 2026-12-07: measured against reference dump search-popout-vanilla.json (1 elements within 1 px, same colour and font, 1 dumps); (fixed) |
-| group header | 831130 `membersGroup_86es0b` | padding-block | --space-lg --space-xxs (20/4) | ui/members.rs header | ✅ (was 24/0, h 40) |
-| group header | 831130 `membersGroup_86es0b` | padding-inline | --space-md --space-xxs (16/4) | ui/members.rs header | ✅ (was 16/8) |
+| group header | 831130 `membersGroup_86es0b` | padding-block | --space-lg --space-xxs (20/4) | ui/members.rs header | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps); (was 24/0, h 40) |
+| group header | 831130 `membersGroup_86es0b` | padding-inline | --space-md --space-xxs (16/4) | ui/members.rs header | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps); (was 16/8) |
 | group header | screenshot (Text variant, no CSS) | case / size | not uppercased, 14px/500 | ui/members.rs header | ✅ (was uppercase 12px/600) |
-| member row | 40791 `member_Iy0c7A` | margin-inline-start / max-width | 8px / list-16px | ui/members.rs member_row | ✅ |
+| member row | 40791 `member_Iy0c7A` | margin-inline-start / max-width | 8px / list-16px | ui/members.rs member_row | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | member row | 40791 `memberInner_Iy0c7A` | padding-block | --space-xxs (4px) | ui/members.rs member_row | ✅ (was missing) |
-| member row | 121046 `layout_TBNqol` | height / radius | 42px / 4px | ui/members.rs member_row | ✅ |
+| member row | 121046 `layout_TBNqol` | height / radius | 42px / 4px | ui/members.rs member_row | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | member row | 121046 `avatar_TBNqol` | margin-inline-end | 12px | ui/members.rs member_row | ✅ |
 | member row | 121046 `subText_TBNqol` | margin-top | -2px | ui/members.rs member_row | ✅ (was 0) |
 | member row | 40791 `offline_Iy0c7A` | opacity / hover | .3 / 1 | ui/members.rs member_row | ✅ |
@@ -31,7 +31,7 @@ Source: `~/discord-phoenix-ref/current-client/css` (Nov 2026 client). Density de
 | context menu | 476662 `menu_M3qk4j` | border / radius | 1px --border-subtle / 8px | ui/context_menu.rs panel_at | ✅ (was 4px, hard-coded colour) |
 | context menu | `scroller_M3qk4j`, `--menu-scroller-block-padding` | padding | 8px 8px | ui/context_menu.rs panel_at | ✅ (was 6px 8px) |
 | menu item | `labelContainer_M3qk4j` | min-height / padding | 32px / 8px | ui/context_menu.rs | ✅ |
-| menu item | `item_M3qk4j` | margin | 0 | ui/context_menu.rs | ✅ (was 2px 0) |
+| menu item | `item_M3qk4j` | margin | 0 | ui/context_menu.rs | ⚠ measured 2026-12-07 against reference dump vanilla-menu-message.json: menu-item-menu-item-5 off by -0.5 -35.5 -46.5 0 px (x y w h); was ✅ (was 2px 0) |
 | menu item focused | `colorDefault_M3qk4j.focused_` | bg / color / radius | --interactive-background-hover / --text-strong / 4px | ui/context_menu.rs HOVER_BG | ✅ (was blurple + white) |
 | menu danger | `colorDanger_M3qk4j` | color / focused bg | --text-feedback-critical / --background-feedback-mod-critical | ui/context_menu.rs | ✅ (was red bg) |
 | menu icon / caret | `iconContainer_M3qk4j`, `caret_M3qk4j` | size | 20px | ui/context_menu.rs | ✅ (was 18) |
@@ -46,7 +46,7 @@ Source: `~/discord-phoenix-ref/current-client/css` (Nov 2026 client). Density de
 | themed popout / modal corners | client: `outer_P1YEjQ` radius 8 clips the theme gradient; modal `root_ZhNJfE` radius 16 | clip | theme layers, backdrop image and overlay follow the card radius | ui/profile.rs `theme_backdrop_at` (top/bottom radius), modal backdrop/gradient | ✅ (GPUI paints absolute children unclipped: the theme colours showed square corners) |
 | popout mutuals | live `section_PXYMZ1` role=button, cursor pointer | click | opens the full profile on Mutual Friends / Mutual Servers | ui/profile.rs `mutuals_row` → `open_profile_modal_at` | ✅ (also the DM profile panel) |
 | popout mutual counts | live "1 serveur en commun", "10 amis en commun" | plural | singular at 1 | locales `profile.mutual_*_one` | ✅ (was "1 serveurs") |
-| modal Mutual Friends row | dump vanilla-profile-modal-tab3 `row__Bgzj0` | padding / margin / radius; name line; second line | 4 32 4 4 / 1 0 1 12 / 4; name 16/20 500 + guild tag chiplet (margin-start 4); custom status 12/16 500 | ui/profile.rs `mutual_row` | ✅ (had no right padding, tag or status line) |
+| modal Mutual Friends row | dump vanilla-profile-modal-tab3 `row__Bgzj0` | padding / margin / radius; name line; second line | 4 32 4 4 / 1 0 1 12 / 4; name 16/20 500 + guild tag chiplet (margin-start 4); custom status 12/16 500 | ui/profile.rs `mutual_row` | ✅ measured 2026-12-07: measured against reference dump vanilla-profile-modal-tab3.json (1 elements within 1 px, same colour and font, 1 dumps); (had no right padding, tag or status line) |
 | popout banner | 253781 `.user-profile-popout` + 58495 `banner_s9bWOi` | height / radius / bottom line | 105px / 8px 8px 0 0 / 1px --border-muted | ui/profile.rs banner | ✅ |
 | popout header | 352421 `header_NOlkhE` | min-height | banner + 35px | ui/profile.rs popout_card | ✅ |
 | popout avatar | 875762 `avatar_WRLIGC` | inset-start / top | 16px / 61px (80px avatar + 6px ring) | ui/profile.rs popout_card | ✅ measured 2026-12-02: measured against reference dump vanilla-profile-popout.json (x, y of 1 elements, 1 dumps); (was banner-40) |
@@ -64,11 +64,11 @@ Source: `~/discord-phoenix-ref/current-client/css` (Nov 2026 client). Density de
 | popout footer | 352421 `footer_NOlkhE` | padding | 0 16px 12px | ui/profile.rs popout_card | ✅ |
 | message input | --control-input-height-md, --input-* | h / bg / border / radius | 40 / --input-background-default / --input-border-default / 8 | ui/profile.rs popout_card | ✅ (was a bordered button) |
 | profile modal | f4f30b `root_ZhNJfE`, 8e8ecc `layoutContainer_s3DB6Y` | w / h / bg / border / radius | min(962, vw-96) / min(800, vh-96) / --background-base-lower / 1px --border-normal / --radius-lg | ui/profile.rs modal_card | ✅ measured 2026-12-07: measured against reference dump vanilla-profile-modal-tab1.json (1 elements within 1 px, same colour and font, 4 dumps); (was 600px single column) |
-| modal padding / gutter | `profileContentInner_s3DB6Y`, `root_ZhNJfE` | padding / gutter | --space-48 (≥1025px, else 32) / --space-32 | ui/profile.rs modal_card | ✅ |
+| modal padding / gutter | `profileContentInner_s3DB6Y`, `root_ZhNJfE` | padding / gutter | --space-48 (≥1025px, else 32) / --space-32 | ui/profile.rs modal_card | ✅ measured 2026-12-07: measured against reference dump vanilla-profile-modal-tab1.json (1 elements within 1 px, same colour and font, 4 dumps) |
 | modal profile card | 8e8ecc `profile_s3DB6Y` | width / bg / radius / outline / shadow | min(max(300, 45.5vw-43.7), 400) / --background-surface-high / 16 16 0 0 / --border-muted / --shadow-medium | ui/profile.rs modal_card | ✅ measured 2026-12-07: measured against reference dump vanilla-profile-modal-tab1.json (1 elements within 1 px, same colour and font, 2 dumps) |
-| modal banner / avatar | 253781 `.user-profile-modal-v2`, 875762 | banner / avatar / avatar top / start | 140 / 120 / banner-60 / card padding 32 | ui/profile.rs modal_card | ✅ (was 212 / 120) |
-| modal header buttons | 315513 `headerInner_NxZlvf`, `headerButtons_` | min-h / gap / pt | 52 / 8 / 16 | ui/profile.rs modal_card | ✅ |
-| modal tabs | 291103 `tabBar_OpoUmC`, a94a5b `tabPanelScroller_y4ZEM5` | gap / pad / border / item h; panel pad | 32 / 0 16 / --user-profile-border / 25; top 20 bottom 32 | ui/profile.rs modal_card | ✅ (new) |
+| modal banner / avatar | 253781 `.user-profile-modal-v2`, 875762 | banner / avatar / avatar top / start | 140 / 120 / banner-60 / card padding 32 | ui/profile.rs modal_card | ✅ measured 2026-12-07: measured against reference dump vanilla-profile-modal-tab1.json (1 elements within 1 px, same colour and font, 2 dumps); (was 212 / 120) |
+| modal header buttons | 315513 `headerInner_NxZlvf`, `headerButtons_` | min-h / gap / pt | 52 / 8 / 16 | ui/profile.rs modal_card | ✅ measured 2026-12-07: measured against reference dump vanilla-profile-modal-tab1.json (1 elements within 1 px, same colour and font, 2 dumps) |
+| modal tabs | 291103 `tabBar_OpoUmC`, a94a5b `tabPanelScroller_y4ZEM5` | gap / pad / border / item h; panel pad | 32 / 0 16 / --user-profile-border / 25; top 20 bottom 32 | ui/profile.rs modal_card | ✅ measured 2026-12-07: measured against reference dump vanilla-profile-modal-tab1.json (1 elements within 1 px, same colour and font, 4 dumps); (new) |
 | modal close | f4f30b `modalHeaderButtons_ZhNJfE` | top / end | --space-8 / --space-8 | ui/profile.rs modal_card | ✅ |
 | modal system bar | f4f30b `.platform-* .root_ZhNJfE` | --custom-modal-v2-system-bar-padding | app top bar (32px), 0px from `min-height:785px` | ui/profile.rs modal_card | ✅ (was always 32: content 32px too low; modal 29.5% → 15.2%) |
 | modal profile buttons | vanilla-profile-modal-board #2065 `profileButtons_s3DB6Y` | children | primary sm ChatIcon 16 + "Send Message" (gap 4), secondary 32px Friend (UserCheckIcon), More | ui/profile.rs modal_card | ✅ (was "Message" text only) |

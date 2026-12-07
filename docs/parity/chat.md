@@ -6,7 +6,7 @@ CSS under ~/discord-phoenix-ref/current-client/css. Tokens are from `theme::gene
 |---|---|---|---|---|---|
 | channel header | 436803 container_ybUK7Z | height / padding-start / border | 49px / --custom-message-margin-horizontal / 1px --border-subtle | ui/chat.rs header() | ✅ measured 2026-12-02: against reference dump vanilla-guild-text.json: header 48 + 1px border = 49 (dump 49) |
 | header icons | 436803 clickable_/selected_ .icon_ | color | --icon-muted / --icon-strong | chat.rs header() | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-chat-busy.json (x, y, w, h of 8 elements, 2 dumps) |
-| header divider | 436803 divider_ybUK7Z | size, margin | 1x24, 0 4px | chat.rs header() | ✅ |
+| header divider | 436803 divider_ybUK7Z | size, margin | 1x24, 0 4px | chat.rs header() | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | message wrapper (cozy) | 738015 cozy_.wrapper_ | padding | 2px, start 72px, end 16px | chat.rs message() | ✅ measured 2026-12-02: against reference dump vanilla-guild-text.json: content at message x+80, header→content +22 (same in dump) |
 | compact wrapper | 738015 compact_.wrapper_ | padding-start | 5rem | chat.rs message() | ✅ |
 | compact avatar preference | `738015 .compact_2i8Bfm .avatar_2i8Bfm` | size / placement | inline `1em × 1em`, `margin-inline: .1em .25em`, inside the compact header after the timestamp | chat.rs message(); `display_compact_avatars` (6, 41) | ✅ (CSS verified; was 40px absolute at left 16px) |
