@@ -154,9 +154,12 @@ pub fn reactions<H: MessageExtHost>(app: &H, entity: &Entity<H>, msg: &Message, 
         }
     }
     let e = entity.clone();
-    row.child(crate::reactions::AddReaction::new(move |_, cx| {
-        e.update(cx, |a, cx| a.open_emoji_picker(EmojiTarget::Reaction { channel: ch, msg: id }, cx))
-    }))
+    row.child(
+        crate::reactions::AddReaction::new(move |_, cx| {
+            e.update(cx, |a, cx| a.open_emoji_picker(EmojiTarget::Reaction { channel: ch, msg: id }, cx))
+        })
+        .node_id(phoenix_ui_kit::tag::id_for(|| format!("message-reaction-add-{}", id.0))),
+    )
     .into_any_element()
 }
 
@@ -166,6 +169,7 @@ pub fn normal_pill<H: MessageExtHost>(app: &H, entity: &Entity<H>, msg: &Message
     let (e, e_hover) = (entity.clone(), entity.clone());
     let (rc, rh) = (r.clone(), r.clone());
     crate::reactions::ReactionPill::new(ix, r.clone(), fade_key, H::reaction_a11y(&r.emoji, r.count, r.me, false), burst_tip::probe(fade_key))
+        .node_id(phoenix_ui_kit::tag::id_for(|| format!("message-reaction-{}-{ix}", id.0)))
         .tip(burst_tip::layer(app, entity, msg, r, false))
         .on_hover(move |on, _, cx| burst_tip::on_pill_hover(&e_hover, ch, id, &rh, false, on, cx))
         .on_click(move |window, cx| {

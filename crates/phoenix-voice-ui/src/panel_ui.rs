@@ -16,6 +16,7 @@ use phoenix_theme::icons::{self, lottie_icons::Lottie};
 use phoenix_theme::{Palette, c, generated::idx, tok, z};
 use phoenix_ui_kit::context_menu::{self, MenuItem};
 use phoenix_ui_kit::icon::{Icon, icon};
+use phoenix_ui_kit::tag::Tag as _;
 use phoenix_ui_kit::tooltip::Tipped as _;
 use phoenix_ui_kit::{focus_ring, hover, hover_icon};
 use phoenix_voice_session::call::refresh_video_preferences;
@@ -205,6 +206,10 @@ pub fn audio_button<H: VoicePanelHost>(
             })
             .w(z(32.))
             .rounded_l(z(8.))
+            .node("button", move || match kind {
+                Audio::Mic => "user-panel-mic".into(),
+                Audio::Deafen => "user-panel-deafen".into(),
+            })
             .child(lottie_glyph(hk, lottie, red, red, || panel_glyph(i, red)))
             .tip(tip)
             .on_mouse_down(
@@ -230,6 +235,10 @@ pub fn audio_button<H: VoicePanelHost>(
                 .w(z(16.))
                 .rounded_r(z(8.))
                 .when(open && !red, |d| d.bg(tk(idx::BACKGROUND_MOD_MUTED)))
+                .node("button", move || match kind {
+                    Audio::Mic => "user-panel-mic-menu".into(),
+                    Audio::Deafen => "user-panel-deafen-menu".into(),
+                })
                 .child(
                     gpui::svg()
                         .path(icons::path(if open { "chevron-up" } else { "chevron" }))

@@ -4,6 +4,7 @@ use gpui::{Context, Entity};
 use phoenix_media as media;
 use phoenix_model::{Attachment, Message, SendState};
 use phoenix_theme::{generated::idx, z};
+use phoenix_ui_kit::tag::Tag as _;
 
 pub use crate::files::{file_class, file_icon_url, human_size, loadable};
 use crate::host::ChatHost;
@@ -20,6 +21,10 @@ fn named_icon(name: &str, size: f32, color: gpui::Hsla) -> gpui::Svg {
 }
 
 pub fn file_card<H: ChatHost>(a: &Attachment) -> AnyElement {
+    file_card_tagged::<H>(a, None)
+}
+
+pub fn file_card_tagged<H: ChatHost>(a: &Attachment, node_id: Option<String>) -> AnyElement {
     let url = a.url.clone();
     let group: SharedString = format!("file-{}", a.url).into();
     let remote = loadable(&url);
@@ -38,6 +43,7 @@ pub fn file_card<H: ChatHost>(a: &Attachment) -> AnyElement {
                 .border_1()
                 .border_color(tk(idx::BORDER_SUBTLE))
                 .shadow(phoenix_ui_kit::shadow::low_shadow())
+                .node_opt("attachment", node_id)
                 .flex()
                 .items_center()
                 .child(img(SharedString::new_static(file_icon_url(file_class(&a.filename)))).flex_none().w(z(30.)).h(z(40.)).mr(z(8.)))

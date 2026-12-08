@@ -2,6 +2,7 @@ use std::ops::Range;
 
 use gpui::{AnyElement, App, ClickEvent, FontWeight, IntoElement, ParentElement, RenderOnce, SharedString, Styled, Window, div, prelude::*};
 use phoenix_theme::{Palette, c, ca, fz, generated::idx, z};
+use phoenix_ui_kit::tag::Tag as _;
 
 use crate::tk;
 
@@ -92,6 +93,7 @@ pub struct ReplyLine {
 impl RenderOnce for ReplyLine {
     fn render(self, _: &mut Window, _: &mut App) -> impl IntoElement {
         let compact = self.compact;
+        let msg = self.msg;
         let on_jump = self.on_jump;
         div()
             .relative()
@@ -104,6 +106,7 @@ impl RenderOnce for ReplyLine {
             .text_size(fz(14.))
             .line_height(fz(18.))
             .text_color(tk(idx::TEXT_DEFAULT))
+            .node("reply", move || format!("message-reply-{msg}"))
             .child(
                 div()
                     .absolute()
@@ -128,6 +131,7 @@ impl RenderOnce for ReplyLine {
                     .text_color(tk(idx::TEXT_DEFAULT))
                     .hover(|s| s.text_color(tk(idx::TEXT_STRONG)))
                     .id(("reply-jump", self.msg))
+                    .node("text", move || format!("message-reply-preview-{msg}"))
                     .cursor_pointer()
                     .on_click(move |_: &ClickEvent, w, cx| on_jump(w, cx))
                     .whitespace_nowrap()

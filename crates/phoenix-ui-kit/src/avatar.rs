@@ -69,6 +69,7 @@ pub fn avatar_with_status_deco_hover(
     avatar_with_status_speaking(user, size, p, ring, deco, play, None)
 }
 
+#[allow(clippy::too_many_arguments)]
 pub fn avatar_with_status_speaking(
     user: Option<&User>,
     size: f32,
@@ -78,8 +79,29 @@ pub fn avatar_with_status_speaking(
     play: bool,
     speaking: Option<AnyElement>,
 ) -> Div {
+    avatar_with_status_tagged(user, size, p, ring, deco, play, speaking, None)
+}
+
+#[allow(clippy::too_many_arguments)]
+pub fn avatar_with_status_tagged(
+    user: Option<&User>,
+    size: f32,
+    p: Presence,
+    ring: Hsla,
+    deco: Option<SharedString>,
+    play: bool,
+    speaking: Option<AnyElement>,
+    ids: Option<(String, String)>,
+) -> Div {
     let (cx, _, s) = status_svg::geometry(size);
-    let nid = crate::tag::id_for(|| format!("avatar-{}", user.map_or(0, |u| u.id.0)));
+    let (nid, dot) = match ids {
+        Some((a, d)) => (Some(a), Some(d)),
+        None => {
+            let nid = crate::tag::id_for(|| format!("avatar-{}", user.map_or(0, |u| u.id.0)));
+            let dot = nid.as_ref().map(|n| format!("{n}-status"));
+            (nid, dot)
+        }
+    };
     if user.is_some_and(User::is_system) {
         return div()
             .relative()
@@ -90,7 +112,6 @@ pub fn avatar_with_status_speaking(
             .children(speaking)
             .when_some(deco, |d, src| d.child(deco::layer(src, size)));
     }
-    let dot = nid.as_ref().map(|n| format!("{n}-status"));
     div()
         .relative()
         .flex_none()

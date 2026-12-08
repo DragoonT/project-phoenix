@@ -140,6 +140,7 @@ pub fn input<H: AppHost>(i: Input<H>, cx: &mut Context<H>) -> gpui::Div {
         .text_size(fz(16.))
         .line_height(fz(22.))
         .text_color(c(Palette::TEXT_NORMAL))
+        .node("textbox", || "composer-input".into())
         .child(
             div().mx(z(-4.)).key_context("Composer").child(
                 gpui_component::input::Textarea::new(&area)
@@ -189,6 +190,7 @@ pub fn apps_button<H: 'static>(probe: impl IntoElement, on_click: fn(&mut H, &mu
             .relative()
             .size(z(32.))
             .rounded(z(8.))
+            .node("button", || "composer-apps".into())
             .flex()
             .items_center()
             .justify_center()
@@ -273,8 +275,8 @@ pub fn frame<H: AppHost>(f: Frame<H>, cx: &mut Context<H>) -> gpui::Div {
                         d
                     })
                     .border_color(tk(idx::BORDER_MUTED))
-                    .tag(|| "composer".into())
                     .bg(phoenix_theme::client_theme::fixed_bg(tok(idx::CHAT_BACKGROUND_DEFAULT)))
+                    .tag(|| "composer".into())
                     .relative()
                     .children(phoenix_theme::client_theme::fixed_layer(phoenix_theme::client_theme::Level::Highest, z(7.)))
                     .when(focused, |d| d.child(phoenix_ui_kit::focus_ring::ring_box(8., 0., 0.)))

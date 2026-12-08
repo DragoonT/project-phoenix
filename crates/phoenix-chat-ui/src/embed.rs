@@ -4,6 +4,7 @@ use phoenix_model::{Attachment, AttachmentKind, Embed, Id};
 use phoenix_text::richtext::{ClickTarget, RBlock, RichText};
 use phoenix_theme::{Palette, c, fz, generated::idx, z};
 use phoenix_ui_kit::icon::{Icon, icon};
+use phoenix_ui_kit::tag::Tag as _;
 
 use crate::host::ChatHost;
 use crate::message_bits::embed_player;
@@ -13,17 +14,22 @@ use crate::{embed_rules, safety_notice, selection, tk, video_player};
 pub const EMBED_STREAM_GROUP: &str = "embed-stream";
 
 pub fn message_attachment<H: ChatHost>(a: &Attachment, entity: &Entity<H>, msg: phoenix_model::Id, i: usize, cx: &App) -> AnyElement {
+    let node_id = phoenix_ui_kit::tag::id_for(|| format!("message-attachment-{}-{i}", msg.0));
     match (&a.kind, crate::panels::sticker_id(&a.url)) {
         (AttachmentKind::Sticker(fmt), Some(id)) => {
             let key: SharedString = format!("{}-{i}", msg.0).into();
-            div().self_start().child(H::sticker_wrap(entity, key, id, a.filename.clone(), *fmt, attachment::<H>(a, cx))).into_any_element()
+            div().self_start().node_opt("sticker", node_id).child(H::sticker_wrap(entity, key, id, a.filename.clone(), *fmt, attachment::<H>(a, cx))).into_any_element()
         }
-        _ => attachment::<H>(a, cx),
+        _ => attachment_tagged::<H>(a, node_id, cx),
     }
 }
 
 pub fn attachment<H: ChatHost>(a: &Attachment, cx: &App) -> AnyElement {
-    let el = attachment_inner::<H>(a, cx);
+    attachment_tagged::<H>(a, None, cx)
+}
+
+fn attachment_tagged<H: ChatHost>(a: &Attachment, node_id: Option<String>, cx: &App) -> AnyElement {
+    let el = attachment_inner::<H>(a, node_id, cx);
     match (&a.kind, crate::panels::sticker_id(&a.url)) {
         (AttachmentKind::Sticker(_), Some(id)) => {
             let t = crate::panels::MenuItemTarget { sticker: true, id, image: Some(a.url.clone()), fav: None };
@@ -33,7 +39,7 @@ pub fn attachment<H: ChatHost>(a: &Attachment, cx: &App) -> AnyElement {
     }
 }
 
-fn attachment_inner<H: ChatHost>(a: &Attachment, cx: &App) -> AnyElement {
+fn attachment_inner<H: ChatHost>(a: &Attachment, node_id: Option<String>, cx: &App) -> AnyElement {
     let remote = crate::files::loadable(&a.url);
     let spoiler = a.obscured();
     let inline = H::inline_attachments();
@@ -67,7 +73,7 @@ fn attachment_inner<H: ChatHost>(a: &Attachment, cx: &App) -> AnyElement {
         AttachmentKind::Image | AttachmentKind::Video if remote && inline => {
             let size = media::fit(a.width, a.height, media::MAX_W, media::MAX_H);
             if spoiler && let Some(cover) = spoiler_cover(a.url.clone(), &a.url, a.kind == AttachmentKind::Video, size, Obscure::of(a.harm_obscured(), a.scan_pending()), cx) {
-                return div().mt(z(4.)).child(cover).into_any_element();
+                return div().mt(z(4.)).node_opt(if a.kind == AttachmentKind::Video { "video" } else { "image" }, node_id).child(cover).into_any_element();
             }
             if a.kind == AttachmentKind::Video {
                 let alt = H::alt_description(a, false);
@@ -78,6 +84,7 @@ fn attachment_inner<H: ChatHost>(a: &Attachment, cx: &App) -> AnyElement {
                     .max_w_full()
                     .relative()
                     .group(hover.clone())
+                    .node_opt("video", node_id)
                     .child(crate::attach::video_card::<H>(a, size, cx))
                     .children(H::media_bar(a, hover, size.0, true))
                     .children(alt.map(|t| H::alt_video_badge(a.url.clone(), t, crate::attach::video_group(&a.url))))
@@ -92,6 +99,7 @@ fn attachment_inner<H: ChatHost>(a: &Attachment, cx: &App) -> AnyElement {
                 .max_w_full()
                 .relative()
                 .group(hover.clone())
+                .node_opt("image", node_id)
                 .on_mouse_down(gpui::MouseButton::Right, move |_, _, _| H::set_menu_media(link.clone()))
                 .child({
                     let gif = media::is_animated(&a.filename) || media::is_animated(&a.url) || media::is_animated(&a.original);
@@ -114,6 +122,7 @@ fn attachment_inner<H: ChatHost>(a: &Attachment, cx: &App) -> AnyElement {
                 .max_w_full()
                 .relative()
                 .group(hover.clone())
+                .node_opt("audio", node_id)
                 .child(crate::attach::audio_card(a, cx))
                 .children(H::media_bar(a, hover, 432., false))
                 .into_any_element();
@@ -134,6 +143,7 @@ fn attachment_inner<H: ChatHost>(a: &Attachment, cx: &App) -> AnyElement {
             .aspect_ratio(w / h.max(1.))
             .rounded(z(8.))
             .bg(c(Palette::BG_SECONDARY))
+            .node_opt("image", node_id)
             .flex()
             .flex_col()
             .items_center()
@@ -143,7 +153,7 @@ fn attachment_inner<H: ChatHost>(a: &Attachment, cx: &App) -> AnyElement {
             .child(div().text_size(z(12.)).text_color(c(Palette::TEXT_MUTED)).child(a.filename.clone()))
             .into_any_element();
     }
-    div().mt(z(4.)).child(crate::attach::file_card::<H>(a)).into_any_element()
+    div().mt(z(4.)).child(crate::attach::file_card_tagged::<H>(a, node_id)).into_any_element()
 }
 
 fn embed_blocks<H: ChatHost>(app: &H, src: &str) -> std::rc::Rc<[RBlock]> {
@@ -351,6 +361,9 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
     if let Some(card) = safety_notice::render(e, sel.map_or(0, |(m, i)| m.wrapping_mul(16).wrapping_add(i as u64))) {
         return card;
     }
+    let embed_id = sel.and_then(|(m, b)| {
+        phoenix_ui_kit::tag::id_for(|| format!("message-embed-{m}-{}", b.saturating_sub(selection::EMBED_BASE) / selection::EMBED_STRIDE))
+    });
     let spoiler = spoiler.filter(|k| !media::is_revealed(k, cx));
     let obscure = Obscure::of(e.harm_obscured(), e.scan_pending());
     let flagged = obscure != Obscure::Spoiler;
@@ -369,12 +382,12 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
         let gifv = e.kind.as_deref() == Some("gifv");
         let fav = embed_favorite(e);
         if let Some(cover) = cover(&m.url, size) {
-            return div().mt(z(4.)).child(cover).into_any_element();
+            return div().mt(z(4.)).node_opt("embed", embed_id).child(cover).into_any_element();
         }
         if let Some(key) = spoiler.clone()
             && let Some(cover) = spoiler_cover(key, &m.url, false, size, Obscure::Spoiler, cx)
         {
-            return div().mt(z(4.)).child(cover).into_any_element();
+            return div().mt(z(4.)).node_opt("embed", embed_id).child(cover).into_any_element();
         }
         if gifv
             && video_player::supported()
@@ -384,6 +397,7 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
             let plays = media::gif_plays(&original);
             return div()
                 .mt(z(4.))
+                .node_opt("embed", embed_id)
                 .child(with_gif_favorite::<H>(
                     fav,
                     size.0,
@@ -406,7 +420,7 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
             .flatten();
         let Some(src) = animated else {
             let still = media_image_with(&m.url, original.clone(), "".into(), (m.width, m.height), size, !media::gif_plays(&original));
-            return div().mt(z(4.)).child(with_gif_favorite::<H>(fav, size.0, media::gif_hover(original, still), cx)).into_any_element();
+            return div().mt(z(4.)).node_opt("embed", embed_id).child(with_gif_favorite::<H>(fav, size.0, media::gif_hover(original, still), cx)).into_any_element();
         };
         let still = media::video_poster(&m.url, (size.0 * 2.) as u32, (size.1 * 2.) as u32);
         let key = original.clone();
@@ -423,6 +437,7 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
             }));
         return div()
             .mt(z(4.))
+            .node_opt("embed", embed_id)
             .child(with_gif_favorite::<H>(fav, size.0, hovered, cx))
             .into_any_element();
     }
@@ -566,6 +581,7 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
         .overflow_hidden()
         .bg(tk(idx::BACKGROUND_SURFACE_HIGH))
         .when(!hidden, |d| d.border_l(z(4.)).border_color(embed_rules::border_color(e).map(c).unwrap_or_else(|| tk(idx::BORDER_NORMAL))))
+        .node_opt("embed", embed_id)
         .child(
             div()
                 .rounded_r(z(4.))

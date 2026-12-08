@@ -4,6 +4,7 @@ use phoenix_theme::{Palette, c, generated::idx, z};
 use phoenix_ui_kit::{
     hover,
     icon::{Icon, icon},
+    tag::Tag as _,
     tooltip::Tipped as _,
 };
 
@@ -89,6 +90,7 @@ pub fn top<H: RailHost>(entity: &Entity<H>, cx: &App) -> impl IntoElement {
                 .font_weight(FontWeight::MEDIUM)
                 .text_color(t(if selected { idx::TEXT_DEFAULT } else if strong { idx::TEXT_STRONG } else { idx::TEXT_MUTED }))
                 .when(selected, |d| d.bg(t(idx::INTERACTIVE_BACKGROUND_SELECTED)))
+                .node("tab", move || format!("dm-nav-{id}"))
                 .when(!selected, |d| {
                     let hover_fg = if id == "quests" { idx::TEXT_STRONG } else { idx::INTERACTIVE_TEXT_HOVER };
                     d.hover(move |s| s.bg(t(idx::INTERACTIVE_BACKGROUND_HOVER)).text_color(t(hover_fg)))
@@ -144,6 +146,7 @@ pub fn top<H: RailHost>(entity: &Entity<H>, cx: &App) -> impl IntoElement {
                 .line_height(z(18.))
                 .font_weight(FontWeight::MEDIUM)
                 .text_color(t(idx::CHANNELS_DEFAULT))
+                .node("header", || "dm-header".into())
                 .hover(|s| s.text_color(t(idx::INTERACTIVE_TEXT_HOVER)))
                 .child({
                     let h = phoenix_i18n::t!("dm.header");
@@ -177,6 +180,7 @@ pub fn top<H: RailHost>(entity: &Entity<H>, cx: &App) -> impl IntoElement {
                         )
                         .child(
                             btn("new-dm", gpui::svg().path(phoenix_theme::icons::path("plus-medium")))
+                                .node("button", || "dm-new".into())
                                 .tip(phoenix_i18n::t!("groupdm.create"))
                                 .on_click(move |_, _, cx| e.update(cx, |a, cx| a.open_group_dm_picker(cx))),
                         )

@@ -10,6 +10,7 @@ use gpui::{
 };
 use phoenix_model::{Guild, Id, ImageRef};
 use phoenix_theme::{Palette, c, generated::idx, m, tok, z};
+use phoenix_ui_kit::tag::Tag as _;
 
 use crate::rail_dnd::{self, RailDrop, RailNode};
 
@@ -763,13 +764,17 @@ pub fn drop_marks(node: RailNode, folder: Option<u64>, last: bool, h: f32) -> Op
 }
 
 pub fn separator() -> AnyElement {
+    separator_tagged("rail-separator")
+}
+
+pub fn separator_tagged(id: &'static str) -> AnyElement {
     div()
         .w_full()
         .h(z(1.))
         .flex_none()
         .flex()
         .justify_center()
-        .child(div().w(z(32.)).h(z(1.)).rounded(z(1.)).bg(c(Palette::GUILD_SEPARATOR)))
+        .child(div().w(z(32.)).h(z(1.)).rounded(z(1.)).bg(c(Palette::GUILD_SEPARATOR)).node("separator", move || id.into()))
         .into_any_element()
 }
 

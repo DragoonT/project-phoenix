@@ -44,7 +44,7 @@ pub fn render<H: RailHost>(app: &H, cx: &mut Context<H>) -> impl IntoElement {
     let dms = unread_dm_items(app, &entity);
     let dm_n = dms.len();
     let base = 2 + fav_n + dm_n;
-    col = col.children(dms).child(separator());
+    col = col.children(dms).child(separator_tagged("rail-separator-top"));
     let mut slots: Vec<Option<Jump>> = vec![None; 1 + dm_n];
     let cull = !cx.has_active_drag() && !a11y::on();
     let window_y = rail_window(&scroll);
@@ -97,7 +97,7 @@ pub fn render<H: RailHost>(app: &H, cx: &mut Context<H>) -> impl IntoElement {
     }
     let e = entity.clone();
     col = col
-        .child(separator())
+        .child(separator_tagged("rail-separator-bottom"))
         .child(
             action(&entity, "add-server", Icon::PlusCircle, phoenix_i18n::t!("rail.add_server"))
                 .on_click(move |_, w, cx| e.update(cx, |a, cx| a.open_join_server(w, cx))),
@@ -290,6 +290,7 @@ pub fn home<H: RailHost>(app: &H, entity: &Entity<H>) -> AnyElement {
                 .items_center()
                 .justify_center()
                 .rounded(z(ICON_RADIUS))
+                .node("button", || "rail-home-icon".into())
                 .relative()
                 .child(hover::fade_to(
                     hover::key(("rail-tile", HOME_KEY)),
@@ -318,6 +319,7 @@ pub fn favorites<H: RailHost>(app: &H, entity: &Entity<H>) -> Option<AnyElement>
     let e = entity.clone();
     Some(
         row("favorites", FAVORITES_KEY, entity)
+            .tag(|| "guildsnav___favorites".into())
             .on_click(move |_, _, cx| e.update(cx, |a, cx| a.open_favorites(cx)))
             .on_mouse_down(gpui::MouseButton::Right, |ev, w, _| H::open_rail_menu(RailMenu::Favorites, ev.position, w))
             .child(pill(FAVORITES_KEY, selected, hover, unread))
@@ -330,6 +332,7 @@ pub fn favorites<H: RailHost>(app: &H, entity: &Entity<H>) -> Option<AnyElement>
                     .items_center()
                     .justify_center()
                     .rounded(z(ICON_RADIUS))
+                    .node("button", || "rail-favorites-icon".into())
                     .relative()
                     .child(hover::fade_to(
                         hover::key(("rail-tile", FAVORITES_KEY)),
@@ -390,6 +393,7 @@ pub fn guild<H: RailHost>(app: &H, entity: &Entity<H>, g: &Guild, folder: Option
         .rounded(z(ICON_RADIUS))
         .when(!has_icon, |d| d.bg(c(if active { Palette::BLURPLE } else { Palette::GUILD_ICON_BG })))
         .text_color(if active && !has_icon { gpui::white() } else { c(Palette::TEXT_NORMAL) })
+        .node("button", move || format!("rail-guild-icon-{}", id.0))
         .child(guild_inner(g, ICON, [ICON_RADIUS; 4]));
     drop_target(row(("guild", id.0), id.0, entity).tag(move || format!("guildsnav___{}", id.0)), RailNode::Guild(id), folder, last, entity)
         .map(|d| a11y::named(d, gpui::Role::TreeItem, || crate::a11y::guild(&g.name, g.mentions, g.unread, app.guild_media(g.id))))
@@ -434,6 +438,7 @@ pub fn folder<H: RailHost>(
                 div()
                     .size(z(ICON))
                     .rounded(z(ICON_RADIUS))
+                    .node("button", move || format!("rail-folder-icon-{id}"))
                     .flex()
                     .items_center()
                     .justify_center()
@@ -479,6 +484,7 @@ pub fn folder<H: RailHost>(
             .rounded(z(FOLDER_RADIUS))
             .p(z(PREVIEW_PAD))
             .bg(c(color).opacity(0.4))
+            .node("button", move || format!("rail-folder-icon-{id}"))
             .child(grid)
             .into_any_element()
     };
@@ -544,6 +550,7 @@ pub fn action<H: RailHost>(entity: &Entity<H>, id: &'static str, i: Icon, label:
             div()
                 .size(z(ICON))
                 .rounded(z(ICON_RADIUS))
+                .node("button", move || format!("rail-{id}-icon"))
                 .relative()
                 .child(hover::fade_to(
                     hover::key(("rail-tile", key)),

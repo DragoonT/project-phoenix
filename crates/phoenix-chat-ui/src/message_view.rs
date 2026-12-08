@@ -332,6 +332,7 @@ pub fn message<H: ChatViewHost>(
                     false,
                 )
                 .id(("reply-author", msg.id.0))
+                .node("username", move || format!("message-reply-author-{}", msg.id.0))
                 .when_some(ru.as_deref().map(|u| u.id), |d, uid| {
                     d.cursor_pointer()
                         .hover(|s| s.underline())
@@ -515,12 +516,12 @@ pub fn message<H: ChatViewHost>(
                         d.child(
                             div()
                                 .id(("msg-avatar-compact", id.0))
-                                .tag(move || format!("message-avatar-{}", id.0))
                                 .flex_none()
                                 .ml(fz(1.6))
                                 .mr(fz(4.))
                                 .cursor_pointer()
                                 .rounded_full()
+                                .tag(move || format!("message-avatar-{}", id.0))
                                 .on_click(H::mv_open_author(entity, msg))
             .on_mouse_down(gpui::MouseButton::Right, H::mv_open_author_menu(entity, msg))
                                 .child(avatar(author, 16. * phoenix_theme::font_scale())),
@@ -551,9 +552,9 @@ pub fn message<H: ChatViewHost>(
                             z(if msg.reply_to.is_some() { 18. * phoenix_theme::font_scale() + 4. + pad } else { pad })
                         })
                         .id(("msg-avatar", id.0))
-                        .tag(move || format!("message-avatar-{}", id.0))
                         .cursor_pointer()
                         .rounded_full()
+                        .tag(move || format!("message-avatar-{}", id.0))
                         .hover(|s| {
                             s.shadow(vec![gpui::BoxShadow {
                                 color: gpui::hsla(0., 0., 0., 0.16),

@@ -1,7 +1,7 @@
 use gpui::{Context, FontWeight, IntoElement, ParentElement, SharedString, Styled, div, prelude::*};
 use phoenix_host::AppHost;
 use phoenix_theme::{generated::idx, m, z};
-use phoenix_ui_kit::{a11y, hover};
+use phoenix_ui_kit::{a11y, hover, tag::Tag as _};
 
 use crate::channel_list::t;
 use phoenix_backend::types::presence::{Activity, ActivityKind};
@@ -41,6 +41,7 @@ pub fn render<H: AppHost>(host: &H, cx: &mut Context<H>) -> impl IntoElement {
             .font_weight(FontWeight::MEDIUM)
             .text_color(t(idx::INTERACTIVE_TEXT_DEFAULT))
             .text_ellipsis()
+            .node("status", || "user-panel-status".into())
             .child(host.status_text(status, 14. * zoom / 1.375))
             .into_any_element(),
     };
@@ -73,6 +74,7 @@ pub fn render<H: AppHost>(host: &H, cx: &mut Context<H>) -> impl IntoElement {
                 .items_center()
                 .gap(z(8.))
                 .rounded(z(4.))
+                .node("button", || "user-panel-profile".into())
                 .cursor_pointer()
                 .group("user-panel-avatar")
                 .hover(|s| s.bg(t(idx::BACKGROUND_MOD_NORMAL)))
@@ -103,6 +105,7 @@ pub fn render<H: AppHost>(host: &H, cx: &mut Context<H>) -> impl IntoElement {
                                 .font_weight(FontWeight::MEDIUM)
                                 .text_color(t(idx::TEXT_STRONG))
                                 .text_ellipsis()
+                                .node("username", || "user-panel-name".into())
                                 .child(host.styled_user_name(me, 14.)),
                         )
                         .child(host.hover_roll(roll, 13. * zoom, sub, login_row)),

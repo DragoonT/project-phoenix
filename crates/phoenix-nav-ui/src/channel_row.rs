@@ -153,7 +153,7 @@ pub fn channel_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyEleme
                 .when(unread && !selected, |d| d.bg(t(idx::INTERACTIVE_TEXT_ACTIVE))),
         )
         .child(
-            a11y::named(div().id(("chrow", id.0)).tag(move || if is_dm { format!("private-channels___{}", id.0) } else { format!("channels___{}", id.0) }), if is_voice { gpui::Role::Button } else { gpui::Role::Link }, || label)
+            a11y::named(div().id(("chrow", id.0)), if is_voice { gpui::Role::Button } else { gpui::Role::Link }, || label)
                 .when(a11y::on(), |d| d.aria_selected(selected))
                 .group(group)
                 .h(z(if is_dm { dm_row_h() } else if status_line { space::channels_name_lh() + 24. } else { space::channels_name_lh() + 8. }))
@@ -168,6 +168,7 @@ pub fn channel_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyEleme
                 .font_weight(FontWeight::MEDIUM)
                 .text_color(fg)
                 .when(selected, |d| d.bg(t(idx::INTERACTIVE_BACKGROUND_SELECTED)))
+                .tag(move || if is_dm { format!("private-channels___{}", id.0) } else { format!("channels___{}", id.0) })
                 .when(!selected, |d| {
                     d.hover(|s| s.bg(t(idx::INTERACTIVE_BACKGROUND_HOVER)).text_color(t(idx::INTERACTIVE_TEXT_HOVER)))
                     .active(|s| s.bg(t(idx::INTERACTIVE_BACKGROUND_ACTIVE)))
@@ -221,6 +222,7 @@ pub fn channel_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyEleme
                                 .text_size(z(16.))
                                 .line_height(z(if is_dm { 20. } else { space::channels_name_lh() }))
                                 .font_weight(FontWeight::MEDIUM)
+                                .when(is_dm, |d| d.node("text", move || format!("dm-row-name-{}", id.0)))
                                 .flex()
                                 .items_center()
                                 .child(

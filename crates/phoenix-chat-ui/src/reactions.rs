@@ -2,6 +2,7 @@ use gpui::{AnyElement, App, ClickEvent, FontWeight, IntoElement, ParentElement, 
 use phoenix_model::{Id, Reaction};
 use phoenix_theme::{generated::idx, high_contrast, is_light, z};
 use phoenix_ui_kit::hover::{EASE, fade_layer_pressed, set_hover};
+use phoenix_ui_kit::tag::Tag as _;
 
 use crate::icons::{ChatIcon, icon};
 use crate::tk;
@@ -15,12 +16,18 @@ pub fn count_label(n: u32) -> gpui::Div {
 
 #[derive(IntoElement)]
 pub struct AddReaction {
+    node_id: Option<String>,
     on_click: Callback,
 }
 
 impl AddReaction {
     pub fn new(on_click: impl Fn(&mut Window, &mut App) + 'static) -> Self {
-        Self { on_click: Box::new(on_click) }
+        Self { node_id: None, on_click: Box::new(on_click) }
+    }
+
+    pub fn node_id(mut self, id: Option<String>) -> Self {
+        self.node_id = id;
+        self
     }
 }
 
@@ -38,6 +45,7 @@ impl RenderOnce for AddReaction {
             .flex()
             .items_center()
             .bg(tk(idx::REACTION_BACKGROUND_DEFAULT))
+            .node_opt("button", self.node_id)
             .cursor_pointer()
             .hover(move |s| s.bg(tk(idx::REACTION_BACKGROUND_HOVER)).border_color(tk(if hc { idx::BORDER_STRONG } else { idx::REACTION_BORDER_HOVER })))
             .active(|s| s.bg(tk(idx::REACTION_BACKGROUND_ACTIVE)).border_color(tk(idx::REACTION_BORDER_ACTIVE)))
@@ -49,6 +57,7 @@ impl RenderOnce for AddReaction {
 #[derive(IntoElement)]
 pub struct ReactionPill {
     ix: usize,
+    node_id: Option<String>,
     reaction: Reaction,
     fade_key: u64,
     label: SharedString,
@@ -60,7 +69,12 @@ pub struct ReactionPill {
 
 impl ReactionPill {
     pub fn new(ix: usize, reaction: Reaction, fade_key: u64, label: SharedString, probe: gpui::AnyElement) -> Self {
-        Self { ix, reaction, fade_key, label, probe, tip: None, on_hover: Box::new(|_, _, _| {}), on_click: Box::new(|_, _| {}) }
+        Self { ix, node_id: None, reaction, fade_key, label, probe, tip: None, on_hover: Box::new(|_, _, _| {}), on_click: Box::new(|_, _| {}) }
+    }
+
+    pub fn node_id(mut self, id: Option<String>) -> Self {
+        self.node_id = id;
+        self
     }
 
     pub fn tip(mut self, tip: Option<gpui::AnyElement>) -> Self {
@@ -118,6 +132,7 @@ impl RenderOnce for ReactionPill {
                 .hover(move |s| s.border_color(tk(if hc { idx::BORDER_STRONG } else { idx::REACTION_BORDER_HOVER })))
             })
             .active(|s| s.bg(tk(idx::REACTION_BACKGROUND_ACTIVE)).border_color(tk(idx::REACTION_BORDER_ACTIVE)))
+            .node_opt("reaction", self.node_id)
             .cursor_pointer()
             .group("reaction")
             .child(self.probe)
@@ -213,6 +228,7 @@ pub fn burst_pill(p: BurstPillProps, on_hover: impl Fn(bool, bool, &mut Window, 
             Some((_, _, deg)) => d.border_color(gpui::transparent_black()).child(burst::tilted(fill, edge, deg)),
             None => d.bg(fill).border_color(edge),
         })
+        .node("reaction", move || format!("message-reaction-burst-{}-{ix}", id.0))
         .child(emoji_el)
         .child(
             count_label(r.burst_count)

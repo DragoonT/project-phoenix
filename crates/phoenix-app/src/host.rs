@@ -3,6 +3,7 @@ use std::sync::Arc;
 
 use gpui::{AnyElement, Context, IntoElement, ParentElement, SharedString, Styled, Window, prelude::FluentBuilder};
 pub use phoenix_host::{AppHost, Nav};
+use phoenix_ui_kit::tag::Tag as _;
 
 use crate::{
     app::PhoenixApp,
@@ -364,7 +365,7 @@ impl AppHost for PhoenixApp {
     }
 
     fn self_avatar(&self, size: f32, deco_key: u64) -> AnyElement {
-        ui::avatar_with_status_speaking(
+        phoenix_ui_kit::avatar::avatar_with_status_tagged(
             Some(&self.me),
             size,
             self.presence,
@@ -372,6 +373,7 @@ impl AppHost for PhoenixApp {
             ui::avatar_deco::source(Some(&self.me), Some(deco_key)),
             false,
             ui::voice_panel::self_speaking_ring(self),
+            phoenix_ui_kit::tag::id_for(|| "user-panel-avatar".into()).map(|a| (a, "user-panel-status-dot".into())),
         )
         .into_any_element()
     }
@@ -383,7 +385,7 @@ impl AppHost for PhoenixApp {
     }
 
     fn self_sub_text(&self) -> Option<AnyElement> {
-        ui::members::self_sub_text(self).map(|r| r.into_any_element())
+        ui::members::self_sub_text(self).map(|r| r.node("status", || "user-panel-status".into()).into_any_element())
     }
 
     fn status_text(&self, text: SharedString, font_px: f32) -> AnyElement {
