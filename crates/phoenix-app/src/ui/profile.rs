@@ -153,9 +153,10 @@ pub fn overlays(app: &PhoenixApp, window: &mut Window, cx: &mut Context<PhoenixA
     );
     let vp = window.viewport_size();
     if let Some(p) = &app.people.popout {
+        let w = popout_width(app.people.profiles.get(&p.user).is_some_and(|pr| pr.theme.is_some()));
         let (x, y) = match p.beside {
-            Some(b) => beside_origin(b, vp.width),
-            None => popout_origin(p.at, p.anchor),
+            Some(b) => beside_origin(b, vp.width, w),
+            None => popout_origin(p.at, p.anchor, w),
         };
         out.push(
             gpui::anchored()
@@ -168,7 +169,7 @@ pub fn overlays(app: &PhoenixApp, window: &mut Window, cx: &mut Context<PhoenixA
                     div()
                         .id("profile-popout")
                         .tag(|| "user-popout".into())
-                        .w(px(POPOUT_W))
+                        .w(px(w))
                         .max_h(vp.height - px(20.))
                         .flex()
                         .flex_col()

@@ -11,6 +11,12 @@ pub const POPOUT_W: f32 = 300.;
 
 pub const POPOUT_EDGE: f32 = 12.;
 
+pub const THEMED_PAD: f32 = 2.;
+
+pub fn popout_width(themed: bool) -> f32 {
+    if themed { POPOUT_W + THEMED_PAD * 2. } else { POPOUT_W }
+}
+
 pub const POPOUT_SPACING: f32 = 16.;
 
 pub const PROFILE_ATTEMPTS: u32 = 3;
@@ -33,18 +39,18 @@ pub fn row_anchor(user: Id) -> Option<gpui::Bounds<Pixels>> {
     ROW_ANCHORS.with(|m| m.borrow().get(&user.0).copied())
 }
 
-pub fn popout_origin(at: Point<Pixels>, anchor: Option<gpui::Bounds<Pixels>>) -> (Pixels, Pixels) {
+pub fn popout_origin(at: Point<Pixels>, anchor: Option<gpui::Bounds<Pixels>>, w: f32) -> (Pixels, Pixels) {
     match anchor {
-        Some(b) => ((b.left() - px(POPOUT_W + POPOUT_SPACING)).max(px(POPOUT_EDGE)), b.top().max(px(0.))),
-        None => ((at.x - px(POPOUT_W + POPOUT_SPACING)).max(z(8.)), (at.y - z(50.)).max(z(8.))),
+        Some(b) => ((b.left() - px(w + POPOUT_SPACING)).max(px(POPOUT_EDGE)), b.top().max(px(0.))),
+        None => ((at.x - px(w + POPOUT_SPACING)).max(z(8.)), (at.y - z(50.)).max(z(8.))),
     }
 }
 
 pub const BESIDE_SPACING: f32 = 8.;
 
-pub fn beside_origin(b: gpui::Bounds<Pixels>, viewport_w: Pixels) -> (Pixels, Pixels) {
+pub fn beside_origin(b: gpui::Bounds<Pixels>, viewport_w: Pixels, w: f32) -> (Pixels, Pixels) {
     let right = b.right() + px(BESIDE_SPACING);
-    let x = if right + px(POPOUT_W + POPOUT_EDGE) <= viewport_w { right } else { (b.left() - px(POPOUT_W + BESIDE_SPACING)).max(px(POPOUT_EDGE)) };
+    let x = if right + px(w + POPOUT_EDGE) <= viewport_w { right } else { (b.left() - px(w + BESIDE_SPACING)).max(px(POPOUT_EDGE)) };
     (x, b.top().max(px(0.)))
 }
 
@@ -488,23 +494,31 @@ mod modal_box_tests {
 
 #[cfg(test)]
 mod popout_origin_tests {
-    use super::{beside_origin, popout_origin};
+    use super::{POPOUT_W, beside_origin, popout_origin, popout_width};
     use gpui::{Bounds, point, px, size};
+
+    #[test]
+    fn themed_popout_is_four_pixels_wider_and_keeps_its_right_edge() {
+        assert_eq!(popout_width(false), 300.);
+        assert_eq!(popout_width(true), 304.);
+        let row = Bounds { origin: point(px(1020.), px(318.)), size: size(px(244.), px(44.)) };
+        assert_eq!(popout_origin(point(px(1100.), px(340.)), Some(row), popout_width(true)).0, px(700.));
+    }
 
     #[test]
     fn member_popout_sits_left_of_the_row_at_its_top_like_the_client_layer() {
         let row = Bounds { origin: point(px(1020.), px(318.)), size: size(px(244.), px(44.)) };
-        assert_eq!(popout_origin(point(px(1100.), px(340.)), Some(row)), (px(704.), px(318.)));
+        assert_eq!(popout_origin(point(px(1100.), px(340.)), Some(row), POPOUT_W), (px(704.), px(318.)));
         let left = Bounds { origin: point(px(200.), px(40.)), size: size(px(244.), px(44.)) };
-        assert_eq!(popout_origin(point(px(210.), px(50.)), Some(left)).0, px(12.));
+        assert_eq!(popout_origin(point(px(210.), px(50.)), Some(left), POPOUT_W).0, px(12.));
     }
 
     #[test]
     fn message_author_popout_opens_right_of_the_name_and_flips_near_the_edge() {
         let name = Bounds { origin: point(px(447.), px(539.)), size: size(px(49.), px(21.)) };
-        assert_eq!(beside_origin(name, px(1280.)), (px(504.), px(539.)));
+        assert_eq!(beside_origin(name, px(1280.), POPOUT_W), (px(504.), px(539.)));
         let far = Bounds { origin: point(px(1100.), px(200.)), size: size(px(60.), px(21.)) };
-        assert_eq!(beside_origin(far, px(1280.)), (px(792.), px(200.)));
+        assert_eq!(beside_origin(far, px(1280.), POPOUT_W), (px(792.), px(200.)));
     }
 }
 
