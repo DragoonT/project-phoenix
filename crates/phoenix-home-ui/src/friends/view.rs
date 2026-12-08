@@ -56,6 +56,8 @@ pub fn render<H: FriendsHost>(app: &mut H, window: &mut Window, cx: &mut Context
         FriendsTab::AddFriend => add_friend(app, window, cx).into_any_element(),
         tab => list(app, tab, cx).into_any_element(),
     };
+    let sf = window.scale_factor().max(1.);
+    let hair = px((phoenix_theme::zoom() * sf).floor().max(1.) / sf);
     div()
         .flex_1()
         .min_w_0()
@@ -63,6 +65,8 @@ pub fn render<H: FriendsHost>(app: &mut H, window: &mut Window, cx: &mut Context
         .flex()
         .flex_col()
         .bg(c(Palette::BG_PRIMARY))
+        .border_t(hair)
+        .border_color(c(Palette::APP_FRAME_BORDER))
         .child(header(app, cx))
         .child(
             div()
