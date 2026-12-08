@@ -91,8 +91,8 @@ Source: CSS `_M3qk4j` rules + dumps vanilla-menu-{channel,guild,dm,member,messag
 
 | component | state | client (dump aria-label) | ours | status |
 |---|---|---|---|---|
-| DM toolbar tooltips | label | vanilla-dm: Démarrer un appel vocal / vidéo, Messages épinglés, Ajouter au MP, Masquer le profil d'utilisateur | fr.yml `header.*` | ✅ measured 2026-12-07: measured against reference dump vanilla-dm.json (4 elements within 1 px, same colour and font, 1 dumps); (relabelled from the dump) |
-| group DM toolbar tooltips | label | vanilla-group-dm: … Inviter dans le groupe privé, Masquer la liste des membres | `gdm-add` / `gdm-members` | ✅ measured 2026-12-07: measured against reference dump vanilla-group-dm.json (2 elements within 1 px, same colour and font, 1 dumps); (added) |
+| DM toolbar tooltips | label | vanilla-dm: Démarrer un appel vocal / vidéo, Messages épinglés, Ajouter au MP, Masquer le profil d'utilisateur | fr.yml `header.*` | ✅ (relabelled from the dump) |
+| group DM toolbar tooltips | label | vanilla-group-dm: … Inviter dans le groupe privé, Masquer la liste des membres | `gdm-add` / `gdm-members` | ✅ (added) |
 
 ## Popouts and settings
 
@@ -129,7 +129,7 @@ Source: CSS `_M3qk4j` rules + dumps vanilla-menu-{channel,guild,dm,member,messag
 | pinned message card `messageGroupWrapper_6bgemo` | rest / hover | `--background-surface-higher`, 1px `--border-subtle`, radius 8; hover shows Jump + unpin (top/right 8) | inbox.rs `pins_popout` | ✅ |
 | popout sm buttons (Jump, Mark As Read, icon buttons) | hover / active | `secondary_`/`primary_F7qvhY` hover + active background, border, text | inbox.rs `sm_text_button` / `sm_icon_button` | ✅ (active + border/text added) |
 | inbox tabs `item_6zZYhF brand_` (top) | rest / hover / active / selected | `--text-subtle`; hover + active `--text-strong`; selected `--text-brand` + 2px bar; no hover bar (`border-bottom: none !important`) | inbox.rs `tab_bar` | ✅ |
-| thread card `container_yRVHqK` | rest / hover | 72px, padding 15, radius 8, `--background-surface-higher`, 1px `--border-subtle`; hover `--background-surface-highest` + `--border-normal` (live dump ref-cache threads-popout-live.json, 3 cards) | inbox.rs thread rows | ✅ measured 2026-12-08: measured against reference dump threads-popout-live.json (1 elements within 1 px, same colour and font, 1 dumps) |
+| thread card `container_yRVHqK` | rest / hover | 72px, padding 15, radius 8, `--background-surface-higher`, 1px `--border-subtle`; hover `--background-surface-highest` + `--border-normal` (live dump ref-cache threads-popout-live.json, 3 cards) | inbox.rs thread rows | ✅ |
 
 ## Group DM picker (`inbox.rs` group DM create)
 
