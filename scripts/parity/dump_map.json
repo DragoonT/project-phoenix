@@ -2069,9 +2069,68 @@
   },
   "vanilla-group-dm.json": {
    "scene": "dm",
-   "steps": [],
-   "pairs": [],
-   "view": "Group DM"
+   "env": {
+    "PHX_MOCK_GROUP_DM": "1"
+   },
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/channels/@me/950",
+     "wait": 1.5
+    },
+    {
+     "tool": "sleep",
+     "id": "hdr-gdm-members",
+     "wait": 0.3
+    }
+   ],
+   "drop": [
+    "hdr-dm-add",
+    "hdr-dm-profile",
+    "user-panel",
+    "sidebar"
+   ],
+   "pairs": [
+    {
+     "phoenix": "user-panel",
+     "dump": {
+      "cls": "panels_"
+     },
+     "ignore": [
+      "y",
+      "h"
+     ]
+    },
+    {
+     "phoenix": "sidebar",
+     "dump": {
+      "cls": "scroller_Bce46W"
+     },
+     "ignore": [
+      "h"
+     ]
+    },
+    {
+     "phoenix": "hdr-gdm-add",
+     "dump": {
+      "aria": "Inviter dans le groupe priv\u00e9"
+     }
+    },
+    {
+     "phoenix": "hdr-gdm-members",
+     "dump": {
+      "aria": "Masquer la liste des membres"
+     }
+    },
+    {
+     "phoenix": "members",
+     "dump": {
+      "cls": "membersWrap_"
+     }
+    }
+   ],
+   "view": "Group DM (demo group DM 950 behind PHX_MOCK_GROUP_DM)",
+   "note": "the official client was in a voice call (105 px RTC panel above the user panel), so user-panel y/h and the DM list height are not compared; sidebar#n text pairs match demo names against real ones"
   },
   "vanilla-guild-chat-busy.json": {
    "scene": "guild-chat",

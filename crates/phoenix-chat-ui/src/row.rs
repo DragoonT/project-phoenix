@@ -10,6 +10,8 @@ pub const THREAD_SIDEBAR_RESERVED_W: f32 = 315.;
 
 pub static NOTICE_CLOSED: std::sync::Mutex<Vec<u64>> = std::sync::Mutex::new(Vec::new());
 
+pub static NOTICES_HIDDEN: std::sync::LazyLock<bool> = std::sync::LazyLock::new(|| std::env::var_os("PHX_MOCK_NOTICE_CLOSED").is_some());
+
 pub static LABEL_CX: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0);
 
 pub fn discovery_label_probe() -> impl IntoElement {

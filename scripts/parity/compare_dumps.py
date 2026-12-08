@@ -69,6 +69,9 @@ class Instance:
             env["PHX_SCALE"] = f"{dpr:g}"
         if widths.get("sidebar"):
             env["PHX_SIDEBAR_W"] = f"{widths['sidebar']:g}"
+        if widths.get("notice") == 0:
+            env["PHX_MOCK_NOTICE_CLOSED"] = "1"
+        env.update(widths.get("env", {}))
         self.log = open(self.run / "host.log", "w")
         self.host = subprocess.Popen(["phoenix-nice", str(BIN)], env=env, stdout=self.log, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL, start_new_session=True)
         deadline = time.time() + 300
@@ -159,6 +162,8 @@ class Dump:
             self.widths["theme"] = theme
         if self.width("warning_vb4RFD"):
             self.widths["hwaccel"] = 0
+        if not self.width("bar_8PBDGr"):
+            self.widths["notice"] = 0
         sources = sum(1 for n in self.nodes if "paymentSourceRow_" in n["cls"] and n["box"][3] == 42)
         if sources:
             self.widths["billing"] = sources
@@ -656,6 +661,8 @@ def main():
             print(f"skip {n}: no such dump", file=sys.stderr)
             continue
         d = Dump(p, a.dpr)
+        if cfg["dumps"][n].get("env"):
+            d.widths["env"] = cfg["dumps"][n]["env"]
         groups.setdefault((*d.viewport, json.dumps(d.widths, sort_keys=True), n if cfg["dumps"][n].get("isolate") else ""), []).append((n, d))
     summary, changed, t0, results = [], [], time.time(), {}
     for (w, h, wk, solo), items in sorted(groups.items(), key=lambda g: (g[0][3], g[0][2])):

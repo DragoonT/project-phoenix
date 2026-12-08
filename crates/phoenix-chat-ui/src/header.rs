@@ -13,7 +13,7 @@ use crate::host::ChatHost;
 use crate::message_bits::discovery_notice_text;
 use phoenix_backend::backend::Backend as _;
 use crate::intro::IntroHost;
-use crate::row::{HDR_ICON, HEADER_W, NOTICE_CLOSED, discovery_arrow, discovery_label_probe, header_search_w, width_probe};
+use crate::row::{HDR_ICON, HEADER_W, NOTICE_CLOSED, NOTICES_HIDDEN, discovery_arrow, discovery_label_probe, header_search_w, width_probe};
 use crate::tk;
 
 pub trait ChatHeaderHost: IntroHost + ChatHost + FriendsHost + phoenix_backend::state::Slices {
@@ -60,7 +60,7 @@ pub fn discovery_notice<H: ChatHeaderHost>(app: &H, cx: &mut Context<H>) -> Opti
     let ch = app.selected_channel().and_then(|c| app.channel(c))?;
     let locked = app.hdr_locked(ch.id);
     let thread = app.hdr_nav_thread_parent(ch.id).is_some();
-    if ch.guild.is_none() || locked || thread || !guild_discoverable(app) || NOTICE_CLOSED.lock().ok()?.contains(&gid.0) {
+    if ch.guild.is_none() || locked || thread || !guild_discoverable(app) || *NOTICES_HIDDEN || NOTICE_CLOSED.lock().ok()?.contains(&gid.0) {
         return None;
     }
     Some(
