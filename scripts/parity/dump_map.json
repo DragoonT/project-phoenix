@@ -3616,6 +3616,7 @@
     {
      "tool": "right_click",
      "id": "members#2",
+     "dx": 3.67,
      "wait": 0.6
     },
     {
@@ -3660,7 +3661,7 @@
      }
     }
    ],
-   "note": "PHX_MOCK_PARITY gives the demo guild the roles of the dump; Roles submenu opened by hover"
+   "note": "PHX_MOCK_PARITY gives the demo guild the roles of the dump; Roles submenu opened by hover; right click at x 1145, the right edge of the dump menu (the client opens it from a 0x0 rect at the pointer)"
   },
   "vanilla-menu-member.json": {
    "scene": "guild-chat",
