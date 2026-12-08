@@ -2314,6 +2314,8 @@ admin.privacy_activity_desc: "Share information about the games and connected ap
 admin.privacy_joining: "Activity Joining"
 admin.privacy_joining_desc: "Allow people to join your Activity in this server. Learn more"
 admin.privacy_safety_note: "Learn about the enhanced safety measures in Community servers here."
+admin.privacy_learn_more: "Learn more"
+admin.privacy_here: "here"
 admin.private_category: "Private Category"
 admin.private_category_desc: "By making a category private, only selected members and roles will be able to view this category."
 admin.private_channel: "Private Channel"
