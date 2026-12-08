@@ -3640,6 +3640,26 @@
     }
    ],
    "view": "Member context menu",
+   "detail": [
+    {
+     "glob": "menu-item-menu-check-*",
+     "by": "text",
+     "scope": {
+      "phoenix": "menu-sub",
+      "dump": {
+       "cls": "submenu_M3qk4j"
+      }
+     },
+     "relative": true,
+     "dump": {
+      "climb": [
+       "menuitem",
+       "menuitemcheckbox",
+       "menuitemradio"
+      ]
+     }
+    }
+   ],
    "note": "PHX_MOCK_PARITY gives the demo guild the roles of the dump; Roles submenu opened by hover"
   },
   "vanilla-menu-member.json": {

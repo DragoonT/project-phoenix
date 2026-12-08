@@ -48,6 +48,9 @@ pub fn apply(data: &Value, users: &mut [User], guilds: &mut [Guild], channels: &
     for c in channels.iter_mut().filter(|c| unread.contains(&c.id.0)) {
         c.unread = true;
     }
+    if let Some(g) = guilds.iter_mut().find(|g| g.id == crate::PARITY_GUILD) {
+        g.owner = None;
+    }
     for (g, name) in guilds.iter_mut().zip(strs(data, "guilds")) {
         g.acronym = acronym(&name);
         g.name = name.into();
@@ -104,6 +107,7 @@ mod tests {
         assert!(inner.settings.developer_mode);
         assert!(inner.channels.iter().any(|c| c.id == Id(1006) && c.unread));
         assert_eq!(inner.guilds[0].name.as_ref(), "Aperture");
+        assert!(inner.guilds.iter().any(|g| g.id == crate::PARITY_GUILD && g.owner.is_none()));
         assert!(inner.channels.iter().any(|c| c.name.as_ref() == "discussion"));
         assert_eq!(inner.users[1].display_name.as_ref(), "Fox");
         let r = &inner.roles[0].1;

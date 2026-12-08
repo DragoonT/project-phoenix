@@ -387,6 +387,7 @@ thread_local! {
     static HAIRLINE: std::cell::Cell<f32> = const { std::cell::Cell::new(1.) };
     static PLACED: std::cell::RefCell<std::collections::HashMap<&'static str, Placed>> = std::cell::RefCell::new(std::collections::HashMap::new());
     static FLIP_REFRESHES: std::cell::Cell<u8> = const { std::cell::Cell::new(0) };
+    static CURSOR_X: std::cell::Cell<Option<f32>> = const { std::cell::Cell::new(None) };
 }
 
 #[derive(Clone, Copy, Default)]
@@ -401,6 +402,11 @@ fn sub_flips(p: Placed) -> bool {
     let right = p.view_w - FLIP_PAD - (p.root[2] - SUB_OVERLAP);
     let left = p.root[0] + SUB_OVERLAP - FLIP_PAD;
     p.view_w > 0. && w > right && left > right
+}
+
+fn root_flips(p: Placed, x: f32) -> bool {
+    let w = p.root[2] - p.root[0];
+    p.view_w > 0. && w > 0. && x + w > p.view_w - VIEWPORT_PAD && x - w >= VIEWPORT_PAD
 }
 
 fn measure(id: &'static str, depth: u8) -> impl IntoElement {
@@ -420,8 +426,9 @@ fn measure(id: &'static str, depth: u8) -> impl IntoElement {
                 }
                 (before, *entry)
             });
-            if OPEN_SUB.with(std::cell::Cell::get).is_some()
-                && sub_flips(p) != sub_flips(before)
+            let root_changed = depth == 0 && CURSOR_X.get().is_some_and(|x| root_flips(p, x) != root_flips(before, x));
+            let sub_changed = OPEN_SUB.with(std::cell::Cell::get).is_some() && sub_flips(p) != sub_flips(before);
+            if (root_changed || sub_changed)
                 && FLIP_REFRESHES.with(|c| {
                     let n = c.get();
                     if n < 2 {
@@ -822,7 +829,12 @@ fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuI
 }
 
 pub fn render(pos: Point<Pixels>, items: Vec<MenuItem>, dismiss: Dismiss) -> AnyElement {
-    render_anchored(pos, gpui::Anchor::TopLeft, items, dismiss)
+    let x = f32::from(pos.x) / f32::from(z(1.)).max(0.01);
+    let flip = PLACED.with(|m| m.borrow().get("context-menu").copied()).is_some_and(|p| root_flips(p, x));
+    let corner = if flip { gpui::Anchor::TopRight } else { gpui::Anchor::TopLeft };
+    let menu = place_at(pos, corner, items, dismiss, 10);
+    CURSOR_X.set(Some(x));
+    menu
 }
 
 pub fn render_anchored(pos: Point<Pixels>, corner: gpui::Anchor, items: Vec<MenuItem>, dismiss: Dismiss) -> AnyElement {
@@ -830,6 +842,12 @@ pub fn render_anchored(pos: Point<Pixels>, corner: gpui::Anchor, items: Vec<Menu
 }
 
 pub fn render_anchored_at(pos: Point<Pixels>, corner: gpui::Anchor, items: Vec<MenuItem>, dismiss: Dismiss, priority: usize) -> AnyElement {
+    let menu = place_at(pos, corner, items, dismiss, priority);
+    CURSOR_X.set(None);
+    menu
+}
+
+fn place_at(pos: Point<Pixels>, corner: gpui::Anchor, items: Vec<MenuItem>, dismiss: Dismiss, priority: usize) -> AnyElement {
     let inner = dismiss;
     let dismiss: Dismiss = Rc::new(move |w, cx| {
         reset_state();
