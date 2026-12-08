@@ -464,6 +464,14 @@ def run_steps(inst, steps):
         tool = s.pop("tool")
         wait = s.pop("wait", 0.35)
         reveal = s.pop("reveal", None)
+        if "glob" in s:
+            pat = s.pop("glob")
+            end = time.time() + 20
+            while not (hits := sorted((e for e in inst.call("ui_tree")["elements"] if fnmatch.fnmatchcase(e["id"], pat) and e.get("bounds")), key=lambda e: e["bounds"][1])):
+                if time.time() > end:
+                    raise RuntimeError(f"{pat} never showed up")
+                time.sleep(0.4)
+            s["id"] = hits[-1]["id"]
         if "id" in s:
             wait_for(inst, s["id"], reveal=reveal)
         if tool != "sleep":
@@ -496,6 +504,11 @@ def reset(inst):
         time.sleep(0.15)
     inst.call("navigate", route="home")
     time.sleep(0.3)
+    ids = {e["id"]: e for e in inst.call("ui_tree")["elements"]}
+    friends = ids.get("dm-nav-friends")
+    if friends and "selected" not in str(friends.get("role", "")):
+        inst.call("click", id="dm-nav-friends")
+        time.sleep(0.3)
 
 
 def report_md(name, spec, rows, when):

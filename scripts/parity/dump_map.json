@@ -123,7 +123,7 @@
    ]
   },
   "search-add-date.json": {
-   "scene": "guild-chat",
+   "scene": "dm",
    "steps": [
     {
      "tool": "click",
@@ -3127,7 +3127,7 @@
    "view": "Inbox popout"
   },
   "vanilla-jump-present.json": {
-   "scene": "guild-chat",
+   "scene": "dm",
    "steps": [],
    "pairs": [],
    "view": "Guild chat: jump to present bar",
@@ -3503,11 +3503,11 @@
    "view": "Guild context menu"
   },
   "vanilla-menu-image.json": {
-   "scene": "guild-chat",
+   "scene": "dm",
    "steps": [
     {
      "tool": "right_click",
-     "id": "message-content-19000001",
+     "glob": "message-attachment-*",
      "wait": 0.6
     }
    ],
@@ -3520,7 +3520,7 @@
     }
    ],
    "view": "Image context menu",
-   "note": "demo message has a link embed, not an image"
+   "note": "DM image context menu on the last demo image attachment of DM 900"
   },
   "vanilla-menu-link.json": {
    "scene": "guild-chat",
