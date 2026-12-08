@@ -3368,7 +3368,7 @@ dependencies = [
 [[package]]
 name = "gpui-base"
 version = "0.10.0"
-source = "git+https://github.com/RoxasYTB/project-phoenix?rev=6156d887c3d2fc715c73e1d81f68d515f4ae1e16#6156d887c3d2fc715c73e1d81f68d515f4ae1e16"
+source = "git+https://github.com/RoxasYTB/project-phoenix?rev=6535d18d92c96b3d0adf705f7cea979151187e56#6535d18d92c96b3d0adf705f7cea979151187e56"
 dependencies = [
  "aho-corasick",
  "anyhow",
@@ -3483,7 +3483,7 @@ dependencies = [
 [[package]]
 name = "gpui-pre"
 version = "0.3.12"
-source = "git+https://github.com/RoxasYTB/project-phoenix?rev=6156d887c3d2fc715c73e1d81f68d515f4ae1e16#6156d887c3d2fc715c73e1d81f68d515f4ae1e16"
+source = "git+https://github.com/RoxasYTB/project-phoenix?rev=6535d18d92c96b3d0adf705f7cea979151187e56#6535d18d92c96b3d0adf705f7cea979151187e56"
 dependencies = [
  "accesskit",
  "anyhow",
@@ -3668,7 +3668,7 @@ dependencies = [
 [[package]]
 name = "gpui-pre-linux"
 version = "0.3.12"
-source = "git+https://github.com/RoxasYTB/project-phoenix?rev=6156d887c3d2fc715c73e1d81f68d515f4ae1e16#6156d887c3d2fc715c73e1d81f68d515f4ae1e16"
+source = "git+https://github.com/RoxasYTB/project-phoenix?rev=6535d18d92c96b3d0adf705f7cea979151187e56#6535d18d92c96b3d0adf705f7cea979151187e56"
 dependencies = [
  "accesskit",
  "accesskit_unix",
@@ -3923,7 +3923,7 @@ dependencies = [
 [[package]]
 name = "gpui-pre-wgpu"
 version = "0.3.12"
-source = "git+https://github.com/RoxasYTB/project-phoenix?rev=6156d887c3d2fc715c73e1d81f68d515f4ae1e16#6156d887c3d2fc715c73e1d81f68d515f4ae1e16"
+source = "git+https://github.com/RoxasYTB/project-phoenix?rev=6535d18d92c96b3d0adf705f7cea979151187e56#6535d18d92c96b3d0adf705f7cea979151187e56"
 dependencies = [
  "anyhow",
  "bytemuck",
@@ -3950,8 +3950,7 @@ dependencies = [
 [[package]]
 name = "gpui-pre-windows"
 version = "0.3.12"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7201762420222d5b5ce5bdf0056996199212a3349bfb2457a3a0238c688681f3"
+source = "git+https://github.com/RoxasYTB/project-phoenix?rev=6535d18d92c96b3d0adf705f7cea979151187e56#6535d18d92c96b3d0adf705f7cea979151187e56"
 dependencies = [
  "accesskit",
  "accesskit_windows",
@@ -3970,6 +3969,7 @@ dependencies = [
  "rand 0.9.5",
  "raw-window-handle",
  "smallvec",
+ "unicode-bidi",
  "uuid",
  "windows 0.62.2",
  "windows-core 0.62.2",
