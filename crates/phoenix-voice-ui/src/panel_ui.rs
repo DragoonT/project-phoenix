@@ -646,6 +646,7 @@ fn action_button<H: VoicePanelHost>(
         .border_1()
         .border_color(c(Palette::BORDER_MUTED))
         .bg(tk(idx::CONTROL_SECONDARY_BACKGROUND_DEFAULT))
+        .node("button", || id.into())
         .hover(|s| s.bg(tk(idx::CONTROL_SECONDARY_BACKGROUND_HOVER)))
         .cursor_pointer()
         .flex()
@@ -690,6 +691,7 @@ fn camera_button<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl IntoEl
         .border_1()
         .border_color(c(Palette::BORDER_MUTED))
         .bg(bg)
+        .node(if on { "button-on" } else { "button" }, || "voice-camera".into())
         .hover(move |s| s.bg(hover))
         .cursor_pointer()
         .flex()
@@ -755,6 +757,7 @@ fn screen_button<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl IntoEl
         .border_1()
         .border_color(c(Palette::BORDER_MUTED))
         .bg(bg)
+        .node(if on { "button-on" } else { "button" }, || "voice-screen".into())
         .hover(move |s| s.bg(hover))
         .cursor_pointer()
         .flex()
@@ -871,6 +874,7 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
         .flex()
         .flex_col()
         .gap(z(bx.gap))
+        .node("region", || "rtc-panel".into())
         .child(
             div()
                 .when(!enlarge, |d| d.h(z(32.)).items_center())
@@ -887,6 +891,7 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
                         .when(enlarge, |d| d.items_start())
                         .gap(z(8.))
                         .cursor_pointer()
+                        .node("button", || "voice-status".into())
                         .tooltip(move |window, cx| {
                             gpui_component::tooltip::Tooltip::new(ping.clone()).build(window, cx)
                         })
@@ -904,6 +909,7 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
                             div()
                                 .flex_none()
                                 .mt(z(bx.ping_top))
+                                .node("img", || "voice-ping".into())
                                 .child(large_ping(v.quality(), tk(bg))),
                         )
                         .child(
@@ -928,6 +934,7 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
                                                 .font_weight(FontWeight::MEDIUM)
                                                 .text_color(color)
                                                 .text_ellipsis()
+                                                .node("text", || "voice-status-title".into())
                                                 .child(title),
                                         ),
                                 )
@@ -941,6 +948,7 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
                                         .text_color(c(Palette::TEXT_MUTED))
                                         .text_ellipsis()
                                         .hover(|s| s.underline())
+                                        .node("link", || "voice-channel-link".into())
                                         .on_click(cx.listener(|a, _, _, cx| {
                                             cx.stop_propagation();
                                             a.open_voice_channel(cx);
@@ -973,6 +981,7 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
                                 ),
                                 false,
                             )
+                            .node("button", || "voice-noise".into())
                             .when(noise_available, |button| {
                                 button
                                     .role(gpui::Role::Button)
@@ -1023,6 +1032,7 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
                                 ),
                                 false,
                             )
+                            .node("button", || "voice-disconnect".into())
                             .tip(t!("voice.disconnect"))
                             .on_click(cx.listener(|a, _, _, cx| a.leave_voice(cx))),
                         ),
@@ -1032,6 +1042,7 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
             div()
                 .flex()
                 .gap(z(8.))
+                .node("toolbar", || "voice-actions".into())
                 .child(camera_button(app, cx))
                 .child(screen_button(app, cx))
                 .child(action_button(

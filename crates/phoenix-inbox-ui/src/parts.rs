@@ -75,7 +75,8 @@ pub fn tab_bar<H: AppHost>(sel: InboxTab, on_tab: OnTab<H>, cx: &mut Context<H>)
         .mx(z(-16.))
         .flex()
         .border_b_1()
-        .border_color(tk(idx::BORDER_SUBTLE));
+        .border_color(tk(idx::BORDER_SUBTLE))
+        .node("tablist", || "inbox-tabs".into());
     for (i, (t, id, key)) in TABS.into_iter().enumerate() {
         let on = t == sel;
         bar = bar.child(
@@ -118,6 +119,7 @@ pub fn caught_up(tip: Option<SharedString>) -> AnyElement {
         .flex_col()
         .items_center()
         .justify_center()
+        .node("region", || "inbox-caught-up".into())
         .child(
             div()
                 .mb(z(16.))

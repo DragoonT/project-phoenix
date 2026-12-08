@@ -390,7 +390,183 @@
      "wait": 1.2
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "rtc-panel",
+     "dump": {
+      "cls": "container_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-status",
+     "dump": {
+      "cls": "rtcConnectionStatus_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-ping",
+     "dump": {
+      "cls": "clickablePing_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-status-title",
+     "dump": {
+      "cls": "text_Ybsmt1",
+      "within": [
+       530,
+       540
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-channel-link",
+     "dump": {
+      "cls": "channel_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-noise",
+     "dump": {
+      "aria": "Suppression du bruit optimisée par Krisp"
+     }
+    },
+    {
+     "phoenix": "voice-disconnect",
+     "dump": {
+      "aria": "Déconnecter",
+      "within": [
+       540,
+       550
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-actions",
+     "dump": {
+      "cls": "actionButtons_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-camera",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       20,
+       30
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-screen",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       115,
+       125
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-activity",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       210,
+       215
+      ]
+     }
+    },
+    {
+     "phoenix": "call-bar",
+     "dump": {
+      "cls": "bottomControls_rTsZa_"
+     }
+    },
+    {
+     "phoenix": "call-mic",
+     "dump": {
+      "aria": "Rendre muet",
+      "within": [
+       640,
+       650
+      ],
+      "x_within": [
+       625,
+       640
+      ]
+     }
+    },
+    {
+     "phoenix": "call-mic-caret",
+     "dump": {
+      "aria": "Plus d'options de micro"
+     }
+    },
+    {
+     "phoenix": "call-camera",
+     "dump": {
+      "aria": "Allumer la caméra"
+     }
+    },
+    {
+     "phoenix": "call-camera-caret",
+     "dump": {
+      "aria": "Plus d'options de caméra"
+     }
+    },
+    {
+     "phoenix": "call-screen",
+     "dump": {
+      "cls": "centerButton_K9Xq13",
+      "x_within": [
+       780,
+       790
+      ]
+     }
+    },
+    {
+     "phoenix": "call-activity",
+     "dump": {
+      "aria": "Commencer une activité"
+     }
+    },
+    {
+     "phoenix": "call-more",
+     "dump": {
+      "aria": "Plus d'options",
+      "tag": "button",
+      "x_within": [
+       945,
+       950
+      ]
+     }
+    },
+    {
+     "phoenix": "call-disconnect",
+     "dump": {
+      "cls": "disconnect_K9Xq13"
+     }
+    },
+    {
+     "phoenix": "call-tray-invite",
+     "dump": {
+      "cls": "leftTrayIcon_hbKzX7"
+     }
+    },
+    {
+     "phoenix": "call-tray-fullscreen",
+     "dump": {
+      "aria": "Plein écran"
+     }
+    },
+    {
+     "phoenix": "call-participants",
+     "dump": {
+      "cls": "participantsButton_1uD6uZ"
+     }
+    }
+   ],
    "view": "Voice call view",
    "drop": [
     "members",
@@ -951,14 +1127,142 @@
   },
   "vanilla-friends-addfriend.json": {
    "scene": "home",
-   "steps": [],
-   "pairs": [],
-   "view": "Friends: add friend",
-   "note": "friends tabs not exposed by ui_tree yet; sidebar and user panel only"
+   "steps": [
+    {
+     "tool": "click",
+     "id": "friends-tab-add",
+     "wait": 0.8
+    }
+   ],
+   "pairs": [
+    {
+     "phoenix": "friends-header",
+     "dump": {
+      "cls": "container_ybUK7Z",
+      "within": [
+       30,
+       40
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-title",
+     "dump": {
+      "tag": "h1",
+      "text": "Amis"
+     }
+    },
+    {
+     "phoenix": "friends-tab-online",
+     "dump": {
+      "cls": "item_6zZYhF",
+      "within": [
+       40,
+       45
+      ],
+      "x_within": [
+       525,
+       540
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-tab-all",
+     "dump": {
+      "cls": "item_6zZYhF",
+      "within": [
+       40,
+       45
+      ],
+      "x_within": [
+       620,
+       630
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-tab-add",
+     "dump": {
+      "cls": "addFriend_zrUwGA"
+     }
+    },
+    {
+     "phoenix": "friends-new-group-dm",
+     "dump": {
+      "aria": "Nouveau groupe privé"
+     }
+    },
+    {
+     "phoenix": "friends-column",
+     "dump": {
+      "cls": "peopleColumn_zrUwGA"
+     }
+    },
+    {
+     "phoenix": "friends-active-now",
+     "dump": {
+      "cls": "nowPlayingColumn_zrUwGA"
+     }
+    },
+    {
+     "phoenix": "add-friend-header",
+     "dump": {
+      "cls": "header_zRLjtn"
+     }
+    },
+    {
+     "phoenix": "add-friend-title",
+     "dump": {
+      "tag": "h2",
+      "text": "Ajouter"
+     }
+    },
+    {
+     "phoenix": "add-friend-form",
+     "dump": {
+      "cls": "addFriendInputWrapper_jF-DiS"
+     }
+    },
+    {
+     "phoenix": "add-friend-input",
+     "dump": {
+      "cls": "inputWrapper_b-mzk1"
+     }
+    },
+    {
+     "phoenix": "add-friend-send",
+     "dump": {
+      "cls": "button_F7qvhY",
+      "within": [
+       200,
+       210
+      ]
+     }
+    },
+    {
+     "phoenix": "add-friend-note",
+     "dump": {
+      "cls": "friendNoteTextArea_jF-DiS"
+     }
+    },
+    {
+     "phoenix": "add-friend-discovery",
+     "dump": {
+      "cls": "container_OlkxSE"
+     }
+    }
+   ],
+   "view": "Friends: add friend"
   },
   "vanilla-friends-all.json": {
    "scene": "home",
-   "steps": [],
+   "steps": [
+    {
+     "tool": "click",
+     "id": "friends-tab-all",
+     "wait": 0.8
+    }
+   ],
    "pairs": [
     {
      "phoenix": "rail-home-icon",
@@ -1082,14 +1386,210 @@
      "dump": {
       "aria": "Créer un MP"
      }
+    },
+    {
+     "phoenix": "friends-header",
+     "dump": {
+      "cls": "container_ybUK7Z",
+      "within": [
+       30,
+       40
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-title",
+     "dump": {
+      "tag": "h1",
+      "text": "Amis"
+     }
+    },
+    {
+     "phoenix": "friends-tab-online",
+     "dump": {
+      "cls": "item_6zZYhF",
+      "within": [
+       40,
+       45
+      ],
+      "x_within": [
+       525,
+       540
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-tab-all",
+     "dump": {
+      "cls": "item_6zZYhF",
+      "within": [
+       40,
+       45
+      ],
+      "x_within": [
+       620,
+       630
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-tab-pending",
+     "dump": {
+      "cls": "item_6zZYhF",
+      "within": [
+       40,
+       45
+      ],
+      "x_within": [
+       690,
+       700
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-tab-add",
+     "dump": {
+      "cls": "addFriend_zrUwGA"
+     }
+    },
+    {
+     "phoenix": "friends-new-group-dm",
+     "dump": {
+      "aria": "Nouveau groupe privé"
+     }
+    },
+    {
+     "phoenix": "friends-column",
+     "dump": {
+      "cls": "peopleColumn_zrUwGA"
+     }
+    },
+    {
+     "phoenix": "friends-active-now",
+     "dump": {
+      "cls": "nowPlayingColumn_zrUwGA"
+     }
+    },
+    {
+     "phoenix": "friends-search",
+     "dump": {
+      "cls": "wrapper_UcGqzv",
+      "within": [
+       90,
+       100
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-list",
+     "dump": {
+      "cls": "peopleList_wVFOQW"
+     }
+    },
+    {
+     "phoenix": "friends-section-title-1",
+     "dump": {
+      "cls": "title_lBh9qJ"
+     }
+    },
+    {
+     "phoenix": {
+      "glob": "friend-row-*"
+     },
+     "dump": {
+      "cls": "peopleListItem_y75PxA",
+      "within": [
+       190,
+       200
+      ]
+     },
+     "name": "friend-row-first"
+    },
+    {
+     "phoenix": {
+      "glob": "friend-avatar-*"
+     },
+     "dump": {
+      "cls": "avatar_jPuNMC",
+      "within": [
+       200,
+       210
+      ]
+     },
+     "name": "friend-avatar-first"
+    },
+    {
+     "phoenix": {
+      "glob": "friend-name-*"
+     },
+     "dump": {
+      "cls": "username_jPuNMC",
+      "within": [
+       200,
+       210
+      ]
+     },
+     "name": "friend-name-first"
+    },
+    {
+     "phoenix": {
+      "glob": "friend-status-*"
+     },
+     "dump": {
+      "cls": "subtext_jPuNMC",
+      "within": [
+       220,
+       230
+      ]
+     },
+     "name": "friend-status-first"
+    },
+    {
+     "phoenix": {
+      "glob": "friend-msg-*"
+     },
+     "dump": {
+      "cls": "actionButton_5GqXgh",
+      "within": [
+       200,
+       210
+      ],
+      "x_within": [
+       800,
+       805
+      ]
+     },
+     "name": "friend-msg-first"
+    },
+    {
+     "phoenix": {
+      "glob": "friend-more-*"
+     },
+     "dump": {
+      "cls": "actionButton_5GqXgh",
+      "within": [
+       200,
+       210
+      ],
+      "x_within": [
+       845,
+       850
+      ]
+     },
+     "name": "friend-more-first"
     }
    ],
-   "view": "Friends: all",
-   "note": "friends tabs not exposed by ui_tree yet; sidebar and user panel only"
+   "view": "Friends: all"
   },
   "vanilla-friends-online.json": {
    "scene": "home",
-   "steps": [],
+   "steps": [
+    {
+     "tool": "click",
+     "id": "friends-tab-online",
+     "wait": 0.8
+    }
+   ],
    "pairs": [
     {
      "phoenix": "rail-home-icon",
@@ -1213,17 +1713,318 @@
      "dump": {
       "aria": "Créer un MP"
      }
+    },
+    {
+     "phoenix": "friends-header",
+     "dump": {
+      "cls": "container_ybUK7Z",
+      "within": [
+       30,
+       40
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-title",
+     "dump": {
+      "tag": "h1",
+      "text": "Amis"
+     }
+    },
+    {
+     "phoenix": "friends-tab-online",
+     "dump": {
+      "cls": "item_6zZYhF",
+      "within": [
+       40,
+       45
+      ],
+      "x_within": [
+       525,
+       540
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-tab-all",
+     "dump": {
+      "cls": "item_6zZYhF",
+      "within": [
+       40,
+       45
+      ],
+      "x_within": [
+       620,
+       630
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-tab-pending",
+     "dump": {
+      "cls": "item_6zZYhF",
+      "within": [
+       40,
+       45
+      ],
+      "x_within": [
+       690,
+       700
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-tab-add",
+     "dump": {
+      "cls": "addFriend_zrUwGA"
+     }
+    },
+    {
+     "phoenix": "friends-new-group-dm",
+     "dump": {
+      "aria": "Nouveau groupe privé"
+     }
+    },
+    {
+     "phoenix": "friends-column",
+     "dump": {
+      "cls": "peopleColumn_zrUwGA"
+     }
+    },
+    {
+     "phoenix": "friends-active-now",
+     "dump": {
+      "cls": "nowPlayingColumn_zrUwGA"
+     }
+    },
+    {
+     "phoenix": "friends-search",
+     "dump": {
+      "cls": "wrapper_UcGqzv",
+      "within": [
+       90,
+       100
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-list",
+     "dump": {
+      "cls": "peopleList_wVFOQW"
+     }
+    },
+    {
+     "phoenix": "friends-section-title-1",
+     "dump": {
+      "cls": "title_lBh9qJ"
+     }
+    },
+    {
+     "phoenix": {
+      "glob": "friend-row-*"
+     },
+     "dump": {
+      "cls": "peopleListItem_y75PxA",
+      "within": [
+       190,
+       200
+      ]
+     },
+     "name": "friend-row-first"
+    },
+    {
+     "phoenix": {
+      "glob": "friend-avatar-*"
+     },
+     "dump": {
+      "cls": "avatar_jPuNMC",
+      "within": [
+       200,
+       210
+      ]
+     },
+     "name": "friend-avatar-first"
+    },
+    {
+     "phoenix": {
+      "glob": "friend-name-*"
+     },
+     "dump": {
+      "cls": "username_jPuNMC",
+      "within": [
+       200,
+       210
+      ]
+     },
+     "name": "friend-name-first"
+    },
+    {
+     "phoenix": {
+      "glob": "friend-status-*"
+     },
+     "dump": {
+      "cls": "subtext_jPuNMC",
+      "within": [
+       220,
+       230
+      ]
+     },
+     "name": "friend-status-first"
+    },
+    {
+     "phoenix": {
+      "glob": "friend-msg-*"
+     },
+     "dump": {
+      "cls": "actionButton_5GqXgh",
+      "within": [
+       200,
+       210
+      ],
+      "x_within": [
+       800,
+       805
+      ]
+     },
+     "name": "friend-msg-first"
+    },
+    {
+     "phoenix": {
+      "glob": "friend-more-*"
+     },
+     "dump": {
+      "cls": "actionButton_5GqXgh",
+      "within": [
+       200,
+       210
+      ],
+      "x_within": [
+       845,
+       850
+      ]
+     },
+     "name": "friend-more-first"
     }
    ],
-   "view": "Friends: online",
-   "note": "friends tabs not exposed by ui_tree yet; sidebar and user panel only"
+   "view": "Friends: online"
   },
   "vanilla-friends-pending.json": {
    "scene": "home",
-   "steps": [],
-   "pairs": [],
-   "view": "Friends: pending",
-   "note": "friends tabs not exposed by ui_tree yet; sidebar and user panel only"
+   "steps": [
+    {
+     "tool": "click",
+     "id": "friends-tab-pending",
+     "wait": 0.8
+    }
+   ],
+   "pairs": [
+    {
+     "phoenix": "friends-header",
+     "dump": {
+      "cls": "container_ybUK7Z",
+      "within": [
+       30,
+       40
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-title",
+     "dump": {
+      "tag": "h1",
+      "text": "Amis"
+     }
+    },
+    {
+     "phoenix": "friends-tab-online",
+     "dump": {
+      "cls": "item_6zZYhF",
+      "within": [
+       40,
+       45
+      ],
+      "x_within": [
+       525,
+       540
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-tab-all",
+     "dump": {
+      "cls": "item_6zZYhF",
+      "within": [
+       40,
+       45
+      ],
+      "x_within": [
+       620,
+       630
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-tab-pending",
+     "dump": {
+      "cls": "item_6zZYhF",
+      "within": [
+       40,
+       45
+      ],
+      "x_within": [
+       690,
+       700
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-tab-add",
+     "dump": {
+      "cls": "addFriend_zrUwGA"
+     }
+    },
+    {
+     "phoenix": "friends-new-group-dm",
+     "dump": {
+      "aria": "Nouveau groupe privé"
+     }
+    },
+    {
+     "phoenix": "friends-column",
+     "dump": {
+      "cls": "peopleColumn_zrUwGA"
+     }
+    },
+    {
+     "phoenix": "friends-active-now",
+     "dump": {
+      "cls": "nowPlayingColumn_zrUwGA"
+     }
+    },
+    {
+     "phoenix": "friends-search",
+     "dump": {
+      "cls": "wrapper_UcGqzv",
+      "within": [
+       90,
+       100
+      ]
+     }
+    },
+    {
+     "phoenix": "friends-list",
+     "dump": {
+      "cls": "peopleList_wVFOQW"
+     }
+    },
+    {
+     "phoenix": "friends-section-title-1",
+     "dump": {
+      "cls": "title_lBh9qJ"
+     }
+    }
+   ],
+   "view": "Friends: pending"
   },
   "vanilla-group-dm.json": {
    "scene": "dm",
@@ -1815,6 +2616,72 @@
      "dump": {
       "role": "dialog"
      }
+    },
+    {
+     "phoenix": "inbox-header",
+     "dump": {
+      "cls": "header_LSviKk"
+     }
+    },
+    {
+     "phoenix": "inbox-title",
+     "dump": {
+      "cls": "inboxTitle_LSviK"
+     }
+    },
+    {
+     "phoenix": "inbox-friend-requests",
+     "dump": {
+      "cls": "friendRequestsButton_QwUPp6"
+     }
+    },
+    {
+     "phoenix": "inbox-tabs",
+     "dump": {
+      "cls": "tabBar_LSviKk"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-unreads",
+     "dump": {
+      "role": "tab",
+      "aria": "Messages non lus"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-mentions",
+     "dump": {
+      "role": "tab",
+      "aria": "Mentions"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-saved",
+     "dump": {
+      "role": "tab",
+      "aria": "Messages marqués"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-reminders",
+     "dump": {
+      "role": "tab",
+      "aria": "Rappels"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-scheduled",
+     "dump": {
+      "role": "tab",
+      "aria": "Programmés"
+     }
+    },
+    {
+     "phoenix": "inbox-read-all",
+     "dump": {
+      "aria": "Tout marquer comme lu",
+      "tag": "button"
+     }
     }
    ],
    "view": "Inbox popout"
@@ -1828,6 +2695,11 @@
       "ctrl-i"
      ],
      "wait": 0.8
+    },
+    {
+     "tool": "click",
+     "id": "inbox-tab-mentions",
+     "wait": 0.8
     }
    ],
    "pairs": [
@@ -1835,6 +2707,65 @@
      "phoenix": "inbox-popout",
      "dump": {
       "role": "dialog"
+     }
+    },
+    {
+     "phoenix": "inbox-header",
+     "dump": {
+      "cls": "header_LSviKk"
+     }
+    },
+    {
+     "phoenix": "inbox-title",
+     "dump": {
+      "cls": "inboxTitle_LSviK"
+     }
+    },
+    {
+     "phoenix": "inbox-friend-requests",
+     "dump": {
+      "cls": "friendRequestsButton_QwUPp6"
+     }
+    },
+    {
+     "phoenix": "inbox-tabs",
+     "dump": {
+      "cls": "tabBar_LSviKk"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-unreads",
+     "dump": {
+      "role": "tab",
+      "aria": "Messages non lus"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-mentions",
+     "dump": {
+      "role": "tab",
+      "aria": "Mentions"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-saved",
+     "dump": {
+      "role": "tab",
+      "aria": "Messages marqués"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-reminders",
+     "dump": {
+      "role": "tab",
+      "aria": "Rappels"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-scheduled",
+     "dump": {
+      "role": "tab",
+      "aria": "Programmés"
      }
     }
    ],
@@ -1849,6 +2780,11 @@
       "ctrl-i"
      ],
      "wait": 0.8
+    },
+    {
+     "tool": "click",
+     "id": "inbox-tab-saved",
+     "wait": 0.8
     }
    ],
    "pairs": [
@@ -1856,6 +2792,65 @@
      "phoenix": "inbox-popout",
      "dump": {
       "role": "dialog"
+     }
+    },
+    {
+     "phoenix": "inbox-header",
+     "dump": {
+      "cls": "header_LSviKk"
+     }
+    },
+    {
+     "phoenix": "inbox-title",
+     "dump": {
+      "cls": "inboxTitle_LSviK"
+     }
+    },
+    {
+     "phoenix": "inbox-friend-requests",
+     "dump": {
+      "cls": "friendRequestsButton_QwUPp6"
+     }
+    },
+    {
+     "phoenix": "inbox-tabs",
+     "dump": {
+      "cls": "tabBar_LSviKk"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-unreads",
+     "dump": {
+      "role": "tab",
+      "aria": "Messages non lus"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-mentions",
+     "dump": {
+      "role": "tab",
+      "aria": "Mentions"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-saved",
+     "dump": {
+      "role": "tab",
+      "aria": "Messages marqués"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-reminders",
+     "dump": {
+      "role": "tab",
+      "aria": "Rappels"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-scheduled",
+     "dump": {
+      "role": "tab",
+      "aria": "Programmés"
      }
     }
    ],
@@ -1870,6 +2865,11 @@
       "ctrl-i"
      ],
      "wait": 0.8
+    },
+    {
+     "tool": "click",
+     "id": "inbox-tab-reminders",
+     "wait": 0.8
     }
    ],
    "pairs": [
@@ -1877,6 +2877,65 @@
      "phoenix": "inbox-popout",
      "dump": {
       "role": "dialog"
+     }
+    },
+    {
+     "phoenix": "inbox-header",
+     "dump": {
+      "cls": "header_LSviKk"
+     }
+    },
+    {
+     "phoenix": "inbox-title",
+     "dump": {
+      "cls": "inboxTitle_LSviK"
+     }
+    },
+    {
+     "phoenix": "inbox-friend-requests",
+     "dump": {
+      "cls": "friendRequestsButton_QwUPp6"
+     }
+    },
+    {
+     "phoenix": "inbox-tabs",
+     "dump": {
+      "cls": "tabBar_LSviKk"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-unreads",
+     "dump": {
+      "role": "tab",
+      "aria": "Messages non lus"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-mentions",
+     "dump": {
+      "role": "tab",
+      "aria": "Mentions"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-saved",
+     "dump": {
+      "role": "tab",
+      "aria": "Messages marqués"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-reminders",
+     "dump": {
+      "role": "tab",
+      "aria": "Rappels"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-scheduled",
+     "dump": {
+      "role": "tab",
+      "aria": "Programmés"
      }
     }
    ],
@@ -1891,6 +2950,11 @@
       "ctrl-i"
      ],
      "wait": 0.8
+    },
+    {
+     "tool": "click",
+     "id": "inbox-tab-scheduled",
+     "wait": 0.8
     }
    ],
    "pairs": [
@@ -1898,6 +2962,65 @@
      "phoenix": "inbox-popout",
      "dump": {
       "role": "dialog"
+     }
+    },
+    {
+     "phoenix": "inbox-header",
+     "dump": {
+      "cls": "header_LSviKk"
+     }
+    },
+    {
+     "phoenix": "inbox-title",
+     "dump": {
+      "cls": "inboxTitle_LSviK"
+     }
+    },
+    {
+     "phoenix": "inbox-friend-requests",
+     "dump": {
+      "cls": "friendRequestsButton_QwUPp6"
+     }
+    },
+    {
+     "phoenix": "inbox-tabs",
+     "dump": {
+      "cls": "tabBar_LSviKk"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-unreads",
+     "dump": {
+      "role": "tab",
+      "aria": "Messages non lus"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-mentions",
+     "dump": {
+      "role": "tab",
+      "aria": "Mentions"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-saved",
+     "dump": {
+      "role": "tab",
+      "aria": "Messages marqués"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-reminders",
+     "dump": {
+      "role": "tab",
+      "aria": "Rappels"
+     }
+    },
+    {
+     "phoenix": "inbox-tab-scheduled",
+     "dump": {
+      "role": "tab",
+      "aria": "Programmés"
      }
     }
    ],
@@ -3246,6 +4369,62 @@
        100
       ]
      }
+    },
+    {
+     "phoenix": "search-group-1",
+     "dump": {
+      "cls": "groupHeader_lm2_KW"
+     }
+    },
+    {
+     "phoenix": "search-row-0",
+     "dump": {
+      "cls": "itemContainer_lm2_KW",
+      "within": [
+       118,
+       126
+      ]
+     }
+    },
+    {
+     "phoenix": "search-row-1",
+     "dump": {
+      "cls": "itemContainer_lm2_KW",
+      "within": [
+       166,
+       174
+      ]
+     }
+    },
+    {
+     "phoenix": "search-row-2",
+     "dump": {
+      "cls": "itemContainer_lm2_KW",
+      "within": [
+       214,
+       222
+      ]
+     }
+    },
+    {
+     "phoenix": "search-row-3",
+     "dump": {
+      "cls": "itemContainer_lm2_KW",
+      "within": [
+       262,
+       270
+      ]
+     }
+    },
+    {
+     "phoenix": "search-row-4",
+     "dump": {
+      "cls": "itemContainer_lm2_KW",
+      "within": [
+       310,
+       318
+      ]
+     }
     }
    ],
    "view": "Search options popout"
@@ -4365,7 +5544,94 @@
      "wait": 1.2
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "rtc-panel",
+     "dump": {
+      "cls": "container_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-status",
+     "dump": {
+      "cls": "rtcConnectionStatus_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-ping",
+     "dump": {
+      "cls": "clickablePing_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-status-title",
+     "dump": {
+      "cls": "text_Ybsmt1",
+      "within": [
+       530,
+       540
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-channel-link",
+     "dump": {
+      "cls": "channel_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-noise",
+     "dump": {
+      "aria": "Suppression du bruit optimisée par Krisp"
+     }
+    },
+    {
+     "phoenix": "voice-disconnect",
+     "dump": {
+      "aria": "Déconnecter",
+      "within": [
+       540,
+       550
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-actions",
+     "dump": {
+      "cls": "actionButtons_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-camera",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       20,
+       30
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-screen",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       115,
+       125
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-activity",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       210,
+       215
+      ]
+     }
+    }
+   ],
    "view": "Voice channel text chat",
    "drop": [
     "members"

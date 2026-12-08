@@ -105,6 +105,7 @@ pub fn inbox_popout<H: InboxViewHost>(app: &H, cx: &mut Context<H>) -> Option<An
         InboxTab::Unreads => {
             controls = controls.child(
                 sm_icon_button("inbox-read-all", "inbox/read-all")
+                    .node("button", || "inbox-read-all".into())
                     .tip(phoenix_i18n::t!("inbox.read_all"))
                     .on_click(cx.listener(|a, ev: &gpui::ClickEvent, _, cx| {
                         if ev.modifiers().shift {
@@ -116,7 +117,7 @@ pub fn inbox_popout<H: InboxViewHost>(app: &H, cx: &mut Context<H>) -> Option<An
             )
         }
         InboxTab::Mentions => {
-            controls = controls.child(sm_icon_button("inbox-filter", "inbox/filter").on_click(cx.listener(|a, _, _, cx| {
+            controls = controls.child(sm_icon_button("inbox-filter", "inbox/filter").node("button", || "inbox-filter".into()).on_click(cx.listener(|a, _, _, cx| {
                 a.inbox_mut().filter_menu = !a.inbox().filter_menu;
                 cx.notify();
             })))
@@ -130,6 +131,7 @@ pub fn inbox_popout<H: InboxViewHost>(app: &H, cx: &mut Context<H>) -> Option<An
             .min_w(z(32.))
             .gap(z(8.))
             .when(pending > 0, |d| d.child(phoenix_ui_kit::count_badge::badge(pending)))
+            .node("button", || "inbox-friend-requests".into())
             .on_click(cx.listener(|a, _, _, cx| {
                 a.inbox_mut().open = false;
                 a.select_guild(None, cx);
@@ -141,6 +143,7 @@ pub fn inbox_popout<H: InboxViewHost>(app: &H, cx: &mut Context<H>) -> Option<An
         .flex_none()
         .pt(z(space::md()))
         .px(z(space::md()))
+        .node("header", || "inbox-header".into())
         .child(
             div()
                 .flex()
@@ -152,7 +155,7 @@ pub fn inbox_popout<H: InboxViewHost>(app: &H, cx: &mut Context<H>) -> Option<An
         .child(tab_bar(i.tab, std::rc::Rc::new(|a: &mut H, t: InboxTab, cx: &mut Context<H>| a.set_inbox_tab_view(t, cx)), cx));
 
     let inbox_scroll = INBOX_SCROLL.with(|h| h.clone());
-    let mut list = div().id("inbox-list").flex_1().min_h_0().overflow_y_scroll().track_scroll(&inbox_scroll).flex().flex_col();
+    let mut list = div().id("inbox-list").flex_1().min_h_0().overflow_y_scroll().track_scroll(&inbox_scroll).flex().flex_col().node("list", || "inbox-list".into());
     let scroller = |l: gpui::Stateful<gpui::Div>| l.pt(z(16.)).pl(z(16.)).pr(z(24.));
     match i.tab {
         InboxTab::Mentions => {
@@ -234,6 +237,7 @@ pub fn inbox_popout<H: InboxViewHost>(app: &H, cx: &mut Context<H>) -> Option<An
                 let s = stick(ix, head_height(app, m.channel, false));
                 list = list.child(
                     inbox_box()
+                        .node("listitem", move || format!("inbox-scheduled-{}", id.0))
                         .flex_col_reverse()
                         .child(
                             div()

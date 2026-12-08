@@ -5,6 +5,7 @@ use phoenix_backend::{backend::Backend as _, types::home::RelationshipKind};
 use phoenix_model::Id;
 use phoenix_theme::{Palette, c, generated::idx, tok, z};
 use phoenix_ui_kit::avatar::avatar;
+use phoenix_ui_kit::tag::Tag as _;
 
 use super::{model::*, parts::*};
 use crate::host::FriendsHost;
@@ -19,6 +20,7 @@ pub fn active_now<H: FriendsHost>(app: &H, cx: &mut Context<H>) -> impl IntoElem
         .relative()
         .flex_none()
         .h_full()
+        .node("complementary", || "friends-active-now".into())
         .child(active_now_column(app, cx).track_scroll(&scroll))
         .children(phoenix_ui_kit::scrollbar::thin_scrollbar_div(&scroll))
 }
