@@ -583,6 +583,7 @@ pub fn self_sub_text<H: MembersHost>(app: &H) -> Option<gpui::Div> {
             .mt(z(0.))
             .h(z(13.))
             .line_height(z(13.))
+            .font_weight(FontWeight::MEDIUM)
             .text_color(c(tok(idx::INTERACTIVE_TEXT_DEFAULT))),
     )
 }

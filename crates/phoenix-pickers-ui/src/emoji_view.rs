@@ -65,11 +65,9 @@ pub fn render_body<H: PickerHost>(cx: &mut Context<H>) -> AnyElement {
         );
     }
     if !searching {
-        let n = op.grid.sections.len();
         for (si, s) in op.grid.sections.iter().enumerate() {
             let first = s.first_row;
             let is_active = si == active;
-            let next_is_guild = matches!(op.grid.sections.get(si + 1).map(|s| &s.icon), Some(SectionIcon::Guild(..)));
             let (guild, content): (bool, AnyElement) = match &s.icon {
                 SectionIcon::Top => (
                     false,
@@ -96,11 +94,10 @@ pub fn render_body<H: PickerHost>(cx: &mut Context<H>) -> AnyElement {
             if matches!(s.icon, SectionIcon::Category(0)) && si > 0 {
                 list_el = list_el.child(div().flex_none().w(px(32.)).h(px(1.)).mt(px(4.)).mb(px(12.)).bg(tk(idx::BORDER_SUBTLE)));
             }
-            let mb = if guild || next_is_guild || si + 1 == n { 8. } else { 2. };
             let ls = list_state.clone();
             let locked = guild && op.grid.section_locked(si);
             list_el = list_el.child(
-                rail_item(("emoji-section", si), guild, is_active, mb)
+                rail_item(("emoji-section", si), guild, is_active, 8.)
                     .on_click(move |_, w, cx| {
                         ls.scroll_to(ListOffset { item_ix: first, offset_in_item: px(0.) });
                         with_host::<H>(cx, w, |_, _, cx| cx.notify());

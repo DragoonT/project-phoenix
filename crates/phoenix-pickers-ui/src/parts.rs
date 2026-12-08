@@ -10,6 +10,7 @@ pub fn tk(i: usize) -> gpui::Hsla {
 pub fn section_header(lead: Option<AnyElement>, title: SharedString) -> gpui::Div {
     let fg = tk(idx::TEXT_DEFAULT);
     div()
+        .w_full()
         .h(px(32.))
         .flex_none()
         .pl(px(8.))
@@ -108,7 +109,7 @@ pub fn search_box(input: &gpui::Entity<gpui_component::input::InputState>) -> gp
         .gap(px(4.))
         .rounded(px(8.))
         .bg(tk(idx::INPUT_BACKGROUND_DEFAULT))
-        .border_2()
+        .border_1()
         .border_color(tk(idx::INPUT_BORDER_ACTIVE))
         .flex()
         .items_center()

@@ -183,7 +183,7 @@ pub fn name_block_clickable<H: HeaderHost>(i: &Info, big: bool, trailing: Option
                 .gap_y(z(if big { 4. } else { 2. }))
                 .text_size(z(14.))
                 .line_height(z(18.))
-                .child(div().h(z(24.)).flex().items_center().text_color(c(tok(idx::TEXT_STRONG))).node("text", || "profile-username".into()).child(i.username.clone()))
+                .child(div().flex().items_center().text_color(c(tok(idx::TEXT_STRONG))).node("text", || "profile-username".into()).child(i.username.clone()))
                 .when_some(pronouns, |d, p| {
                     d.child(div().size(z(4.)).mx(z(1.)).rounded_full().bg(c(tok(idx::TEXT_DEFAULT))))
                         .child(div().mr(z(2.)).text_ellipsis().text_color(c(tok(idx::TEXT_DEFAULT))).node("text", || "profile-pronouns".into()).child(p))
