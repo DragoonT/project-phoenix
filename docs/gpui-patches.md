@@ -976,4 +976,4 @@ The pinned rev is now `e4784c0a`, two commits on top of `6535d18d` on the `gpui-
 
 **Cost.** Two float operations per text layout, already cached per element; no new allocation or pass.
 
-Rev: `4191653d` on the `gpui-lineheight` branch of origin (patches up to 29, on top of `6535d18d` of `gpui-bidi`). Keep the branch.
+Rev: `9ce2dc54` on main (the bidi caret fixes of `2830d711` plus patch 29; the first patch 29 rev `4191653d` on `gpui-lineheight` lacked them, and the merge kept `2830d711`, so patch 29 only reached the binaries with this pin).
