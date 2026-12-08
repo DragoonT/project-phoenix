@@ -433,19 +433,483 @@
   "vanilla-dm-profile-panel.json": {
    "scene": "dm",
    "steps": [],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "rail-home-icon",
+     "dump": {
+      "cls": "wrapper_hqZPsU",
+      "within": [
+       25,
+       45
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-separator-top",
+     "dump": {
+      "cls": "guildSeparator_3WHVfy",
+      "within": [
+       70,
+       100
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-guild-icon-100",
+     "dump": {
+      "cls": "blobContainer_IaPwK5"
+     },
+     "ignore": [
+      "y"
+     ]
+    },
+    {
+     "phoenix": "user-panel-avatar",
+     "dump": {
+      "cls": "avatar_g6VwXp"
+     }
+    },
+    {
+     "phoenix": "user-panel-status",
+     "dump": {
+      "cls": "subtext_yc3axZ"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic",
+     "dump": {
+      "aria": "Rendre muet"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic-menu",
+     "dump": {
+      "aria": "Options d'entrée"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen",
+     "dump": {
+      "aria": "Mettre en sourdine"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen-menu",
+     "dump": {
+      "aria": "Options de sortie"
+     }
+    },
+    {
+     "phoenix": "user-panel-settings",
+     "dump": {
+      "aria": "Paramètres utilisateur"
+     }
+    },
+    {
+     "phoenix": "dm-nav-friends",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       85,
+       105
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-nitro",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       125,
+       145
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-shop",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       165,
+       185
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-quests",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       205,
+       225
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-header",
+     "dump": {
+      "cls": "privateChannelsHeaderContainer_"
+     }
+    },
+    {
+     "phoenix": "dm-new",
+     "dump": {
+      "aria": "Créer un MP"
+     }
+    }
+   ],
    "view": "DM with profile panel"
   },
   "vanilla-dm-start.json": {
    "scene": "dm",
    "steps": [],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "rail-home-icon",
+     "dump": {
+      "cls": "wrapper_hqZPsU",
+      "within": [
+       25,
+       45
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-separator-top",
+     "dump": {
+      "cls": "guildSeparator_3WHVfy",
+      "within": [
+       70,
+       100
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-guild-icon-100",
+     "dump": {
+      "cls": "blobContainer_IaPwK5"
+     },
+     "ignore": [
+      "y"
+     ]
+    },
+    {
+     "phoenix": "user-panel-avatar",
+     "dump": {
+      "cls": "avatar_g6VwXp"
+     }
+    },
+    {
+     "phoenix": "user-panel-status",
+     "dump": {
+      "cls": "subtext_yc3axZ"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic",
+     "dump": {
+      "aria": "Rendre muet"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic-menu",
+     "dump": {
+      "aria": "Options d'entrée"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen",
+     "dump": {
+      "aria": "Mettre en sourdine"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen-menu",
+     "dump": {
+      "aria": "Options de sortie"
+     }
+    },
+    {
+     "phoenix": "user-panel-settings",
+     "dump": {
+      "aria": "Paramètres utilisateur"
+     }
+    },
+    {
+     "phoenix": "dm-nav-friends",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       85,
+       105
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-nitro",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       125,
+       145
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-shop",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       165,
+       185
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-quests",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       205,
+       225
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-header",
+     "dump": {
+      "cls": "privateChannelsHeaderContainer_"
+     }
+    },
+    {
+     "phoenix": "dm-new",
+     "dump": {
+      "aria": "Créer un MP"
+     }
+    },
+    {
+     "phoenix": "composer-upload",
+     "dump": {
+      "cls": "attachButton_7TM4SO"
+     }
+    },
+    {
+     "phoenix": "composer-input",
+     "dump": {
+      "cls": "textArea_2x8-Qn"
+     }
+    },
+    {
+     "phoenix": "composer-gift",
+     "dump": {
+      "aria": "Envoyer un cadeau"
+     }
+    },
+    {
+     "phoenix": "composer-gif",
+     "dump": {
+      "aria": "Ouvrir l'onglet des GIF"
+     }
+    },
+    {
+     "phoenix": "composer-sticker",
+     "dump": {
+      "cls": "stickerButton_2x8-Qn"
+     }
+    },
+    {
+     "phoenix": "composer-emoji",
+     "dump": {
+      "aria": "Ajouter un émoji"
+     }
+    },
+    {
+     "phoenix": "composer-apps",
+     "dump": {
+      "aria": "Applications",
+      "within": [
+       610,
+       700
+      ]
+     }
+    }
+   ],
    "view": "Start of DM"
   },
   "vanilla-dm.json": {
    "scene": "dm",
    "steps": [],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "rail-home-icon",
+     "dump": {
+      "cls": "wrapper_hqZPsU",
+      "within": [
+       25,
+       45
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-separator-top",
+     "dump": {
+      "cls": "guildSeparator_3WHVfy",
+      "within": [
+       70,
+       100
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-guild-icon-100",
+     "dump": {
+      "cls": "blobContainer_IaPwK5"
+     },
+     "ignore": [
+      "y"
+     ]
+    },
+    {
+     "phoenix": "user-panel-avatar",
+     "dump": {
+      "cls": "avatar_g6VwXp"
+     }
+    },
+    {
+     "phoenix": "user-panel-status",
+     "dump": {
+      "cls": "subtext_yc3axZ"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic",
+     "dump": {
+      "aria": "Rendre muet"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic-menu",
+     "dump": {
+      "aria": "Options d'entrée"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen",
+     "dump": {
+      "aria": "Mettre en sourdine"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen-menu",
+     "dump": {
+      "aria": "Options de sortie"
+     }
+    },
+    {
+     "phoenix": "user-panel-settings",
+     "dump": {
+      "aria": "Paramètres utilisateur"
+     }
+    },
+    {
+     "phoenix": "dm-nav-friends",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       85,
+       105
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-nitro",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       125,
+       145
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-shop",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       165,
+       185
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-quests",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       205,
+       225
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-header",
+     "dump": {
+      "cls": "privateChannelsHeaderContainer_"
+     }
+    },
+    {
+     "phoenix": "dm-new",
+     "dump": {
+      "aria": "Créer un MP"
+     }
+    },
+    {
+     "phoenix": "composer-upload",
+     "dump": {
+      "cls": "attachButton_7TM4SO"
+     }
+    },
+    {
+     "phoenix": "composer-input",
+     "dump": {
+      "cls": "textArea_2x8-Qn"
+     }
+    },
+    {
+     "phoenix": "composer-gift",
+     "dump": {
+      "aria": "Envoyer un cadeau"
+     }
+    },
+    {
+     "phoenix": "composer-gif",
+     "dump": {
+      "aria": "Ouvrir l'onglet des GIF"
+     }
+    },
+    {
+     "phoenix": "composer-sticker",
+     "dump": {
+      "cls": "stickerButton_2x8-Qn"
+     }
+    },
+    {
+     "phoenix": "composer-emoji",
+     "dump": {
+      "aria": "Ajouter un émoji"
+     }
+    },
+    {
+     "phoenix": "composer-apps",
+     "dump": {
+      "aria": "Applications",
+      "within": [
+       610,
+       700
+      ]
+     }
+    }
+   ],
    "view": "DM"
   },
   "vanilla-events-modal.json": {
@@ -495,14 +959,262 @@
   "vanilla-friends-all.json": {
    "scene": "home",
    "steps": [],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "rail-home-icon",
+     "dump": {
+      "cls": "wrapper_hqZPsU",
+      "within": [
+       25,
+       45
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-separator-top",
+     "dump": {
+      "cls": "guildSeparator_3WHVfy",
+      "within": [
+       70,
+       100
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-guild-icon-100",
+     "dump": {
+      "cls": "blobContainer_IaPwK5"
+     },
+     "ignore": [
+      "y"
+     ]
+    },
+    {
+     "phoenix": "user-panel-avatar",
+     "dump": {
+      "cls": "avatar_g6VwXp"
+     }
+    },
+    {
+     "phoenix": "user-panel-status",
+     "dump": {
+      "cls": "subtext_yc3axZ"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic",
+     "dump": {
+      "aria": "Rendre muet"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic-menu",
+     "dump": {
+      "aria": "Options d'entrée"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen",
+     "dump": {
+      "aria": "Mettre en sourdine"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen-menu",
+     "dump": {
+      "aria": "Options de sortie"
+     }
+    },
+    {
+     "phoenix": "user-panel-settings",
+     "dump": {
+      "aria": "Paramètres utilisateur"
+     }
+    },
+    {
+     "phoenix": "dm-nav-friends",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       85,
+       105
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-nitro",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       125,
+       145
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-shop",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       165,
+       185
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-quests",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       205,
+       225
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-header",
+     "dump": {
+      "cls": "privateChannelsHeaderContainer_"
+     }
+    },
+    {
+     "phoenix": "dm-new",
+     "dump": {
+      "aria": "Créer un MP"
+     }
+    }
+   ],
    "view": "Friends: all",
    "note": "friends tabs not exposed by ui_tree yet; sidebar and user panel only"
   },
   "vanilla-friends-online.json": {
    "scene": "home",
    "steps": [],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "rail-home-icon",
+     "dump": {
+      "cls": "wrapper_hqZPsU",
+      "within": [
+       25,
+       45
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-separator-top",
+     "dump": {
+      "cls": "guildSeparator_3WHVfy",
+      "within": [
+       70,
+       100
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-guild-icon-100",
+     "dump": {
+      "cls": "blobContainer_IaPwK5"
+     },
+     "ignore": [
+      "y"
+     ]
+    },
+    {
+     "phoenix": "user-panel-avatar",
+     "dump": {
+      "cls": "avatar_g6VwXp"
+     }
+    },
+    {
+     "phoenix": "user-panel-status",
+     "dump": {
+      "cls": "subtext_yc3axZ"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic",
+     "dump": {
+      "aria": "Rendre muet"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic-menu",
+     "dump": {
+      "aria": "Options d'entrée"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen",
+     "dump": {
+      "aria": "Mettre en sourdine"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen-menu",
+     "dump": {
+      "aria": "Options de sortie"
+     }
+    },
+    {
+     "phoenix": "user-panel-settings",
+     "dump": {
+      "aria": "Paramètres utilisateur"
+     }
+    },
+    {
+     "phoenix": "dm-nav-friends",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       85,
+       105
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-nitro",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       125,
+       145
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-shop",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       165,
+       185
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-quests",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       205,
+       225
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-header",
+     "dump": {
+      "cls": "privateChannelsHeaderContainer_"
+     }
+    },
+    {
+     "phoenix": "dm-new",
+     "dump": {
+      "aria": "Créer un MP"
+     }
+    }
+   ],
    "view": "Friends: online",
    "note": "friends tabs not exposed by ui_tree yet; sidebar and user panel only"
   },
@@ -522,7 +1234,125 @@
   "vanilla-guild-chat-busy.json": {
    "scene": "guild-chat",
    "steps": [],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "rail-home-icon",
+     "dump": {
+      "cls": "wrapper_hqZPsU",
+      "within": [
+       25,
+       45
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-separator-top",
+     "dump": {
+      "cls": "guildSeparator_3WHVfy",
+      "within": [
+       70,
+       100
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-guild-icon-100",
+     "dump": {
+      "cls": "blobContainer_IaPwK5"
+     },
+     "ignore": [
+      "y"
+     ]
+    },
+    {
+     "phoenix": "user-panel-avatar",
+     "dump": {
+      "cls": "avatar_g6VwXp"
+     }
+    },
+    {
+     "phoenix": "user-panel-status",
+     "dump": {
+      "cls": "subtext_yc3axZ"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic",
+     "dump": {
+      "aria": "Rendre muet"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic-menu",
+     "dump": {
+      "aria": "Options d'entrée"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen",
+     "dump": {
+      "aria": "Mettre en sourdine"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen-menu",
+     "dump": {
+      "aria": "Options de sortie"
+     }
+    },
+    {
+     "phoenix": "user-panel-settings",
+     "dump": {
+      "aria": "Paramètres utilisateur"
+     }
+    },
+    {
+     "phoenix": "composer-upload",
+     "dump": {
+      "cls": "attachButton_7TM4SO"
+     }
+    },
+    {
+     "phoenix": "composer-input",
+     "dump": {
+      "cls": "textArea_2x8-Qn"
+     }
+    },
+    {
+     "phoenix": "composer-gift",
+     "dump": {
+      "aria": "Envoyer un cadeau"
+     }
+    },
+    {
+     "phoenix": "composer-gif",
+     "dump": {
+      "aria": "Ouvrir l'onglet des GIF"
+     }
+    },
+    {
+     "phoenix": "composer-sticker",
+     "dump": {
+      "cls": "stickerButton_2x8-Qn"
+     }
+    },
+    {
+     "phoenix": "composer-emoji",
+     "dump": {
+      "aria": "Ajouter un émoji"
+     }
+    },
+    {
+     "phoenix": "composer-apps",
+     "dump": {
+      "aria": "Applications",
+      "within": [
+       610,
+       700
+      ]
+     }
+    }
+   ],
    "view": "Guild chat: busy guild channel"
   },
   "vanilla-guild-menu.json": {
@@ -556,10 +1386,53 @@
        721
       ]
      }
+    },
+    {
+     "phoenix": "modal-card",
+     "dump": {
+      "cls": "container_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "modal-header",
+     "dump": {
+      "cls": "header_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "modal-title",
+     "dump": {
+      "cls": "headerTitle_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "modal-body",
+     "dump": {
+      "cls": "body_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "modal-footer",
+     "dump": {
+      "cls": "actionBar_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "modal-primary-btn",
+     "dump": {
+      "tag": "button",
+      "cls": "primary_F7qvhY"
+     }
+    },
+    {
+     "phoenix": "modal-close",
+     "dump": {
+      "tag": "button",
+      "aria": "Fermer"
+     }
     }
    ],
-   "view": "Guild notification settings modal",
-   "note": "ui_tree does not expose this surface yet; pairs will be added when uitree-detail lands"
+   "view": "Guild notification settings modal"
   },
   "vanilla-guild-privacy-modal.json": {
    "scene": "guild-chat",
@@ -582,10 +1455,53 @@
       "tag": "button",
       "cls": "primary_F7qvhY"
      }
+    },
+    {
+     "phoenix": "modal-card",
+     "dump": {
+      "cls": "container_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "modal-header",
+     "dump": {
+      "cls": "header_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "modal-title",
+     "dump": {
+      "cls": "headerTitle_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "modal-body",
+     "dump": {
+      "cls": "body_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "modal-footer",
+     "dump": {
+      "cls": "actionBar_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "modal-primary-btn",
+     "dump": {
+      "tag": "button",
+      "cls": "primary_F7qvhY"
+     }
+    },
+    {
+     "phoenix": "modal-close",
+     "dump": {
+      "tag": "button",
+      "aria": "Fermer"
+     }
     }
    ],
-   "view": "Guild privacy modal",
-   "note": "ui_tree does not expose this surface yet; pairs will be added when uitree-detail lands"
+   "view": "Guild privacy modal"
   },
   "vanilla-guild-text-groups.json": {
    "scene": "settings",
@@ -603,13 +1519,283 @@
   "vanilla-guild-text.json": {
    "scene": "guild-chat",
    "steps": [],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "rail-home-icon",
+     "dump": {
+      "cls": "wrapper_hqZPsU",
+      "within": [
+       25,
+       45
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-separator-top",
+     "dump": {
+      "cls": "guildSeparator_3WHVfy",
+      "within": [
+       70,
+       100
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-guild-icon-100",
+     "dump": {
+      "cls": "blobContainer_IaPwK5"
+     },
+     "ignore": [
+      "y"
+     ]
+    },
+    {
+     "phoenix": "user-panel-avatar",
+     "dump": {
+      "cls": "avatar_g6VwXp"
+     }
+    },
+    {
+     "phoenix": "user-panel-status",
+     "dump": {
+      "cls": "subtext_yc3axZ"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic",
+     "dump": {
+      "aria": "Rendre muet"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic-menu",
+     "dump": {
+      "aria": "Options d'entrée"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen",
+     "dump": {
+      "aria": "Mettre en sourdine"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen-menu",
+     "dump": {
+      "aria": "Options de sortie"
+     }
+    },
+    {
+     "phoenix": "user-panel-settings",
+     "dump": {
+      "aria": "Paramètres utilisateur"
+     }
+    },
+    {
+     "phoenix": "composer-upload",
+     "dump": {
+      "cls": "attachButton_7TM4SO"
+     }
+    },
+    {
+     "phoenix": "composer-input",
+     "dump": {
+      "cls": "textArea_2x8-Qn"
+     }
+    },
+    {
+     "phoenix": "composer-gift",
+     "dump": {
+      "aria": "Envoyer un cadeau"
+     }
+    },
+    {
+     "phoenix": "composer-gif",
+     "dump": {
+      "aria": "Ouvrir l'onglet des GIF"
+     }
+    },
+    {
+     "phoenix": "composer-sticker",
+     "dump": {
+      "cls": "stickerButton_2x8-Qn"
+     }
+    },
+    {
+     "phoenix": "composer-emoji",
+     "dump": {
+      "aria": "Ajouter un émoji"
+     }
+    },
+    {
+     "phoenix": "composer-apps",
+     "dump": {
+      "aria": "Applications",
+      "within": [
+       610,
+       700
+      ]
+     }
+    },
+    {
+     "phoenix": "message-avatar-10000664",
+     "dump": {
+      "cls": "avatar_2i8Bfm"
+     },
+     "ignore": [
+      "y"
+     ]
+    },
+    {
+     "phoenix": "message-reply-10000666",
+     "dump": {
+      "cls": "repliedMessage_2i8Bfm"
+     },
+     "ignore": [
+      "y"
+     ]
+    },
+    {
+     "phoenix": "message-reaction-10000664-0",
+     "dump": {
+      "cls": "reaction_MmKct8"
+     },
+     "ignore": [
+      "y",
+      "w"
+     ]
+    }
+   ],
    "view": "Guild chat: guild text channel"
   },
   "vanilla-home-friends.json": {
    "scene": "dm",
    "steps": [],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "rail-home-icon",
+     "dump": {
+      "cls": "wrapper_hqZPsU",
+      "within": [
+       25,
+       45
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-separator-top",
+     "dump": {
+      "cls": "guildSeparator_3WHVfy",
+      "within": [
+       70,
+       100
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-guild-icon-100",
+     "dump": {
+      "cls": "blobContainer_IaPwK5"
+     },
+     "ignore": [
+      "y"
+     ]
+    },
+    {
+     "phoenix": "user-panel-avatar",
+     "dump": {
+      "cls": "avatar_g6VwXp"
+     }
+    },
+    {
+     "phoenix": "user-panel-status",
+     "dump": {
+      "cls": "subtext_yc3axZ"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic",
+     "dump": {
+      "aria": "Rendre muet"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic-menu",
+     "dump": {
+      "aria": "Options d'entrée"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen",
+     "dump": {
+      "aria": "Mettre en sourdine"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen-menu",
+     "dump": {
+      "aria": "Options de sortie"
+     }
+    },
+    {
+     "phoenix": "user-panel-settings",
+     "dump": {
+      "aria": "Paramètres utilisateur"
+     }
+    },
+    {
+     "phoenix": "dm-nav-friends",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       85,
+       105
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-nitro",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       125,
+       145
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-shop",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       165,
+       185
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-nav-quests",
+     "dump": {
+      "cls": "link_zln_tS",
+      "within": [
+       205,
+       225
+      ]
+     }
+    },
+    {
+     "phoenix": "dm-header",
+     "dump": {
+      "cls": "privateChannelsHeaderContainer_"
+     }
+    },
+    {
+     "phoenix": "dm-new",
+     "dump": {
+      "aria": "Créer un MP"
+     }
+    }
+   ],
    "view": "DM (home)"
   },
   "vanilla-inbox-0.json": {
@@ -741,7 +1927,123 @@
   "vanilla-members.json": {
    "scene": "guild-chat",
    "steps": [],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "rail-guild-icon-100",
+     "dump": {
+      "cls": "blobContainer_IaPwK5"
+     },
+     "ignore": [
+      "y"
+     ]
+    },
+    {
+     "phoenix": "user-panel-avatar",
+     "dump": {
+      "cls": "avatar_g6VwXp"
+     }
+    },
+    {
+     "phoenix": "user-panel-status",
+     "dump": {
+      "cls": "subtext_yc3axZ"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic",
+     "dump": {
+      "aria": "Rendre muet"
+     }
+    },
+    {
+     "phoenix": "user-panel-mic-menu",
+     "dump": {
+      "aria": "Options d'entrée"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen",
+     "dump": {
+      "aria": "Mettre en sourdine"
+     }
+    },
+    {
+     "phoenix": "user-panel-deafen-menu",
+     "dump": {
+      "aria": "Options de sortie"
+     }
+    },
+    {
+     "phoenix": "user-panel-settings",
+     "dump": {
+      "aria": "Paramètres utilisateur"
+     }
+    },
+    {
+     "phoenix": "composer-upload",
+     "dump": {
+      "cls": "attachButton_7TM4SO"
+     }
+    },
+    {
+     "phoenix": "composer-input",
+     "dump": {
+      "cls": "textArea_2x8-Qn"
+     }
+    },
+    {
+     "phoenix": "composer-gift",
+     "dump": {
+      "aria": "Envoyer un cadeau"
+     }
+    },
+    {
+     "phoenix": "composer-gif",
+     "dump": {
+      "aria": "Ouvrir l'onglet des GIF"
+     }
+    },
+    {
+     "phoenix": "composer-sticker",
+     "dump": {
+      "cls": "stickerButton_2x8-Qn"
+     }
+    },
+    {
+     "phoenix": "composer-emoji",
+     "dump": {
+      "aria": "Ajouter un émoji"
+     }
+    },
+    {
+     "phoenix": "composer-apps",
+     "dump": {
+      "aria": "Applications",
+      "within": [
+       610,
+       700
+      ]
+     }
+    },
+    {
+     "phoenix": "member-item-1",
+     "dump": {
+      "cls": "childContainer_J1Adu_"
+     },
+     "ignore": [
+      "y"
+     ]
+    },
+    {
+     "phoenix": "member-avatar-1",
+     "dump": {
+      "cls": "avatar_J1Adu_"
+     },
+     "ignore": [
+      "y"
+     ]
+    }
+   ],
    "view": "Guild chat: member list"
   },
   "vanilla-menu-category.json": {
@@ -1315,9 +2617,86 @@
      "wait": 0.8
     }
    ],
-   "pairs": [],
-   "view": "Expression picker: emoji",
-   "note": "ui_tree does not expose this surface yet; pairs will be added when uitree-detail lands"
+   "pairs": [
+    {
+     "phoenix": "expression-picker",
+     "dump": {
+      "cls": "contentWrapper_58b0l2"
+     }
+    },
+    {
+     "phoenix": "picker-tabs",
+     "dump": {
+      "cls": "nav_58b0l2"
+     }
+    },
+    {
+     "phoenix": "picker-tab-gif",
+     "dump": {
+      "role": "tab",
+      "text": "GIF"
+     }
+    },
+    {
+     "phoenix": "picker-tab-sticker",
+     "dump": {
+      "role": "tab",
+      "cls": "navButton_58b0l2",
+      "x_within": [
+       540,
+       560
+      ]
+     }
+    },
+    {
+     "phoenix": "picker-tab-emoji",
+     "dump": {
+      "role": "tab",
+      "text": "Émoji"
+     }
+    },
+    {
+     "phoenix": "picker-search",
+     "dump": {
+      "cls": "container_0PLWhS",
+      "within": [
+       185,
+       215
+      ]
+     }
+    },
+    {
+     "phoenix": "picker-category-rail",
+     "dump": {
+      "cls": "categoryList_-sZhZn"
+     }
+    },
+    {
+     "phoenix": "picker-category-item-1",
+     "dump": {
+      "aria": "Voir les émojis Nitro"
+     }
+    },
+    {
+     "phoenix": "picker-category-item-2",
+     "dump": {
+      "aria": "recent"
+     }
+    },
+    {
+     "phoenix": "picker-inspector",
+     "dump": {
+      "cls": "inspector_-sZhZn"
+     }
+    },
+    {
+     "phoenix": "picker-inspector-name",
+     "dump": {
+      "cls": "titlePrimary_"
+     }
+    }
+   ],
+   "view": "Expression picker: emoji"
   },
   "vanilla-picker-gif.json": {
    "scene": "guild-chat",
@@ -1336,6 +2715,47 @@
      "dump": {
       "cls": "contentWrapper_58b0l2"
      }
+    },
+    {
+     "phoenix": "picker-tabs",
+     "dump": {
+      "cls": "nav_58b0l2"
+     }
+    },
+    {
+     "phoenix": "picker-tab-gif",
+     "dump": {
+      "role": "tab",
+      "text": "GIF"
+     }
+    },
+    {
+     "phoenix": "picker-tab-sticker",
+     "dump": {
+      "role": "tab",
+      "cls": "navButton_58b0l2",
+      "x_within": [
+       540,
+       560
+      ]
+     }
+    },
+    {
+     "phoenix": "picker-tab-emoji",
+     "dump": {
+      "role": "tab",
+      "text": "Émoji"
+     }
+    },
+    {
+     "phoenix": "picker-search",
+     "dump": {
+      "cls": "container_0PLWhS",
+      "within": [
+       185,
+       215
+      ]
+     }
     }
    ],
    "view": "Expression picker: gif"
@@ -1351,9 +2771,56 @@
      "wait": 0.8
     }
    ],
-   "pairs": [],
-   "view": "Expression picker: sticker",
-   "note": "ui_tree does not expose this surface yet; pairs will be added when uitree-detail lands"
+   "pairs": [
+    {
+     "phoenix": "expression-picker",
+     "dump": {
+      "cls": "contentWrapper_58b0l2"
+     }
+    },
+    {
+     "phoenix": "picker-tabs",
+     "dump": {
+      "cls": "nav_58b0l2"
+     }
+    },
+    {
+     "phoenix": "picker-tab-gif",
+     "dump": {
+      "role": "tab",
+      "text": "GIF"
+     }
+    },
+    {
+     "phoenix": "picker-tab-sticker",
+     "dump": {
+      "role": "tab",
+      "cls": "navButton_58b0l2",
+      "x_within": [
+       540,
+       560
+      ]
+     }
+    },
+    {
+     "phoenix": "picker-tab-emoji",
+     "dump": {
+      "role": "tab",
+      "text": "Émoji"
+     }
+    },
+    {
+     "phoenix": "picker-search",
+     "dump": {
+      "cls": "container_0PLWhS",
+      "within": [
+       185,
+       215
+      ]
+     }
+    }
+   ],
+   "view": "Expression picker: sticker"
   },
   "vanilla-pins.json": {
    "scene": "guild-chat",
@@ -1422,6 +2889,36 @@
      "phoenix": "profile-modal",
      "dump": {
       "cls": "root_ZhNJfE"
+     }
+    },
+    {
+     "phoenix": "profile-banner",
+     "dump": {
+      "cls": "banner_vNEdYY"
+     }
+    },
+    {
+     "phoenix": "profile-avatar",
+     "dump": {
+      "cls": "avatar_WRLIGC"
+     }
+    },
+    {
+     "phoenix": "profile-tab-3",
+     "dump": {
+      "aria": "Tableau"
+     }
+    },
+    {
+     "phoenix": "profile-tab-0",
+     "dump": {
+      "aria": "Activité"
+     }
+    },
+    {
+     "phoenix": "profile-tab-4",
+     "dump": {
+      "aria": "Liste de souhaits"
      }
     }
    ],
@@ -1645,6 +3142,46 @@
      "dump": {
       "role": "dialog"
      }
+    },
+    {
+     "phoenix": "profile-popout",
+     "dump": {
+      "cls": "outer_P1YEjQ"
+     }
+    },
+    {
+     "phoenix": "profile-banner",
+     "dump": {
+      "cls": "banner_vNEdYY"
+     }
+    },
+    {
+     "phoenix": "profile-avatar",
+     "dump": {
+      "cls": "avatar_WRLIGC"
+     }
+    },
+    {
+     "phoenix": "profile-username",
+     "dump": {
+      "cls": "userTagUsername_C2XpHA"
+     }
+    },
+    {
+     "phoenix": "profile-bio",
+     "dump": {
+      "cls": "bio_qjJ3Wv"
+     }
+    },
+    {
+     "phoenix": "profile-message-input",
+     "dump": {
+      "cls": "channelTextArea_2x8-Qn",
+      "within": [
+       550,
+       680
+      ]
+     }
     }
    ],
    "view": "User profile popout",
@@ -1817,7 +3354,8 @@
       "settings-nav-nav-Boost de serveur"
      ]
     }
-   ]
+   ],
+   "pairs": []
   },
   "vanilla-settings-02-Donnesetconfid.json": {
    "scene": "settings",
@@ -1836,7 +3374,8 @@
      "wait": 0.6
     }
    ],
-   "rows": []
+   "rows": [],
+   "pairs": []
   },
   "vanilla-settings-03-Permissionsdem.json": {
    "scene": "settings",
@@ -1855,7 +3394,8 @@
      "wait": 0.6
     }
    ],
-   "rows": []
+   "rows": [],
+   "pairs": []
   },
   "vanilla-settings-04-Notifications.json": {
    "scene": "settings",
@@ -1874,7 +3414,8 @@
      "wait": 0.6
     }
    ],
-   "rows": []
+   "rows": [],
+   "pairs": []
   },
   "vanilla-settings-05-Nitro.json": {
    "scene": "settings",
@@ -1893,7 +3434,8 @@
      "wait": 0.6
     }
    ],
-   "rows": []
+   "rows": [],
+   "pairs": []
   },
   "vanilla-settings-05b-Nitro-loaded.json": {
    "scene": "settings",
@@ -1911,7 +3453,8 @@
      "delta_y": 3000,
      "wait": 0.6
     }
-   ]
+   ],
+   "pairs": []
   },
   "vanilla-settings-06-Facturation.json": {
    "scene": "settings",
@@ -1931,7 +3474,8 @@
     }
    ],
    "note": "the dump's active nav item is Nitro, not Billing (capture taken before the tab switched); measured against Nitro. Billing is covered by 06c. Opened by route settings:<page>, since clicking the Billing tab closed the settings",
-   "rows": []
+   "rows": [],
+   "pairs": []
   },
   "vanilla-settings-06c-Facturation-real.json": {
    "scene": "settings",
@@ -1979,7 +3523,8 @@
     }
    ],
    "note": "Account sub-navigation is collapsed in the dump; Phoenix only expands the sub-navigation of the current page, so opening Voice & Video by route reproduces it",
-   "rows": []
+   "rows": [],
+   "pairs": []
   },
   "vanilla-settings-07b-VoixVido-440.json": {
    "scene": "settings",
@@ -1998,7 +3543,8 @@
      "wait": 0.6
     }
    ],
-   "note": "Account sub-navigation is collapsed in the dump; Phoenix only expands the sub-navigation of the current page, so opening Voice & Video by route reproduces it; content scrolled to 440 px in the dump, Phoenix content left at the top"
+   "note": "Account sub-navigation is collapsed in the dump; Phoenix only expands the sub-navigation of the current page, so opening Voice & Video by route reproduces it; content scrolled to 440 px in the dump, Phoenix content left at the top",
+   "pairs": []
   },
   "vanilla-settings-07c-VoixVido-1250.json": {
    "scene": "settings",
@@ -2017,7 +3563,8 @@
      "wait": 0.6
     }
    ],
-   "note": "Account sub-navigation is collapsed in the dump; Phoenix only expands the sub-navigation of the current page, so opening Voice & Video by route reproduces it; content scrolled to 1250 px in the dump, Phoenix content left at the top"
+   "note": "Account sub-navigation is collapsed in the dump; Phoenix only expands the sub-navigation of the current page, so opening Voice & Video by route reproduces it; content scrolled to 1250 px in the dump, Phoenix content left at the top",
+   "pairs": []
   },
   "vanilla-settings-07d-VoixVido-850.json": {
    "scene": "settings",
@@ -2036,7 +3583,8 @@
      "wait": 0.6
     }
    ],
-   "note": "Account sub-navigation is collapsed in the dump; Phoenix only expands the sub-navigation of the current page, so opening Voice & Video by route reproduces it; content scrolled to 850 px in the dump, Phoenix content left at the top"
+   "note": "Account sub-navigation is collapsed in the dump; Phoenix only expands the sub-navigation of the current page, so opening Voice & Video by route reproduces it; content scrolled to 850 px in the dump, Phoenix content left at the top",
+   "pairs": []
   },
   "vanilla-settings-08-Apparence.json": {
    "scene": "settings",
@@ -2139,7 +3687,8 @@
      "wait": 0.6
     }
    ],
-   "rows": []
+   "rows": [],
+   "pairs": []
   },
   "vanilla-settings-11-Langueetheure.json": {
    "scene": "settings",
@@ -2158,7 +3707,8 @@
      "wait": 0.6
     }
    ],
-   "rows": []
+   "rows": [],
+   "pairs": []
   },
   "vanilla-settings-12-Jeuxenregistrs.json": {
    "scene": "settings",
@@ -2177,7 +3727,8 @@
      "wait": 0.6
     }
    ],
-   "rows": []
+   "rows": [],
+   "pairs": []
   },
   "vanilla-settings-13-Confidentialit.json": {
    "scene": "settings",
@@ -2196,7 +3747,8 @@
      "wait": 0.6
     }
    ],
-   "rows": []
+   "rows": [],
+   "pairs": []
   },
   "vanilla-settings-14-Applicationsco.json": {
    "scene": "settings",
@@ -2215,7 +3767,8 @@
      "wait": 0.6
     }
    ],
-   "rows": []
+   "rows": [],
+   "pairs": []
   },
   "vanilla-settings-14b-Connexions-top.json": {
    "scene": "settings",
@@ -2233,7 +3786,8 @@
      "delta_y": 3000,
      "wait": 0.6
     }
-   ]
+   ],
+   "pairs": []
   },
   "vanilla-settings-15-Dveloppeur.json": {
    "scene": "settings",
@@ -2252,7 +3806,8 @@
      "wait": 0.6
     }
    ],
-   "rows": []
+   "rows": [],
+   "pairs": []
   },
   "vanilla-settings-16-1.json": {
    "scene": "settings",
@@ -2270,7 +3825,8 @@
      "delta_y": 3000,
      "wait": 0.6
     }
-   ]
+   ],
+   "pairs": []
   },
   "vanilla-settings-16-2.json": {
    "scene": "settings",
@@ -2288,7 +3844,8 @@
      "delta_y": 3000,
      "wait": 0.6
     }
-   ]
+   ],
+   "pairs": []
   },
   "vanilla-settings-16-3.json": {
    "scene": "settings",
@@ -2306,7 +3863,8 @@
      "delta_y": 3000,
      "wait": 0.6
     }
-   ]
+   ],
+   "pairs": []
   },
   "vanilla-settings-profile-editor-activity.json": {
    "scene": "settings",
@@ -3052,6 +4610,44 @@
      "dump": {
       "tag": "button",
       "cls": "primary_F7qvhY"
+     }
+    },
+    {
+     "phoenix": "modal-header",
+     "dump": {
+      "cls": "header_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "modal-title",
+     "dump": {
+      "cls": "headerTitle_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "modal-body",
+     "dump": {
+      "cls": "body_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "modal-footer",
+     "dump": {
+      "cls": "actionBar_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "modal-primary-btn",
+     "dump": {
+      "tag": "button",
+      "cls": "primary_F7qvhY"
+     }
+    },
+    {
+     "phoenix": "modal-close",
+     "dump": {
+      "tag": "button",
+      "aria": "Fermer"
      }
     }
    ],

@@ -12,7 +12,7 @@ Source: dumps `vanilla-picker-emoji`, `vanilla-picker-gif`, `vanilla-picker-stic
 | search focused | live GIF picker 2026-11-25 (`wrapper_UcGqzv container_0PLWhS md_`) | border | focused on open: 0.8px border + 1.6px outline, brand (--input-border-active), radius 8, 464.4×40 | search_box: 2px --input-border-active | ✅ (was 1px --border-focus, grey) |
 | diversity | diversitySelector_eHzdRB (#2511) | size | 38 | grid.rs tone_button | ✅ |
 | emoji cell | emojiItemMedium_6OcK5D | size / img | 48 / 40 | grid.rs render_row | ✅ |
-| rail | wrapper_6AvvhR (#2697) | width | 48 | grid.rs rail | ✅ |
+| rail | wrapper_6AvvhR (#2697) | width | 48 | grid.rs rail | ✅ measured 2026-12-08: measured against reference dump vanilla-picker-emoji.json (x, y, w, h of 1 elements, 1 dumps) |
 | rail Nitro row | row_3MXiRB (#2701) | border-bottom / pb / mb | 1px --border-subtle / 8 / 8 | grid.rs render_body | ✅ (non-Nitro only) |
 | rail pill | .small__o8_Xq .item.selected | height | 24px, on default categories too | grid.rs rail_pill | ✅ |
 | frequently used | categorySection (#2525), 42 items | source | settings-proto/2 emoji frecency | grid.rs build + rest/frecency.rs | ✅ order: see below |
@@ -52,7 +52,7 @@ Source: `web.b63d846b329d6470.js` module `283047` (the generic `Frecency` class)
 - Checked on the real account (2026-11-25): the 42 emojis computed from the live proto match the
   client's "Fréquemment utilisés" section item for item (✅ ❤ then customs, wilted_rose…).
 
-| inspector | inspector_1bDrGE (#2687) | height / graphic | 48 / 28 | grid.rs inspector | ✅ |
+| inspector | inspector_1bDrGE (#2687) | height / graphic | 48 / 28 | grid.rs inspector | ✅ measured 2026-12-08: measured against reference dump vanilla-picker-emoji.json (1 elements within 1 px, same colour and font, 1 dumps) |
 | GIF tiles | result_H8nOze | size / gaps | 231x110, 11 / 12 | gif.rs | ✅ |
 | GIF favorites tile | img gif_H8nOze under categoryFadeBlurple | image | newest favorite GIF | gif.rs (favorite_gifs) | ✅ |
 | GIF trending tile | img under categoryFade | image | first trending GIF | gif.rs | ✅ cause: `/gifs/trending` returns the preview as a raw `static.klipy.com` URL (not proxied), blocked by the image host allowlist until 24dd2a3; checked 2026-11-24 with `PHX_DEBUG_GIF` on real data |

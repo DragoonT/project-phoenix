@@ -15,8 +15,8 @@ Source: `~/discord-phoenix-ref/current-client/css` (Nov 2026 client). Density de
 | group header | screenshot (Text variant, no CSS) | case / size | not uppercased, 14px/500 | ui/members.rs header | ✅ (was uppercase 12px/600) |
 | member row | 40791 `member_Iy0c7A` | margin-inline-start / max-width | 8px / list-16px | ui/members.rs member_row | ✅ |
 | member row | 40791 `memberInner_Iy0c7A` | padding-block | --space-xxs (4px) | ui/members.rs member_row | ✅ (was missing) |
-| member row | 121046 `layout_TBNqol` | height / radius | 42px / 4px | ui/members.rs member_row | ✅ |
-| member row | 121046 `avatar_TBNqol` | margin-inline-end | 12px | ui/members.rs member_row | ✅ |
+| member row | 121046 `layout_TBNqol` | height / radius | 42px / 4px | ui/members.rs member_row | ✅ measured 2026-12-08: measured against reference dump vanilla-members.json (x, w, h of 1 elements, 1 dumps) |
+| member row | 121046 `avatar_TBNqol` | margin-inline-end | 12px | ui/members.rs member_row | ✅ measured 2026-12-08: measured against reference dump vanilla-members.json (x, w, h of 1 elements, 1 dumps) |
 | member row | 121046 `subText_TBNqol` | margin-top | -2px | ui/members.rs member_row | ✅ (was 0) |
 | member row | 40791 `offline_Iy0c7A` | opacity / hover | .3 / 1 | ui/members.rs member_row | ✅ |
 | owner crown | 40791 `ownerIcon_Iy0c7A`, `icon_Iy0c7A` | color / size / margin | --text-feedback-warning / 14px / 4px | ui/members.rs member_row | ✅ (was missing) |
@@ -47,7 +47,7 @@ Source: `~/discord-phoenix-ref/current-client/css` (Nov 2026 client). Density de
 | popout mutuals | live `section_PXYMZ1` role=button, cursor pointer | click | opens the full profile on Mutual Friends / Mutual Servers | ui/profile.rs `mutuals_row` → `open_profile_modal_at` | ✅ (also the DM profile panel) |
 | popout mutual counts | live "1 serveur en commun", "10 amis en commun" | plural | singular at 1 | locales `profile.mutual_*_one` | ✅ (was "1 serveurs") |
 | modal Mutual Friends row | dump vanilla-profile-modal-tab3 `row__Bgzj0` | padding / margin / radius; name line; second line | 4 32 4 4 / 1 0 1 12 / 4; name 16/20 500 + guild tag chiplet (margin-start 4); custom status 12/16 500 | ui/profile.rs `mutual_row` | ✅ (had no right padding, tag or status line) |
-| popout banner | 253781 `.user-profile-popout` + 58495 `banner_s9bWOi` | height / radius / bottom line | 105px / 8px 8px 0 0 / 1px --border-muted | ui/profile.rs banner | ✅ |
+| popout banner | 253781 `.user-profile-popout` + 58495 `banner_s9bWOi` | height / radius / bottom line | 105px / 8px 8px 0 0 / 1px --border-muted | ui/profile.rs banner | ⚠ measured 2026-12-08 against reference dump vanilla-profile-popout.json: profile-banner off by 0 0 -4 0 px (x y w h); was ✅ |
 | popout header | 352421 `header_NOlkhE` | min-height | banner + 35px | ui/profile.rs popout_card | ✅ |
 | popout avatar | 875762 `avatar_WRLIGC` | inset-start / top | 16px / 61px (80px avatar + 6px ring) | ui/profile.rs popout_card | ✅ measured 2026-12-02: measured against reference dump vanilla-profile-popout.json (x, y of 1 elements, 1 dumps); (was banner-40) |
 | badges | 352421 `headerTag_NOlkhE` | position / radius | bottom 8px, end 16px / --radius-xs | ui/profile.rs badges | ✅ (new; icon 22px from CDN asset, list bundle not cached) |
@@ -62,11 +62,11 @@ Source: `~/discord-phoenix-ref/current-client/css` (Nov 2026 client). Density de
 | role remove × | `hasRemoveButton_xL50-d` (padding-inline-end 0), `removeButton_xL50-d` (24×24, margin -1 -1 -1 0, --radius-xs, --icon-subtle → --icon-strong on hover), XSmallIcon 12px, tooltip "Remove Role" (`T+3Adg`) | shown when | module 282c099a `U`: MANAGE_ROLES and (owner, or my highest role sorts above it: position desc, then id, @everyone last, module 7864 `zA`) and not `managed`; a guild-connection role (`tags.guild_connections: null`) only on your own profile | ui/profile.rs `role_removable`, actions/user.rs `remove_profile_role` | ✅ code from JS; click sends `PATCH /guilds/{g}/members/{u}` `{"roles":[remaining ids]}` like `updateMemberRoles`, or `POST /guilds/{g}/roles/{r}/connections/unassign`; error toast `fEptJP`. Unit tests only, never executed on the real account |
 | activity card | 253781 `overlay_P1YEjQ`, 352421 `card_NOlkhE` | bg / radius / padding | --user-profile-overlay-background / --radius-sm / 12px | ui/profile.rs overlay_card | ✅ |
 | popout footer | 352421 `footer_NOlkhE` | padding | 0 16px 12px | ui/profile.rs popout_card | ✅ |
-| message input | --control-input-height-md, --input-* | h / bg / border / radius | 40 / --input-background-default / --input-border-default / 8 | ui/profile.rs popout_card | ✅ (was a bordered button) |
+| message input | --control-input-height-md, --input-* | h / bg / border / radius | 40 / --input-background-default / --input-border-default / 8 | ui/profile.rs popout_card | ⚠ measured 2026-12-08 against reference dump vanilla-profile-popout.json: profile-message-input off by 2 0 -4 -1 px (x y w h); was ✅ (was a bordered button) |
 | profile modal | f4f30b `root_ZhNJfE`, 8e8ecc `layoutContainer_s3DB6Y` | w / h / bg / border / radius | min(962, vw-96) / min(800, vh-96) / --background-base-lower / 1px --border-normal / --radius-lg | ui/profile.rs modal_card | ✅ (was 600px single column) |
 | modal padding / gutter | `profileContentInner_s3DB6Y`, `root_ZhNJfE` | padding / gutter | --space-48 (≥1025px, else 32) / --space-32 | ui/profile.rs modal_card | ✅ |
 | modal profile card | 8e8ecc `profile_s3DB6Y` | width / bg / radius / outline / shadow | min(max(300, 45.5vw-43.7), 400) / --background-surface-high / 16 16 0 0 / --border-muted / --shadow-medium | ui/profile.rs modal_card | ✅ |
-| modal banner / avatar | 253781 `.user-profile-modal-v2`, 875762 | banner / avatar / avatar top / start | 140 / 120 / banner-60 / card padding 32 | ui/profile.rs modal_card | ✅ (was 212 / 120) |
+| modal banner / avatar | 253781 `.user-profile-modal-v2`, 875762 | banner / avatar / avatar top / start | 140 / 120 / banner-60 / card padding 32 | ui/profile.rs modal_card | ⚠ measured 2026-12-08 against reference dump vanilla-profile-modal-tab1.json: profile-banner off by 1 1 -2 0 px (x y w h); was ✅ (was 212 / 120) |
 | modal header buttons | 315513 `headerInner_NxZlvf`, `headerButtons_` | min-h / gap / pt | 52 / 8 / 16 | ui/profile.rs modal_card | ✅ |
 | modal tabs | 291103 `tabBar_OpoUmC`, a94a5b `tabPanelScroller_y4ZEM5` | gap / pad / border / item h; panel pad | 32 / 0 16 / --user-profile-border / 25; top 20 bottom 32 | ui/profile.rs modal_card | ✅ (new) |
 | modal close | f4f30b `modalHeaderButtons_ZhNJfE` | top / end | --space-8 / --space-8 | ui/profile.rs modal_card | ✅ |
@@ -87,9 +87,9 @@ Source: `~/discord-phoenix-ref/current-client/css` (Nov 2026 client). Density de
 | popout name hover | live `innerContainer_or4Hj- underlineOnHover_or4Hj-` (Nyxie, 25/11) | hover | underline under the display name | ui/profile.rs `name_block_with(.., true)` (id on the name so the hover state reaches the layout, where `NameText` reads the underline) | ✅ popout only (DM panel and account popout not measured) |
 | popout voice card | `overlay_P1YEjQ`, `clickableContainer_Bu4Al8:hover`, `container_vg4rr1` | bg / border / art | --user-profile-overlay-background, hover -hover; 1px --border-muted on light only; art box 60px r8 1px --border-subtle, card bg + mod-subtle | ui/voice_row.rs | ✅ CSS (art content still the guild acronym: not measured live) |
 | Mana button | 384209 `button_F7qvhY` sm/md, primary/secondary/critical-primary | h / pad / radius / min-w / colours | 32: 4 12, 40: 8 16 / --radius-sm / 60, 100 / --control-* | ui/profile.rs mana_button | ✅ (new) |
-| confirm modal | 776412 `container_dvN-MP` | bg / border / radius / width | --background-surface-high / 1px --border-subtle / --radius-md / size-md 480 | ui/modal.rs confirm | ✅ (was 440, BG_PRIMARY, radius 8) |
+| confirm modal | 776412 `container_dvN-MP` | bg / border / radius / width | --background-surface-high / 1px --border-subtle / --radius-md / size-md 480 | ui/modal.rs confirm | ✅ measured 2026-12-08: measured against reference dump vanilla-guild-notifications-modal.json (4 elements within 1 px, same colour and font, 2 dumps); (was 440, BG_PRIMARY, radius 8) |
 | confirm modal | `padding-size-sm_dvN-MP`, `section_dvN-MP` | padding | top 8 bottom 16; sections 16 24 8 | ui/modal.rs confirm | ✅ (was grey footer 16) |
-| confirm footer | `actionBarTrailing_dvN-MP` | gap / buttons | --space-8 / md secondary + primary/critical | ui/modal.rs confirm | ✅ (was "Cancel" link) |
+| confirm footer | `actionBarTrailing_dvN-MP` | gap / buttons | --space-8 / md secondary + primary/critical | ui/modal.rs confirm | ✅ measured 2026-12-08: measured against reference dump vanilla-guild-notifications-modal.json (2 elements within 1 px, same colour and font, 2 dumps); (was "Cancel" link) |
 | modal backdrop | --background-scrim | bg | scrim token | ui/modal.rs frame, ui/profile.rs | ✅ (was #000000B3) |
 | settings, switcher, pickers, inbox, home rows, status picker | see settings.md, the pickers/switcher commit a09a2f6 and the inbox section below | — | — | — | ✅ audited (vanilla re-dumps vanilla-picker-*, vanilla-quickswitcher, vanilla-inbox-0..4, vanilla-search-popout, vanilla-pins, vanilla-threads) |
 
@@ -116,7 +116,7 @@ client-mod additions, not Discord: kept as our counts row but not treated as ref
 | Activity badges | N-N #1528 `badgesContainer_CTWncy` | gap 0 8, 12px icon + 12/16 #96979e | elapsed + state | ui/members.rs | ✅ ("Nouveau joueur" needs content-inventory data) |
 | Activity thumbnail | N-N #1537/1538 | 48x48, radius 4 | — | ui/members.rs | ✅ (was 72) |
 | member row | N-N #1643 `member_Iy0c7A` | margin-left 8, padding 1px 0, radius 8, 44px | — | ui/members.rs member_row | ✅ (was py 4 → 50px, radius 4) |
-| member row inner | N-N #1644/1645 | padding 0 8 0 10; inner padding 4 0, 42px | — | ui/members.rs member_row | ✅ |
+| member row inner | N-N #1644/1645 | padding 0 8 0 10; inner padding 4 0, 42px | — | ui/members.rs member_row | ✅ measured 2026-12-08: measured against reference dump vanilla-members.json (x, w, h of 1 elements, 1 dumps) |
 | server tag | N-N #1657 `chipletContainerInner_k8jyN7` | margin 1 0 1 4, padding 0 4, radius 4, rgba(151,151,159,.24); 14px badge + 12/16 600 #d4d5d8 | — | ui/members.rs server_tag | ✅ (vanilla-members #1694–#1696: chip 16px tall, padding 0 4, margin 1 0 1 4; `badge_k8jyN7` 14×14 margin-right 2 — badge image now drawn from `primary_guild` badge URL, also in inbox and friends rows) |
 | member subtext | N-N #1668–1681 `subText_J1Adu_` | margin-top -2; gap 4: 12px voice icon, "•", 12/16 500 status | — | ui/members.rs member_row | ✅ (voice icon new) |
 | Friends header | me #1066 `container_ybUK7Z` | padding 8 8 8 20, 49px; 32px icon box / 20px icon; title 16/20 500 #dcdcdf margin-right 8; 4px dot margin 0 4 | — | ui/home/friends.rs header | ✅ (was divider bar) |

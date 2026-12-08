@@ -8,13 +8,13 @@ No real-data compare ran for this pass: the user's Discord was on a guild channe
 
 | component | state | source | our code | status |
 |---|---|---|---|---|
-| Friends / Nitro / Shop / Quests rows | rest, hover, active, selected | home-friends #603–#633 (38px, radius 8, `--text-muted` → `--background-mod-strong`) | ui/sidebar.rs `dm_top` | ✅ |
+| Friends / Nitro / Shop / Quests rows | rest, hover, active, selected | home-friends #603–#633 (38px, radius 8, `--text-muted` → `--background-mod-strong`) | ui/sidebar.rs `dm_top` | ✅ measured 2026-12-08: measured against reference dump vanilla-dm.json (4 elements within 1 px, same colour and font, 4 dumps) |
 | Message Requests row | shown only with pending requests, count badge | message-requests dump | ui/sidebar.rs `dm_top` | ✅ |
 | Divider | rest | `sectionDivider_u88IQl` 1px, margin 12/8 | ui/sidebar.rs `dm_top` | ✅ |
-| "Direct Messages" header | rest | #652 24px, padding 0 6 4 20, body-sm/medium `--channels-default` | ui/sidebar.rs `dm_top` | ✅ |
+| "Direct Messages" header | rest | #652 24px, padding 0 6 4 20, body-sm/medium `--channels-default` | ui/sidebar.rs `dm_top` | ⚠ measured 2026-12-08 against reference dump vanilla-dm.json: dm-header off by 0 0 8 0 px (x y w h); was ✅ |
 | "Direct Messages" header | hover: text `--interactive-text-hover` | `privateChannelsHeaderContainer_:hover` | ui/sidebar.rs `dm_top` | ✅ (this pass) |
 | Header "More" button | hidden (opacity 0), shown on header hover | #655 `moreButton_Bce46W` | ui/sidebar.rs `dm_top` | ✅ (menu: Clean up group DMs) |
-| Header "Create DM" button | rest `--icon-muted`, hover `--icon-subtle`, tooltip | #657 `iconWrapper_ybUK7Z clickable_` | ui/sidebar.rs `dm_top` | ✅ (this pass) |
+| Header "Create DM" button | rest `--icon-muted`, hover `--icon-subtle`, tooltip | #657 `iconWrapper_ybUK7Z clickable_` | ui/sidebar.rs `dm_top` | ⚠ measured 2026-12-08 against reference dump vanilla-dm.json: dm-new off by 8 0 0 0 px (x y w h); was ✅ (this pass) |
 | DM row | rest, hover, active, selected (`layout_TBNqol` 38 compact, 42 default, 48 cozy, `density-*` rules of 489020.css; live 48 + li padding 1 0 in cozy on 2026-11-28; link pl 10 / pr 0, avatar 32 + 12) | #659–#694 | ui/sidebar.rs channel row | ✅ measured 2026-12-02: reference dump vanilla-dm.json (2026-11-23) vs Phoenix demo 1280×700: rows 88,300,320,48 vs 89,300,319,48 |
 | DM row nameplate | rest / hover / selected opacity; gradient under the image; mask start = `layout_TBNqol` width − 5 (module 351952, ref `ti`), measured with `nameplate::width_probe` | #661 `container_AFi54G` | ui/nameplate.rs, ui/sidebar.rs | ✅ |
 | DM row server tag | chiplet, margin-left 4 | #675 | ui/sidebar.rs | ✅ |
