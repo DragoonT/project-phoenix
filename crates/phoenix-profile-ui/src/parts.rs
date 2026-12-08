@@ -40,6 +40,14 @@ pub fn popout_origin(at: Point<Pixels>, anchor: Option<gpui::Bounds<Pixels>>) ->
     }
 }
 
+pub const BESIDE_SPACING: f32 = 8.;
+
+pub fn beside_origin(b: gpui::Bounds<Pixels>, viewport_w: Pixels) -> (Pixels, Pixels) {
+    let right = b.right() + px(BESIDE_SPACING);
+    let x = if right + px(POPOUT_W + POPOUT_EDGE) <= viewport_w { right } else { (b.left() - px(POPOUT_W + BESIDE_SPACING)).max(px(POPOUT_EDGE)) };
+    (x, b.top().max(px(0.)))
+}
+
 pub const MODAL_W: f32 = 962.;
 
 pub const MODAL_H: f32 = 800.;
@@ -480,7 +488,7 @@ mod modal_box_tests {
 
 #[cfg(test)]
 mod popout_origin_tests {
-    use super::popout_origin;
+    use super::{beside_origin, popout_origin};
     use gpui::{Bounds, point, px, size};
 
     #[test]
@@ -489,6 +497,14 @@ mod popout_origin_tests {
         assert_eq!(popout_origin(point(px(1100.), px(340.)), Some(row)), (px(704.), px(318.)));
         let left = Bounds { origin: point(px(200.), px(40.)), size: size(px(244.), px(44.)) };
         assert_eq!(popout_origin(point(px(210.), px(50.)), Some(left)).0, px(12.));
+    }
+
+    #[test]
+    fn message_author_popout_opens_right_of_the_name_and_flips_near_the_edge() {
+        let name = Bounds { origin: point(px(447.), px(539.)), size: size(px(49.), px(21.)) };
+        assert_eq!(beside_origin(name, px(1280.)), (px(504.), px(539.)));
+        let far = Bounds { origin: point(px(1100.), px(200.)), size: size(px(60.), px(21.)) };
+        assert_eq!(beside_origin(far, px(1280.)), (px(792.), px(200.)));
     }
 }
 

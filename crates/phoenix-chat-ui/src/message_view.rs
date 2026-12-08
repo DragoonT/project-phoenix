@@ -372,11 +372,13 @@ pub fn message<H: ChatViewHost>(
             .font_weight(FontWeight::MEDIUM)
             .text_color(color)
             .id(("msg-author", id.0))
+            .relative()
             .tag(move || format!("message-username-{}", id.0))
             .cursor_pointer()
             .hover(|s| s.underline())
             .on_click(H::mv_open_author(entity, msg))
             .on_mouse_down(gpui::MouseButton::Right, H::mv_open_author_menu(entity, msg))
+            .child(crate::message_ext::anchor_probe(id, crate::message_ext::NAME_ANCHOR))
             .children(role_dot.map(|(col, gradient)| {
                 let hovered = H::mv_hovered(H::avatar_hover_key(2, msg.id.0));
                 div().flex_none().mr(z(4.)).child(phoenix_ui_kit::role_dot::role_dot(("msg-role-dot", id.0), col, gradient, hovered, fz(20.)))
@@ -501,6 +503,7 @@ pub fn message<H: ChatViewHost>(
                         d.child(
                             div()
                                 .id(("msg-avatar-compact", id.0))
+                                .relative()
                                 .flex_none()
                                 .ml(fz(1.6))
                                 .mr(fz(4.))
@@ -509,6 +512,7 @@ pub fn message<H: ChatViewHost>(
                                 .tag(move || format!("message-avatar-{}", id.0))
                                 .on_click(H::mv_open_author(entity, msg))
             .on_mouse_down(gpui::MouseButton::Right, H::mv_open_author_menu(entity, msg))
+                                .child(crate::message_ext::anchor_probe(id, crate::message_ext::AVATAR_ANCHOR))
                                 .child(avatar(author, 16. * phoenix_theme::font_scale())),
                         )
                     })
@@ -552,6 +556,7 @@ pub fn message<H: ChatViewHost>(
                         .active(|s| s.mt(z(1.)))
                         .on_click(H::mv_open_author(entity, msg))
             .on_mouse_down(gpui::MouseButton::Right, H::mv_open_author_menu(entity, msg))
+                        .child(crate::message_ext::anchor_probe(id, crate::message_ext::AVATAR_ANCHOR))
                         .child(avatar_hover(author, msg_avatar(), H::mv_plays(H::avatar_hover_key(2, id.0))))
                         .when_some(author.and_then(|u| u.decoration.clone()), |d, deco| {
                             let s = msg_avatar() * 1.2;

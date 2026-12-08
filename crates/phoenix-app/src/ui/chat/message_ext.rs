@@ -131,6 +131,10 @@ impl MessageExtHost for PhoenixApp {
         PhoenixApp::open_profile(self, user, guild, pos, window, cx);
     }
 
+    fn open_profile_beside(&mut self, user: Id, guild: Option<Id>, pos: Point<Pixels>, beside: gpui::Bounds<Pixels>, window: &mut Window, cx: &mut Context<Self>) {
+        PhoenixApp::open_profile_at(self, user, guild, pos, Some(beside), window, cx);
+    }
+
     fn open_user_menu(user: Id, guild: Option<Id>, pos: Point<Pixels>, window: &mut Window) {
         crate::ui::user_menu::open(user, guild, pos, window);
     }

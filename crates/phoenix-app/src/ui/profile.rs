@@ -30,6 +30,18 @@ impl PhoenixApp {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        self.open_profile_at(user, guild, at, None, window, cx);
+    }
+
+    pub fn open_profile_at(
+        &mut self,
+        user: Id,
+        guild: Option<Id>,
+        at: Point<Pixels>,
+        beside: Option<gpui::Bounds<Pixels>>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
         crate::ui::profile_toolbar::reset();
         phoenix_profile_ui::role_picker::close();
         if self.people.popout.as_ref().is_some_and(|p| p.user == user) {
@@ -46,7 +58,7 @@ impl PhoenixApp {
         });
         self.people.status_picker = false;
         let anchor = row_anchor(user).filter(|b| b.contains(&at));
-        self.people.popout = Some(Popout { user, guild, at, anchor, note: note.clone(), _sub: sub });
+        self.people.popout = Some(Popout { user, guild, at, anchor, beside, note: note.clone(), _sub: sub });
         let backend = self.backend.clone();
         cx.spawn_in(window, async move |this, cx| {
             let mut got = None;
@@ -141,7 +153,10 @@ pub fn overlays(app: &PhoenixApp, window: &mut Window, cx: &mut Context<PhoenixA
     );
     let vp = window.viewport_size();
     if let Some(p) = &app.people.popout {
-        let (x, y) = popout_origin(p.at, p.anchor);
+        let (x, y) = match p.beside {
+            Some(b) => beside_origin(b, vp.width),
+            None => popout_origin(p.at, p.anchor),
+        };
         out.push(
             gpui::anchored()
                 .position(gpui::point(x, y))

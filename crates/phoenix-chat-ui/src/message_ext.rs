@@ -43,6 +43,10 @@ pub trait MessageExtHost: BurstTipHost<Chat = ChatState> + phoenix_host::SharedH
     fn cancel_edit(&mut self, window: &mut Window, cx: &mut Context<Self>);
     fn save_edit(&mut self, window: &mut Window, cx: &mut Context<Self>);
     fn open_profile(&mut self, user: Id, guild: Option<Id>, pos: Point<Pixels>, window: &mut Window, cx: &mut Context<Self>);
+    fn open_profile_beside(&mut self, user: Id, guild: Option<Id>, pos: Point<Pixels>, beside: gpui::Bounds<Pixels>, window: &mut Window, cx: &mut Context<Self>) {
+        let _ = beside;
+        self.open_profile(user, guild, pos, window, cx);
+    }
     fn open_user_menu(user: Id, guild: Option<Id>, pos: Point<Pixels>, window: &mut Window);
 }
 
@@ -379,8 +383,45 @@ pub fn thread_chip<H: MessageExtHost>(app: &H, entity: &Entity<H>, t: &ThreadRef
     })
 }
 
+thread_local! {
+    static AUTHOR_ANCHORS: std::cell::RefCell<std::collections::HashMap<u64, [Option<gpui::Bounds<Pixels>>; 2]>> = std::cell::RefCell::new(std::collections::HashMap::new());
+}
+
+pub const AVATAR_ANCHOR: usize = 0;
+pub const NAME_ANCHOR: usize = 1;
+
+pub fn note_author_anchor(msg: Id, slot: usize, b: gpui::Bounds<Pixels>) {
+    AUTHOR_ANCHORS.with(|m| {
+        let mut m = m.borrow_mut();
+        if m.len() > 512 {
+            m.clear();
+        }
+        m.entry(msg.0).or_default()[slot] = Some(b);
+    });
+}
+
+pub fn author_anchor(msg: Id, at: Point<Pixels>) -> Option<gpui::Bounds<Pixels>> {
+    AUTHOR_ANCHORS.with(|m| m.borrow().get(&msg.0).and_then(|s| s.iter().flatten().find(|b| b.contains(&at)).copied()))
+}
+
+pub fn anchor_probe(msg: Id, slot: usize) -> impl IntoElement {
+    gpui::canvas(move |b, _, _| note_author_anchor(msg, slot, b), |_, _, _, _| {}).absolute().inset_0()
+}
+
 pub fn open_author<H: MessageExtHost>(entity: &Entity<H>, msg: &Message) -> impl Fn(&ClickEvent, &mut Window, &mut App) + 'static {
-    open_user(entity, msg.author, msg.channel)
+    let e = entity.clone();
+    let (user, ch, id) = (msg.author, msg.channel, msg.id);
+    move |ev, w, cx| {
+        let pos = ev.position();
+        let Some(beside) = author_anchor(id, pos).filter(|_| !ev.modifiers().shift) else {
+            return open_user(&e, user, ch)(ev, w, cx);
+        };
+        cx.stop_propagation();
+        e.update(cx, |a, cx| {
+            let guild = guild_of(a, ch);
+            a.open_profile_beside(user, guild, pos, beside, w, cx)
+        });
+    }
 }
 
 pub fn open_user<H: MessageExtHost>(entity: &Entity<H>, user: Id, ch: Id) -> impl Fn(&ClickEvent, &mut Window, &mut App) + 'static {
