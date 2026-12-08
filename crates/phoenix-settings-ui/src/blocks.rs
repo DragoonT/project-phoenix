@@ -141,7 +141,7 @@ pub fn item_full(title: SharedString, desc: Option<AnyElement>, trailing: Option
         .gap(z(if top { 24. } else { 12. }))
         .child(
             div()
-                .when(!top_no_desc, |d| d.flex_1())
+                .when(!top_no_desc, |d| if top { d.flex_grow(1.).flex_shrink(1.) } else { d.flex_1() })
                 .min_w_0()
                 .flex()
                 .flex_col()
@@ -154,7 +154,7 @@ pub fn item_full(title: SharedString, desc: Option<AnyElement>, trailing: Option
         .children(trailing.map(|t| {
             let d = div().flex_none().flex();
             if top {
-                d.when(!top_no_desc, |d| d.min_w(z(74.))).justify_end().items_start().child(t)
+                d.when(!top_no_desc, |d| d.flex_grow(1.)).justify_end().items_start().child(t)
             } else {
                 d.items_center().child(t)
             }
