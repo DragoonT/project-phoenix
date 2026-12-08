@@ -976,4 +976,4 @@ The pinned rev is now `e4784c0a`, two commits on top of `6535d18d` on the `gpui-
 
 **Cost.** Two float operations per text layout, already cached per element; no new allocation or pass.
 
-Rev: `9ce2dc54` on main (the bidi caret fixes of `2830d711` plus patch 29; the first patch 29 rev `4191653d` on `gpui-lineheight` lacked them, and the merge kept `2830d711`, so patch 29 only reached the binaries with this pin).
+Rev: `34fd37f5` on main (bidi fixes up to `e4784c0a` plus patch 29). A GPUI rev must be cut from a tree that already has every patch on main, otherwise pinning it drops the others: `4191653d` and `e4784c0a` each lacked the other side.
