@@ -1181,6 +1181,238 @@
       "elements": [
         "picker-inspector"
       ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Header bar (icon, title, dot) |",
+      "dumps": [
+        "vanilla-friends-*.json"
+      ],
+      "elements": [
+        "friends-header",
+        "friends-title"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Online / All / Pending tabs |",
+      "dumps": [
+        "vanilla-friends-*.json"
+      ],
+      "elements": [
+        "friends-tab-online",
+        "friends-tab-all",
+        "friends-tab-pending"
+      ],
+      "check": [
+        "x",
+        "y",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Add Friend tab |",
+      "dumps": [
+        "vanilla-friends-*.json"
+      ],
+      "elements": [
+        "friends-tab-add"
+      ],
+      "check": [
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| \"New Group DM\" toolbar button |",
+      "dumps": [
+        "vanilla-friends-*.json"
+      ],
+      "elements": [
+        "friends-new-group-dm"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Search bar | rest, typing |",
+      "dumps": [
+        "vanilla-friends-*.json"
+      ],
+      "elements": [
+        "friends-search"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Friend row |",
+      "dumps": [
+        "vanilla-friends-*.json"
+      ],
+      "elements": [
+        "friend-row-first"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Column, 360px",
+      "dumps": [
+        "vanilla-friends-*.json"
+      ],
+      "elements": [
+        "friends-active-now"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| search options | search-popout #2",
+      "dumps": [
+        "vanilla-search-popout-2.json"
+      ],
+      "elements": [
+        "search-options-popout"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| search groups |",
+      "dumps": [
+        "vanilla-search-popout-2.json"
+      ],
+      "elements": [
+        "search-group-1"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| filter rows | #6",
+      "dumps": [
+        "vanilla-search-popout-2.json"
+      ],
+      "elements": [
+        "search-row-0",
+        "search-row-1",
+        "search-row-2",
+        "search-row-3",
+        "search-row-4"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| inbox popout | unreads #5",
+      "dumps": [
+        "vanilla-inbox-*.json"
+      ],
+      "elements": [
+        "inbox-popout"
+      ],
+      "check": [
+        "y",
+        "w"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| inbox header | #6",
+      "dumps": [
+        "vanilla-inbox-*.json"
+      ],
+      "elements": [
+        "inbox-header"
+      ],
+      "check": [
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| inbox title | #8/#9",
+      "dumps": [
+        "vanilla-inbox-*.json"
+      ],
+      "elements": [
+        "inbox-title"
+      ],
+      "check": [
+        "y",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| tab bar | #21/#22",
+      "dumps": [
+        "vanilla-inbox-*.json"
+      ],
+      "elements": [
+        "inbox-tabs"
+      ],
+      "check": [
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| tabs | #23",
+      "dumps": [
+        "vanilla-inbox-*.json"
+      ],
+      "elements": [
+        "inbox-tab-unreads",
+        "inbox-tab-mentions",
+        "inbox-tab-saved",
+        "inbox-tab-reminders",
+        "inbox-tab-scheduled"
+      ],
+      "check": [
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| action buttons | 593586 `actionButtons_9U6LUN`",
+      "dumps": [
+        "vanilla-call-view.json",
+        "vanilla-voice-channel-chat.json"
+      ],
+      "elements": [
+        "voice-camera",
+        "voice-screen",
+        "voice-activity"
+      ],
+      "check": [
+        "x",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/call-view.md",
+      "contains": "| disconnect | disconnect_K9Xq13",
+      "dumps": [
+        "vanilla-call-view.json"
+      ],
+      "elements": [
+        "call-disconnect"
+      ],
+      "check": [
+        "y",
+        "w",
+        "h",
+        "style"
+      ]
     }
   ]
 }

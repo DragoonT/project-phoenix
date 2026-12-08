@@ -387,6 +387,11 @@
     {
      "tool": "click",
      "id": "sidebar#12",
+     "reveal": {
+      "inside": "sidebar",
+      "x": 240,
+      "y": 400
+     },
      "wait": 1.2
     }
    ],
@@ -5541,6 +5546,11 @@
     {
      "tool": "click",
      "id": "sidebar#12",
+     "reveal": {
+      "inside": "sidebar",
+      "x": 240,
+      "y": 400
+     },
      "wait": 1.2
     }
    ],
