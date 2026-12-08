@@ -4820,6 +4820,54 @@
       "tag": "h2",
       "text": "Thème"
      }
+    },
+    {
+     "phoenix": "theme-swatch-light",
+     "dump": {
+      "cls": "themeSelection_IhyaN_",
+      "aria": "Clair"
+     }
+    },
+    {
+     "phoenix": "theme-swatch-ash",
+     "dump": {
+      "cls": "themeSelection_IhyaN_",
+      "aria": "Cendres"
+     }
+    },
+    {
+     "phoenix": "theme-swatch-dark",
+     "dump": {
+      "cls": "themeSelection_IhyaN_",
+      "aria": "Sombre"
+     }
+    },
+    {
+     "phoenix": "theme-swatch-onyx",
+     "dump": {
+      "cls": "themeSelection_IhyaN_",
+      "aria": "Onyx"
+     }
+    },
+    {
+     "phoenix": "theme-swatch-sync",
+     "dump": {
+      "cls": "themeSelection_IhyaN_",
+      "aria": "Synchroniser avec l'ordinateur"
+     }
+    },
+    {
+     "phoenix": "theme-swatch-ring",
+     "dump": {
+      "cls": "selectionCircle_IhyaN_"
+     }
+    },
+    {
+     "phoenix": "heading-thèmes-par-défaut",
+     "dump": {
+      "tag": "h2",
+      "text": "Thèmes par défaut"
+     }
     }
    ],
    "rows": []
@@ -4847,6 +4895,54 @@
      "dump": {
       "tag": "h2",
       "text": "Thème"
+     }
+    },
+    {
+     "phoenix": "theme-swatch-light",
+     "dump": {
+      "cls": "themeSelection_IhyaN_",
+      "aria": "Clair"
+     }
+    },
+    {
+     "phoenix": "theme-swatch-ash",
+     "dump": {
+      "cls": "themeSelection_IhyaN_",
+      "aria": "Cendres"
+     }
+    },
+    {
+     "phoenix": "theme-swatch-dark",
+     "dump": {
+      "cls": "themeSelection_IhyaN_",
+      "aria": "Sombre"
+     }
+    },
+    {
+     "phoenix": "theme-swatch-onyx",
+     "dump": {
+      "cls": "themeSelection_IhyaN_",
+      "aria": "Onyx"
+     }
+    },
+    {
+     "phoenix": "theme-swatch-sync",
+     "dump": {
+      "cls": "themeSelection_IhyaN_",
+      "aria": "Synchroniser avec l'ordinateur"
+     }
+    },
+    {
+     "phoenix": "theme-swatch-ring",
+     "dump": {
+      "cls": "selectionCircle_IhyaN_"
+     }
+    },
+    {
+     "phoenix": "heading-thèmes-par-défaut",
+     "dump": {
+      "tag": "h2",
+      "text": "Thèmes par défaut"
      }
     }
    ]

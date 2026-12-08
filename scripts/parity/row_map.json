@@ -1413,6 +1413,39 @@
         "h",
         "style"
       ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| Message scroller width |",
+      "dumps": [
+        "vanilla-dm.json",
+        "vanilla-guild-text.json",
+        "vanilla-guild-chat-busy.json",
+        "vanilla-guild-menu.json",
+        "vanilla-profile-popout.json",
+        "vanilla-profile-modal-tab1.json",
+        "vanilla-account-popout.json",
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "chat"
+      ],
+      "check": [
+        "x",
+        "w"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| 08 Appearance | \"Default themes\" legend and swatches",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json",
+        "vanilla-settings-08b-Apparence.json"
+      ],
+      "elements": [
+        "heading-thèmes-par-défaut",
+        "theme-swatch-*"
+      ]
     }
   ]
 }

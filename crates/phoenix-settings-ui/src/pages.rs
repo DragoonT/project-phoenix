@@ -4,6 +4,7 @@ use gpui::{AnyElement, Context, FontWeight, IntoElement, ParentElement, SharedSt
 use phoenix_backend::types::{local_prefs::{LocalPrefs, MCP_AUTOMATION, PROTECTED_WRITES}, synced::{SettingsPatch, SyncedSettings}};
 use phoenix_theme::{AppTheme, c, generated::idx, tok, z};
 use phoenix_ui_kit::controls::{self, BtnKind};
+use phoenix_ui_kit::tag::Tag as _;
 
 use crate::appearance::{LOCAL_CLIENT_THEME, LOCAL_THEME, client_source};
 use crate::blocks::*;
@@ -486,7 +487,11 @@ fn theme_row<H: PagesHost>(app: &H, cx: &mut Context<H>) -> AnyElement {
         .flex()
         .flex_col()
         .pt(z(19.))
-        .child(title_text(tr("sp.ap.defaults")).font_weight(FontWeight::SEMIBOLD).pb(z(25.)))
+        .child({
+            let title = tr("sp.ap.defaults");
+            let hid = phoenix_ui_kit::tag::id_for(|| format!("heading-{}", phoenix_ui_kit::tag::slug(&title)));
+            div().pb(z(25.)).child(title_text(title).font_weight(FontWeight::SEMIBOLD).node_opt("heading", hid))
+        })
         .child(
             div()
                 .flex()
@@ -512,6 +517,7 @@ fn theme_row<H: PagesHost>(app: &H, cx: &mut Context<H>) -> AnyElement {
                                 p.ui.insert("theme-sync".into(), 1);
                             }, cx)
                         }))
+                        .node("swatch", || "theme-swatch-sync".into())
                         .child(gpui::svg().path(phoenix_theme::icons::path("refresh")).size(z(24.)).text_color(c(tok(idx::INTERACTIVE_TEXT_DEFAULT)))),
                 ),
         )

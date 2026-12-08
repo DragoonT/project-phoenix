@@ -176,6 +176,15 @@ pub fn devices() -> Div {
     )
 }
 
+fn theme_key(t: AppTheme) -> &'static str {
+    match t {
+        AppTheme::Light => "light",
+        AppTheme::Ash => "ash",
+        AppTheme::Dark => "dark",
+        AppTheme::Onyx => "onyx",
+    }
+}
+
 pub fn theme_card(t: AppTheme, selected: bool) -> Stateful<Div> {
     div()
         .id(eid(format!("theme-{}", t.label())))
@@ -189,7 +198,8 @@ pub fn theme_card(t: AppTheme, selected: bool) -> Stateful<Div> {
                 .rounded(z(8.))
                 .bg(c(t.swatch()))
                 .border_1()
-                .border_color(c(tok(idx::INTERACTIVE_TEXT_DEFAULT))),
+                .border_color(c(tok(idx::INTERACTIVE_TEXT_DEFAULT)))
+                .node("swatch", || format!("theme-swatch-{}", theme_key(t))),
         )
         .when(selected, |d| {
             d.child(
@@ -200,7 +210,8 @@ pub fn theme_card(t: AppTheme, selected: bool) -> Stateful<Div> {
                     .size(z(52.))
                     .rounded(z(8.))
                     .border(z(4.))
-                    .border_color(c(tok(idx::BRAND_500))),
+                    .border_color(c(tok(idx::BRAND_500)))
+                    .node("ring", || "theme-swatch-ring".into()),
             )
             .child(
                 div()
