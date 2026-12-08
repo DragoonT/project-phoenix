@@ -189,7 +189,8 @@ pub fn inherited(msg: u64, block: usize, start: usize, text: SharedString) -> gp
 
 pub fn ghost(msg: u64, block: usize, text: SharedString) -> gpui::AnyElement {
     let len = text.len();
-    let st = gpui::StyledText::new(text);
+    let bg = HighlightStyle { background_color: Some(selection_bg()), ..Default::default() };
+    let st = gpui::StyledText::new(text).with_highlights(range_in(msg, block, 0, len).map(|r| (r, bg)));
     let probe = probe(st.layout().clone(), msg, block, 0, len);
     gpui::div().absolute().top_0().left_0().text_color(gpui::transparent_black()).child(st).child(probe).into_any_element()
 }

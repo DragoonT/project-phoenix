@@ -386,7 +386,6 @@ pub fn message<H: ChatViewHost>(
             .child({
                 let hovered = H::mv_hovered(H::avatar_hover_key(2, msg.id.0));
                 let motion = if hovered { Motion::Loop } else { Motion::Still };
-                let name_len = name.len();
                 selection::note(id.0, selection::AUTHOR_BLOCK, name.clone(), &[]);
                 selection::note_header(id.0, author.and_then(|u| u.tag.as_ref()).map(|t| t.0.as_ref()), if compact { &r.time_short } else { &r.time_full }, compact);
                 if author_role_gradient.is_none() {
@@ -394,7 +393,6 @@ pub fn message<H: ChatViewHost>(
                 } else {
                     div()
                         .relative()
-                        .when(selection::covers(id.0, selection::AUTHOR_BLOCK, &(0..name_len)), |d| d.bg(selection::selection_bg()))
                         .child(selection::ghost(id.0, selection::AUTHOR_BLOCK, name.clone()))
                         .child(H::mv_role_name(name, author, 16., app.selected_guild().is_some(), author_role_gradient, hovered, motion))
                         .into_any_element()
