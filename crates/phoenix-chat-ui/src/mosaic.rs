@@ -4,7 +4,7 @@ use phoenix_media as media;
 use phoenix_model::{Attachment, AttachmentKind};
 use phoenix_theme::{ca, z};
 
-use crate::row::{Obscure, SPOILER_BLUR, animated_attachment, obscure_label, spoiler_blur};
+use crate::row::{Obscure, SPOILER_BLUR, attachment_favorite, obscure_label, spoiler_blur};
 use crate::{attach, tk, video_player};
 
 pub trait MosaicHost: 'static {
@@ -73,16 +73,9 @@ fn cell<H: MosaicHost>(a: &Attachment, frame: (f32, f32), k: Corners, cx: &App) 
         im = im.image_cache(&cache);
     }
     let im = im.id("frames");
-    let fav = (!video && !spoiler && a.width > 0 && a.height > 0 && animated_attachment(&a.url)).then(|| NewFavoriteGif {
-        url: if a.original.is_empty() { a.url.to_string() } else { a.original.to_string() },
-        src: a.url.to_string(),
-        gif_src: None,
-        width: a.width,
-        height: a.height,
-        format: phoenix_api::rest::frecency::GIF_FORMAT_IMAGE,
-    });
-    let fav_group: SharedString = format!("gif-fav-cell-{}", a.url).into();
-    let fav_id = a.url.clone();
+    let fav = (!spoiler).then(|| attachment_favorite(a)).flatten();
+    let fav_group: SharedString = format!("gif-fav-cell-{}-{}", a.id.0, a.url).into();
+    let fav_id: SharedString = format!("cell-{}-{}", a.id.0, a.url).into();
     let hover: SharedString = if spoiler {
         format!("mosaic-spoiler-{}", a.url).into()
     } else if video {

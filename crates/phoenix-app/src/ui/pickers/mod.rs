@@ -213,7 +213,7 @@ impl phoenix_pickers_ui::host::PickerHost for PhoenixApp {
         crate::media::lru::deferred_full(el).with_priority(50).into_any_element()
     }
 
-    fn picker_gif_favorite(gif: &types::GifItem, group: SharedString, cx: &App) -> AnyElement {
+    fn picker_gif_favorite(index: usize, gif: &types::GifItem, group: SharedString, cx: &App) -> AnyElement {
         let fav = phoenix_api::rest::frecency::NewFavoriteGif {
             url: gif.url.to_string(),
             src: gif.preview.to_string(),
@@ -222,7 +222,7 @@ impl phoenix_pickers_ui::host::PickerHost for PhoenixApp {
             height: gif.height,
             format: crate::ui::chat::gif_favorite::format_of(&gif.preview),
         };
-        crate::ui::chat::gif_favorite::in_picker(format!("pick-{}", gif.url), fav, group, cx).into_any_element()
+        crate::ui::chat::gif_favorite::in_picker(format!("pick-{index}-{}", gif.url), fav, group, cx).into_any_element()
     }
 
     fn picker_notify(&self, cx: &mut Context<Self>) {

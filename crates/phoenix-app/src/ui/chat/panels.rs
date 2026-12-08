@@ -56,15 +56,36 @@ impl phoenix_chat_ui::favorites::ReactionPickerHost for PhoenixApp {
     }
 }
 
+fn sync_gif_favorites(cx: &mut gpui::App) {
+    if !cx.has_global::<crate::ui::pickers::Pickers>() || !cx.has_global::<crate::ui::pickers::GifState>() {
+        return;
+    }
+    let Some(favs) = cx.global::<crate::ui::pickers::Pickers>().frecency.as_ref().map(|f| f.favorite_gifs.clone()) else { return };
+    let label = crate::t!("picker.favorites");
+    let g = cx.global_mut::<crate::ui::pickers::GifState>();
+    if g.shown.as_deref() == Some(label.as_ref()) {
+        g.results = favs;
+    }
+}
+
 impl PhoenixApp {
     pub(crate) fn set_favorite_expression(&mut self, req: crate::actions::ActionRequest, cx: &mut Context<Self>) {
         apply_favorite::<Self>(&req, false, cx);
+        sync_gif_favorites(cx);
         let back = req.clone();
         self.action(req, cx, move |a, r, cx| {
-            if let Err(e) = r {
-                apply_favorite::<Self>(&back, true, cx);
-                crate::ui::pickers::soundboard::refresh(a, cx);
-                a.parity_toast(e.0, cx);
+            match r {
+                Ok(_) => {
+                    if cx.try_global::<crate::ui::pickers::Pickers>().is_some_and(|p| p.frecency.is_none()) {
+                        crate::ui::pickers::load_frecency(a, cx);
+                    }
+                }
+                Err(e) => {
+                    apply_favorite::<Self>(&back, true, cx);
+                    sync_gif_favorites(cx);
+                    crate::ui::pickers::soundboard::refresh(a, cx);
+                    a.parity_toast(e.0, cx);
+                }
             }
             cx.notify();
         });

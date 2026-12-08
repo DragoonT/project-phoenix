@@ -92,7 +92,12 @@ fn attachment_inner<H: ChatHost>(a: &Attachment, node_id: Option<String>, cx: &A
             }
             let link = if a.original.is_empty() { a.url.clone() } else { a.original.clone() };
             let alt = H::alt_description(a, false);
-            let hover: SharedString = format!("mhover-{}", a.url).into();
+            let hover: SharedString = format!("mhover-{}-{}", a.id.0, a.url).into();
+            let fav = crate::row::attachment_favorite(a);
+            let fav_id: SharedString = match node_id.as_deref() {
+                Some(id) => format!("att-{id}").into(),
+                None => format!("att-{}-{}", a.id.0, a.url).into(),
+            };
             return div()
                 .mt(z(4.))
                 .w(z(size.0))
@@ -108,6 +113,7 @@ fn attachment_inner<H: ChatHost>(a: &Attachment, node_id: Option<String>, cx: &A
                     if gif { media::gif_hover(a.url.clone(), im).into_any_element() } else { im.into_any_element() }
                 })
                 .children(alt.map(|t| H::alt_badge(a.url.clone(), t)))
+                .when_some(fav, |d, g| d.child(H::gif_favorite(fav_id, g, hover.clone(), cx)))
                 .children(H::media_bar(a, hover, size.0, true))
                 .into_any_element();
         }
@@ -346,10 +352,10 @@ fn embed_text<H: ChatHost>(entity: &Entity<H>, key: Id, bi: usize, t: &RichText,
     push(row, last..t.text.len())
 }
 
-fn with_gif_favorite<H: ChatHost>(fav: Option<phoenix_api::rest::frecency::NewFavoriteGif>, width: f32, child: impl IntoElement, cx: &App) -> AnyElement {
+fn with_gif_favorite<H: ChatHost>(fav: Option<phoenix_api::rest::frecency::NewFavoriteGif>, salt: u64, width: f32, child: impl IntoElement, cx: &App) -> AnyElement {
     let Some(g) = fav else { return child.into_any_element() };
-    let group: SharedString = format!("gif-fav-embed-{}", g.url).into();
-    let id: SharedString = format!("embed-{}", g.url).into();
+    let group: SharedString = format!("gif-fav-embed-{salt}-{}", g.url).into();
+    let id: SharedString = format!("embed-{salt}-{}", g.url).into();
     div().relative().w(z(width)).max_w_full().group(group.clone()).child(child).child(H::gif_favorite(id, g, group, cx)).into_any_element()
 }
 
@@ -373,6 +379,7 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
         }
         spoiler_cover(SharedString::from(format!("embed-media-{url}")), url, false, size, obscure, cx)
     };
+    let fav_salt = sel.map_or(0, |(m, b)| m.wrapping_mul(31).wrapping_add(b as u64));
     let has_text = e.title.is_some() || e.description.is_some() || e.author.is_some() || !e.fields.is_empty();
     let media_only = e.kind.as_deref() == Some("gifv") || (e.kind.as_deref() == Some("image") && !has_text);
     if media_only && let Some(m) = e.thumbnail.as_ref().or(e.image.as_ref()) {
@@ -400,6 +407,7 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
                 .node_opt("embed", embed_id)
                 .child(with_gif_favorite::<H>(
                     fav,
+                    fav_salt,
                     size.0,
                     media::gif_hover(
                         original,
@@ -420,7 +428,7 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
             .flatten();
         let Some(src) = animated else {
             let still = media_image_with(&m.url, original.clone(), "".into(), (m.width, m.height), size, !media::gif_plays(&original));
-            return div().mt(z(4.)).node_opt("embed", embed_id).child(with_gif_favorite::<H>(fav, size.0, media::gif_hover(original, still), cx)).into_any_element();
+            return div().mt(z(4.)).node_opt("embed", embed_id).child(with_gif_favorite::<H>(fav, fav_salt, size.0, media::gif_hover(original, still), cx)).into_any_element();
         };
         let still = media::video_poster(&m.url, (size.0 * 2.) as u32, (size.1 * 2.) as u32);
         let key = original.clone();
@@ -438,7 +446,7 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
         return div()
             .mt(z(4.))
             .node_opt("embed", embed_id)
-            .child(with_gif_favorite::<H>(fav, size.0, hovered, cx))
+            .child(with_gif_favorite::<H>(fav, fav_salt, size.0, hovered, cx))
             .into_any_element();
     }
     let side_thumb = e.image.is_none() && !matches!(e.kind.as_deref(), Some("video" | "article"));
@@ -681,16 +689,15 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
                                         .child(crate::attach::stream_open_button(page)),
                                 );
                             }
-                            d.child(
-                                div()
-                                    .mt(z(8.))
-                                    .relative()
-                                    .w(z(size.0))
-                                    .max_w_full()
-                                    .aspect_ratio(size.0 / size.1.max(1.))
-                                    .child(media_image(&m.url, original, "".into(), (m.width, m.height), size).size_full().rounded(z(4.)))
-                                    .children(video.map(|u| crate::attach::video_embed_actions(u, stream))),
-                            )
+                            let fav = (e.kind.as_deref() != Some("video")).then(|| embed_favorite(e)).flatten();
+                            let media_box = div()
+                                .relative()
+                                .w(z(size.0))
+                                .max_w_full()
+                                .aspect_ratio(size.0 / size.1.max(1.))
+                                .child(media_image(&m.url, original, "".into(), (m.width, m.height), size).size_full().rounded(z(4.)))
+                                .children(video.map(|u| crate::attach::video_embed_actions(u, stream)));
+                            d.child(div().mt(z(8.)).child(with_gif_favorite::<H>(fav, fav_salt, size.0, media_box, cx)))
                         })
                         .when_some(direct_video(e).filter(|_| e.image.is_none() && e.thumbnail.is_none()), |d, v| {
                             let (mw, mh) = embed_rules::media_max(e);
