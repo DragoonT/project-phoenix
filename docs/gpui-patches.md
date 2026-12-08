@@ -429,7 +429,6 @@ selection, and a hovered role name gets a blurred copy behind it. Animating thro
 `request_animation_frame` would notify the view and lay out and paint the whole chat
 on every frame.
 
-**Reference.** Client CSS (local cache, 2026-11-26):
 - `447505.1c681faad626d654.css`: `.full-motion.app-focused:not(.hardware-acceleration-disabled) .animateGradient_HG2xvK{animation:gradientUsernameAnimation_HG2xvK 1.5s linear infinite}`,
   `@keyframes gradientUsernameAnimation_HG2xvK{0%{background-position:0}to{background-position:100px}}`;
   `.usernameGlow_HG2xvK{filter:blur(4px);opacity:0;z-index:-1}`, `.usernameGlowActive_HG2xvK{opacity:.7}`,
@@ -550,7 +549,6 @@ Tests: `text_system::glyph_blur::tests::dilation_grows_the_glyph_by_the_radius_w
 **CPU, 2026-11-26 (demo).** `screenshot` `PHX_DM=900 PHX_SCALE=1.5 PHX_MOUSE=202,646 PHX_PRESENT_CPU=10`
 (GUMMY row of the demo DM list hovered, looping), under `phoenix-nice`, frame requests every 16 ms, two runs:
 
-| phase | CPU (one core) | frame requests in 10 s |
 |---|---|---|
 | hovered GUMMY name animating, present only (patch 18) | 57.0 % / 57.2 % | 268 / 267 |
 | same, full redraw every frame | 63.9 % / 63.6 % | 225 / 226 |
@@ -968,3 +966,14 @@ The pinned rev (`6535d18d`, also used by `gpui-pre`, `gpui-pre-wgpu`, `gpui-base
 The pinned rev is now `2830d711`, one commit on top of `6535d18d` on the `gpui-bidi` branch of origin (keep that branch).
 
 **Tests.** `text_system::bidi::tests` (`a_lone_right_to_left_letter_takes_its_direction_from_the_text`, `spans_follow_the_visual_clusters`, `caret_steps_follow_the_screen`, `right_to_left_paragraph_breaks_in_logical_order`, `wrapped_right_to_left_lines_hit_test_per_row`), `right_to_left_paragraph_wraps_from_its_first_word` (cosmic-text), and gpui-base `display_map::inline_line::tests`.
+## 29. Line height in layout units (`src/elements/text.rs` `floor_to_layout_unit`, `src/window.rs` `Window::snap_line_height`, `src/taffy.rs` `snap_measured_size_to_device_pixels`, `vendor/gpui-base/src/text/inline_flow.rs` `plain_line_height`)
+
+**Problem.** At DPR 1.25 an 18px line was laid out 17.6px tall. `TextLayout::layout` snapped the line height to a whole device pixel (22.5 dp rounded half toward zero to 22), and the measured text height was then rounded up to a whole device pixel again. The server privacy modal has 12 lines of 18px text: its card came out 4.8px shorter than the client's (`dumps/vanilla-guild-privacy-modal.json`, 1536x840, DPR 1.25; ⚠ row "guild privacy modal" in `docs/parity/popouts.md`). Message bodies (22px lines, 27.5 dp) lost 0.4px per line the same way through `gpui-base`'s inline flow.
+
+**Reference.** Chromium sizes each line box at the computed `line-height` in LayoutUnits (1/64 of a device pixel with zoom-for-DSF): the dump's privacy modal descriptions are 54 = 3 × 18 px tall, not 52.8. `LayoutUnit(float)` truncates. Only the half leading is floored to a whole pixel (patch 8), and glyphs are drawn at their device pixel.
+
+**Patch.** `Window::snap_line_height` floors a line height to 1/64 dp (`floor_to_layout_unit`, with a 1e-3 unit bias so that exact products such as 18 × 1.1 do not lose a unit to f32). `TextLayout::layout` and `gpui-base`'s `plain_line_height` use it instead of `pixel_snap`. Measured leaf heights round up to 1/64 dp like the widths of patch 14, instead of a whole device pixel. Element edges are still snapped once by `layout_bounds`, and glyph origins by `paint_glyph`, so text stays sharp. At DPR 1, 1.5 and 2 every line height of the app that is a whole CSS pixel and gives a whole number of device pixels is unchanged (18 × 1.5 = 27 dp); odd ones at 1.5 (17px → 25.5 dp) now stack like the client too. Unit tests `line_height_keeps_layout_units_like_chromium` and `measured_width_rounds_up_to_a_device_layout_unit` (heights). Search `PHOENIX PATCH (line height)`.
+
+**Cost.** Two float operations per text layout, already cached per element; no new allocation or pass.
+
+Rev: `4191653d` on the `gpui-lineheight` branch of origin (patches up to 29, on top of `6535d18d` of `gpui-bidi`). Keep the branch.
