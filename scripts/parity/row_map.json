@@ -1346,6 +1346,27 @@
       ]
     },
     {
+      "doc": "docs/parity/home.md",
+      "contains": "| Add Friend form |",
+      "dumps": [
+        "vanilla-friends-addfriend.json"
+      ],
+      "elements": [
+        "add-friend-header",
+        "add-friend-form",
+        "add-friend-input",
+        "add-friend-send",
+        "add-friend-note",
+        "add-friend-discovery"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
       "doc": "docs/parity/popouts.md",
       "contains": "| tab bar | #21/#22",
       "dumps": [

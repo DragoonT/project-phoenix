@@ -7,7 +7,7 @@ For each dump listed in `dump_map.json`, the tool starts a private demo instance
 
 Pairs come from three sources: explicit `pairs` of a dump, the `labels` table (Phoenix id suffix → dump text, then the first ancestor matching `climb`; `unscroll` cancels the dump's scroll offset of a list), and Phoenix elements whose text equals a dump node's text.
 
-An element is OK when it is within 1 px and its style matches the dump node: text colour (±2 per channel, oklab converted to sRGB), font size, weight and family on nodes that carry text on both sides, and background, radius and opacity wherever `ui_tree` reports them.
+An element is OK when it is within 1 px and its style matches the dump node: text colour (±2 per channel, oklab converted to sRGB), font size, weight and family on nodes that carry text on both sides, and background, radius and opacity wherever `ui_tree` reports them. Radii are compared as drawn: a radius larger than half the shorter side is clamped to it on both sides, so `9999px` and `50%` on the same circle or pill are equal; `50%` on a box that is not square is an ellipse and keeps its full value.
 
 Reports (`<dump>.json` with the Phoenix tree, `<dump>.md`, `summary.json` with the throughput) go to `/mnt/windata/project-phoenix/compare/parity-<timestamp>/`, never into git.
 

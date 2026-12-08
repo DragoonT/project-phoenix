@@ -306,6 +306,20 @@ def px(v):
     return float(m.group()) if m else None
 
 
+def radius_px(v, box):
+    if v is None or px(v) is None:
+        return None
+    first = str(v).split()[0]
+    half = min(box[2], box[3]) / 2 if box and len(box) >= 4 and min(box[2], box[3]) > 0 else None
+    if first.endswith("%"):
+        if half is None:
+            return None
+        if abs(box[2] - box[3]) > 1:
+            return max(box[2], box[3]) * px(first) / 100
+        return min(half * 2 * px(first) / 100, half)
+    return min(px(first), half) if half is not None else px(first)
+
+
 def style_gaps(dump_node, pe, leaf=None):
     ps = pe.get("style") or {}
     ds = style_of(dump_node)
@@ -326,7 +340,8 @@ def style_gaps(dump_node, pe, leaf=None):
         db, pb = rgba(ds["background"]), rgba(ps["background"])
         if pb and pb[3] > 0 and (db is None or max(abs(a - b) for a, b in zip(db[:3], pb[:3])) > 2 or abs(db[3] - pb[3]) > 0.02):
             gaps.append(f"background {ps['background']} vs {ds['background']}")
-    if ps.get("radius") is not None and px(ds["radius"]) is not None and abs(px(ps["radius"]) - px(ds["radius"])) > 0.5:
+    pr, dr = radius_px(ps.get("radius"), pe.get("bounds")), radius_px(ds["radius"], dump_node.get("box"))
+    if pr is not None and dr is not None and abs(pr - dr) > 0.5:
         gaps.append(f"radius {ps['radius']} vs {ds['radius']}")
     if ps.get("opacity") is not None and ds["opacity"] and abs(float(ps["opacity"]) - float(ds["opacity"])) > 0.02:
         gaps.append(f"opacity {ps['opacity']} vs {ds['opacity']}")
