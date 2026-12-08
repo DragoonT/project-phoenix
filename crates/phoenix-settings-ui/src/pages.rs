@@ -486,11 +486,11 @@ fn theme_row<H: PagesHost>(app: &H, cx: &mut Context<H>) -> AnyElement {
     div()
         .flex()
         .flex_col()
-        .pt(z(19.))
+        .pt(z(20.))
         .child({
             let title = tr("sp.ap.defaults");
             let hid = phoenix_ui_kit::tag::id_for(|| format!("heading-{}", phoenix_ui_kit::tag::slug(&title)));
-            div().pb(z(25.)).child(title_text(title).font_weight(FontWeight::SEMIBOLD).node_opt("heading", hid))
+            div().pb(z(24.)).child(title_text(title).font_weight(FontWeight::SEMIBOLD).node_opt("heading", hid))
         })
         .child(
             div()
