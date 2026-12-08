@@ -1,10 +1,7 @@
 use crate::{
     AbsoluteLength, App, Bounds, DefiniteLength, Edges, GridTemplate, Length, Pixels, Point, Size,
     Style, Window, size,
-    util::{
-        ceil_to_device_pixel, round_half_toward_zero, round_stroke_to_device_pixel,
-        round_to_device_pixel,
-    },
+    util::{round_half_toward_zero, round_stroke_to_device_pixel, round_to_device_pixel},
 };
 use collections::{FxHashMap, FxHashSet};
 use std::{fmt::Debug, ops::Range};
@@ -477,10 +474,12 @@ impl From<LayoutId> for NodeId {
 // PHOENIX PATCH (measured width, docs/gpui-patches.md): Chromium rounds a text box up to a
 // LayoutUnit, 1/64 of a device pixel. A whole device pixel per measured sibling took up to
 // 1 dp from the box of an ellipsized text and cut it one glyph early ("Dé…" for "Dév…").
+// PHOENIX PATCH (line height): the height rounds up to a LayoutUnit too, so lines of 22.5 dp
+// stack like the client's instead of growing to whole device pixels.
 fn snap_measured_size_to_device_pixels(size: Size<Pixels>, scale_factor: f32) -> Size<f32> {
     Size {
         width: ceil_to_device_layout_unit(size.width.0.max(0.0), scale_factor),
-        height: ceil_to_device_pixel(size.height.0.max(0.0), scale_factor),
+        height: ceil_to_device_layout_unit(size.height.0.max(0.0), scale_factor),
     }
 }
 
@@ -834,7 +833,7 @@ mod tests {
             1.5,
         );
         assert_eq!(snapped.width, 37.4375);
-        assert_eq!(snapped.height, 27.0);
+        assert_eq!(snapped.height, 26.859375);
         let exact = snap_measured_size_to_device_pixels(
             Size {
                 width: Pixels(191.0 + 2.0 / 96.0),
@@ -844,6 +843,22 @@ mod tests {
         );
         assert!((exact.width / 1.5 - (191.0 + 2.0 / 96.0)).abs() < 1e-3);
         assert_eq!(exact.height, 27.0);
+        let lines = snap_measured_size_to_device_pixels(
+            Size {
+                width: Pixels(10.0),
+                height: Pixels(18.0 * 12.0),
+            },
+            1.25,
+        );
+        assert_eq!(lines.height, 270.0);
+        let line = snap_measured_size_to_device_pixels(
+            Size {
+                width: Pixels(10.0),
+                height: Pixels(18.0),
+            },
+            1.25,
+        );
+        assert_eq!(line.height, 22.5);
     }
 
     #[test]

@@ -3563,6 +3563,13 @@ impl Window {
         px(round_to_device_pixel(value.0, self.scale_factor()) / self.scale_factor())
     }
 
+    /// Snaps a line height the way Chromium sizes a line box: down to a LayoutUnit, 1/64 of
+    /// a device pixel, instead of a whole device pixel.
+    #[inline]
+    pub fn snap_line_height(&self, value: Pixels) -> Pixels {
+        crate::elements::floor_to_layout_unit(value, self.scale_factor())
+    }
+
     /// f64 variant of [`Self::pixel_snap`].
     #[inline]
     pub fn pixel_snap_f64(&self, value: f64) -> f64 {
