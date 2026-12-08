@@ -557,8 +557,8 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
                             let dot = SharedString::from("\u{2022}");
                             let el = match at {
                                 Some((m, sb)) => {
-                                    selection::note_inline(m, sb - 1, " \u{2022} ".into());
-                                    selection::inherited(m, sb - 1, 1, dot)
+                                    selection::note_inline(m, sb - 1, dot.clone());
+                                    selection::inherited(m, sb - 1, 0, dot)
                                 }
                                 None => dot.into_any_element(),
                             };

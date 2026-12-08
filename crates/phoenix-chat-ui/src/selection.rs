@@ -661,7 +661,7 @@ mod tests {
     }
 
     #[test]
-    fn copies_full_embed_parts_including_spaced_footer_separator() {
+    fn copies_full_embed_parts_with_unspaced_footer_separator() {
         begin_frame(Some(10), |_| false);
         note(50, AUTHOR_BLOCK, "Bob".into(), &[]);
         note(50, BODY_BASE, "check this".into(), &[]);
@@ -670,12 +670,12 @@ mod tests {
         note(50, EMBED_BASE + EMBED_TITLE, "Release".into(), &[]);
         note(50, EMBED_BASE + EMBED_DESCRIPTION, "Details".into(), &[]);
         note(50, EMBED_BASE + EMBED_FOOTER, "v1.0".into(), &[]);
-        note_inline(50, EMBED_BASE + EMBED_FOOTER + 1, " \u{2022} ".into());
+        note_inline(50, EMBED_BASE + EMBED_FOOTER + 1, "\u{2022}".into());
         note_inline(50, EMBED_BASE + EMBED_FOOTER + 2, "Today at 14:00".into());
         set_for_test(Some(10), p(50, AUTHOR_BLOCK, 0), p(50, EMBED_BASE + EMBED_FOOTER + 2, "Today at 14:00".len()));
         assert_eq!(
             selected_text().as_deref(),
-            Some("Bob\ncheck this\nGitHub\n🎉 Octocat\nRelease\nDetails\nv1.0 \u{2022} Today at 14:00")
+            Some("Bob\ncheck this\nGitHub\n🎉 Octocat\nRelease\nDetails\nv1.0\u{2022}Today at 14:00")
         );
     }
 }

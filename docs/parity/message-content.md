@@ -38,6 +38,8 @@ by `src/mock_showcase.rs` with one message of each kind). ✅ = matches CSS/JS v
 | Embed description | `embedDescription_` body-sm/normal --text-default | 14/18 | ui/chat.rs `embed_markdown` | ✅ |
 | Embed fields grid | `embedFields_` grid gap 8, mt 8; name body-sm/semibold --text-strong mb 2; value body-sm/normal | inline ≤3 per row (2 with thumb) | ui/chat.rs `embed` | ✅ |
 | Embed footer | `embedFooterText_` body-xs/medium --text-default; icon 20 + 8; text, then `embedFooterSeparator_` "•" (margin 0 4px, medium), then the timestamp | | ui/chat.rs `embed` | ✅ (the separator was " • " with spaces) |
+| Embed footer copy | Footer markup is `<span>{text}<span class=embedFooterSeparator_>•</span>{timestamp}</span>` with no whitespace text nodes (chunk 7bb3541081984f39.js). The separator is inline-block, so Chromium's Selection.toString() and innerText give `text•time`; reproduced in headless Chrome: `"v1.0•Today at 14:00"` | | phoenix-chat-ui embed.rs, selection.rs | ✅ measured 2026-12-08: headless Chrome selection of the same markup |
+| Tooltip pointer border | Two pointers are rendered (332923 chunk): `tooltipPointer_ tooltipPointerBg_` first, whose `:after` triangle is `--border-subtle`, then the fill pointer in `--tooltip-pointer-bg` shifted 1.5px toward the body (`margin-*:-1.5px`, z-index 1), leaving a ~1px outline and covering the body border under the arrow | | phoenix-ui-kit tooltip.rs | ✅ |
 | Embed thumbnail / media | `embedThumbnail_` ml 16 mt 8; `embedMedia_` mt 16 radius 4 | | ui/chat.rs `embed` | ✅ |
 | Link preview (article) | same grid, side thumbnail 80 | | ui/chat.rs `embed` | ✅ |
 | Image / gifv embeds | bare media, gifv max-h 300 | | ui/chat.rs `embed` | ✅ (real compare earlier) |
