@@ -352,6 +352,16 @@ fn embed_text<H: ChatHost>(entity: &Entity<H>, key: Id, bi: usize, t: &RichText,
     push(row, last..t.text.len())
 }
 
+fn plain_sel(text: SharedString, px: f32, sel: Option<(u64, usize)>) -> AnyElement {
+    match sel {
+        Some((m, sb)) if phoenix_text::richtext::emoji_ranges(&text).is_empty() && !text.contains(['\n', '\r']) => {
+            selection::note(m, sb, text.clone(), &[]);
+            selection::inherited(m, sb, 0, text)
+        }
+        _ => phoenix_ui_kit::emoji_text::label(text, px),
+    }
+}
+
 fn with_gif_favorite<H: ChatHost>(fav: Option<phoenix_api::rest::frecency::NewFavoriteGif>, salt: u64, width: f32, child: impl IntoElement, cx: &App) -> AnyElement {
     let Some(g) = fav else { return child.into_any_element() };
     let group: SharedString = format!("gif-fav-embed-{salt}-{}", g.url).into();
@@ -484,8 +494,8 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
         for r in rows {
             let mut row = div().flex().gap(z(8.));
             for f in r {
-                let name_sel = sel.map(|(m, b)| (m, b + 200 + fi * 20));
-                let val_sel = sel.map(|(m, b)| (m, b + 200 + fi * 20 + 1));
+                let name_sel = sel.map(|(m, b)| (m, b + selection::EMBED_FIELDS + fi * 20));
+                let val_sel = sel.map(|(m, b)| (m, b + selection::EMBED_FIELDS + fi * 20 + 1));
                 fi += 1;
                 row = row.child(
                     div()
@@ -536,12 +546,32 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
                     .font_weight(FontWeight::MEDIUM)
                     .text_color(tk(idx::TEXT_DEFAULT))
                     .children(parts.into_iter().enumerate().flat_map(|(i, p)| {
-                        let sep = (i > 0).then(|| div().mx(z(4.)).child("\u{2022}").into_any_element());
-                        sep.into_iter().chain(std::iter::once(div().child(phoenix_ui_kit::emoji_text::label(SharedString::from(p), 12.)).into_any_element()))
+                        let at = sel.map(|(m, b)| (m, b + selection::EMBED_FOOTER + i * 2));
+                        let sep = (i > 0).then(|| {
+                            let dot = SharedString::from("\u{2022}");
+                            let el = match at {
+                                Some((m, sb)) => {
+                                    selection::note_inline(m, sb - 1, dot.clone());
+                                    selection::inherited(m, sb - 1, 0, dot)
+                                }
+                                None => dot.into_any_element(),
+                            };
+                            div().mx(z(4.)).child(el).into_any_element()
+                        });
+                        let text = SharedString::from(p);
+                        let el = match at {
+                            Some((m, sb)) if i > 0 => {
+                                selection::note_inline(m, sb, text.clone());
+                                selection::inherited(m, sb, 0, text)
+                            }
+                            _ => plain_sel(text, 12., at),
+                        };
+                        sep.into_iter().chain(std::iter::once(div().child(el).into_any_element()))
                     })),
             )
     });
 
+    let author_sel = sel.map(|(m, b)| (m, b + selection::EMBED_AUTHOR));
     let author = e.author.clone().map(|a| {
         let url = a.url.clone();
         div()
@@ -559,7 +589,7 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
                     .font_weight(FontWeight::SEMIBOLD)
                     .text_color(tk(idx::TEXT_STRONG))
                     .when(url.is_some(), |d| d.hover(|s| s.underline()))
-                    .child(phoenix_ui_kit::emoji_text::label(a.name.clone(), 14.)),
+                    .child(plain_sel(a.name.clone(), 14., author_sel)),
             )
             .when_some(url, |d, u| d.cursor_pointer().on_click(move |_, _, cx| cx.open_url(&u)))
     });
@@ -574,7 +604,7 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
             .font_weight(FontWeight::SEMIBOLD)
             .text_color(if url.is_some() { tk(idx::TEXT_LINK) } else { tk(idx::TEXT_STRONG) })
             .when(url.is_some(), |d| d.hover(|s| s.underline()))
-            .child(embed_title_el(entity, rich, 0, sel.map(|(m, b)| (m, b + 1))))
+            .child(embed_title_el(entity, rich, 0, sel.map(|(m, b)| (m, b + selection::EMBED_TITLE))))
             .when_some(url, |d, u| d.cursor_pointer().on_click(move |_, _, cx| cx.open_url(&u)))
     });
 
@@ -631,13 +661,13 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
                                             .hover(|s| s.underline().text_color(tk(idx::INTERACTIVE_TEXT_HOVER)))
                                             .on_click(move |_, _, cx| cx.open_url(&u))
                                     })
-                                    .child(phoenix_ui_kit::emoji_text::label(p, 12.)),
+                                    .child(plain_sel(p, 12., sel.map(|(m, b)| (m, b + selection::EMBED_PROVIDER)))),
                             )
                         })
                         .children(author)
                         .children(title)
                         .when_some(e.description.clone().filter(|_| !matches!(e.kind.as_deref(), Some("image" | "video" | "gifv"))), |d, t| {
-                            d.child(embed_markdown(app, entity, &t, 14., sel.map(|(m, b)| (m, b + 10))))
+                            d.child(embed_markdown(app, entity, &t, 14., sel.map(|(m, b)| (m, b + selection::EMBED_DESCRIPTION))))
                         })
                         .children(fields)
                         .when_some(big, |d, m| {

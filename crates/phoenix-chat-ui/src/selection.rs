@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 use std::ops::Range;
 
 use gpui::{
-    App, Bounds, DispatchPhase, Hsla, IntoElement, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, ParentElement, Pixels, Point, SharedString,
+    App, Bounds, DispatchPhase, HighlightStyle, Hsla, IntoElement, MouseButton, MouseDownEvent, MouseMoveEvent, MouseUpEvent, ParentElement, Pixels, Point, SharedString,
     Styled, TextLayout, TextRun, Window, canvas,
 };
 
@@ -90,6 +90,12 @@ pub const ATTACH_BASE: usize = 5_000;
 pub const TIME_PREFIX: usize = " — ".len();
 pub const EMBED_BASE: usize = 10_000;
 pub const EMBED_STRIDE: usize = 1_000;
+pub const EMBED_PROVIDER: usize = 1;
+pub const EMBED_AUTHOR: usize = 2;
+pub const EMBED_TITLE: usize = 3;
+pub const EMBED_DESCRIPTION: usize = 10;
+pub const EMBED_FIELDS: usize = 200;
+pub const EMBED_FOOTER: usize = 900;
 
 pub fn begin_view(view: gpui::EntityId) {
     CELLS.with(|c| c.borrow_mut().retain(|c| c.view != view));
@@ -157,6 +163,10 @@ pub fn note_reply(msg: u64, tag: Option<&str>) {
     TEXTS.with(|t| put(&mut t.borrow_mut(), msg, REPLY_BLOCK, tag.map(tag_copy_text), false, false));
 }
 
+pub fn note_inline(msg: u64, block: usize, text: SharedString) {
+    TEXTS.with(|t| put(&mut t.borrow_mut(), msg, block, Some(text), true, false));
+}
+
 pub fn note_image(msg: u64, index: usize, alt: SharedString) {
     TEXTS.with(|t| put(&mut t.borrow_mut(), msg, ATTACH_BASE + index, Some(alt), false, false));
 }
@@ -167,6 +177,21 @@ pub fn selectable(msg: u64, block: usize, start: usize, text: SharedString, font
     let st = gpui::StyledText::new(text).with_runs(highlight(msg, block, start, len, vec![run]));
     let probe = probe(st.layout().clone(), msg, block, start, len);
     gpui::div().relative().child(st).child(probe).into_any_element()
+}
+
+pub fn inherited(msg: u64, block: usize, start: usize, text: SharedString) -> gpui::AnyElement {
+    let len = text.len();
+    let bg = HighlightStyle { background_color: Some(selection_bg()), ..Default::default() };
+    let st = gpui::StyledText::new(text).with_highlights(range_in(msg, block, start, len).map(|r| (r, bg)));
+    let probe = probe(st.layout().clone(), msg, block, start, len);
+    gpui::div().relative().child(st).child(probe).into_any_element()
+}
+
+pub fn ghost(msg: u64, block: usize, text: SharedString) -> gpui::AnyElement {
+    let len = text.len();
+    let st = gpui::StyledText::new(text);
+    let probe = probe(st.layout().clone(), msg, block, 0, len);
+    gpui::div().absolute().top_0().left_0().text_color(gpui::transparent_black()).child(st).child(probe).into_any_element()
 }
 
 pub fn spanned(msg: u64, block: usize) -> bool {
@@ -571,6 +596,27 @@ mod tests {
         note(100, EMBED_BASE + 10, "Embed Desc".into(), &[]);
         set_for_test(Some(7), p(100, AUTHOR_BLOCK, 0), p(100, EMBED_BASE + 10, 10));
         assert_eq!(selected_text().as_deref(), Some("Alice\nhello\nEmbed Title\nEmbed Desc"));
+    }
+
+    #[test]
+    fn copies_every_embed_part_in_the_order_the_client_shows_them() {
+        begin_frame(Some(11), |_| false);
+        let e = EMBED_BASE;
+        note(5, e + EMBED_FOOTER, "Footer".into(), &[]);
+        note_inline(5, e + EMBED_FOOTER + 1, "\u{2022}".into());
+        note_inline(5, e + EMBED_FOOTER + 2, "08/12/2026".into());
+        note(5, e + EMBED_FIELDS + 1, "Value".into(), &[]);
+        note(5, e + EMBED_FIELDS, "Name".into(), &[]);
+        note(5, e + EMBED_DESCRIPTION, "Desc".into(), &[]);
+        note(5, e + EMBED_TITLE, "Title".into(), &[]);
+        note(5, e + EMBED_AUTHOR, "Author".into(), &[]);
+        note(5, e + EMBED_PROVIDER, "Provider".into(), &[]);
+        note(5, AUTHOR_BLOCK, "Bot".into(), &[]);
+        set_for_test(Some(11), p(5, AUTHOR_BLOCK, 0), p(5, e + EMBED_FOOTER + 2, 10));
+        assert_eq!(selected_text().as_deref(), Some("Bot\nProvider\nAuthor\nTitle\nDesc\nName\nValue\nFooter\u{2022}08/12/2026"));
+        set_for_test(Some(11), p(5, e + EMBED_AUTHOR, 2), p(5, e + EMBED_TITLE, 3));
+        assert_eq!(selected_text().as_deref(), Some("thor\nTit"));
+        assert_eq!(range_in(5, e + EMBED_AUTHOR, 0, 6), Some(2..6));
     }
 
     #[test]

@@ -1,4 +1,4 @@
-use gpui::{AnyElement, App, ClickEvent, Context, Div, Entity, FontWeight, InteractiveElement, IntoElement, MouseDownEvent, ParentElement, SharedString, StatefulInteractiveElement, Styled, StyledText, Window, div, prelude::FluentBuilder};
+use gpui::{AnyElement, App, ClickEvent, Context, Div, Entity, FontWeight, InteractiveElement, IntoElement, MouseDownEvent, ParentElement, SharedString, StatefulInteractiveElement, Styled, Window, div, prelude::FluentBuilder};
 use phoenix_host::AppHost;
 use phoenix_i18n::t;
 use phoenix_model::{Attachment, AttachmentKind, Embed, Id, Message, ThreadRef, User};
@@ -388,27 +388,12 @@ pub fn message<H: ChatViewHost>(
                 selection::note(id.0, selection::AUTHOR_BLOCK, name.clone(), &[]);
                 selection::note_header(id.0, author.and_then(|u| u.tag.as_ref()).map(|t| t.0.as_ref()), if compact { &r.time_short } else { &r.time_full }, compact);
                 if author_role_gradient.is_none() {
-                    let run = gpui::TextRun {
-                        len: name_len,
-                        font: gpui::Font {
-                            family: phoenix_text::fonts::name_style(author)
-                                .and_then(|s| phoenix_text::fonts::family_for_id(s.0))
-                                .map_or_else(|| H::mv_ui_font().into(), Into::into),
-                            weight: FontWeight::MEDIUM,
-                            ..Default::default()
-                        },
-                        color,
-                        background_color: None,
-                        underline: None,
-                        strikethrough: None,
-                    };
-                    let runs = selection::highlight(id.0, selection::AUTHOR_BLOCK, 0, name_len, vec![run]);
-                    let st = StyledText::new(name).with_runs(runs);
-                    let probe = selection::probe(st.layout().clone(), id.0, selection::AUTHOR_BLOCK, 0, name_len);
-                    div().relative().child(st).child(probe).into_any_element()
+                    selection::inherited(id.0, selection::AUTHOR_BLOCK, 0, name)
                 } else {
                     div()
+                        .relative()
                         .when(selection::covers(id.0, selection::AUTHOR_BLOCK, &(0..name_len)), |d| d.bg(selection::selection_bg()))
+                        .child(selection::ghost(id.0, selection::AUTHOR_BLOCK, name.clone()))
                         .child(H::mv_role_name(name, author, 16., app.selected_guild().is_some(), author_role_gradient, hovered, motion))
                         .into_any_element()
                 }
