@@ -469,6 +469,10 @@ pub fn panel(id: &'static str, items: Vec<MenuItem>, dismiss: Dismiss) -> gpui::
 }
 
 fn row(depth: u8, id: (&'static str, usize), label: Option<SharedString>, lit: bool, danger: bool) -> gpui::Stateful<gpui::Div> {
+    row_with(depth, id, label, lit, danger, true)
+}
+
+fn row_with(depth: u8, id: (&'static str, usize), label: Option<SharedString>, lit: bool, danger: bool, live: bool) -> gpui::Stateful<gpui::Div> {
     div()
         .id(id)
         .flex_none()
@@ -492,8 +496,8 @@ fn row(depth: u8, id: (&'static str, usize), label: Option<SharedString>, lit: b
             }
             tag
         })
-        .when(!lit, |d| d.hover(|s| s.bg(c(tok(idx::BACKGROUND_MOD_SUBTLE)))))
-        .active(move |s| s.bg(c(tok(if danger { idx::BACKGROUND_FEEDBACK_MOD_CRITICAL } else { idx::BACKGROUND_MOD_SUBTLE }))))
+        .when(live && !lit, |d| d.hover(|s| s.bg(c(tok(idx::BACKGROUND_MOD_SUBTLE)))))
+        .when(live, |d| d.active(move |s| s.bg(c(tok(if danger { idx::BACKGROUND_FEEDBACK_MOD_CRITICAL } else { idx::BACKGROUND_MOD_SUBTLE })))))
 }
 
 fn label_box(label: SharedString) -> gpui::Div {
@@ -625,8 +629,8 @@ fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuI
                         })
                 };
                 let lit = lit && !disabled;
-                row(depth, ("menu-check", ix), Some(label.clone()), lit, danger)
-                    .when(disabled, |d| d.opacity(0.5).cursor_default().hover(|s| s.bg(gpui::transparent_black())))
+                row_with(depth, ("menu-check", ix), Some(label.clone()), lit, danger, !disabled)
+                    .when(disabled, |d| d.opacity(0.5).cursor_default())
                     .on_hover(move |h, w, cx| {
                         if *h && !disabled {
                             hover_item(depth, ix, false, w, cx);
@@ -711,7 +715,7 @@ fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuI
                             .child(s),
                     )
                 });
-                let el = if enabled { row(depth, ("menu-lead", ix), None, lit, false) } else { row(depth, ("menu-lead", ix), None, false, false).cursor_default().opacity(0.5) };
+                let el = if enabled { row(depth, ("menu-lead", ix), None, lit, false) } else { row_with(depth, ("menu-lead", ix), None, false, false, false).cursor_default().opacity(0.5) };
                 el.when(enabled, |d| {
                     d.on_hover(move |h, w, cx| {
                         if *h {
@@ -721,7 +725,6 @@ fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuI
                         }
                     })
                 })
-                .when(!enabled, |d| d.hover(|s| s.bg(gpui::transparent_black())).active(|s| s.bg(gpui::transparent_black())))
                 .child(div().mr(z(8.)).min_w(z(20.)).h(z(20.)).flex_none().flex().items_center().justify_center().child(leading))
                 .child(body)
                 .when_some(on_click, |d, f| {
