@@ -11855,6 +11855,1626 @@
         "sidebar",
         "chat"
       ]
+    },
+    {
+      "doc": "docs/parity/themes.md",
+      "contains": "| `.reaction_.reactionMe_` | --brand-160 on --brand-500, cou",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json",
+        "vanilla-settings-08b-Apparence.json"
+      ],
+      "elements": [
+        "button-theme-banner-try",
+        "heading-thème"
+      ]
+    },
+    {
+      "doc": "docs/parity/themes.md",
+      "contains": "| `.pill_snX-u4.selected_` | Dark --brand-15a, Light --brand",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json",
+        "vanilla-settings-08b-Apparence.json"
+      ],
+      "elements": [
+        "button-theme-banner-try",
+        "heading-thème"
+      ]
+    },
+    {
+      "doc": "docs/parity/themes.md",
+      "contains": "| `.emojiItemSelected_6OcK5D` | --background-base-low + inse",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json",
+        "vanilla-settings-08b-Apparence.json"
+      ],
+      "elements": [
+        "button-theme-banner-try",
+        "heading-thème"
+      ]
+    },
+    {
+      "doc": "docs/parity/themes.md",
+      "contains": "| `.stickerLocked_5z8c5P` | opacity .4 (Dark brightness .4)",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json",
+        "vanilla-settings-08b-Apparence.json"
+      ],
+      "elements": [
+        "button-theme-banner-try",
+        "heading-thème"
+      ]
+    },
+    {
+      "doc": "docs/parity/themes.md",
+      "contains": "| backdrop | `--custom-theme-background: linear-gradient(ang",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json",
+        "vanilla-settings-08b-Apparence.json"
+      ],
+      "elements": [
+        "button-theme-banner-try",
+        "heading-thème"
+      ]
+    },
+    {
+      "doc": "docs/parity/themes.md",
+      "contains": "| surface veils | `419070.8ea992ea8347e7c0.css` `.theme-dark",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json",
+        "vanilla-settings-08b-Apparence.json"
+      ],
+      "elements": [
+        "button-theme-banner-try",
+        "heading-thème"
+      ]
+    },
+    {
+      "doc": "docs/parity/themes.md",
+      "contains": "| token mix | `952007.8c2302e28f050501.css` `@supports (colo",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json",
+        "vanilla-settings-08b-Apparence.json"
+      ],
+      "elements": [
+        "button-theme-banner-try",
+        "heading-thème"
+      ]
+    },
+    {
+      "doc": "docs/parity/themes.md",
+      "contains": "| reply trailing icon (image, sticker, command, voice) | `.r",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json",
+        "vanilla-settings-08b-Apparence.json"
+      ],
+      "elements": [
+        "button-theme-banner-try",
+        "heading-thème"
+      ]
+    },
+    {
+      "doc": "docs/parity/themes.md",
+      "contains": "| high contrast inline code, reactions, borders | `.high-con",
+      "dumps": [
+        "vanilla-settings-08-Apparence.json",
+        "vanilla-settings-08b-Apparence.json"
+      ],
+      "elements": [
+        "button-theme-banner-try",
+        "heading-thème"
+      ]
+    },
+    {
+      "doc": "docs/parity/search.md",
+      "contains": "| 202 \"index not ready\" (chunk `9329220d4bdc3583.js` module",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "hdr-search"
+      ]
+    },
+    {
+      "doc": "docs/parity/search.md",
+      "contains": "| server, channel and DM search | `MS` fetcher: `GET …/messa",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "hdr-search"
+      ]
+    },
+    {
+      "doc": "docs/parity/search.md",
+      "contains": "| search all DMs | `DX` fetcher: `POST /users/@me/messages/s",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "hdr-search"
+      ]
+    },
+    {
+      "doc": "docs/parity/search.md",
+      "contains": "| group header of a hit in a thread | `SEARCH_MESSAGES_SUCCE",
+      "dumps": [
+        "search-popout-vanilla.json"
+      ],
+      "elements": [
+        "hdr-search"
+      ]
+    },
+    {
+      "doc": "docs/parity/fonts.md",
+      "contains": "| stand-in when a display face is missing | always gg sans",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/fonts.md",
+      "contains": "| U+202F (narrow no-break space, French number formatting `1",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/scrollbars.md",
+      "contains": "| thumb position and size | Chrome lays every row out, so th",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "chat"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Desktop switch | `desktopType === NEVER` → no popup (sound",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Do Not Disturb, quiet mode, restricted hours | `tE()`, `K`",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Streamer mode | `showNotification`: `StreamerModeStore.dis",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| @silent | `SUPPRESS_NOTIFICATIONS` (1<<12)",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Own messages | `K`: same user, except `SELF_MENTIONABLE_SY",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Spammer, blocked / ignored | `K`: `SPAMMER` (1<<20), `isBl",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Viewed channel | `!includeSelectedChannel && _(id)` with `",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Mutes | `allowNoMessages`: guild / category / channel mute",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Levels | `allowAllMessages` → all, else `isMentioned`",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| @everyone / roles | `isMentioned` with `suppressEveryone`",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Text in voice | `OU` (voice, stage): \"all messages\" only w",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Threads | `JoinedThreadsStore.isMuted`; level from the thr",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Thread starter | uses the parent channel",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Opt-in channels (onboarding) | `allowNoMessages`: `isOptIn",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Message requests, game overlay focus, activities | `lx`: `",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Rate limit | one tracked notification per channel on Linux",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Clearing | `WINDOW_FOCUS` (selected channel), `CHANNEL_SEL",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Friend requests | module 441711: `RELATIONSHIP_ADD` incomi",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Incoming calls | no `showNotification` for calls in the cl",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| \"Reply\" action | the strings exist (`TBA5Xg`, `MJ+sFa`) bu",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| \"Show content\" switch | no desktop setting in the 2026 cli",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Threads created | `THREAD_CREATE` (`998e3527691a7525.js`):",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Scheduled events | `GUILD_SCHEDULED_EVENT_UPDATE`: `notifi",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Stage started | `STAGE_INSTANCE_UPDATE`: `send_start_notif",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/notifications.md",
+      "contains": "| Reminders | `MESSAGE_REMINDER_DUE` is **not** a gateway ev",
+      "dumps": [
+        "vanilla-settings-04-Notifications.json"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| popout | `contentWrapper_` 500x680, right edge = button ri",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| search | `searchBarContainer_` padding 16, 468x40 field, r",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| sections | `scrollableContent_` padding 0 16 16, 32px betw",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| Promoted (`type` 5) | two columns of 224x180 cards, gap 12",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| row sections (`type` 4) | 460x64 rows, padding 12, 40px ic",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| data | `GET /application-directory-static/collections?surf",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| Récentes | 48px icon cards, radius 12, gap 12: the account",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| search results | client searches apps and commands",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| hover / pressed | launcher chunk CSS `17bca52902699e86.css",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| `**`, `*`, `_` markers | `syntaxBefore/After`: `--font-wei",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| `__`, `~~`, `\\|\\|`, `\\` markers | `before_u/s/spoiler`, `syntaxOverride`: weig",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| bold / italic / underline / strike | `bold_` 700, `italics",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| inline code | `inlineCode_` + `before/after_inlineCode`: `",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| spoiler | `spoilerContent_` revealed: `--background-mod-su",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| links | `fakeLink_` `--text-link` (`url`, `autolink`, `lin",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| subtext `-# ` | `before_subtext` 700, `subtext_` `--text-m",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| code block fences | `codeBlockSyntax` syntax colour, `code",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| code block lines | JS: lines strictly between the opening",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| block quotes | `blockQuote` element: `slateBlockquoteConta",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| headings, lists | JS: `heading_marker`, `list_marker` get",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| gate | user experiment `2026-02-announcement-composer`, bu",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| box | `channelTextArea_2x8-Qn` + `announcementScrollableCo",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| header | `headerInput_omcAqa` animated height 0 → 122 and",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| header image | `heroImageButton_omcAqa` 78×78 (`--custom-c",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/composer.md",
+      "contains": "| title | in the `headerInput_omcAqa` row (align-items cente",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "composer"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| new post: publish | `POST /channels/{forum}/threads` `{nam",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| Event card | tokens + `GuildEvent` fields (no live event o",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| Event card actions | chunk `bbc562afbe18acf5.js` module 42",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| Interested (RSVP) | web bundle `createRsvpForGuildEvent` /",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| Event details modal | chunk `b0cbfda409664b12.js` module 2",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| page header bar | #1011–#1017 container_ybUK7Z",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| scroller | homeContainer_MG-lb3",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| header art | header_lqGeMc / headerArt_lqGeMc",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| guild icon | headerIcon_lqGeMc iconSizeXLarge",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| name row | headerName_lqGeMc",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| Resources | container_Qo6EL- / row_Qo6EL-",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| sidebar card | container_Xweo-z / header_E7xgJz / body_Xwe",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| card icon mask | svg-mask-clan-icon",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| trait overflow \"+ N en plus\" | items_rw6y68 overflowMeasur",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| welcome message + new member actions (\"Pour commencer\") |",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| close thread | `PATCH /channels/{t}` `{\"archived\":true}` (",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| open (unarchive) | `{\"archived\":false}` (captured)",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| lock / unlock | `{\"locked\":L,\"archived\":A}`, an archived t",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| join | `POST /channels/{t}/thread-members/@me?location=…`",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| leave | `DELETE …/thread-members/@me?location=…` (captured",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| add a member | `POST …/thread-members/{user}?location=…` (",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| notification level | `PATCH …/thread-members/@me/settings`",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| unmute | same route `{\"muted\":false}` (bundle); row subtex",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| mute for a duration | module 812141 `p(t)` (chunk `27a3efd",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/forum.md",
+      "contains": "| edit thread (rename, slowmode, Hide After Inactivity) | se",
+      "dumps": [
+        "vanilla-forum.json",
+        "vanilla-forum-new-post.json"
+      ],
+      "elements": [
+        "channel-header",
+        "sidebar",
+        "members"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| tile secondary CTA | opens `cta_config.link`",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| hero buttons states | `overlay-primary_F7qvhY` / `overlay-",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| tile ⋯ | menu `quests-entry`: the CTA link (`play-game`, L",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| disclosure modal | sm modal, title `GcsZKJ`, body `zDHY3s`",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| tile \"Watch\" / \"View Quest\" on a video quest, play button",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| picker layout | anchored popout under its button (`Private",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| group DM intro \"Invite Friends\" | same picker on this grou",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| hero badge seen state | `AdContentSeenStore` (web 113597),",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Visibility | `8947ac8975a4bb57.js` `TQ`: hidden when claim",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Collapsed layout | chunk 46071 `5f0d38d6f7edc542.js` `eF`/",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Progress ring | `453384` (`88dccc0432747edc.js`): size 42,",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Title | `q()` in `8479adc51144af78.js`: `ij5E/5` completed",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Subtitle | `b()` collapsed: `APddvF` (claim by) completed,",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Collapsed background | `tF` `.postEnrollmentBackground_Zzr",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Expanded bar | hover expands after the client's 75 ms, lea",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Completed state | `w()` in 66246: `collapsedHeight: 70+78*",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Hover and click | `handleMouseEnter` → `T({withDelay:!0})`",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Expanded position | grows upward from the bar's bottom",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Completed glow | `489811` `.background_VCaaii` (green 5→10",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| ⋯ menu | `eQ.C` with `showShareLink`",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Promoted quests | `GET /quests/decision?placement=1`, `cre",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Quick switcher input text inset | `.input_a1DYes` padding",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Quick switcher `@ # ! * $` chips | `.autocompleteQuerySymb",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Quick switcher protip divider | `.protip_a1DYes.hasContent",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Add Friend username input and note textarea | `.inputText_",
+      "dumps": [
+        "vanilla-home-friends.json",
+        "nitro-home.json",
+        "vanilla-shop.json"
+      ],
+      "elements": [
+        "user-panel",
+        "sidebar"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| proto | `discord_protos.discord_users.v1.Favorites` (Prelo",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| read | `FavoriteStore` (module 181079)",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| shown | FavoriteStore `favoriteGuildEnabled`",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| write | `j()` → `updateAsync(\"favorites\", …)`",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| add | module 794412 `K`",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| remove | `X`",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| prune | `x`",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| new category id | `W`",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| rail | GuildsBar `rn`",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| rail tile | `eZ` (NavItem + StarIcon 20×20, BlobMask)",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| rail tooltip voice rows | `ez`/`eX`/`e$` in the web bundle",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| guild rail tooltip (wt/rail-invite) | web bundle `iG` / `i",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| route | `@favorites` / guild id \"373\"",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| list | GuildChannelStore `k` + `R` (module 774452)",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| collapsed | FavoriteChannel 6",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| header | `favorites-header-popout` (module 425912), `favor",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| empty view | module 205375 (chunk `e7fb183d554ee540.js`, `",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| add modal | module 677993 (chunk `b14bd01b2fc652b8.js`): d",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| real_shots | example",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| rail + view render | real_shots 2026-11-24 (Aperture Scien",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| menu de l'en-tête du serveur : icônes | chaque entrée a un",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| menu de l'en-tête : groupes | cybersécurité, Signaler un r",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| menu de l'en-tête : position | couche 220 px centrée sur l",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| Actions de cybersécurité sous confinement | module 664967",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "sidebar",
+        "user-panel"
+      ]
     }
   ]
 }

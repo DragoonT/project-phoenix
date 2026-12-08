@@ -2082,6 +2082,15 @@
      "delta_y": 3000,
      "wait": 0.6
     }
+   ],
+   "pairs": [
+    {
+     "phoenix": "heading-thème",
+     "dump": {
+      "tag": "h2",
+      "text": "Thème"
+     }
+    }
    ]
   },
   "vanilla-settings-09-Accessibilit.json": {
