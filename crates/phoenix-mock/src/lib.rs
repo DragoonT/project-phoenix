@@ -343,7 +343,7 @@ impl MockBackend {
         let mut users = users;
         let mut settings = phoenix_backend::types::synced::SyncedSettings::default();
         if let Some(p) = parity::load() {
-            parity::apply(p, &mut users, &mut guilds, &mut channels, &mut roles, &mut settings);
+            parity::apply(p, &mut users, &mut guilds, &mut channels, &mut roles, &mut members, &mut settings);
         }
 
         Self {

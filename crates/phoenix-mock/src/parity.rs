@@ -1,4 +1,4 @@
-use phoenix_model::{Channel, Guild, Id, Message, Reaction, Role, User, acronym};
+use phoenix_model::{Channel, Guild, Id, Member, Message, Reaction, Role, User, acronym};
 use phoenix_backend::types::synced::SyncedSettings;
 use serde_json::Value;
 
@@ -42,7 +42,7 @@ fn strs(v: &Value, key: &str) -> Vec<String> {
     v.get(key).and_then(Value::as_array).map(|a| a.iter().filter_map(|s| s.as_str().map(str::to_owned)).collect()).unwrap_or_default()
 }
 
-pub fn apply(data: &Value, users: &mut [User], guilds: &mut [Guild], channels: &mut [Channel], roles: &mut [(Id, Vec<Role>)], settings: &mut SyncedSettings) {
+pub fn apply(data: &Value, users: &mut [User], guilds: &mut [Guild], channels: &mut [Channel], roles: &mut [(Id, Vec<Role>)], members: &mut std::collections::HashMap<Id, Vec<Member>>, settings: &mut SyncedSettings) {
     settings.developer_mode = data.get("developer_mode").and_then(Value::as_bool).unwrap_or(true);
     let unread: Vec<u64> = data.get("unread").and_then(Value::as_array).map(|a| a.iter().filter_map(Value::as_u64).collect()).unwrap_or_default();
     for c in channels.iter_mut().filter(|c| unread.contains(&c.id.0)) {
@@ -82,6 +82,11 @@ pub fn apply(data: &Value, users: &mut [User], guilds: &mut [Guild], channels: &
             r.position = top - k as i32;
             out.push(r);
         }
+        let mine = Role { id: Id(gid.0 * 1000 + 999), name: strs(data, "my_role").into_iter().next().unwrap_or_default().into(), color: None, position: top + 1, hoist: false, icon: None, managed: false, connection: false };
+        if let Some(me) = members.get_mut(gid).and_then(|ms| ms.iter_mut().find(|m| m.user == crate::ME)) {
+            me.roles.push(mine.id);
+        }
+        out.insert(0, mine);
         *list = out;
     }
 }
@@ -95,16 +100,19 @@ mod tests {
         let mut b = crate::MockBackend::new();
         let data = serde_json::json!({"guilds": ["Aperture"], "channels": {"general": "discussion"}, "users": [{"display": "Fox"}], "roles": ["A", "B", "C", "D"], "unread": [1006]});
         let inner = std::sync::Arc::get_mut(&mut b.inner).unwrap().get_mut().unwrap();
-        apply(&data, &mut inner.users, &mut inner.guilds, &mut inner.channels, &mut inner.roles, &mut inner.settings);
+        apply(&data, &mut inner.users, &mut inner.guilds, &mut inner.channels, &mut inner.roles, &mut inner.members, &mut inner.settings);
         assert!(inner.settings.developer_mode);
         assert!(inner.channels.iter().any(|c| c.id == Id(1006) && c.unread));
         assert_eq!(inner.guilds[0].name.as_ref(), "Aperture");
         assert!(inner.channels.iter().any(|c| c.name.as_ref() == "discussion"));
         assert_eq!(inner.users[1].display_name.as_ref(), "Fox");
         let r = &inner.roles[0].1;
-        assert_eq!(r.iter().map(|r| r.name.as_ref()).collect::<Vec<_>>(), ["A", "B", "C", "D"]);
-        assert_eq!(r[0].position, 4);
-        assert_eq!(r[0].id, Id(1001));
+        assert_eq!(r.iter().skip(1).map(|r| r.name.as_ref()).collect::<Vec<_>>(), ["A", "B", "C", "D"]);
+        assert_eq!(r[1].position, 4);
+        assert_eq!(r[1].id, Id(1001));
+        assert_eq!(r[0].position, 5);
+        let gid = inner.roles[0].0;
+        assert!(inner.members[&gid].iter().any(|m| m.user == crate::ME && m.roles.contains(&r[0].id)));
     }
 
     #[test]

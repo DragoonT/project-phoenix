@@ -380,6 +380,7 @@ const CHEVRON: &str = "chevron-right";
 const CHECK: &str = "check";
 
 const FLIP_PAD: f32 = 48.;
+const SUB_MAX_H: f32 = 360.;
 
 thread_local! {
     static VIEW_H: std::cell::Cell<f32> = const { std::cell::Cell::new(700.) };
@@ -507,7 +508,8 @@ fn label_box(label: SharedString) -> gpui::Div {
 fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuItem>, dismiss: Dismiss) -> gpui::Stateful<gpui::Div> {
     let hl = if depth == 0 { HL_ROOT.with(|c| c.get()) } else { HL_SUB.with(|c| c.get()) };
     let open_sub = if depth == 0 { OPEN_SUB.with(|c| c.get()) } else { None };
-    let max_h = (VIEW_H.with(|v| v.get()) - 96.).max(160.);
+    let view_max = (VIEW_H.with(|v| v.get()) - 2. * FLIP_PAD).max(160.);
+    let max_h = if depth == 0 { view_max } else { view_max.min(SUB_MAX_H) };
     let scroll = crate::scrollbar::handle(id);
     let mut list = div()
         .id(SharedString::from(format!("{id}-scroller")))
@@ -548,7 +550,7 @@ fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuI
                                 gpui::anchored()
                                     .anchor(if flip { gpui::Anchor::TopRight } else { gpui::Anchor::TopLeft })
                                     .snap_to_window_with_margin(z(VIEWPORT_PAD))
-                                    .child(panel_at("context-submenu", root_id, 1, items, dismiss.clone())),
+                                    .child(panel_at("context-submenu", root_id, 1, items, dismiss.clone()).tag(|| "menu-sub".into())),
                             ),
                     );
                 }
