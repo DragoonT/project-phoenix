@@ -57,6 +57,7 @@ pub fn popout_message_bar<H: CardHost>(uid: Id, display: SharedString, e: Entity
             .bg(c(scoped(None, || tok(idx::INPUT_BACKGROUND_DEFAULT))))
             .border_1()
             .border_color(c(scoped(None, || tok(idx::INPUT_BORDER_DEFAULT))))
+            .node("field", || "profile-message-input".into())
             .on_click(move |_, _, cx| e.update(cx, |a, cx| a.message_user(uid, cx)))
             .child(
                 div()
@@ -99,8 +100,8 @@ pub fn popout_shell(theme: Option<(u32, u32)>, bg: u32, inner: Div, effect: Opti
         .shadow(popout_shadow())
         .overflow_hidden();
     let card = match theme {
-        None => card.bg(c(bg)).child(inner),
-        Some(t) => card.p(z(2.)).children(theme_backdrop(t, 0.)).child(inner.relative().rounded(z(6.)).overflow_hidden().bg(overlay(t))),
+        None => card.bg(c(bg)).node("dialog", || "profile-popout".into()).child(inner),
+        Some(t) => card.p(z(2.)).node("dialog", || "profile-popout".into()).children(theme_backdrop(t, 0.)).child(inner.relative().rounded(z(6.)).overflow_hidden().bg(overlay(t))),
     };
     card.children(effect.map(|e| {
         let pad = if theme.is_some() { 2. } else { 0. };

@@ -153,6 +153,7 @@ pub fn render_picker<H: PickerHost>(app: &H, window: &mut Window, cx: &mut Conte
             .px(px(16.))
             .flex()
             .gap(px(8.))
+            .node("tablist", || "picker-tabs".into())
             .child(tab_button(phoenix_i18n::t!("picker.gifs"), Tab::Gif, tab, cx))
             .child(tab_button(phoenix_i18n::t!("picker.stickers"), Tab::Sticker, tab, cx))
             .child(tab_button(phoenix_i18n::t!("picker.emoji"), Tab::Emoji, tab, cx))

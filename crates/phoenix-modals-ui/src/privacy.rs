@@ -6,6 +6,7 @@ use phoenix_backend::reminders::now_unix;
 use phoenix_model::Id;
 use phoenix_theme::{c, generated::idx, tok, z};
 use phoenix_ui_kit::controls::{BtnKind, button, switch};
+use phoenix_ui_kit::tag::Tag as _;
 
 use crate::{
     card::{card, card_with, close_action},
@@ -92,7 +93,7 @@ pub fn render_privacy<H: ModalsHost>(app: &H, p: &Privacy, cx: &mut Context<H>) 
                 .on_click(cx.listener(toggle(JOINING_KEY))),
         )
         .child(div().text_size(z(14.)).line_height(z(18.)).text_color(c(tok(idx::TEXT_DEFAULT))).child(phoenix_i18n::t!("admin.privacy_safety_note")));
-    let footer = button("priv-done", phoenix_i18n::t!("common.done"), BtnKind::Primary).flex_1().on_click({
+    let footer = button("priv-done", phoenix_i18n::t!("common.done"), BtnKind::Primary).flex_1().node("button", || "modal-primary-btn".into()).on_click({
         let close = close_action(cx);
         move |_, w, cx| close(w, cx)
     });
@@ -213,8 +214,8 @@ pub fn render_security_with<H: ModalsHost>(s: &Security, close: phoenix_ui_kit::
         .w_full()
         .flex()
         .gap(z(8.))
-        .child(button("sec-cancel", phoenix_i18n::t!("common.cancel"), BtnKind::Secondary).flex_1().on_click(move |_, w, cx| c2(w, cx)))
-        .child(button("sec-save", phoenix_i18n::t!("admin.security_save"), BtnKind::Primary).flex_1().when(!dirty, |b| b.opacity(0.5)).on_click(cx.listener(move |a, _, w, cx| {
+        .child(button("sec-cancel", phoenix_i18n::t!("common.cancel"), BtnKind::Secondary).flex_1().node("button", || "modal-secondary-btn".into()).on_click(move |_, w, cx| c2(w, cx)))
+        .child(button("sec-save", phoenix_i18n::t!("admin.security_save"), BtnKind::Primary).flex_1().when(!dirty, |b| b.opacity(0.5)).node("button", || "modal-primary-btn".into()).on_click(cx.listener(move |a, _, w, cx| {
             if !dirty {
                 return;
             }

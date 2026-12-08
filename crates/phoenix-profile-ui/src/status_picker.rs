@@ -236,6 +236,7 @@ pub fn accounts_submenu<H: StatusHost>(app: &H, cx: &mut Context<H>) -> gpui::St
         .shadow_lg()
         .flex()
         .flex_col()
+        .node("menu", || "accounts-submenu".into())
         .on_hover(|h, w, _| {
             if !*h {
                 set_accounts_sub(false, w)
@@ -312,6 +313,7 @@ pub fn status_submenu<H: StatusHost>(app: &H, cx: &mut Context<H>) -> gpui::Stat
         .shadow_lg()
         .flex()
         .flex_col()
+        .node("menu", || "status-submenu".into())
         .on_hover(|h, w, _| {
             if !*h {
                 set_sub(false, w)
@@ -337,6 +339,17 @@ pub fn status_submenu<H: StatusHost>(app: &H, cx: &mut Context<H>) -> gpui::Stat
                 .text_color(c(tok(idx::INTERACTIVE_TEXT_HOVER)))
                 .when(selected, |d| d.bg(c(tok(idx::BACKGROUND_MOD_SUBTLE))))
                 .hover(|s| s.bg(c(tok(idx::INTERACTIVE_BACKGROUND_HOVER))))
+                .node("menuitem", move || {
+                    format!(
+                        "status-item-{}",
+                        match p {
+                            Presence::Online => "online",
+                            Presence::Idle => "idle",
+                            Presence::Dnd => "dnd",
+                            Presence::Offline => "invisible",
+                        }
+                    )
+                })
                 .on_click(cx.listener(move |a, _, _, cx| a.set_own_status(p, cx)))
                 .child(div().size(z(20.)).mr(z(8.)).flex_none().flex().items_center().justify_center().child(status_dot(p, 10., bg)))
                 .child(

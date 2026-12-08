@@ -13,6 +13,7 @@ use phoenix_backend::{
 use phoenix_host::AppHost;
 use phoenix_model::{Channel, ChannelKind, Id};
 use phoenix_theme::{c, generated::idx, icons, tok, z};
+use phoenix_ui_kit::tag::Tag as _;
 use phoenix_ui_kit::{
     controls::{BtnKind, SWITCH_ROW, button, checkbox_option, radio_option, switch},
     scrollbar,
@@ -237,7 +238,7 @@ pub fn render<H: NotifyHost>(app: &H, s: &State, cx: &mut Context<H>) -> AnyElem
         .child(suppress)
         .child(divider())
         .child(overrides);
-    let footer = button("gn-done", phoenix_i18n::t!("common.done"), BtnKind::Primary).flex_1().on_click({
+    let footer = button("gn-done", phoenix_i18n::t!("common.done"), BtnKind::Primary).flex_1().node("button", || "modal-primary-btn".into()).on_click({
         let close = close_action(cx);
         move |_, w, cx| close(w, cx)
     });

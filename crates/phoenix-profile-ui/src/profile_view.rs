@@ -7,7 +7,7 @@ use phoenix_backend::types::profile_activity::RecentGame;
 use phoenix_i18n::t;
 use phoenix_model::{Id, Presence, User};
 use phoenix_theme::{c, generated::idx, profile_theme, tok, z};
-use phoenix_ui_kit::{controls, scrollbar, tooltip::tip};
+use phoenix_ui_kit::{controls, scrollbar, tag::Tag as _, tooltip::tip};
 
 use crate::card::{self, TAB_BOARD, TAB_FRIENDS, TAB_SERVERS, TAB_WISHLIST};
 use crate::header::{HeaderHost, avatar_block, banner, bio_block, ensure_avatar_colour, info, mod_view_allowed, mutual_guilds_in_rail_order, mutuals_row, name_block_clickable};
@@ -61,6 +61,7 @@ pub fn roles_section<H: HeaderHost + RolesHost>(app: &H, guild: Option<Id>, uid:
             .flex()
             .flex_col()
             .gap(z(4.))
+            .node("region", || "profile-roles-section".into())
             .child(section_heading(if roles.len() == 1 { t!("profile.role") } else { t!("profile.roles") }))
             .child(roles_block(app, guild, uid, roles, true, cx))
     })
@@ -201,7 +202,7 @@ fn popout_card_inner<H: ProfileViewHost>(app: &H, uid: Id, guild: Option<Id>, cx
         body = body.child(roles_block(app, guild, uid, i.roles.clone(), false, cx));
     }
 
-    let footer = if me { Some(card::popout_footer_column(H::edit_profile_button(uid, guild, cx))) } else { None };
+    let footer = if me { Some(card::popout_footer_column(H::edit_profile_button(uid, guild, cx).node("button", || "profile-edit-btn".into()))) } else { None };
     let footer = footer.or_else(|| app.can_dm(uid, guild).then(|| card::popout_message_bar(uid, i.display.clone(), e.clone())));
 
     let (fx_sku, frame_sku) = i.prof.map(|p| (p.effect_sku, p.frame_sku)).unwrap_or_default();

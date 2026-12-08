@@ -5,6 +5,7 @@ use phoenix_backend::perms::{ADMINISTRATOR, MANAGE_GUILD, MANAGE_NICKNAMES, MANA
 use phoenix_backend::types::presence::{Activity, ActivityKind, Profile};
 use phoenix_model::{Guild, Id, ImageRef, Role, User};
 use phoenix_theme::{DEFAULT_AVATAR, Palette, c, generated::idx, tok, z};
+use phoenix_ui_kit::tag::Tag as _;
 
 use crate::card::{CardHost, TAB_FRIENDS, TAB_SERVERS};
 use crate::parts::{Info, badges, banner_animates, mutual_guild_stack, sorts_before};
@@ -70,6 +71,7 @@ pub fn banner_gated<H: HeaderHost>(i: &Info, h: f32, radius: f32, only_hover: bo
         .overflow_hidden()
         .border_b_1()
         .border_color(c(tok(idx::BORDER_MUTED)))
+        .node("banner", || "profile-banner".into())
         .when_some(src, |d, b| {
             let animated = phoenix_media::is_animated(&b);
             let shown = if plays || !animated { b.clone() } else { phoenix_media::static_variant(&b) };
@@ -103,20 +105,34 @@ pub fn avatar_block<H: HeaderHost>(i: &Info, size: f32, ring: f32, ring_color: u
         ImageRef::Url(url) => Some(url.clone()),
         ImageRef::Default(_) => None,
     });
+    let is_system = i.user.as_deref().is_some_and(User::is_system);
+    let (cx, _, s) = phoenix_ui_kit::status_svg::geometry(size);
+    let inner = phoenix_ui_kit::avatar::avatar_with_status_deco_hover(
+        i.user.as_deref(),
+        size,
+        i.presence,
+        c(ring_color),
+        |d| d,
+        i.prof.and_then(|p| p.decoration.clone()).map(|d| deco::src(&d, H::deco_ambient())),
+        H::deco_ambient(),
+    )
+    .node("avatar", || "profile-avatar".into())
+    .when(!is_system && phoenix_ui_kit::tag::enabled(), |d| {
+        d.child(
+            div()
+                .absolute()
+                .left(gpui::px(cx - s / 2.))
+                .top(gpui::px(cx - s / 2.))
+                .size(gpui::px(s))
+                .node("badge", || "profile-status-dot".into()),
+        )
+    });
     div()
         .when_some(src, |d, url| d.on_mouse_down(gpui::MouseButton::Right, image_menu::<H>(url)))
         .p(z(ring))
         .rounded_full()
         .bg(c(ring_color))
-        .child(phoenix_ui_kit::avatar::avatar_with_status_deco_hover(
-            i.user.as_deref(),
-            size,
-            i.presence,
-            c(ring_color),
-            |d| d,
-            i.prof.and_then(|p| p.decoration.clone()).map(|d| deco::src(&d, H::deco_ambient())),
-            H::deco_ambient(),
-        ))
+        .child(inner)
 }
 
 pub fn name_block<H: HeaderHost>(i: &Info, big: bool, trailing: Option<AnyElement>) -> Div {
@@ -151,6 +167,7 @@ pub fn name_block_clickable<H: HeaderHost>(i: &Info, big: bool, trailing: Option
                         .when(fonts::name_style(i.user.as_deref()).is_none_or(|s| s.2.is_empty()), |d| d.text_color(c(tok(idx::TEXT_STRONG))))
                         .when(underline_on_hover, |d| d.hover(|s| s.underline()))
                         .text_ellipsis()
+                        .node("heading", || "profile-display-name".into())
                         .child(H::name_text(i.display.clone(), i.user.as_deref(), if big { 24. } else { 20. })),
                 )
                 .when(bot, |d| d.child(phoenix_members_ui::parts::bot_tag_px(i.user.as_deref())))
@@ -166,10 +183,10 @@ pub fn name_block_clickable<H: HeaderHost>(i: &Info, big: bool, trailing: Option
                 .gap_y(z(if big { 4. } else { 2. }))
                 .text_size(z(14.))
                 .line_height(z(18.))
-                .child(div().h(z(24.)).flex().items_center().text_color(c(tok(idx::TEXT_STRONG))).child(i.username.clone()))
+                .child(div().h(z(24.)).flex().items_center().text_color(c(tok(idx::TEXT_STRONG))).node("text", || "profile-username".into()).child(i.username.clone()))
                 .when_some(pronouns, |d, p| {
                     d.child(div().size(z(4.)).mx(z(1.)).rounded_full().bg(c(tok(idx::TEXT_DEFAULT))))
-                        .child(div().mr(z(2.)).text_ellipsis().text_color(c(tok(idx::TEXT_DEFAULT))).child(p))
+                        .child(div().mr(z(2.)).text_ellipsis().text_color(c(tok(idx::TEXT_DEFAULT))).node("text", || "profile-pronouns".into()).child(p))
                 })
                 .when_some(tag, |d, (t, badge)| d.child(guild_tag_pill(t, badge, tag_guild, entity)))
                 .when_some(badges(i), |d, b| d.child(b)),
@@ -247,7 +264,7 @@ pub fn bio_block<H: HeaderHost>(bio: SharedString, clamp: bool, full: Option<(Id
     div()
         .flex()
         .flex_col()
-        .child(div().text_size(z(14.)).line_height(z(18.)).child(crate::bio::bio(&bio, clamp, c(tok(color)))))
+        .child(div().text_size(z(14.)).line_height(z(18.)).node("text", || "profile-bio".into()).child(crate::bio::bio(&bio, clamp, c(tok(color)))))
         .when(long, |d| {
             d.child(
                 div()
