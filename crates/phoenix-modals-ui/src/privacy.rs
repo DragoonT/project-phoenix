@@ -47,7 +47,7 @@ impl Privacy {
 }
 
 fn row(id: &'static str, title: SharedString, desc: SharedString, on: bool, disabled: bool) -> gpui::Stateful<gpui::Div> {
-    let r = div().id(id).flex().items_start().gap(z(24.));
+    let r = div().id(id).flex().items_start().gap(z(16.));
     let r = if disabled { r.cursor_not_allowed() } else { r.cursor_pointer() };
     r.child(
             div()
