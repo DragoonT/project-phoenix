@@ -738,9 +738,12 @@ fn add_friend<H: FriendsHost>(app: &H, window: &Window, cx: &mut Context<H>) -> 
     } else {
         (tok(idx::INPUT_BACKGROUND_DEFAULT), tok(idx::INPUT_BORDER_DEFAULT))
     };
+    let sf = window.scale_factor().max(1.);
+    let hair = gpui::px((phoenix_theme::zoom() * sf).floor().max(1.) / sf);
     let can_send = form.can_send;
     let send = phoenix_ui_kit::controls::button("send-fr", phoenix_i18n::t!("friends.send_request"), phoenix_ui_kit::controls::BtnKind::Primary)
-        .h(z(32.))
+        .border(hair)
+        .h(z(30.) + hair * 2.)
         .min_w(z(60.))
         .px(z(11.))
         .text_size(z(14.))
@@ -774,8 +777,6 @@ fn add_friend<H: FriendsHost>(app: &H, window: &Window, cx: &mut Context<H>) -> 
         div().text_size(z(16.)).line_height(z(20.)).font_weight(FontWeight::MEDIUM).text_color(c(tok(idx::TEXT_DEFAULT))).child(t)
     };
     let field_weight = if phoenix_theme::is_light() { FontWeight::MEDIUM } else { FontWeight::NORMAL };
-    let sf = window.scale_factor().max(1.);
-    let hair = gpui::px((phoenix_theme::zoom() * sf).floor().max(1.) / sf);
     let form_box = div()
         .mt(z(16.))
         .px(z(12.))
