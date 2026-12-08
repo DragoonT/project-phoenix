@@ -88,7 +88,7 @@ impl<H: PagesHost> Pages<H> {
         B::Custom("sp.data.core", |_, _| {
             item(tr("sp.data.core"), Some(crate::widgets::linked_desc(tr("sp.data.core_d"))), None, false)
                 .mx(z(-12.))
-                .px(z(12.))
+                .p(z(12.))
                 .into_any_element()
         }),
         B::Switch("data-improve", "sp.data.improve", "sp.data.improve_d", Bind::Proto),
