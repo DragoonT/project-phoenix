@@ -963,7 +963,7 @@ The pinned rev (`6535d18d`, also used by `gpui-pre`, `gpui-pre-wgpu`, `gpui-base
 
 **Limits.** Each wrapped row is shaped as its own paragraph, so a row of an Arabic paragraph that starts with a Latin word is laid out left to right. Colours and underlines of styled runs inside a right-to-left run still follow the upstream paint loop.
 
-The pinned rev is now `2830d711`, one commit on top of `6535d18d` on the `gpui-bidi` branch of origin (keep that branch).
+The pinned rev is now `e4784c0a`, two commits on top of `6535d18d` on the `gpui-bidi` branch of origin (keep that branch).
 
 **Tests.** `text_system::bidi::tests` (`a_lone_right_to_left_letter_takes_its_direction_from_the_text`, `spans_follow_the_visual_clusters`, `caret_steps_follow_the_screen`, `right_to_left_paragraph_breaks_in_logical_order`, `wrapped_right_to_left_lines_hit_test_per_row`), `right_to_left_paragraph_wraps_from_its_first_word` (cosmic-text), and gpui-base `display_map::inline_line::tests`.
 ## 29. Line height in layout units (`src/elements/text.rs` `floor_to_layout_unit`, `src/window.rs` `Window::snap_line_height`, `src/taffy.rs` `snap_measured_size_to_device_pixels`, `vendor/gpui-base/src/text/inline_flow.rs` `plain_line_height`)
