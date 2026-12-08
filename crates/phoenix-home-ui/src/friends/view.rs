@@ -607,7 +607,7 @@ fn friend_row<H: FriendsHost>(app: &H, r: &Relationship, cx: &mut Context<H>) ->
             cx.stop_propagation();
             H::open_user_menu(user, ev.position, w);
         })
-        .child(div().mr(z(12.)).node("avatar", move || format!("friend-avatar-{}", user.0)).child(if pending && p == Presence::Offline {
+        .child(div().flex_1().min_w_0().flex().items_start().child(div().mr(z(12.)).node("avatar", move || format!("friend-avatar-{}", user.0)).child(if pending && p == Presence::Offline {
             div()
                 .relative()
                 .size(z(32.))
@@ -674,7 +674,7 @@ fn friend_row<H: FriendsHost>(app: &H, r: &Relationship, cx: &mut Context<H>) ->
                             .child(sub),
                     ),
                 }),
-        )
+        ))
         .child(actions)
 }
 

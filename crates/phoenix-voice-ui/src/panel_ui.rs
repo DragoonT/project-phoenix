@@ -868,7 +868,7 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
         .flex_none()
         .border_b_1()
         .border_color(c(Palette::BORDER_MUTED))
-        .px(z(12.))
+        .px(z(panel_pad()))
         .pt(z(bx.pad_top))
         .pb(z(bx.pad_bottom))
         .flex()
@@ -1041,7 +1041,7 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
         .child(
             div()
                 .flex()
-                .gap(z(8.))
+                .gap(z(phoenix_theme::space::xs()))
                 .node("toolbar", || "voice-actions".into())
                 .child(camera_button(app, cx))
                 .child(screen_button(app, cx))

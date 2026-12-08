@@ -136,6 +136,7 @@ pub fn top<H: RailHost>(entity: &Entity<H>, cx: &App) -> impl IntoElement {
                 .id("dm-header")
                 .group("dm-header")
                 .h(z(24.))
+                .mr(z(8.))
                 .pl(z(20.))
                 .pr(z(6.))
                 .pb(z(4.))
