@@ -738,7 +738,7 @@ fn add_friend<H: FriendsHost>(app: &H, window: &Window, cx: &mut Context<H>) -> 
     let send = phoenix_ui_kit::controls::button("send-fr", phoenix_i18n::t!("friends.send_request"), phoenix_ui_kit::controls::BtnKind::Primary)
         .h(z(32.))
         .min_w(z(60.))
-        .px(z(12.))
+        .px(z(11.))
         .text_size(z(14.))
         .line_height(z(18.))
         .when(!can_send, |b| b.opacity(0.5).cursor_default())
@@ -770,11 +770,13 @@ fn add_friend<H: FriendsHost>(app: &H, window: &Window, cx: &mut Context<H>) -> 
         div().text_size(z(16.)).line_height(z(20.)).font_weight(FontWeight::MEDIUM).text_color(c(tok(idx::TEXT_DEFAULT))).child(t)
     };
     let field_weight = if phoenix_theme::is_light() { FontWeight::MEDIUM } else { FontWeight::NORMAL };
+    let sf = window.scale_factor().max(1.);
+    let hair = gpui::px((phoenix_theme::zoom() * sf).floor().max(1.) / sf);
     let form_box = div()
         .mt(z(16.))
         .px(z(12.))
         .rounded(z(16.))
-        .border_1()
+        .border(hair)
         .border_color(c(border))
         .bg(c(bg))
         .flex()
@@ -805,7 +807,7 @@ fn add_friend<H: FriendsHost>(app: &H, window: &Window, cx: &mut Context<H>) -> 
         )
         .child(
             div()
-                .border_t_1()
+                .border_t(hair)
                 .border_color(c(tok(idx::BORDER_SUBTLE)))
                 .py(z(12.))
                 .flex()
@@ -813,7 +815,7 @@ fn add_friend<H: FriendsHost>(app: &H, window: &Window, cx: &mut Context<H>) -> 
                 .child(
                     div()
                         .h(z(41.))
-                        .mx(z(-4.))
+                        .mb(z(2.67))
                         .text_size(z(16.))
                         .line_height(z(20.))
                         .font_weight(field_weight)
@@ -825,6 +827,7 @@ fn add_friend<H: FriendsHost>(app: &H, window: &Window, cx: &mut Context<H>) -> 
                                     .appearance(false)
                                     .bordered(false)
                                     .xsmall()
+                                    .px(z(0.))
                                     .text_size(z(16.))
                                     .line_height(z(20.))
                                     .letter_spacing(z(16. * 0.04)),
@@ -851,7 +854,7 @@ fn add_friend<H: FriendsHost>(app: &H, window: &Window, cx: &mut Context<H>) -> 
         .flex()
         .items_center()
         .rounded(z(8.))
-        .border_1()
+        .border(hair)
         .border_color(c(tok(idx::BORDER_SUBTLE)))
         .bg(c(tok(idx::BACKGROUND_BASE_LOWER)))
         .hover(|s| s.bg(c(tok(idx::INTERACTIVE_BACKGROUND_HOVER))))
@@ -931,7 +934,7 @@ fn add_friend<H: FriendsHost>(app: &H, window: &Window, cx: &mut Context<H>) -> 
                 .flex_none()
                 .px(z(30.))
                 .py(z(20.))
-                .border_b_1()
+                .border_b(hair)
                 .border_color(c(tok(idx::BORDER_SUBTLE)))
                 .flex()
                 .flex_col()

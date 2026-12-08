@@ -89,6 +89,7 @@ pub fn tab_bar<H: AppHost>(sel: InboxTab, on_tab: OnTab<H>, cx: &mut Context<H>)
                 .relative()
                 .px(z(8.))
                 .pb(z(16.))
+                .mb(z(-1.))
                 .flex()
                 .justify_center()
                 .when(!on, |d| d.cursor_pointer())
@@ -104,7 +105,7 @@ pub fn tab_bar<H: AppHost>(sel: InboxTab, on_tab: OnTab<H>, cx: &mut Context<H>)
                 })
                 .child(div().min_w_0().whitespace_nowrap().overflow_hidden().text_ellipsis().child(phoenix_i18n::t!(key)))
                 .when(on, |d| {
-                    d.child(div().absolute().left_0().right_0().bottom(z(-1.)).h(z(2.)).rounded_t(z(2.)).bg(tk(idx::TEXT_BRAND)))
+                    d.child(div().absolute().left_0().right_0().bottom_0().h(z(2.)).rounded_t(z(2.)).bg(tk(idx::TEXT_BRAND)))
                 }),
         );
     }
