@@ -364,6 +364,7 @@ pub fn message<H: ChatViewHost>(
     let a11y_name = name.clone();
     let author_name = (compact || r.group_start).then(|| {
         let role_dot = app.author_role_dot(msg.author);
+        let open_author = H::mv_open_author(entity, msg);
         phoenix_text::fonts::styled_name(div(), author, false)
             .flex_none()
             .when(role_dot.is_some(), |d| d.flex().items_center())
@@ -376,7 +377,11 @@ pub fn message<H: ChatViewHost>(
             .tag(move || format!("message-username-{}", id.0))
             .cursor_pointer()
             .hover(|s| s.underline())
-            .on_click(H::mv_open_author(entity, msg))
+            .on_click(move |ev, w, cx| {
+                if !selection::has_selection() {
+                    open_author(ev, w, cx);
+                }
+            })
             .on_mouse_down(gpui::MouseButton::Right, H::mv_open_author_menu(entity, msg))
             .child(crate::message_ext::anchor_probe(id, crate::message_ext::NAME_ANCHOR))
             .children(role_dot.map(|(col, gradient)| {

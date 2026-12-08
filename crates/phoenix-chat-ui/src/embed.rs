@@ -353,13 +353,19 @@ fn embed_text<H: ChatHost>(entity: &Entity<H>, key: Id, bi: usize, t: &RichText,
 }
 
 fn plain_sel(text: SharedString, px: f32, sel: Option<(u64, usize)>) -> AnyElement {
-    match sel {
-        Some((m, sb)) if phoenix_text::richtext::emoji_ranges(&text).is_empty() && !text.contains(['\n', '\r']) => {
-            selection::note(m, sb, text.clone(), &[]);
-            selection::inherited(m, sb, 0, text)
-        }
-        _ => phoenix_ui_kit::emoji_text::label(text, px),
+    let Some((m, sb)) = sel else {
+        return phoenix_ui_kit::emoji_text::label(text, px);
+    };
+    let clean: SharedString = if text.contains(['\n', '\r']) { text.replace(['\r', '\n'], " ").into() } else { text };
+    selection::note(m, sb, clean.clone(), &[]);
+    if phoenix_text::richtext::emoji_ranges(&clean).is_empty() {
+        return selection::inherited(m, sb, 0, clean);
     }
+    div()
+        .relative()
+        .child(selection::ghost(m, sb, clean.clone()))
+        .child(phoenix_ui_kit::emoji_text::label(clean, px))
+        .into_any_element()
 }
 
 fn with_gif_favorite<H: ChatHost>(fav: Option<phoenix_api::rest::frecency::NewFavoriteGif>, salt: u64, width: f32, child: impl IntoElement, cx: &App) -> AnyElement {
@@ -551,8 +557,8 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
                             let dot = SharedString::from("\u{2022}");
                             let el = match at {
                                 Some((m, sb)) => {
-                                    selection::note_inline(m, sb - 1, dot.clone());
-                                    selection::inherited(m, sb - 1, 0, dot)
+                                    selection::note_inline(m, sb - 1, " \u{2022} ".into());
+                                    selection::inherited(m, sb - 1, 1, dot)
                                 }
                                 None => dot.into_any_element(),
                             };
@@ -591,7 +597,13 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
                     .when(url.is_some(), |d| d.hover(|s| s.underline()))
                     .child(plain_sel(a.name.clone(), 14., author_sel)),
             )
-            .when_some(url, |d, u| d.cursor_pointer().on_click(move |_, _, cx| cx.open_url(&u)))
+            .when_some(url, |d, u| {
+                d.cursor_pointer().on_click(move |_, _, cx| {
+                    if !selection::has_selection() {
+                        cx.open_url(&u);
+                    }
+                })
+            })
     });
 
     let title = e.title.clone().map(|t| {
@@ -605,7 +617,13 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
             .text_color(if url.is_some() { tk(idx::TEXT_LINK) } else { tk(idx::TEXT_STRONG) })
             .when(url.is_some(), |d| d.hover(|s| s.underline()))
             .child(embed_title_el(entity, rich, 0, sel.map(|(m, b)| (m, b + selection::EMBED_TITLE))))
-            .when_some(url, |d, u| d.cursor_pointer().on_click(move |_, _, cx| cx.open_url(&u)))
+            .when_some(url, |d, u| {
+                d.cursor_pointer().on_click(move |_, _, cx| {
+                    if !selection::has_selection() {
+                        cx.open_url(&u);
+                    }
+                })
+            })
     });
 
     let (footer_in, footer_out) = if has_thumb { (None, footer) } else { (footer, None) };
@@ -659,7 +677,11 @@ pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: O
                                     .when_some(url, |d, u| {
                                         d.cursor_pointer()
                                             .hover(|s| s.underline().text_color(tk(idx::INTERACTIVE_TEXT_HOVER)))
-                                            .on_click(move |_, _, cx| cx.open_url(&u))
+                                            .on_click(move |_, _, cx| {
+                                                if !selection::has_selection() {
+                                                    cx.open_url(&u);
+                                                }
+                                            })
                                     })
                                     .child(plain_sel(p, 12., sel.map(|(m, b)| (m, b + selection::EMBED_PROVIDER)))),
                             )
