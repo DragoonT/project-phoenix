@@ -91,7 +91,8 @@ impl PhoenixApp {
             cx.notify();
             return;
         }
-        let Some(mut entry) = self.messages.remove(&ch) else {
+        let in_open_thread = self.chat.thread.as_ref().is_some_and(|t| t.thread.id == ch);
+        let Some(mut entry) = self.messages.remove(&ch).or_else(|| in_open_thread.then(ChannelMessages::default)) else {
             if let Some(c) = self.channels.get_mut(&ch) {
                 c.unread = true;
                 if mention {
@@ -119,7 +120,9 @@ impl PhoenixApp {
         if selected {
             ui::chat::rows::insert(&self.lists.message_list, len, 1);
             self.chat_note_incoming(own, ts);
-        } else if let Some(c) = self.channels.get_mut(&ch) {
+        } else if !in_open_thread
+            && let Some(c) = self.channels.get_mut(&ch)
+        {
             c.unread = true;
         }
         self.update_typing_label();
