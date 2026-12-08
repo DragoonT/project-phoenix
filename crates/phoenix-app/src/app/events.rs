@@ -176,8 +176,8 @@ impl PhoenixApp {
                 }
             }
             AppEvent::DmUpsert(ch) => {
-                let selected = self.sel.channel == Some(ch.id);
-                let Some(id) = ev::dm_upsert(&mut self.channels, ch, selected) else { return };
+                let clear_unread = self.is_reading_channel(ch.id);
+                let Some(id) = ev::dm_upsert(&mut self.channels, ch, clear_unread) else { return };
                 self.place_dm(id);
                 if self.sel.guild.is_none() {
                     self.rebuild_sidebar();

@@ -601,12 +601,13 @@ async fn pump(inner: Arc<Inner>, s: Arc<Session>, mut rx: UnboundedReceiver<Gate
             inner.emit(AppEvent::Parity(e));
         }
         nav::on_gateway(&s.cache, &ev).into_iter().for_each(|e| inner.emit(e));
-        if let GatewayEvent::MessageCreate(m) = &ev
-            && *s.selected_channel.lock() == Some(m.channel_id)
-            && m.author.id != s.adapter.lock().me
-        {
-            s.adapter.lock().mark_read(m.channel_id.0, m.id.0);
-            schedule_ack(&s, m.channel_id, m.id);
+        if let GatewayEvent::MessageCreate(m) = &ev {
+            let selected = *s.selected_channel.lock();
+            let me = s.adapter.lock().me;
+            if should_auto_ack_incoming(activity().0, chat_at_bottom(), selected, m.channel_id, m.author.id, me) {
+                s.adapter.lock().mark_read(m.channel_id.0, m.id.0);
+                schedule_ack(&s, m.channel_id, m.id);
+            }
         }
         let events = s.adapter.lock().map(&s.cache, &ev);
         if let GatewayEvent::MessageCreate(m) = &ev {
@@ -631,6 +632,7 @@ async fn pump(inner: Arc<Inner>, s: Arc<Session>, mut rx: UnboundedReceiver<Gate
 
 static ACTIVITY: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(1);
 static MEMBERS_SHOWN: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
+static CHAT_AT_BOTTOM: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
 
 fn idle_unsubscribe(s: &Session) {
     let me = s.adapter.lock().me;
@@ -643,6 +645,28 @@ fn idle_unsubscribe(s: &Session) {
 fn activity() -> (bool, bool) {
     let v = ACTIVITY.load(std::sync::atomic::Ordering::Relaxed);
     (v & 1 != 0, v & 2 != 0)
+}
+
+fn chat_at_bottom() -> bool {
+    CHAT_AT_BOTTOM.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+fn should_auto_ack_incoming(
+    foregrounded: bool,
+    at_bottom: bool,
+    selected: Option<api::Snowflake>,
+    channel: api::Snowflake,
+    author: api::Snowflake,
+    me: api::Snowflake,
+) -> bool {
+    foregrounded && at_bottom && selected == Some(channel) && author != me
+}
+
+fn ack_target_message(last_read: Option<u64>, scheduled: api::Snowflake) -> Option<api::Snowflake> {
+    if last_read.is_some_and(|r| r < scheduled.0) {
+        return None;
+    }
+    Some(last_read.map(api::Snowflake).unwrap_or(scheduled))
 }
 
 pub static NO_ACKS: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
@@ -685,10 +709,8 @@ fn schedule_ack(s: &Arc<Session>, channel: api::Snowflake, msg: api::Snowflake) 
     tokio::spawn(async move {
         tokio::time::sleep(ack_delay(mentioned)).await;
         s.pending_acks.lock().remove(&channel.0);
-        if s.adapter.lock().prefs.reads.get(&channel.0).is_some_and(|r| r.last_read < msg.0) {
-            return;
-        }
-        let last = s.cache.channel(channel).and_then(|c| c.last_message_id).unwrap_or(msg);
+        let read_to = s.adapter.lock().prefs.reads.get(&channel.0).map(|r| r.last_read);
+        let Some(last) = ack_target_message(read_to, msg) else { return };
         if s.rest.ack_message(channel, last).await.is_ok() {
             let guild = s.cache.channel(channel).and_then(|c| c.guild_id).map(|g| g.0);
             s.science.track_ack(channel.0, guild);
@@ -1238,13 +1260,35 @@ impl Backend for DiscordBackend {
             }
             let shown = s.adapter.lock().show_list(&s.cache, ch);
             shown.into_iter().for_each(|e| inner.emit(e));
-            if let Some(last) = c.and_then(|c| c.last_message_id) {
+            if activity().0
+                && let Some(last) = c.and_then(|c| c.last_message_id)
+            {
                 let was_unread =
                     s.adapter.lock().prefs.reads.get(&ch.0).is_none_or(|r| r.last_read < last.0 || r.mentions > 0);
                 if was_unread {
                     schedule_ack(&s, ch, last);
                 }
                 s.adapter.lock().mark_read(ch.0, last.0);
+            }
+            Ok(())
+        })
+    }
+
+    fn mark_channel_read(&self, channel: Id) -> BoxFuture<()> {
+        self.with_session(move |inner, s| async move {
+            let ch = sf(channel);
+            if let Some(last) = s.cache.channel(ch).and_then(|c| c.last_message_id) {
+                let was_unread =
+                    s.adapter.lock().prefs.reads.get(&ch.0).is_none_or(|r| r.last_read < last.0 || r.mentions > 0);
+                if was_unread {
+                    schedule_ack(&s, ch, last);
+                }
+                let events = {
+                    let mut a = s.adapter.lock();
+                    a.mark_read(ch.0, last.0);
+                    a.read_events(&s.cache, ch)
+                };
+                events.into_iter().for_each(|e| inner.emit(e));
             }
             Ok(())
         })
@@ -1626,6 +1670,9 @@ impl Backend for DiscordBackend {
             let _ = s.gateway.set_activity(foregrounded, rtc_connected);
         }
     }
+    fn set_chat_at_bottom(&self, at_bottom: bool) {
+        CHAT_AT_BOTTOM.store(at_bottom, std::sync::atomic::Ordering::Relaxed);
+    }
     fn set_members_shown(&self, shown: bool) {
         if MEMBERS_SHOWN.swap(shown, std::sync::atomic::Ordering::Relaxed) == shown || !shown {
             return;
@@ -1981,5 +2028,28 @@ mod ack_tests {
         assert!(!super::ack_allowed(channel));
         set_automation_opt_in(false);
         assert!(super::ack_allowed(channel));
+    }
+
+    #[test]
+    fn incoming_auto_ack_requires_foreground_bottom_and_other_author() {
+        let ch = super::api::Snowflake(100);
+        let other_ch = super::api::Snowflake(200);
+        let me = super::api::Snowflake(1);
+        let other = super::api::Snowflake(2);
+        assert!(super::should_auto_ack_incoming(true, true, Some(ch), ch, other, me));
+        assert!(!super::should_auto_ack_incoming(false, true, Some(ch), ch, other, me));
+        assert!(!super::should_auto_ack_incoming(true, false, Some(ch), ch, other, me));
+        assert!(!super::should_auto_ack_incoming(true, true, Some(other_ch), ch, other, me));
+        assert!(!super::should_auto_ack_incoming(true, true, None, ch, other, me));
+        assert!(!super::should_auto_ack_incoming(true, true, Some(ch), ch, me, me));
+    }
+
+    #[test]
+    fn pending_ack_clamps_to_last_read_and_skips_background_messages() {
+        let scheduled = super::api::Snowflake(50);
+        assert_eq!(super::ack_target_message(Some(50), scheduled), Some(super::api::Snowflake(50)));
+        assert_eq!(super::ack_target_message(Some(60), scheduled), Some(super::api::Snowflake(60)));
+        assert_eq!(super::ack_target_message(Some(49), scheduled), None);
+        assert_eq!(super::ack_target_message(None, scheduled), Some(scheduled));
     }
 }

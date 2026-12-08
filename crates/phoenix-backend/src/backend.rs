@@ -257,6 +257,9 @@ pub trait Backend: Send + Sync + 'static {
     fn login(&self, creds: Credentials) -> BoxFuture<ReadyData>;
     fn select_guild(&self, guild: Option<Id>) -> BoxFuture<()>;
     fn select_channel(&self, channel: Id) -> BoxFuture<()>;
+    fn mark_channel_read(&self, channel: Id) -> BoxFuture<()> {
+        self.select_channel(channel)
+    }
     fn load_messages(&self, channel: Id, before: Option<Id>, limit: u32) -> BoxFuture<Vec<Message>>;
     fn load_messages_at(&self, _channel: Id, _at: HistoryAt, _limit: u32) -> BoxFuture<Vec<Message>> {
         Box::pin(async { Ok(Vec::new()) })
@@ -493,6 +496,7 @@ pub trait Backend: Send + Sync + 'static {
         Box::pin(async { Ok(Vec::new()) })
     }
     fn set_activity(&self, _foregrounded: bool, _rtc_connected: bool) {}
+    fn set_chat_at_bottom(&self, _at_bottom: bool) {}
     fn set_members_shown(&self, _shown: bool) {}
     fn user_profile(&self, _user: Id, _guild: Option<Id>) -> BoxFuture<crate::types::presence::Profile> {
         Box::pin(async { Err(BackendError(phoenix_i18n::t!("backend.profiles_unavailable").to_string())) })

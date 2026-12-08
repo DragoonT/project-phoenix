@@ -80,13 +80,17 @@ impl PhoenixApp {
         ui::chat::welcome::record_message(self, &m);
         let ch = m.channel;
         let selected = self.sel.channel == Some(ch);
-        let mention = m.content.contains(&format!("<@{}>", self.me.id.0)) && !self.nav.is_blocked(m.author);
+        let mention = phoenix_backend::reducers::events::pings_me(&m, self.me.id) && !self.nav.is_blocked(m.author);
         if let Some(t) = self.composing.typing.get_mut(&ch) {
             t.retain(|(u, _)| *u != m.author);
         }
         if self.messages.get(&ch).is_some_and(|e| e.detached) {
             if selected {
-                self.chat_note_incoming(false, m.timestamp);
+                let own = m.author == self.me.id;
+                self.chat_note_incoming(ch, m.id, own, m.timestamp);
+                if !own {
+                    self.note_selected_unread(ch, m.author, mention);
+                }
             }
             cx.notify();
             return;
@@ -106,7 +110,7 @@ impl PhoenixApp {
             return;
         }
         let r = self.render_msg(&m, entry.msgs.last());
-        let (own, ts) = (m.author == self.me.id, m.timestamp);
+        let (own, ts, msg_id, author) = (m.author == self.me.id, m.timestamp, m.id, m.author);
         entry.msgs.push(m);
         entry.rendered.push(r);
         if !selected && entry.msgs.len() > phoenix_chat_ui::history_cache::MAX_BG_CHANNEL_MSGS {
@@ -119,8 +123,11 @@ impl PhoenixApp {
         self.messages.insert(ch, entry);
         if selected {
             ui::chat::rows::insert(&self.lists.message_list, len, 1);
-            self.chat_note_incoming(own, ts);
-        } else if !in_open_thread
+            self.chat_note_incoming(ch, msg_id, own, ts);
+            if !own && !self.is_reading_channel(ch) {
+                self.note_selected_unread(ch, author, mention);
+            }
+        } else if (!in_open_thread || !self.window_focused)
             && let Some(c) = self.channels.get_mut(&ch)
         {
             c.unread = true;

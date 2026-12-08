@@ -78,6 +78,7 @@ struct Inner {
     members: HashMap<Id, Vec<Member>>,
     roles: Vec<(Id, Vec<Role>)>,
     sent_uploads: Vec<Vec<Upload>>,
+    acked_channels: Vec<Id>,
     captcha_replays: Vec<Vec<(&'static str, String)>>,
     mfa: Option<phoenix_backend::types::auth::MfaOptions>,
     ip_authorized: bool,
@@ -356,6 +357,7 @@ impl MockBackend {
                 members,
                 roles,
                 sent_uploads: Vec::new(),
+                acked_channels: Vec::new(),
                 captcha_replays: Vec::new(),
                 mfa: None,
                 ip_authorized: false,
@@ -377,6 +379,10 @@ impl MockBackend {
 
     pub fn sent_uploads(&self) -> Vec<Vec<Upload>> {
         self.inner.lock().map(|i| i.sent_uploads.clone()).unwrap_or_default()
+    }
+
+    pub fn acked_channels(&self) -> Vec<Id> {
+        self.inner.lock().map(|i| i.acked_channels.clone()).unwrap_or_default()
     }
 
     fn send_message_now(&self, channel: Id, content: String, reply_to: Option<Id>) -> BoxFuture<Message> {
@@ -1379,6 +1385,13 @@ impl Backend for MockBackend {
     }
 
     fn select_channel(&self, _channel: Id) -> BoxFuture<()> {
+        Box::pin(async { Ok(()) })
+    }
+
+    fn mark_channel_read(&self, channel: Id) -> BoxFuture<()> {
+        if let Ok(mut i) = self.inner.lock() {
+            i.acked_channels.push(channel);
+        }
         Box::pin(async { Ok(()) })
     }
 

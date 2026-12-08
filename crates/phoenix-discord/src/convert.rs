@@ -1153,6 +1153,29 @@ impl Adapter {
         e.mentions = mentions;
     }
 
+    pub fn read_events(&self, cache: &Cache, channel: api::ChannelId) -> Vec<AppEvent> {
+        let mut out = Vec::new();
+        let Some(c) = cache.channel(channel) else { return out };
+        let guild = c.guild_id;
+        let is_dm = guild.is_none() && c.kind.is_private();
+        if guild.is_some() {
+            let (unread, mentions) = self.prefs.ctx().unread(&c);
+            out.push(AppEvent::ChannelUnread { channel: id(channel), unread, mentions });
+        }
+        if let Some(g) = guild
+            && let Some(gg) = cache.guild(g)
+        {
+            let chs = guild_channels(cache, g, &self.prefs.ctx());
+            let mg = guild_with_threads(cache, &gg, &chs, &self.prefs.ctx());
+            out.push(AppEvent::GuildUnread { guild: mg.id, unread: mg.unread, mentions: mg.mentions });
+        } else if is_dm
+            && let Some(dm) = dm_channel(&c, &self.prefs.ctx())
+        {
+            out.push(AppEvent::DmUpsert(dm));
+        }
+        out
+    }
+
     fn guild_state(&self, cache: &Cache, g: api::Snowflake, out: &mut Vec<AppEvent>) {
         let rc = self.prefs.ctx();
         let chs = guild_channels(cache, g, &rc);

@@ -65,6 +65,7 @@ pub struct PhoenixApp {
     pub backend: Arc<dyn Backend>,
     pub screen: Screen,
     pub focus: FocusHandle,
+    pub window_focused: bool,
     pub(crate) profile_fx_clock: ui::profile_fx::PlaybackClock,
 
     pub login: crate::auth::LoginForm,
@@ -127,9 +128,12 @@ impl PhoenixApp {
             let p = crate::voice::prefs::prefs().lock();
             (p.self_mute, p.self_deaf)
         };
+        let window_focused = window.is_window_active();
+        backend.set_activity(window_focused, false);
         Self {
             backend,
-            profile_fx_clock: ui::profile_fx::PlaybackClock::new(window.is_window_active()),
+            window_focused,
+            profile_fx_clock: ui::profile_fx::PlaybackClock::new(window_focused),
             screen: Screen::Login,
             focus: cx.focus_handle(),
             login,
@@ -300,7 +304,7 @@ impl PhoenixApp {
         }
     }
 
-    fn refresh_guild_mentions(&mut self, guild: Option<Id>) {
+    pub(crate) fn refresh_guild_mentions(&mut self, guild: Option<Id>) {
         let Some(g) = guild else { return };
         let n = self.guild_channels.get(&g).map_or(0, |l| l.iter().filter_map(|c| self.channels.get(c)).map(|c| c.mentions).sum());
         if let Some(gg) = self.guilds.iter_mut().find(|x| x.id == g) {
@@ -355,10 +359,14 @@ impl PhoenixApp {
         crate::ui::favorites::on_channel_opened(self, id);
         crate::commands::state::remember_read_mark(self, id);
         let Some(ch) = self.channels.get_mut(&id) else { return };
-        ch.unread = false;
-        ch.mentions = 0;
+        if self.window_focused {
+            ch.unread = false;
+            ch.mentions = 0;
+        }
         let guild = ch.guild;
-        self.refresh_guild_mentions(guild);
+        if self.window_focused {
+            self.refresh_guild_mentions(guild);
+        }
         if guild != self.sel.guild {
             self.sel.guild = guild;
             self.rebuild_sidebar();
