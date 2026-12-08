@@ -262,12 +262,20 @@ pub trait ChatStateHost: AppHost<Chat = ChatState> + crate::composer_view::ChatS
         }))
     }
 
-    fn cancel_upload(&mut self, key: u64, cx: &mut Context<Self>) {
+    fn cancel_upload(&mut self, key: u64, window: &mut gpui::Window, cx: &mut Context<Self>) {
         let Some(ix) = self.chat().sending.iter().position(|s| s.key == key) else { return };
         let s = self.chat_mut().sending.remove(ix);
         s.cancel.store(true, std::sync::atomic::Ordering::Relaxed);
         if let Some(n) = s.nonce {
+            let content = self.messages().get(&s.channel).and_then(|e| e.index_of(Id(n)).map(|i| e.msgs[i].content.clone()));
             self.cs_discard_local(s.channel, Id(n), cx);
+            if let Some(text) = content.filter(|t| !t.is_empty())
+                && self.selected_channel() == Some(s.channel)
+                && self.composer().read(cx).value().is_empty()
+            {
+                let composer = self.composer().clone();
+                composer.update(cx, |c, cx| crate::rich_input::set_value_at_end(c, text.to_string(), window, cx));
+            }
         }
         cx.notify();
     }

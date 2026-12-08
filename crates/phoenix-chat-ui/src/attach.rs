@@ -13,7 +13,7 @@ use crate::{tk, video_player, voice_message};
 
 pub trait AttachHost: ChatHost {
     fn upload_in_flight(&self, nonce: u64) -> Option<&Sending>;
-    fn cancel_sending(&mut self, key: u64, cx: &mut Context<Self>);
+    fn cancel_sending(&mut self, key: u64, window: &mut gpui::Window, cx: &mut Context<Self>);
 }
 
 fn named_icon(name: &str, size: f32, color: gpui::Hsla) -> gpui::Svg {
@@ -415,7 +415,7 @@ pub fn upload_progress_card<H: AttachHost>(app: &H, entity: &Entity<H>, msg: &Me
                         .text_color(tk(idx::INTERACTIVE_TEXT_DEFAULT))
                         .hover(|s| s.text_color(tk(idx::INTERACTIVE_TEXT_HOVER)))
                         .child(svg().path(phoenix_theme::icons::path("close")).flex_none().size(z(24.)))
-                        .on_click(move |_, _, cx| e.update(cx, |a, cx| a.cancel_sending(key, cx))),
+                        .on_click(move |_, window, cx| e.update(cx, |a, cx| a.cancel_sending(key, window, cx))),
                 )
             })
             .into_any_element(),

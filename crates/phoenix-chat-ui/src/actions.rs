@@ -618,7 +618,7 @@ pub trait ChatActionsHost: ChatStateHost {
             let (label, icon_class): (SharedString, &'static str) = if files.len() == 1 {
                 (files[0].filename.clone().into(), crate::attach::file_class(&files[0].filename))
             } else {
-                (phoenix_i18n::t!("chat.n_files", n = files.len()), "unknown")
+                (phoenix_i18n::t!("chat.uploading_n_files", n = files.len()), "unknown")
             };
             chat.sending.push(Sending { key, channel: ch, label, icon_class, size, started: Instant::now(), sent: Arc::new(0.into()), cancel: Arc::default(), nonce: None });
         }
