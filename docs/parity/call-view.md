@@ -29,7 +29,7 @@ Code: `crates/phoenix-app/src/ui/call_view.rs`. Offscreen render: `cargo run -p 
 | green state | greenGlow_K9Xq13 (#1322) | bg / colour | --opacity-green-12 / --green-300 | `Look::Green` | ✅ |
 | red state | redGlow_K9Xq13 | bg / colour | --opacity-red-12 / --red-400 | `Look::Red` | ✅ |
 | section gap | wrapper_ (#1297) | gap | 12px | `bottom_controls` | ✅ |
-| disconnect | disconnect_K9Xq13.fullRegionButton_ (#1354) | size / radius / bg | 65x49 / 12 / --control-critical-primary-background-default | `bottom_controls` | ✅ |
+| disconnect | disconnect_K9Xq13.fullRegionButton_ (#1354) | size / radius / bg | 65x49 / 12 / --control-critical-primary-background-default | `bottom_controls` | ✅ measured 2026-12-08: measured against reference dump vanilla-call-view.json (y, w, h, style of 1 elements, 1 dumps) |
 | edge controls | edgeControls_ (#1291, #1358) | width / gap / icon | 160 / 24 / 24px | `bottom_controls` | ✅ |
 | bottom bar | bottomControls_ (#1290; live solo3 27/11: 630.7..680 in a 700 px call column) | height / padding / bottom margin | 49 / 20 / 20 (was 12 in the 24/11 dump) | `bottom_controls` | ✅ |
 | side chat panel | channelChatWrapper_hbKzX7 + JS store `callChatSidebarWidth ?? 480` (min 450) | bg / width | --background-base-lowest / 480 | `render` CHAT_W=480, no member list, call column min_w_0 | ✅ |
@@ -441,3 +441,17 @@ Source: `web.b63d846b329d6470.js` modules 806911 (`PictureInPictureVideo` conten
 - ✅ Self menu: Profile, Mention, separator, Mute, Deafen, Edit server profile, Apps, separator, Roles, separator, Moderator view, Server mute, Server deafen, separator, Copy ID.
 - ✅ Mic button right-click: Input device (subtext), Input profile (subtext), separator, Input volume, Input level, separator, Voice settings. Headset: Output device, separator, Output volume, separator, Voice settings. Soundboard: Soundboard input volume, Server settings.
 - ❌ "Ask to stream <activity>" (sent to a member who is not streaming): protocol not captured, not implemented.
+
+## State mismatches in the 2026-12-08 dump measurement (vanilla-call-view, vanilla-voice-channel-chat)
+
+These deltas come from the client state at dump time, not from Phoenix layout, so the row table only checks the axes they leave untouched:
+
+| element | delta | cause |
+|---|---|---|
+| call-mic … call-screen, call-activity … call-disconnect | center group shifted by about ±10 px | the client was sharing its screen: the screen button carries its stream caret (20 px + gap), so the centred tray is 21 px wider |
+| voice-screen | background `rgba(0, 133, 69, 0.12)` | active screen share (`buttonActive_9U6LUN`); the demo is not streaming |
+| user-panel, sidebar | user panel 223 vs 159 tall | the stream preview row the client shows while streaming |
+| rtc-panel, voice-status, voice-status-title | 4 px taller, title row 24 | `<html class="enlarge-target-size">`, experiment `2026-09-a11y-chassis-target-size`; the demo backend returns no experiments, so Phoenix draws the default panel |
+| call-bar | 863 vs 824 wide | Phoenix tags the whole column, the client node excludes the 20 px side padding; the tray buttons themselves line up |
+
+Same pass, other dumps: the inbox popout sits 117 px further right because the Xvfb window has no client-drawn window buttons (the client anchors the popout on its title bar inbox button, which sits 117 px left of the window edge in the dump because of the three window buttons and their margins), and its friend requests button shows the demo's pending count (58 vs 33 wide). The Friends Pending tab carries the demo pending badge (116.5 vs 96 wide), which also moves the Add Friend tab by 20.5 px.

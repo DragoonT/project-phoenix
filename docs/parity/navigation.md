@@ -193,7 +193,7 @@ Source: `~/discord-phoenix-ref/current-client/css/`, using the default density (
 | status label | 587669 `rtcConnectionStatusConnected/Connecting/Error` | color / height | `--text-feedback-positive/-warning/-critical` / 20 | voice_panel.rs `voice_panel` | ✅ |
 | channel text | 593586 `channel_9U6LUN:hover` | decoration | underline | voice_panel.rs `voice_panel` | ✅ |
 | noise / disconnect | 593586 `voiceButtonsContainer_9U6LUN` | gap | `--space-4` | voice_panel.rs `voice_panel` | ✅ |
-| action buttons | 593586 `actionButtons_9U6LUN` | layout / gap | equal columns / `--space-xs` | voice_panel.rs `voice_panel` | ✅ |
+| action buttons | 593586 `actionButtons_9U6LUN` | layout / gap | equal columns / `--space-xs` | voice_panel.rs `voice_panel` | ✅ measured 2026-12-08: measured against reference dump vanilla-call-view.json (x, w, h of 6 elements, 2 dumps) |
 | action button | 593586 `button_9U6LUN.buttonColor` | height / radius / border / bg / hover / color | `--space-32` / `--radius-sm` / `--border-muted` / `--control-secondary-background-default` / `-hover` / `--control-secondary-text-default` | voice_panel.rs `action_button` | ✅ |
 
 Notes:
