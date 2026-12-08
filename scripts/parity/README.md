@@ -21,7 +21,7 @@ A dump with `"isolate": true` gets its own instance (views such as the channel b
 
 A scene or dump may carry `unscroll` (`container`, `content`, `offset`): when the reference scroller was scrolled, every node inside `container` is shifted so that `content` sits `offset` px below its top again (the settings scene uses the 64px top margin of `panel_nNq2Vb`).
 
-In `row_map.json`, `elements` may be globs (every matching measured element counts), `match` restricts them to a pairing source (`["detail"]`), and `check` lists the properties the row describes (`x`, `y`, `w`, `h`, `style`); only those are compared for that row. `--apply` only rewrites a ✅ cell that is not measured yet; a `⚠ measured` cell keeps its text and history and gets the new gap appended when it is not already there.
+In `row_map.json`, `elements` may be globs (every matching measured element counts), `match` restricts them to a pairing source (`["detail"]`), and `check` lists the properties the row describes (`x`, `y`, `w`, `h`, `style`); only those are compared for that row. `--apply` only rewrites a ✅ cell that is not measured yet; a `⚠ measured` cell keeps its text and history and gets the new gap appended when it is not already there; once every element of the row is within tolerance in every matching dump, it becomes `✅ measured <date>: ...; was ⚠ measured ...`.
 
 `--recompare <report dir>` pairs and compares again the Phoenix trees saved by an earlier run, without starting an instance (useful when editing the maps).
 

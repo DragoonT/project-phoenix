@@ -549,7 +549,8 @@ def apply_row_map(results, when):
             name = hits[0][0]
             what = f"{', '.join(check)} of {sum(len(r) for _, r in hits)} elements" if check else f"{len(row['elements'])} elements within {TOL:g} px, same colour and font"
             proof = f"✅ measured {when}: measured against reference dump {name} ({what}, {len(hits)} dumps)"
-            make = lambda c: None if not c.startswith("✅") or "✅ measured" in c else f"{proof}{'; ' + c[1:].strip(' ,;') if c[1:].strip(' ,;') else ''}"
+            make = lambda c: (f"{proof}; was {c}" if c.startswith("⚠ measured") else
+                              None if not c.startswith("✅") or "✅ measured" in c else f"{proof}{'; ' + c[1:].strip(' ,;') if c[1:].strip(' ,;') else ''}")
         else:
             name, r = bad[0]
             warn = f"⚠ measured {when} against reference dump {name}: {gap_text(r)}"

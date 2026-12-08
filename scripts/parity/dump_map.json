@@ -234,7 +234,11 @@
      }
     }
    ],
-   "view": "Search options popout"
+   "view": "Search options popout",
+   "drop": [
+    "composer"
+   ],
+   "note": "reference composer holds a two-line draft (79 px), composer not compared"
   },
   "threads-popout-live.json": {
    "scene": "guild-chat",
@@ -1102,10 +1106,21 @@
   },
   "vanilla-forum-new-post.json": {
    "scene": "guild-chat",
-   "steps": [],
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/channels/100/1007",
+     "wait": 1.5
+    },
+    {
+     "tool": "sleep",
+     "id": "channel-header",
+     "wait": 0.3
+    }
+   ],
    "pairs": [],
    "view": "Forum channel",
-   "note": "demo guild has no forum channel; base chat only",
+   "note": "demo forum #help (1007)",
    "drop": [
     "composer"
    ]
@@ -1122,10 +1137,21 @@
   },
   "vanilla-forum.json": {
    "scene": "guild-chat",
-   "steps": [],
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/channels/100/1007",
+     "wait": 1.5
+    },
+    {
+     "tool": "sleep",
+     "id": "channel-header",
+     "wait": 0.3
+    }
+   ],
    "pairs": [],
    "view": "Forum channel",
-   "note": "demo guild has no forum channel; base chat only",
+   "note": "demo forum #help (1007)",
    "drop": [
     "composer"
    ]
