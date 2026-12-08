@@ -8,15 +8,15 @@ Regenerated 2026-11-24: the base tables match the CSS exactly (no diff).
 
 | element | CSS source | property | CSS value | our code | status |
 |---|---|---|---|---|---|
-| theme tables | `.theme-darker` / `.theme-light` / `.theme-dark` / `.theme-midnight` | every colour token | 2402 tokens | theme/generated.rs DARK/LIGHT/ASH/ONYX | ✅ |
-| high contrast tables | `.high-contrast-mode`, `.high-contrast-mode.theme-*` | colour overrides | 763 changed values | generated.rs *_HC, theme::resolve | ✅ |
+| theme tables | `.theme-darker` / `.theme-light` / `.theme-dark` / `.theme-midnight` | every colour token | 2402 tokens | theme/generated.rs DARK/LIGHT/ASH/ONYX | ✅ measured 2026-12-08: measured against reference dump vanilla-settings-08-Apparence.json (2 elements within 1 px, same colour and font, 1 dumps) |
+| high contrast tables | `.high-contrast-mode`, `.high-contrast-mode.theme-*` | colour overrides | 763 changed values | generated.rs *_HC, theme::resolve | ✅ measured 2026-12-08: measured against reference dump vanilla-settings-08-Apparence.json (2 elements within 1 px, same colour and font, 1 dumps) |
 | high contrast toggle | Accessibility "Enable High Contrast mode" | persisted | off | LocalPrefs ui "contrast" → theme::sync | ✅ measured 2026-12-07: measured against reference dump vanilla-settings-09-Accessibilit.json (x, y, w, h, style of 2 elements, 1 dumps) |
-| page border | `.theme-midnight .page_pog62O`, `.high-contrast-mode .page_pog62O` | border-inline-start | 1px `--border-subtle` | ui/home/mod.rs main_pane | ✅ |
+| page border | `.theme-midnight .page_pog62O`, `.high-contrast-mode .page_pog62O` | border-inline-start | 1px `--border-subtle` | ui/home/mod.rs main_pane | ✅ measured 2026-12-08: measured against reference dump vanilla-settings-08-Apparence.json (2 elements within 1 px, same colour and font, 1 dumps) |
 | channel header | `.theme-midnight .container_ybUK7Z` | border-bottom | 1px `--border-subtle` (same as base) | chat header | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-chat-busy.json (x, y, w, h of 2 elements, 2 dumps) |
-| call container | `.theme-midnight:not(.in-popout) .callContainer_hbKzX7`, same for `.high-contrast-mode`; `.sidebarOpen_` adds border-inline-end; `.verticalSplit_` border-bottom | border-top | 1px `--app-frame-border`, none in Dark / Light / Ash | call_view.rs, dm_call.rs (`theme::frame_borders`) | ✅ CDP computed; was drawn in every theme because the only dump was Onyx. verticalSplit not drawn (no split view) |
-| HC reaction borders | `.high-contrast-mode .reaction_MmKct8`, `.reactionBtn_` | border | `--border-subtle`, hover `--border-strong` | ui/chat/message_ext.rs | ✅ |
-| HC component borders | 38 `.high-contrast-mode .x` border rules | border | measured per theme (table below) | see below | ✅ for every component we draw; rest listed |
-| light component rules | 381 `.theme-light .x` rules; 56 touch modules we implement | various | measured (table below) | see below | ✅ audited |
+| call container | `.theme-midnight:not(.in-popout) .callContainer_hbKzX7`, same for `.high-contrast-mode`; `.sidebarOpen_` adds border-inline-end; `.verticalSplit_` border-bottom | border-top | 1px `--app-frame-border`, none in Dark / Light / Ash | call_view.rs, dm_call.rs (`theme::frame_borders`) | ✅ measured 2026-12-08: measured against reference dump vanilla-settings-08-Apparence.json (2 elements within 1 px, same colour and font, 1 dumps); CDP computed; was drawn in every theme because the only dump was Onyx. verticalSplit not drawn (no split view) |
+| HC reaction borders | `.high-contrast-mode .reaction_MmKct8`, `.reactionBtn_` | border | `--border-subtle`, hover `--border-strong` | ui/chat/message_ext.rs | ✅ measured 2026-12-08: measured against reference dump vanilla-settings-08-Apparence.json (2 elements within 1 px, same colour and font, 1 dumps) |
+| HC component borders | 38 `.high-contrast-mode .x` border rules | border | measured per theme (table below) | see below | ✅ measured 2026-12-08: measured against reference dump vanilla-settings-08-Apparence.json (2 elements within 1 px, same colour and font, 1 dumps); for every component we draw; rest listed |
+| light component rules | 381 `.theme-light .x` rules; 56 touch modules we implement | various | measured (table below) | see below | ✅ measured 2026-12-08: measured against reference dump vanilla-settings-08-Apparence.json (2 elements within 1 px, same colour and font, 1 dumps); audited |
 
 ## Theme classes (CDP, 2026-11-24)
 
@@ -42,9 +42,9 @@ How these were measured, without touching the account settings:
 | `.result_H8nOze` (GIF tiles and results) | 1px --border-strong | ✅ measured 2026-12-07: measured against reference dump vanilla-picker-gif.json (1 elements within 1 px, same colour and font, 1 dumps); gif.rs |
 | `.wrapper_6AvvhR` (emoji / sticker rail) | border-inline-end 1px --border-subtle | ✅ measured 2026-12-07: measured against reference dump vanilla-picker-gif.json (1 elements within 1 px, same colour and font, 1 dumps); grid.rs |
 | `.page_pog62O`, `.container_ybUK7Z` | --border-subtle | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps); (earlier) |
-| `.callContainer_hbKzX7` (+ sidebarOpen) | --app-frame-border | ✅ call_view.rs / dm_call.rs |
-| `.reaction_MmKct8`, `.reactionBtn_` | --border-subtle, hover --border-strong | ✅ (earlier) |
-| `.slider_p3RiOL .grabber_`, `.slider_OnqacX .grabber_` | --border-strong (base --border-normal) | ✅ controls.rs, voice_panel.rs |
+| `.callContainer_hbKzX7` (+ sidebarOpen) | --app-frame-border | ✅ measured 2026-12-08: measured against reference dump vanilla-settings-08-Apparence.json (2 elements within 1 px, same colour and font, 1 dumps); call_view.rs / dm_call.rs |
+| `.reaction_MmKct8`, `.reactionBtn_` | --border-subtle, hover --border-strong | ✅ measured 2026-12-08: measured against reference dump vanilla-settings-08-Apparence.json (2 elements within 1 px, same colour and font, 1 dumps); (earlier) |
+| `.slider_p3RiOL .grabber_`, `.slider_OnqacX .grabber_` | --border-strong (base --border-normal) | ✅ measured 2026-12-08: measured against reference dump vanilla-settings-08-Apparence.json (2 elements within 1 px, same colour and font, 1 dumps); controls.rs, voice_panel.rs |
 | `button.button_Y-8oZW` (user panel buttons) | 1px transparent; redGlow --opacity-red-52 | ✅ measured 2026-12-07: measured against reference dump vanilla-guild-text.json (1 elements within 1 px, same colour and font, 1 dumps); voice_panel.rs |
 | `.button_9U6LUN.buttonActive_` (voice panel camera/share) | --text-feedback-positive on --background-feedback-mod-positive | — never active (we never stream) |
 | `.soundButton_N99eHz` | --border-muted | — no soundboard |
