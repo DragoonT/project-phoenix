@@ -127,6 +127,7 @@ pub struct CreateMessage {
     pub allowed_mentions: Option<Value>,
     pub attachments: Vec<Value>,
     pub components: Vec<Value>,
+    pub location: Option<String>,
 }
 
 pub const MOBILE_NETWORK_TYPE: &str = "unknown";
@@ -237,6 +238,20 @@ impl CreateMessage {
         }
         self
     }
+
+    pub fn with_location(mut self, location: impl Into<String>) -> Self {
+        self.location = Some(location.into());
+        self
+    }
+}
+
+pub(crate) fn message_context(msg: &CreateMessage) -> Vec<(&'static str, String)> {
+    let loc = msg.location.as_deref().unwrap_or(if msg.flags.is_some_and(|f| (f & (1 << 13)) != 0) {
+        "voice_message"
+    } else {
+        "chat_input"
+    });
+    context::location(Some(loc))
 }
 
 #[derive(Clone)]
@@ -430,16 +445,22 @@ impl RestClient {
         let chrome = props.user_agent().split("Chrome/").nth(1).and_then(|r| r.split(' ').next()).unwrap_or(crate::props::DEFAULT_CHROME_VERSION).to_owned();
         let super_props = [props.to_header_with("focused"), props.to_header_with("unfocused")];
         let referer = if token.is_some() { REFERER.to_owned() } else { format!("{ORIGIN}/login") };
+        let locale = crate::props::os_discord_locale();
+        let cookies = jar_for(&base);
+        let host = base_host(&base);
+        if base == API_BASE && !host.0.is_empty() {
+            cookies.set_session(&host.0, "locale", &locale);
+        }
         Self {
             inner: Arc::new(Inner { http, token, props, super_props, limiter: RateLimiter::new(), max_retries: 3,
-                locale: parking_lot::RwLock::new(crate::props::os_discord_locale()),
+                locale: parking_lot::RwLock::new(locale),
                 timezone: crate::props::os_timezone(),
                 notes: Default::default(),
                 proto_writer: Default::default(),
                 fingerprint: Default::default(),
                 sec_ch_ua: crate::props::sec_ch_ua(&chrome),
-                cookies: jar_for(&base),
-                host: base_host(&base),
+                cookies,
+                host,
                 referer: parking_lot::RwLock::new(referer),
                 experiments: Default::default(),
                 pacer: ratelimit::SendPacer::new(guard::agent_session()),
@@ -462,7 +483,22 @@ impl RestClient {
     pub fn set_locale(&self, locale: &str) {
         if !locale.is_empty() {
             *self.inner.locale.write() = locale.to_owned();
+            if !self.inner.host.0.is_empty() {
+                self.inner.cookies.set_session(&self.inner.host.0, "locale", locale);
+            }
         }
+    }
+
+    pub fn has_discord_cookies(&self) -> bool {
+        self.inner.cookies.has_discord_cookies(&self.inner.host.0, cookies::now_secs())
+    }
+
+    pub async fn bootstrap_cookies(&self) -> Result<()> {
+        if self.has_discord_cookies() {
+            return Ok(());
+        }
+        let _ = self.fetch_experiments().await?;
+        Ok(())
     }
 
     pub fn locale(&self) -> String {
@@ -822,9 +858,10 @@ impl RestClient {
 
     pub async fn send_message_failed(&self, channel: ChannelId, mut msg: CreateMessage, failed: u32) -> Result<Message> {
         fill_nonce(&mut msg);
+        let extra = message_context(&msg);
         let _queue = self.inner.send_queue.lock().await;
         let body = Body::Ordered(serde_json::to_value(&msg)?, serde_json::to_vec(&msg)?);
-        let (_, bytes) = self.raw_failed(Method::POST, &format!("/channels/{channel}/messages"), body, failed).await?;
+        let (_, bytes) = self.raw_with(Method::POST, &format!("/channels/{channel}/messages"), body, failed, &extra).await?;
         Ok(serde_json::from_slice(&bytes)?)
     }
 
@@ -1007,7 +1044,7 @@ fn parse_login(raw: RawLogin) -> Result<LoginResponse> {
 
 fn fill_nonce(msg: &mut CreateMessage) {
     if msg.nonce.is_none() {
-        msg.nonce = Some(Snowflake::now().to_string());
+        msg.nonce = Some(Snowflake::next_nonce().to_string());
     }
 }
 
@@ -1117,6 +1154,19 @@ mod tests {
         let ms = (n >> 22) + 1_420_070_400_000;
         let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as u64;
         assert!(now.abs_diff(ms) < 5_000);
-        assert_eq!(n & ((1 << 22) - 1), 0);
+        assert!((n & ((1 << 22) - 1)) <= 4095);
+    }
+
+    #[test]
+    fn message_context_follows_location_and_omits_it_from_body() {
+        let m = CreateMessage::text("hi");
+        assert_eq!(message_context(&m), [("x-context-properties", "eyJsb2NhdGlvbiI6ImNoYXRfaW5wdXQifQ==".to_owned())]);
+        let mut vm = CreateMessage::text("");
+        vm.flags = Some(1 << 13);
+        assert_eq!(message_context(&vm), [("x-context-properties", "eyJsb2NhdGlvbiI6InZvaWNlX21lc3NhZ2UifQ==".to_owned())]);
+        let fwd = CreateMessage::text("note").with_location("forwarding");
+        assert_eq!(message_context(&fwd), [("x-context-properties", "eyJsb2NhdGlvbiI6ImZvcndhcmRpbmcifQ==".to_owned())]);
+        let v = serde_json::to_value(&fwd).unwrap();
+        assert!(v.get("location").is_none());
     }
 }

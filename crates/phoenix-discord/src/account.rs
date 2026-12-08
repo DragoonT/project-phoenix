@@ -214,6 +214,7 @@ impl DiscordBackend {
             };
             s.rest.set_locale(&out.locale);
             let consent = s.rest.get_consent().await.ok();
+            super::science::apply_consents(consent.as_ref());
             let email = s.rest.get_email_settings().await.ok();
             out.rest = phoenix_backend::types::synced_map::read_rest(consent.as_ref(), email.as_ref());
             Ok(out)
@@ -226,7 +227,12 @@ impl DiscordBackend {
                 use phoenix_backend::types::synced_map::Rest;
                 use phoenix_backend::types::synced_map::rest;
                 match rest(id).map(|r| r.0) {
-                    Some(Rest::Consent(k)) => s.rest.set_consent(k, *v).await.map_err(api_err)?,
+                    Some(Rest::Consent(k)) => {
+                        s.rest.set_consent(k, *v).await.map_err(api_err)?;
+                        if k == "usage_statistics" {
+                            phoenix_api::rest::science::set_usage_statistics(*v);
+                        }
+                    }
                     Some(Rest::Email(k)) => s.rest.patch_email_setting(k, *v).await.map(|_| ()).map_err(api_err)?,
                     None => return Err(err(format!("unknown setting {id}"))),
                 }

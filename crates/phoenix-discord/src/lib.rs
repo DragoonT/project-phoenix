@@ -27,6 +27,7 @@ pub mod preupload;
 pub mod self_presence;
 pub mod qos_store;
 pub mod network;
+pub mod science;
 pub mod subscriptions;
 pub use profile_edit::bodies as profile_edit_bodies;
 pub mod store;
@@ -141,6 +142,7 @@ struct Session {
     notify: Mutex<phoenix_backend::types::notify_prefs::NotifyPrefs>,
     new_notifications: bool,
     presence: Mutex<self_presence::Local>,
+    science: Arc<science::ScienceSession>,
 }
 
 struct Inner {
@@ -279,8 +281,12 @@ async fn connect(inner: Arc<Inner>, token: Secret, remember: bool) -> Result<Rea
     phoenix_base::perf::mark("connect_start");
     let rest = RestClient::new(token.expose(), inner.props.clone());
     rest.set_referer_route(&current_route());
-    let early = rest.clone();
-    tokio::spawn(async move { early.fetch_experiments().await.ok() });
+    if !rest.has_discord_cookies() {
+        let _ = rest.bootstrap_cookies().await;
+    } else {
+        let early = rest.clone();
+        tokio::spawn(async move { early.fetch_experiments().await.ok() });
+    }
     let mut cfg = GatewayConfig::new(token.expose());
     cfg.properties = inner.props.clone();
     cfg.raw_dispatch = (!adding).then(snapshot::hook);
@@ -373,6 +379,7 @@ async fn connect(inner: Arc<Inner>, token: Secret, remember: bool) -> Result<Rea
 async fn replace_session(inner: &Arc<Inner>) {
     let old = inner.session.lock().take();
     if let Some(old) = old {
+        old.science.shutdown();
         old.gateway.shutdown();
         let _ = tokio::task::spawn_blocking(|| {
             snapshot::clear();
@@ -395,6 +402,7 @@ fn start_session(
 ) -> ReadyData {
     phoenix_backend::session::set_session_id(&ready.session_id);
     let adapter = Arc::new(Mutex::new(adapter));
+    let science = science::ScienceSession::start(rest.clone(), ready);
     let session = Arc::new(Session {
         rest,
         gateway,
@@ -410,6 +418,7 @@ fn start_session(
         )),
         new_notifications: inbox::new_notifications(ready.notification_settings.as_ref()),
         presence: Mutex::new(self_presence::Local::from_base64(ready.user_settings_proto.as_deref())),
+        science,
     });
     pins::init(&session.cache);
     phoenix_api::rest::experiments::set_apex(ready.apex_experiments.as_ref());
@@ -553,6 +562,7 @@ async fn pump(inner: Arc<Inner>, s: Arc<Session>, mut rx: UnboundedReceiver<Gate
             _ => {}
         }
         if let GatewayEvent::Ready(r) = &ev {
+            s.science.on_ready(r);
             *s.presence.lock() = self_presence::Local::from_base64(r.user_settings_proto.as_deref());
             self_presence::send(&s);
             pins::init(&s.cache);
@@ -679,7 +689,10 @@ fn schedule_ack(s: &Arc<Session>, channel: api::Snowflake, msg: api::Snowflake) 
             return;
         }
         let last = s.cache.channel(channel).and_then(|c| c.last_message_id).unwrap_or(msg);
-        let _ = s.rest.ack_message(channel, last).await;
+        if s.rest.ack_message(channel, last).await.is_ok() {
+            let guild = s.cache.channel(channel).and_then(|c| c.guild_id).map(|g| g.0);
+            s.science.track_ack(channel.0, guild);
+        }
     });
 }
 
@@ -1213,6 +1226,9 @@ impl Backend for DiscordBackend {
             let ch = sf(channel);
             *s.selected_channel.lock() = Some(ch);
             let c = s.cache.channel(ch);
+            let channel_type = c.as_ref().map_or(0, |c| c.kind.value());
+            let guild_id = c.as_ref().and_then(|c| c.guild_id).map(|g| g.0);
+            s.science.track_channel_opened(ch.0, channel_type, guild_id);
             if let Some(g) = c.as_ref().and_then(|c| c.guild_id) {
                 if MEMBERS_SHOWN.load(std::sync::atomic::Ordering::Relaxed) {
                     s.subs.channel(&s.gateway, g, ch, vec![subscriptions::FIRST_RANGE], true);
@@ -1425,7 +1441,7 @@ impl Backend for DiscordBackend {
         use phoenix_voice::audio::voice_message as vm;
         self.with_session(move |_, s| async move {
             reset_typing(&s.last_typing, channel.0);
-            let mut msg = CreateMessage::text(String::new());
+            let mut msg = CreateMessage::text(String::new()).with_location("voice_message");
             msg.nonce = Some(nonce.to_string());
             msg.flags = Some(vm::FLAG_IS_VOICE_MESSAGE);
             if let Some((r, mention)) = reply {

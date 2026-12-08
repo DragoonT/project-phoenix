@@ -55,6 +55,10 @@ pub struct Ready {
     pub swp_message_promotion_default_opted_out: Option<bool>,
     #[serde(default)]
     pub qos_token: Option<String>,
+    #[serde(default)]
+    pub analytics_token: Option<String>,
+    #[serde(default)]
+    pub consents: Option<Value>,
 }
 
 #[derive(Debug, Clone, Deserialize, Default)]

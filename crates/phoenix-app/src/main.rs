@@ -15,10 +15,12 @@ fn main() {
     phoenix_app::actions::guard::set_writes_enabled(prefs.protected_writes());
     phoenix_app::perf::start();
     phoenix_app::autostart::refresh();
+    let mock = std::env::var("PHOENIX_MOCK").is_ok_and(|v| !v.is_empty() && v != "0");
     if phoenix_api::rest::guard::env_agent_session() {
         phoenix_app::discord_backend::NO_ACKS.store(true, std::sync::atomic::Ordering::Relaxed);
+    } else if !mock {
+        phoenix_api::rest::science::set_released(true);
     }
-    let mock = std::env::var("PHOENIX_MOCK").is_ok_and(|v| !v.is_empty() && v != "0");
     let args: Vec<String> = std::env::args().collect();
     if args.iter().any(|a| a == phoenix_app::deeplink::REGISTER_FLAG) {
         if let Err(e) = phoenix_app::deeplink::register_protocol() {
