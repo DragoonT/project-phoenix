@@ -53,6 +53,7 @@ Source: `web.b63d846b329d6470.js` module `283047` (the generic `Frecency` class)
   client's "Fréquemment utilisés" section item for item (✅ ❤ then customs, wilted_rose…).
 
 | inspector | inspector_1bDrGE (#2687) | height / graphic | 48 / 28 | grid.rs inspector | ✅ measured 2026-12-08: measured against reference dump vanilla-picker-emoji.json (1 elements within 1 px, same colour and font, 1 dumps) |
+| inspector guild emoji | `titleSecondary_1bDrGE`, `graphicSecondary_1bDrGE` | from line / server icon | « de **<server>** » body-xs 12/16, 32 px guild icon on the right; name column 341 wide | grid.rs inspector, emoji_view.rs; demo guild 100 has the a_Kanna emojis and they lead the demo frecency | ✅ |
 | GIF tiles | result_H8nOze | size / gaps | 231x110, 11 / 12 | gif.rs | ✅ |
 | GIF favorites tile | img gif_H8nOze under categoryFadeBlurple | image | newest favorite GIF | gif.rs (favorite_gifs) | ✅ |
 | GIF trending tile | img under categoryFade | image | first trending GIF | gif.rs | ✅ cause: `/gifs/trending` returns the preview as a raw `static.klipy.com` URL (not proxied), blocked by the image host allowlist until 24dd2a3; checked 2026-11-24 with `PHX_DEBUG_GIF` on real data |

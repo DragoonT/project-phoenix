@@ -20,7 +20,7 @@ use phoenix_ui_kit::{
 };
 
 use crate::{
-    card::{card_sized, close_action},
+    card::{card_scrolling, close_action},
     create_channel::icon_for,
     host::ModalsHost,
     settings_form::{OnPick, dropdown},
@@ -223,11 +223,14 @@ pub fn render<H: NotifyHost>(app: &H, s: &State, cx: &mut Context<H>) -> AnyElem
         .child(picker(app, s, cx))
         .child(override_table(app, s, cx));
     let community_visible = sees_raid_alerts(app.backend().guild_permissions(s.guild));
+    let scroll = scrollbar::handle("gn-body");
+    let scrolls = scroll.bounds().size.height <= gpui::px(0.) || scroll.max_offset().y > gpui::px(0.);
     let body = div()
         .id("gn-body")
         .max_h(z(584.))
         .overflow_y_scroll()
-        .track_scroll(&scrollbar::handle("gn-body"))
+        .track_scroll(&scroll)
+        .when(scrolls, |d| d.py(z(12.)))
         .flex()
         .flex_col()
         .child(mute)
@@ -243,7 +246,7 @@ pub fn render<H: NotifyHost>(app: &H, s: &State, cx: &mut Context<H>) -> AnyElem
         move |_, w, cx| close(w, cx)
     });
     let body = scrollbar::host(scrollbar::Bar::Auto).mr(z(-24.)).pr(z(24.)).child(body).children(scrollbar::bar_for("gn-body", scrollbar::Bar::Auto));
-    card_sized(480., 728., phoenix_i18n::t!("menu.notify_settings"), None, body.into_any_element(), Some(footer.into_any_element()), close_action(cx))
+    card_scrolling(480., 728., phoenix_i18n::t!("menu.notify_settings"), body.into_any_element(), Some(footer.into_any_element()), close_action(cx), scrolls)
 }
 
 fn mute_window<H: NotifyHost>(s: &State, cx: &mut Context<H>) -> AnyElement {

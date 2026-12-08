@@ -763,6 +763,8 @@ fn media_posts(users: &[Id]) -> Vec<phoenix_backend::types::commands::ForumPost>
 
 const DEMO_INVITE: &str = "phoenix-demo";
 
+const DEMO_EMOJIS: [(u64, &str); 3] = [(1572196395941892188, "a_Kanna1"), (1572196427612815391, "a_Kanna2"), (1572196459565158461, "a_Kanna3")];
+
 impl Backend for MockBackend {
     fn shop_storefront(&self) -> BoxFuture<serde_json::Value> {
         let v = parity::shop("storefront");
@@ -782,6 +784,19 @@ impl Backend for MockBackend {
     }
     fn guild_permissions(&self, guild: Id) -> u64 {
         parity::guild_permissions(guild)
+    }
+    fn guild_emojis(&self, guild: Id) -> Vec<phoenix_backend::types::pickers::GuildEmoji> {
+        if guild != Id(100) {
+            return Vec::new();
+        }
+        DEMO_EMOJIS
+            .iter()
+            .map(|&(id, name)| phoenix_backend::types::pickers::GuildEmoji { id: Id(id), name: name.into(), animated: true, guild, available: true })
+            .collect()
+    }
+    fn expression_frecency(&self) -> BoxFuture<phoenix_backend::types::pickers::Frecency> {
+        let emojis = DEMO_EMOJIS.iter().rev().map(|(id, _)| id.to_string().into()).collect();
+        Box::pin(async move { Ok(phoenix_backend::types::pickers::Frecency { emojis, ..Default::default() }) })
     }
 
     fn nav(&self, req: phoenix_backend::types::home::NavRequest) -> BoxFuture<phoenix_backend::types::home::NavReply> {

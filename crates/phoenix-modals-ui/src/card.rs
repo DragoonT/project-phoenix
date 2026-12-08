@@ -55,7 +55,7 @@ pub fn card_rich(width: f32, title: SharedString, subtitle: Option<AnyElement>, 
 }
 
 pub fn card_bare(width: f32, backdrop: AnyElement, body: AnyElement, footer: Option<AnyElement>, close: Action) -> AnyElement {
-    card_inner(width, 720., Err(backdrop), body, footer, close)
+    card_inner(width, 720., Err(backdrop), body, footer, close, false)
 }
 
 pub fn card_sized(
@@ -67,7 +67,11 @@ pub fn card_sized(
     footer: Option<AnyElement>,
     close: Action,
 ) -> AnyElement {
-    card_inner(width, max_h, Ok((title, subtitle)), body, footer, close)
+    card_inner(width, max_h, Ok((title, subtitle)), body, footer, close, false)
+}
+
+pub fn card_scrolling(width: f32, max_h: f32, title: SharedString, body: AnyElement, footer: Option<AnyElement>, close: Action, scrolls: bool) -> AnyElement {
+    card_inner(width, max_h, Ok((title, None)), body, footer, close, scrolls)
 }
 
 fn card_inner(
@@ -77,7 +81,9 @@ fn card_inner(
     body: AnyElement,
     footer: Option<AnyElement>,
     close: Action,
+    scrolls: bool,
 ) -> AnyElement {
+    let hair = phoenix_ui_kit::viewport::hairline_css();
     let close2 = close.clone();
     let (head, backdrop) = match head {
         Ok(h) => (Some(h), None),
@@ -124,9 +130,9 @@ fn card_inner(
                 .child(div().pr(z(36.)).child(div().text_size(z(20.)).line_height(z(24.)).font_weight(FontWeight::SEMIBOLD).text_color(c(tok(idx::TEXT_STRONG))).node_opt("heading", tid).node("heading", || "modal-title".into()).child(title)))
                 .children(subtitle.map(|s| div().text_size(z(16.)).line_height(z(20.)).text_color(c(tok(idx::TEXT_SUBTLE))).node("text", || "modal-subtitle".into()).child(s)))
         }))
-        .child(div().flex_none().h(z(16.)))
+        .child(div().flex_none().h(z(16.)).when(scrolls, |d| d.h(z(16. + hair)).border_b(z(hair)).border_color(c(tok(idx::BORDER_SUBTLE)))))
         .child(div().id("amodal-body").px(z(24.)).flex().flex_col().flex_shrink_1().min_h_0().overflow_y_scroll().text_size(z(16.)).text_color(c(tok(idx::TEXT_DEFAULT))).node("region", || "modal-body".into()).child(body))
-        .child(div().flex_none().h(z(8.)))
+        .child(div().flex_none().h(z(8.)).when(scrolls, |d| d.h(z(8. + hair)).border_t(z(hair)).border_color(c(tok(idx::BORDER_SUBTLE)))))
         .children(footer.map(|f| div().flex_none().pt(z(16.)).px(z(24.)).pb(z(8.)).flex().gap(z(8.)).justify_end().node("footer", || "modal-footer".into()).child(f)))
         .child(
             div()

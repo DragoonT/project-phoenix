@@ -1467,6 +1467,39 @@
         "heading-thèmes-par-défaut",
         "theme-swatch-*"
       ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| scrolling modal body |",
+      "dumps": [
+        "vanilla-guild-notifications-modal.json"
+      ],
+      "elements": [
+        "modal-body",
+        "modal-footer"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| guild privacy modal |",
+      "dumps": [
+        "vanilla-guild-privacy-modal.json"
+      ],
+      "elements": [
+        "modal-card",
+        "modal-body",
+        "modal-footer"
+      ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| inspector guild emoji |",
+      "dumps": [
+        "vanilla-picker-emoji.json"
+      ],
+      "elements": [
+        "picker-inspector-name"
+      ]
     }
   ]
 }
