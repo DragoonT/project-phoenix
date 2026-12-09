@@ -326,14 +326,13 @@ fn header<H: ShopHost>(width: f32, window: &mut Window, cx: &mut Context<H>) -> 
     let tab_w = |t: &HeadTab| -> f32 {
         let w = text_w(window, &label(t), 16., FontWeight::MEDIUM);
         match t {
-            HeadTab::Browse | HeadTab::GameShops => w + 20.,
-            HeadTab::Promo(..) => w + 20.,
+            HeadTab::Browse | HeadTab::GameShops | HeadTab::Promo(..) => w + 22.,
             HeadTab::Page(_) => w,
         }
     };
     let widths: Vec<f32> = tabs.iter().map(tab_w).collect();
     let more_label = phoenix_i18n::t!("shop.tab_more");
-    let more_w = text_w(window, &more_label, 16., FontWeight::MEDIUM) + 20.;
+    let more_w = text_w(window, &more_label, 16., FontWeight::MEDIUM) + 22.;
     let orbs_w = 24. + 20. + 2. + ORBS.with(Cell::get).map_or(0., |b| text_w(window, &b.to_string(), 16., FontWeight::SEMIBOLD));
     let right_w = tool_gap + if collapsed { 32. } else { 256. } + 2. * tool_gap + 32. + orbs_w;
     let left_w = pad_l + 24. + 44. + pad_r;
@@ -351,7 +350,7 @@ fn header<H: ShopHost>(width: f32, window: &mut Window, cx: &mut Context<H>) -> 
             .border_color(if selected { tk(idx::TEXT_STRONG) } else { gpui::transparent_black() })
             .flex()
             .items_center()
-            .gap(z(if icon.is_some() { 4. } else { 2. }))
+            .gap(z(4.))
             .whitespace_nowrap()
             .cursor_pointer()
             .text_size(z(16.))
@@ -359,7 +358,7 @@ fn header<H: ShopHost>(width: f32, window: &mut Window, cx: &mut Context<H>) -> 
             .font_weight(FontWeight::MEDIUM)
             .text_color(tk(idx::TEXT_DEFAULT))
             .hover(|s| s.text_color(tk(idx::TEXT_STRONG)))
-            .when_some(icon, |d, i| d.child(glyph(i, 16., tk(idx::TEXT_DEFAULT))))
+            .when_some(icon, |d, i| d.child(glyph(i, 18., tk(idx::TEXT_DEFAULT))))
             .child(text)
             .when_some(caret, |d, open| d.child(glyph(if open { "chevron-up" } else { "chevron" }, 18., tk(idx::TEXT_DEFAULT))))
     };

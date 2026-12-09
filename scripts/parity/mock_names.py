@@ -142,6 +142,9 @@ def main():
         account["widget"] = {"name": name, "title": title}
     if account:
         data["account"] = account
+    call = next(iter(under(nodes("vanilla-quests-home.json"), "channel_9U6LUN")), None)
+    if call:
+        data["call"] = {"recipients": call.split(", ", 2)}
     shop = {p.stem: str(p) for p in sorted(SHOP_MOCK.glob("*.json"))}
     if shop:
         data["shop"] = shop

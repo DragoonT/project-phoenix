@@ -118,7 +118,7 @@ fn group_dm_extra() -> Option<(Id, phoenix_backend::types::home::ChannelExtra)> 
     let mode = std::env::var("PHX_MOCK_GROUP_DM").ok().or_else(|| parity::group_call().then(String::new))?;
     let own = mode == "own";
     let call = mode.is_empty();
-    let members = if call { vec![Id(2), Id(5), Id(4)] } else { vec![Id(2), Id(5), Id(4), Id(16), Id(18), Id(19)] };
+    let members = if call { parity::call_members() } else { vec![Id(2), Id(5), Id(4), Id(16), Id(18), Id(19)] };
     Some((
         GROUP_DM,
         phoenix_backend::types::home::ChannelExtra {
@@ -1357,7 +1357,7 @@ impl Backend for MockBackend {
                 return Err(BackendError("Login or password is invalid.".into()));
             }
             let i = inner.lock().map_err(|_| BackendError("poisoned".into()))?;
-            let dm_channels = i.users[1..8]
+            let mut dm_channels: Vec<Channel> = i.users[1..8]
                 .iter()
                 .chain(i.users.get(WAVE_DM_PEER))
                 .enumerate()
@@ -1391,6 +1391,9 @@ impl Backend for MockBackend {
                     voice_users: ex.members.clone(),
                 }))
                 .collect();
+            if parity::group_call() {
+                dm_channels.sort_by_key(|c| c.id != GROUP_DM);
+            }
             Ok(ReadyData {
                 me: i.users[0].clone(),
                 users: i.users.clone(),

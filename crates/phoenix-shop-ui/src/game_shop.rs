@@ -263,14 +263,14 @@ fn icon_button(id: &'static str, icon: &'static str) -> gpui::Stateful<gpui::Div
         .child(glyph(icon, 16., tk(idx::CONTROL_SECONDARY_TEXT_DEFAULT)))
 }
 
-fn header<H: ShopHost>(front: &Storefront, page: usize, width: f32, shops: &[GameShop], orbs: Option<u64>, cx: &mut Context<H>) -> AnyElement {
+fn header<H: ShopHost>(front: &Storefront, page: usize, window_w: f32, shops: &[GameShop], orbs: Option<u64>, cx: &mut Context<H>) -> AnyElement {
     let open_menu = MENU.with(Cell::get);
     let underline = |d: gpui::Stateful<gpui::Div>, on: bool| {
         d.h_full().flex().items_center().border_b_1().pt(z(1.)).border_color(if on { tk(idx::ICON_STRONG) } else { gpui::transparent_black() }).hover(|s| s.border_color(tk(idx::BRAND_500)))
     };
     let trigger = underline(div().id("game-shop-dropdown").node("button", || "game-shop-dropdown".into()).flex_none().gap(z(8.)).cursor_pointer(), false)
         .ml(z(HEADER_GAP))
-        .when(width >= 948., |d| d.children(front.icon.clone().map(|u| img(u).size(z(24.)).min_w(z(24.)).rounded(z(4.)).flex_none())))
+        .when(window_w > 948., |d| d.children(front.icon.clone().map(|u| img(u).size(z(24.)).min_w(z(24.)).rounded(z(4.)).flex_none())))
         .child(div().text_size(z(16.)).line_height(z(20.)).font_weight(FontWeight::MEDIUM).text_color(tk(idx::TEXT_DEFAULT)).whitespace_nowrap().child(front.name.clone()))
         .child(glyph(if open_menu { "chevron-up" } else { "chevron" }, 16., tk(idx::TEXT_DEFAULT)))
         .child(gpui::canvas(|b, _, _| TRIGGER.with(|t| t.set(Some(b))), |_, _, _, _| {}).absolute().size_full())
@@ -281,7 +281,7 @@ fn header<H: ShopHost>(front: &Storefront, page: usize, width: f32, shops: &[Gam
         }));
     let titles = (front.pages.len() > 1).then(|| {
         div().h_full().flex().items_center().gap(z(HEADER_GAP)).ml(z(HEADER_GAP)).children(front.pages.iter().enumerate().map(|(i, p)| {
-            underline(div().id(SharedString::from(format!("game-shop-page-{i}"))).node("tab", move || format!("game-shop-page-{i}")).flex_none().cursor_pointer(), i == page)
+            underline(div().id(SharedString::from(format!("game-shop-page-{i}"))).node("tab", move || format!("game-shop-page-{i}")).flex_none().mr(z(8.)).cursor_pointer(), i == page)
                 .text_size(z(14.))
                 .line_height(z(18.))
                 .font_weight(FontWeight::MEDIUM)
@@ -325,7 +325,7 @@ fn header<H: ShopHost>(front: &Storefront, page: usize, width: f32, shops: &[Gam
         .min_w_0()
         .overflow_hidden()
         .h(z(49.))
-        .pl(z(20.))
+        .pl(z(phoenix_theme::space::md()))
         .pr(z(12.))
         .border_b_1()
         .border_color(tk(idx::BORDER_SUBTLE))
@@ -499,7 +499,8 @@ fn section(front: &Storefront, title: &SharedString, skus: &[u64], variant: Vari
 pub fn render<H: ShopHost>(app: &mut H, shops: &[GameShop], orbs: Option<u64>, window: &mut Window, cx: &mut Context<H>) -> Option<AnyElement> {
     let (id, page) = open()?;
     let zoom = phoenix_theme::zoom();
-    let width = f32::from(window.viewport_size().width) / zoom - H::sidebar_width() - 72.;
+    let window_w = f32::from(window.viewport_size().width) / zoom;
+    let width = window_w - H::sidebar_width() - 72.;
     let Some(front) = ensure(app, id, cx) else {
         return Some(
             div()
@@ -513,7 +514,7 @@ pub fn render<H: ShopHost>(app: &mut H, shops: &[GameShop], orbs: Option<u64>, w
         );
     };
     let page = page.min(front.pages.len().saturating_sub(1));
-    let head = header(&front, page, width, shops, orbs, cx);
+    let head = header(&front, page, window_w, shops, orbs, cx);
     let Some(p) = front.pages.get(page) else {
         return Some(div().size_full().flex().flex_col().bg(tk(idx::BACKGROUND_BASE_LOWEST)).child(head).into_any_element());
     };

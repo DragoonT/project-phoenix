@@ -931,13 +931,7 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
                                         .flex()
                                         .items_center()
                                         .gap(z(4.))
-                                        .child(
-                                            div()
-                                                .flex_1()
-                                                .min_w_0()
-                                                .text_ellipsis()
-                                                .child(title),
-                                        ),
+                                        .child(div().min_w_0().text_ellipsis().child(title)),
                                 )
                                 .child(
                                     div()

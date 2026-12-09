@@ -395,7 +395,7 @@ fn frame_bg(fallback: u32) -> gpui::Hsla {
 pub const PANELS_OVERLAP: f32 = 16.;
 
 pub fn panels_spacing() -> f32 {
-    phoenix_theme::space::xs().min(8.)
+    phoenix_theme::space::xs()
 }
 
 pub fn panels<H: SidebarHost>(app: &H, cx: &mut Context<H>) -> impl IntoElement {

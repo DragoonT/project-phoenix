@@ -173,6 +173,25 @@ pub fn group_call() -> bool {
     load().is_some() && std::env::var_os(CALL_ENV).is_some()
 }
 
+pub const CALL_RECIPIENTS: [Id; 3] = [Id(16), Id(18), Id(19)];
+
+fn call_names(data: &Value) -> Vec<String> {
+    data.get("call").map(|c| strs(c, "recipients")).unwrap_or_default()
+}
+
+pub fn call_members() -> Vec<Id> {
+    let n = load().map(call_names).map_or(0, |v| v.len()).min(CALL_RECIPIENTS.len());
+    if n == 0 { vec![Id(2), Id(5), Id(4)] } else { CALL_RECIPIENTS[..n].to_vec() }
+}
+
+fn name_call_recipients(data: &Value, users: &mut [User]) {
+    for (id, name) in CALL_RECIPIENTS.iter().zip(call_names(data)) {
+        if let Some(u) = users.iter_mut().find(|u| u.id == *id) {
+            u.display_name = name.into();
+        }
+    }
+}
+
 fn strs(v: &Value, key: &str) -> Vec<String> {
     v.get(key).and_then(Value::as_array).map(|a| a.iter().filter_map(|s| s.as_str().map(str::to_owned)).collect()).unwrap_or_default()
 }
@@ -211,6 +230,9 @@ pub fn apply(data: &Value, users: &mut [User], guilds: &mut [Guild], channels: &
                 u.name = n.to_owned().into();
             }
         }
+    }
+    if group_call() {
+        name_call_recipients(data, users);
     }
     if let Some(name) = data.get("profile").and_then(|p| p.get("username")).and_then(Value::as_str)
         && let Some(u) = users.iter_mut().find(|u| u.id == TARGET)
@@ -322,6 +344,16 @@ pub fn billing() -> Option<phoenix_backend::types::billing::Billing> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn call_recipients_take_the_dump_names() {
+        let data = serde_json::json!({"call": {"recipients": ["Joris", "ninette", "Sixty-Nine"]}});
+        let mut users: Vec<phoenix_model::User> = (0..20).map(crate::user).collect();
+        super::name_call_recipients(&data, &mut users);
+        let names: Vec<&str> = super::CALL_RECIPIENTS.iter().filter_map(|id| users.iter().find(|u| u.id == *id)).map(|u| u.display_name.as_ref()).collect();
+        assert_eq!(names, ["Joris", "ninette", "Sixty-Nine"]);
+        assert_eq!(super::call_names(&serde_json::json!({})), Vec::<String>::new());
+    }
+
     #[test]
     fn target_size_env_turns_on_the_account_bucket() {
         use phoenix_api::rest::experiments::{A11Y_TARGET_SIZE, bucket};
