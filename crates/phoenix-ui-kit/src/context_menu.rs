@@ -728,6 +728,7 @@ fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuI
             MenuItem::Leading { label, leading, subtext, on_click } => {
                 let dismiss = dismiss.clone();
                 let enabled = on_click.is_some();
+                let tag_label = label.clone();
                 let body = div().flex_1().min_w_0().flex().flex_col().child(label_box(label)).when_some(subtext, |d, s| {
                     d.child(
                         div()
@@ -739,7 +740,7 @@ fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuI
                             .child(s),
                     )
                 });
-                let el = if enabled { row(depth, ("menu-lead", ix), None, lit, false) } else { row_with(depth, ("menu-lead", ix), None, false, false, false).cursor_default().opacity(0.5) };
+                let el = if enabled { row(depth, ("menu-lead", ix), Some(tag_label), lit, false) } else { row_with(depth, ("menu-lead", ix), Some(tag_label), false, false, false).cursor_default().opacity(0.5) };
                 el.when(enabled, |d| {
                     d.on_hover(move |h, w, cx| {
                         if *h {
