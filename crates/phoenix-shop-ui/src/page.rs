@@ -363,6 +363,12 @@ fn header<H: ShopHost>(width: f32, window: &mut Window, cx: &mut Context<H>) -> 
     };
     let mut nav = div().min_w_0().overflow_hidden().flex().items_center().gap(z(gap)).ml(z(if compact { 16. } else { 44. }));
     for t in shown {
+        let tag = match t {
+            HeadTab::Page(n) => format!("shop-tab-{n}"),
+            HeadTab::Browse => "shop-tab-browse".to_string(),
+            HeadTab::GameShops => "shop-tab-games".to_string(),
+            HeadTab::Promo(..) => "shop-tab-promo".to_string(),
+        };
         let el = match t.clone() {
             HeadTab::Page(n) => tab_el(("shop-tab", n).into(), label(t), n == sel, None, None).on_click(cx.listener(move |_, _, _, cx| {
                 select_tab(n);
@@ -384,12 +390,13 @@ fn header<H: ShopHost>(width: f32, window: &mut Window, cx: &mut Context<H>) -> 
                 cx.notify();
             })),
         };
-        nav = nav.child(el);
+        nav = nav.child(el.node("tab", move || tag));
     }
     if !hidden.is_empty() {
         let hidden_sel = hidden.iter().any(|t| matches!(t, HeadTab::Page(n) if *n == sel) || matches!(t, HeadTab::Browse if sel == 1) || matches!(t, HeadTab::Promo(..) if on_promo));
         nav = nav.child(
             tab_el("shop-tab-more".into(), more_label, hidden_sel, None, Some(menu_open == Some(HeadMenu::More)))
+                .node("tab", || "shop-tab-more".into())
                 .relative()
                 .child(gpui::canvas(|b, _, _| HEAD_BOUNDS.with(|m| m.set([m.get()[0], Some(b)])), |_, _, _, _| {}).absolute().size_full())
                 .on_click(cx.listener(|_, _, _, cx| {
@@ -475,6 +482,7 @@ fn header<H: ShopHost>(width: f32, window: &mut Window, cx: &mut Context<H>) -> 
                 .child(pill("shop-wishlist").w(z(32.)).node("button", || "shop-wishlist".into()).child(glyph("heart", 16., tk(idx::INTERACTIVE_TEXT_DEFAULT))))
                 .child(
                     pill("shop-orbs")
+                        .node("button", || "shop-balance".into())
                         .px(z(12.))
                         .gap(z(2.))
                         .whitespace_nowrap()

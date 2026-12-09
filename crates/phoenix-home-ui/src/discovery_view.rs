@@ -4,6 +4,7 @@ use gpui::{AnyElement, FontWeight, Hsla, IntoElement, ParentElement, SharedStrin
 use phoenix_theme::{c, generated::idx, tok, z};
 
 use crate::discovery::*;
+use phoenix_ui_kit::tag::Tag as _;
 
 pub fn tk(i: usize) -> Hsla {
     c(tok(i))
@@ -157,6 +158,7 @@ pub fn bar(left: gpui::AnyElement, right: Option<gpui::Div>, opaque: bool) -> An
         .border_color(tk(idx::BORDER_SUBTLE))
         .child(div().flex_1().min_w_0().h_full().flex().items_center().gap(z(20.)).child(left))
         .children(right)
+        .node("header", || "discovery-header".into())
         .into_any_element()
 }
 
@@ -218,8 +220,9 @@ pub fn hero(lines: &[SharedString], desc: SharedString) -> AnyElement {
                 .flex()
                 .flex_col()
                 .justify_center()
-                .child(title)
+                .child(title.node("heading", || "discovery-hero-title".into()))
                 .child(text(16., 20., FontWeight::MEDIUM, tk(if light { idx::TEXT_STRONG } else { idx::TEXT_MUTED }), desc).mt(z(16.)).max_w(z(600.))),
         )
+        .node("region", || "discovery-hero".into())
         .into_any_element()
 }
