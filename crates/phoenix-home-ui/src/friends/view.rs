@@ -259,7 +259,7 @@ fn header<H: FriendsHost>(app: &H, cx: &mut Context<H>) -> impl IntoElement {
                     a.nav_mut().friends_tab = FriendsTab::AddFriend;
                     cx.notify();
                 }))
-                .child(phoenix_i18n::t!("friends.add_tab")),
+                .child(div().font_weight(FontWeight::MEDIUM).child(phoenix_i18n::t!("friends.add_tab"))),
         )
         .child(div().flex_1())
         .when(phoenix_shell_ui::title_bar::friends_invite_shown(phoenix_ui_kit::viewport::viewport_w_css()), |d| {
