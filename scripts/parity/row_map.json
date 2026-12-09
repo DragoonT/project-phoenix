@@ -1681,6 +1681,41 @@
       "check": [
         "style"
       ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Live CDP pass |",
+      "dumps": [
+        "vanilla-friends-online.json"
+      ],
+      "elements": [
+        "friends-tab-online",
+        "friend-row-first"
+      ],
+      "check": [
+        "x",
+        "y",
+        "h"
+      ],
+      "from_warning": true
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Section title \"Online — N\" |",
+      "dumps": [
+        "vanilla-friends-online.json",
+        "vanilla-friends-all.json",
+        "vanilla-friends-pending.json"
+      ],
+      "elements": [
+        "friends-section-title-1"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
     }
   ]
 }

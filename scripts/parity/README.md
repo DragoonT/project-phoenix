@@ -25,6 +25,8 @@ A scene or dump may carry `unscroll` (`container`, `content`, `offset`): when th
 
 In `row_map.json`, `elements` may be globs (every matching measured element counts), `match` restricts them to a pairing source (`["detail"]`), and `check` lists the properties the row describes (`x`, `y`, `w`, `h`, `style`); only those are compared for that row. `--apply` only rewrites a ✅ cell that is not measured yet; a `⚠ measured` cell keeps its text and history and gets the new gap appended when it is not already there; once every element of the row is within tolerance in every matching dump, it becomes `✅ measured <date>: ...; was ⚠ measured ...`.
 
+A row with `"from_warning": true` is a plain ⚠ row whose only open points are the listed measurements (a live pass written before the dumps existed); it becomes `✅ measured ...; was ⚠ ...` when every element is within tolerance, and is left alone otherwise.
+
 `--recompare <report dir>` pairs and compares again the Phoenix trees saved by an earlier run, without starting an instance (useful when editing the maps).
 
 ## Same data as the dumps (`PHX_MOCK_PARITY`)

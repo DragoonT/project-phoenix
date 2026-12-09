@@ -389,6 +389,7 @@ fn list<H: FriendsHost>(app: &H, tab: FriendsTab, cx: &mut Context<H>) -> impl I
                     .justify_between()
                     .child(
                         div()
+                            .flex_grow()
                             .ml(z(24.))
                             .mr(z(20.))
                             .text_size(z(14.))
