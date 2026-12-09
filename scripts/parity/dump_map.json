@@ -7492,11 +7492,63 @@
      "tool": "navigate",
      "route": "/quest-home",
      "wait": 2
+    },
+    {
+     "tool": "sleep",
+     "id": "quests-header",
+     "wait": 1
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "quests-header",
+     "dump": {
+      "cls": "headerBar_tSk_LE"
+     }
+    },
+    {
+     "phoenix": "quests-tab-all",
+     "dump": {
+      "cls": "tabWrapper_fgRQ5j",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       455,
+       465
+      ]
+     }
+    },
+    {
+     "phoenix": "quests-tab-claimed",
+     "dump": {
+      "cls": "tabWrapper_fgRQ5j",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       605,
+       615
+      ]
+     }
+    },
+    {
+     "phoenix": "quests-balance",
+     "dump": {
+      "cls": "container_0XT54_"
+     }
+    },
+    {
+     "phoenix": "quests-hero",
+     "dump": {
+      "cls": "wrapper_AOdYmi"
+     }
+    }
+   ],
    "view": "Quest Home, first tab",
-   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
   },
   "vanilla-quests-home-hover.json": {
    "scene": "home",
@@ -7505,11 +7557,68 @@
      "tool": "navigate",
      "route": "/quest-home",
      "wait": 2
+    },
+    {
+     "tool": "sleep",
+     "id": "quests-header",
+     "wait": 1
+    },
+    {
+     "tool": "hover",
+     "id": "quests-tab-claimed",
+     "wait": 1
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "quests-header",
+     "dump": {
+      "cls": "headerBar_tSk_LE"
+     }
+    },
+    {
+     "phoenix": "quests-tab-all",
+     "dump": {
+      "cls": "tabWrapper_fgRQ5j",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       455,
+       465
+      ]
+     }
+    },
+    {
+     "phoenix": "quests-tab-claimed",
+     "dump": {
+      "cls": "tabWrapper_fgRQ5j",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       605,
+       615
+      ]
+     }
+    },
+    {
+     "phoenix": "quests-balance",
+     "dump": {
+      "cls": "container_0XT54_"
+     }
+    },
+    {
+     "phoenix": "quests-hero",
+     "dump": {
+      "cls": "wrapper_AOdYmi"
+     }
+    }
+   ],
    "view": "Quest Home, second tab hovered",
-   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
   },
   "vanilla-quests-claimed.json": {
    "scene": "home",
@@ -7518,11 +7627,62 @@
      "tool": "navigate",
      "route": "/quest-home",
      "wait": 2
+    },
+    {
+     "tool": "sleep",
+     "id": "quests-header",
+     "wait": 1
+    },
+    {
+     "tool": "click",
+     "id": "quests-tab-claimed",
+     "wait": 2
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "quests-header",
+     "dump": {
+      "cls": "headerBar_tSk_LE"
+     }
+    },
+    {
+     "phoenix": "quests-tab-all",
+     "dump": {
+      "cls": "tabWrapper_fgRQ5j",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       455,
+       465
+      ]
+     }
+    },
+    {
+     "phoenix": "quests-tab-claimed",
+     "dump": {
+      "cls": "tabWrapper_fgRQ5j",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       605,
+       615
+      ]
+     }
+    },
+    {
+     "phoenix": "quests-balance",
+     "dump": {
+      "cls": "container_0XT54_"
+     }
+    }
+   ],
    "view": "Quest Home, claimed quests tab",
-   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
   },
   "vanilla-discovery-home.json": {
    "scene": "home",
@@ -7531,11 +7691,69 @@
      "tool": "navigate",
      "route": "/discovery",
      "wait": 2
+    },
+    {
+     "tool": "sleep",
+     "id": "discovery-header",
+     "wait": 2
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "discovery-header",
+     "dump": {
+      "cls": "headerBar_Y0eJLL"
+     }
+    },
+    {
+     "phoenix": "discovery-tab-0",
+     "dump": {
+      "cls": "tab_uP9HND",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       430,
+       440
+      ]
+     }
+    },
+    {
+     "phoenix": "discovery-tab-1",
+     "dump": {
+      "cls": "tab_uP9HND",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       500,
+       510
+      ]
+     }
+    },
+    {
+     "phoenix": "discovery-hero",
+     "dump": {
+      "cls": "container_-6JdM0"
+     }
+    },
+    {
+     "phoenix": "discovery-hero-title",
+     "dump": {
+      "cls": "title_-6JdM0"
+     }
+    },
+    {
+     "phoenix": "discovery-section-title",
+     "dump": {
+      "cls": "sectionTitle_vA5YGD"
+     }
+    }
+   ],
    "view": "Discover servers home",
-   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
   },
   "vanilla-discovery-category.json": {
    "scene": "home",
@@ -7544,11 +7762,68 @@
      "tool": "navigate",
      "route": "/discovery",
      "wait": 2
+    },
+    {
+     "tool": "sleep",
+     "id": "discovery-header",
+     "wait": 1
+    },
+    {
+     "tool": "click",
+     "id": "discovery-tab-1",
+     "wait": 2
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "discovery-header",
+     "dump": {
+      "cls": "headerBar_Y0eJLL"
+     }
+    },
+    {
+     "phoenix": "discovery-tab-0",
+     "dump": {
+      "cls": "tab_uP9HND",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       430,
+       440
+      ]
+     }
+    },
+    {
+     "phoenix": "discovery-tab-1",
+     "dump": {
+      "cls": "tab_uP9HND",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       500,
+       510
+      ]
+     }
+    },
+    {
+     "phoenix": "discovery-hero",
+     "dump": {
+      "cls": "container_-6JdM0"
+     }
+    },
+    {
+     "phoenix": "discovery-hero-title",
+     "dump": {
+      "cls": "title_-6JdM0"
+     }
+    }
+   ],
    "view": "Discover servers, Gaming category",
-   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
   },
   "vanilla-app-directory.json": {
    "scene": "home",
@@ -7557,11 +7832,43 @@
      "tool": "navigate",
      "route": "/discovery/applications",
      "wait": 2
+    },
+    {
+     "tool": "sleep",
+     "id": "discovery-header",
+     "wait": 2
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "discovery-header",
+     "dump": {
+      "cls": "headerBar_Y0eJLL"
+     }
+    },
+    {
+     "phoenix": "discovery-tab-0",
+     "dump": {
+      "cls": "tab_uP9HND",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       430,
+       440
+      ]
+     }
+    },
+    {
+     "phoenix": "discovery-hero",
+     "dump": {
+      "cls": "container_-6JdM0"
+     }
+    }
+   ],
    "view": "App directory home",
-   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
   },
   "vanilla-app-profile.json": {
    "scene": "home",
@@ -7570,11 +7877,51 @@
      "tool": "navigate",
      "route": "/discovery/applications",
      "wait": 2
+    },
+    {
+     "tool": "sleep",
+     "id": "discovery-header",
+     "wait": 2
+    },
+    {
+     "tool": "click",
+     "glob": "discovery-app-*",
+     "wait": 3
+    },
+    {
+     "tool": "sleep",
+     "id": "app-profile-header",
+     "wait": 2
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "app-profile-header",
+     "dump": {
+      "cls": "headerBar_Y0eJLL"
+     }
+    },
+    {
+     "phoenix": "app-profile-banner",
+     "dump": {
+      "cls": "bannerContainer_TZewe0"
+     }
+    },
+    {
+     "phoenix": "app-profile-avatar",
+     "dump": {
+      "cls": "avatar_PLU3Jy"
+     }
+    },
+    {
+     "phoenix": "app-profile-sidebar",
+     "dump": {
+      "cls": "sidebar_ZUH3EY"
+     }
+    }
+   ],
    "view": "App directory, first featured app page",
-   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
   },
   "vanilla-shop-promotion.json": {
    "scene": "home",
@@ -7582,12 +7929,70 @@
     {
      "tool": "navigate",
      "route": "/shop",
+     "wait": 3
+    },
+    {
+     "tool": "sleep",
+     "id": "shop-header",
      "wait": 2
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "shop-header",
+     "dump": {
+      "cls": "headerBar_ViLURN"
+     }
+    },
+    {
+     "phoenix": "shop-wishlist",
+     "dump": {
+      "cls": "wishlistButton_ViLURN"
+     }
+    },
+    {
+     "phoenix": "shop-balance",
+     "dump": {
+      "cls": "container_0XT54_"
+     }
+    },
+    {
+     "phoenix": "shop-tab-0",
+     "dump": {
+      "cls": "navigationMenuItemContainer_C10mff",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       455,
+       465
+      ]
+     }
+    },
+    {
+     "phoenix": "shop-tab-browse",
+     "dump": {
+      "cls": "navigationMenuItemContainer_C10mff",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       585,
+       595
+      ]
+     }
+    },
+    {
+     "phoenix": "shop-hero-0",
+     "dump": {
+      "cls": "heroBlock_XBXDcd"
+     }
+    }
+   ],
    "view": "Shop home during the 12 Days promotion",
-   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
   },
   "vanilla-shop-narrow.json": {
    "scene": "home",
@@ -7595,12 +8000,69 @@
     {
      "tool": "navigate",
      "route": "/shop",
+     "wait": 3
+    },
+    {
+     "tool": "sleep",
+     "id": "shop-header",
      "wait": 2
+    },
+    {
+     "tool": "click",
+     "id": "shop-tab-more",
+     "wait": 1
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "shop-header",
+     "dump": {
+      "cls": "headerBar_ViLURN"
+     }
+    },
+    {
+     "phoenix": "shop-wishlist",
+     "dump": {
+      "cls": "wishlistButton_ViLURN"
+     }
+    },
+    {
+     "phoenix": "shop-balance",
+     "dump": {
+      "cls": "container_0XT54_"
+     }
+    },
+    {
+     "phoenix": "shop-tab-0",
+     "dump": {
+      "cls": "navigationMenuItemContainer_C10mff",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       455,
+       465
+      ]
+     }
+    },
+    {
+     "phoenix": "shop-tab-browse",
+     "dump": {
+      "cls": "navigationMenuItemContainer_C10mff",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       585,
+       595
+      ]
+     }
+    }
+   ],
    "view": "Shop header with the More menu open, Game Shops expanded",
-   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
   },
   "vanilla-game-shop.json": {
    "scene": "home",
@@ -7608,12 +8070,86 @@
     {
      "tool": "navigate",
      "route": "/shop",
+     "wait": 3
+    },
+    {
+     "tool": "sleep",
+     "id": "shop-header",
+     "wait": 2
+    },
+    {
+     "tool": "click",
+     "id": "shop-tab-more",
+     "wait": 1
+    },
+    {
+     "tool": "hover",
+     "glob": "menu-item-*",
+     "text": "Boutiques de jeux",
+     "wait": 1
+    },
+    {
+     "tool": "click",
+     "glob": "menu-item-*",
+     "text": "Marvel Rivals",
+     "wait": 3
+    },
+    {
+     "tool": "sleep",
+     "id": "game-shop-header",
      "wait": 2
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "game-shop-header",
+     "dump": {
+      "cls": "headerContainer_yKeh5i"
+     }
+    },
+    {
+     "phoenix": "game-shop-home",
+     "dump": {
+      "cls": "shopHomeButton_yKeh5i"
+     }
+    },
+    {
+     "phoenix": "game-shop-dropdown",
+     "dump": {
+      "cls": "trigger_GZw1kc"
+     }
+    },
+    {
+     "phoenix": "game-shop-page-0",
+     "dump": {
+      "cls": "titleWrapper_yKeh5i",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       630,
+       640
+      ]
+     }
+    },
+    {
+     "phoenix": "game-shop-page-1",
+     "dump": {
+      "cls": "titleWrapper_yKeh5i",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       690,
+       700
+      ]
+     }
+    }
+   ],
    "view": "Game shop (Marvel Rivals) opened from the More menu",
-   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
   },
   "vanilla-shop-orbs.json": {
    "scene": "home",
@@ -7621,12 +8157,64 @@
     {
      "tool": "navigate",
      "route": "/shop",
+     "wait": 3
+    },
+    {
+     "tool": "sleep",
+     "id": "shop-header",
      "wait": 2
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "shop-header",
+     "dump": {
+      "cls": "headerBar_ViLURN"
+     }
+    },
+    {
+     "phoenix": "shop-wishlist",
+     "dump": {
+      "cls": "wishlistButton_ViLURN"
+     }
+    },
+    {
+     "phoenix": "shop-balance",
+     "dump": {
+      "cls": "container_0XT54_"
+     }
+    },
+    {
+     "phoenix": "shop-tab-0",
+     "dump": {
+      "cls": "navigationMenuItemContainer_C10mff",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       455,
+       465
+      ]
+     }
+    },
+    {
+     "phoenix": "shop-tab-browse",
+     "dump": {
+      "cls": "navigationMenuItemContainer_C10mff",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       585,
+       595
+      ]
+     }
+    }
+   ],
    "view": "Shop Orbs tab",
-   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
   },
   "vanilla-shop-catalog.json": {
    "scene": "home",
@@ -7634,12 +8222,69 @@
     {
      "tool": "navigate",
      "route": "/shop",
+     "wait": 3
+    },
+    {
+     "tool": "sleep",
+     "id": "shop-header",
+     "wait": 2
+    },
+    {
+     "tool": "click",
+     "id": "shop-tab-browse",
      "wait": 2
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "shop-header",
+     "dump": {
+      "cls": "headerBar_ViLURN"
+     }
+    },
+    {
+     "phoenix": "shop-wishlist",
+     "dump": {
+      "cls": "wishlistButton_ViLURN"
+     }
+    },
+    {
+     "phoenix": "shop-balance",
+     "dump": {
+      "cls": "container_0XT54_"
+     }
+    },
+    {
+     "phoenix": "shop-tab-0",
+     "dump": {
+      "cls": "navigationMenuItemContainer_C10mff",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       455,
+       465
+      ]
+     }
+    },
+    {
+     "phoenix": "shop-tab-browse",
+     "dump": {
+      "cls": "navigationMenuItemContainer_C10mff",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       585,
+       595
+      ]
+     }
+    }
+   ],
    "view": "Shop Browse catalog with filters",
-   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
   },
   "vanilla-shop-collection.json": {
    "scene": "home",
@@ -7647,12 +8292,50 @@
     {
      "tool": "navigate",
      "route": "/shop",
+     "wait": 3
+    },
+    {
+     "tool": "sleep",
+     "id": "shop-header",
      "wait": 2
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "shop-header",
+     "dump": {
+      "cls": "headerBar_ViLURN"
+     }
+    },
+    {
+     "phoenix": "shop-wishlist",
+     "dump": {
+      "cls": "wishlistButton_ViLURN"
+     }
+    },
+    {
+     "phoenix": "shop-balance",
+     "dump": {
+      "cls": "container_0XT54_"
+     }
+    },
+    {
+     "phoenix": "shop-tab-0",
+     "dump": {
+      "cls": "navigationMenuItemContainer_C10mff",
+      "within": [
+       30,
+       40
+      ],
+      "x_within": [
+       455,
+       465
+      ]
+     }
+    }
+   ],
    "view": "Shop collection page (12 Days of Discord)",
-   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
   },
   "vanilla-nitro-whats-new.json": {
    "scene": "home",
@@ -7661,11 +8344,50 @@
      "tool": "navigate",
      "route": "/store",
      "wait": 2
+    },
+    {
+     "tool": "sleep",
+     "id": "nitro-nav",
+     "wait": 1
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "nitro-card-1",
+     "dump": {
+      "cls": "card_KD8RnX",
+      "within": [
+       385,
+       395
+      ],
+      "x_within": [
+       400,
+       410
+      ]
+     }
+    },
+    {
+     "phoenix": "nitro-card-2",
+     "dump": {
+      "cls": "card_KD8RnX",
+      "within": [
+       385,
+       395
+      ],
+      "x_within": [
+       830,
+       840
+      ]
+     }
+    }
+   ],
    "view": "Nitro home scrolled to What is new",
-   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The page was scrolled to the What is new cards; unscroll puts it back at the top, so the sticky nav bar is not compared here (vanilla-nitro-home measures it).",
+   "unscroll": {
+    "container": "mainPageScroller_IRnLy8",
+    "content": "container_IRnLy8",
+    "offset": 0
+   }
   }
  },
  "scenes": {
