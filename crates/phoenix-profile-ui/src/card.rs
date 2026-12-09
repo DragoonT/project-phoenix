@@ -336,22 +336,24 @@ pub fn tabs_column(bar: Div, scroller: Div) -> Stateful<Div> {
 }
 
 pub fn close_button<H: CardHost>(system_bar: f32, e: Entity<H>) -> Stateful<Div> {
+    let hair = phoenix_ui_kit::viewport::hairline_css();
     div()
         .id("profile-modal-close")
         .absolute()
         .top(z(8. + system_bar))
         .right(z(8.))
-        .size(z(32.))
+        .size(z(30. + 2. * hair))
         .rounded(z(8.))
         .flex()
         .items_center()
         .justify_center()
         .cursor_pointer()
-        .border_1()
+        .border(z(hair))
         .border_color(c(tok(idx::CONTROL_SECONDARY_BORDER_DEFAULT)))
         .bg(c(tok(idx::CONTROL_SECONDARY_BACKGROUND_DEFAULT)))
         .hover(|s| s.bg(c(tok(idx::CONTROL_SECONDARY_BACKGROUND_HOVER))))
         .on_click(move |_, _, cx| e.update(cx, |a, cx| a.close_profile_overlays(cx)))
+        .node("button", || "profile-modal-close".into())
         .child(gpui::svg().path(icons::path("close")).size(z(16.)).text_color(c(tok(idx::CONTROL_SECONDARY_TEXT_DEFAULT))))
 }
 

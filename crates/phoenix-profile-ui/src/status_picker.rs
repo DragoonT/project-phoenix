@@ -308,7 +308,7 @@ pub fn status_submenu<H: StatusHost>(app: &H, cx: &mut Context<H>) -> gpui::Stat
         .p(z(8.))
         .rounded(z(8.))
         .bg(bg)
-        .border_1()
+        .border(z(phoenix_ui_kit::viewport::hairline_css()))
         .border_color(c(tok(idx::BORDER_SUBTLE)))
         .shadow_lg()
         .flex()
@@ -329,9 +329,9 @@ pub fn status_submenu<H: StatusHost>(app: &H, cx: &mut Context<H>) -> gpui::Stat
                 .id(("status-item", k))
                 .p(z(8.))
                 .min_h(z(36.))
-                .rounded(z(4.))
+                .rounded(z(2.))
                 .flex()
-                .items_start()
+                .items_center()
                 .cursor_pointer()
                 .text_size(z(14.))
                 .line_height(z(18.))
@@ -356,7 +356,6 @@ pub fn status_submenu<H: StatusHost>(app: &H, cx: &mut Context<H>) -> gpui::Stat
                     div()
                         .flex_1()
                         .min_w_0()
-                        .pt(z(1.))
                         .child(status_label(p))
                         .children(desc.map(|d| {
                             div()
@@ -367,7 +366,17 @@ pub fn status_submenu<H: StatusHost>(app: &H, cx: &mut Context<H>) -> gpui::Stat
                                 .text_color(c(tok(idx::TEXT_MUTED)))
                                 .child(phoenix_i18n::t!(d))
                         })),
-                ),
+                )
+                .when(k > 0, |d| {
+                    d.child(
+                        div()
+                            .ml(z(8.))
+                            .size(z(20.))
+                            .flex_none()
+                            .node("icon", move || format!("status-caret-{k}"))
+                            .child(svg().path(phoenix_theme::icons::path("chevron-right")).size(z(20.)).text_color(c(tok(idx::TEXT_MUTED)))),
+                    )
+                }),
         );
     }
     menu
