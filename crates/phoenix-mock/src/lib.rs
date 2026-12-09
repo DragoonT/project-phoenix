@@ -767,6 +767,14 @@ fn media_posts(users: &[Id]) -> Vec<phoenix_backend::types::commands::ForumPost>
         .collect()
 }
 
+pub const DEMO_THREAD: Id = Id(9_170_000);
+
+fn demo_thread(channels: &[Channel]) -> Option<Channel> {
+    std::env::var_os("PHX_MOCK_THREAD")?;
+    let parent = channels.iter().find(|c| c.guild == Some(Id(100)) && c.kind == ChannelKind::Text && c.name.as_ref() == "general")?;
+    Some(Channel { id: DEMO_THREAD, parent: Some(parent.id), name: "Build notes".into(), topic: None, position: 0, unread: false, muted: false, mentions: 0, voice_users: vec![], ..parent.clone() })
+}
+
 const DEMO_INVITE: &str = "phoenix-demo";
 
 const DEMO_EMOJIS: [(u64, &str); 3] = [(1572196395941892188, "a_Kanna1"), (1572196427612815391, "a_Kanna2"), (1572196459565158461, "a_Kanna3")];
@@ -1288,6 +1296,7 @@ impl Backend for MockBackend {
             if matches!(peer.as_deref(), Some("game" | "provisional")) {
                 self.emit_later(Duration::from_millis(35), || AppEvent::Nav(phoenix_backend::types::home::NavEvent::GameRequests(vec![(Id(2), Id(50))])));
             }
+            let thread = inner.lock().ok().and_then(|i| demo_thread(&i.channels));
             self.emit_later(Duration::from_millis(30), move || {
                 AppEvent::Nav(phoenix_backend::types::home::NavEvent::Snapshot {
                     relationships: rels,
@@ -1304,7 +1313,7 @@ impl Backend for MockBackend {
                     } else {
                         vec![]
                     },
-                    threads: vec![],
+                    threads: thread.into_iter().collect(),
                     extras: group_dm_extra().into_iter().collect(),
                     message_requests: vec![],
                     spam_requests: vec![],

@@ -6096,10 +6096,19 @@
   },
   "vanilla-thread-channel.json": {
    "scene": "guild-chat",
-   "steps": [],
+   "env": {
+    "PHX_MOCK_THREAD": "1"
+   },
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/channels/100/9170000",
+     "wait": 1.5
+    }
+   ],
    "pairs": [],
    "view": "Thread channel",
-   "note": "demo has no open thread channel; base chat only"
+   "note": "PHX_MOCK_THREAD adds demo thread 9170000 under #general of guild 100 (like the dump's thread under a text channel), opened as a channel"
   },
   "vanilla-threads-lrer.json": {
    "scene": "guild-chat",
