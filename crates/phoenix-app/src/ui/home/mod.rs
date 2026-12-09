@@ -168,6 +168,9 @@ impl PhoenixApp {
             self.select_guild(None, cx);
         }
         self.remember_chat_position();
+        if view == HomeView::Shop {
+            phoenix_shop_ui::game_shop::close_game_shop();
+        }
         self.nav.home = view;
         self.chat.create_thread = None;
         self.sel.channel = None;
