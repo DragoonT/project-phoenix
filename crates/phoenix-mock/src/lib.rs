@@ -1081,6 +1081,9 @@ impl Backend for MockBackend {
     }
     fn billing(&self) -> BoxFuture<Option<phoenix_backend::types::billing::Billing>> {
         let n: usize = std::env::var("PHX_MOCK_BILLING").ok().and_then(|v| v.parse().ok()).unwrap_or(0);
+        if n == 0 && let Some(b) = crate::parity::billing() {
+            return Box::pin(async move { Ok(Some(b)) });
+        }
         Box::pin(async move {
             Ok((n > 0).then(|| phoenix_backend::types::billing::Billing {
                 country: Some("US".into()),

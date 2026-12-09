@@ -191,6 +191,26 @@ pub fn add_streamer(users: &mut Vec<User>, roles: &mut [(Id, Vec<Role>)], member
     }
 }
 
+pub fn billing() -> Option<phoenix_backend::types::billing::Billing> {
+    load()?;
+    let receipt = |id: usize, day: &str, description: &str, total: u64| {
+        serde_json::json!({"id": id.to_string(), "created_at": format!("{day}T12:00:00+00:00"), "currency": "discord_orb", "is_gift": false, "icon": 3,
+            "description": description, "tax": 0, "total": total, "amount_refunded": 0, "net": total, "payments": []})
+    };
+    let rows = [("2026-10-18", "Cycle de lumière (RGB)", 4100), ("2026-10-11", "Cycle de lumière (RGB)", 4100)]
+        .into_iter()
+        .chain(std::iter::repeat_n(("2026-09-28", "Crédits Nitro : 3 jours", 1400), 4))
+        .chain(std::iter::repeat_n(("2026-09-20", "Crédits Nitro : 3 jours", 1400), 4));
+    let receipts: Vec<Value> = rows.enumerate().map(|(k, (day, d, t))| receipt(19_100_000 + k, day, d, t)).collect();
+    let history = phoenix_backend::types::billing::parse_history(&serde_json::json!({"receipts": receipts}));
+    Some(phoenix_backend::types::billing::Billing {
+        country: Some("US".into()),
+        sources: vec![phoenix_backend::types::billing::Source { brand: "PayPal".into(), sub: "demo@example.com".into(), default: true }],
+        payments: history.receipts,
+        ..Default::default()
+    })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
