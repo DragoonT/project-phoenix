@@ -94,6 +94,18 @@ def main():
         profile["tag"] = tag
     if profile:
         data["profile"] = profile
+    account = {}
+    acct = nodes("vanilla-account-status-sub.json")
+    acct_bio = " ".join(under(acct, "bioText_qjJ3Wv"))
+    if acct_bio:
+        account["bio"] = acct_bio
+    card = within(acct, "card_M2WrKU")
+    name = next(iter(texts(card, lambda n: "body-xs/medium_" in (n.get("cls") or ""))), None)
+    title = next(iter(texts(card, lambda n: "heading-xs/semibold_" in (n.get("cls") or ""))), None)
+    if name and title:
+        account["widget"] = {"name": name, "title": title}
+    if account:
+        data["account"] = account
     shop = {p.stem: str(p) for p in sorted(SHOP_MOCK.glob("*.json"))}
     if shop:
         data["shop"] = shop

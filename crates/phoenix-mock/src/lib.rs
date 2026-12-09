@@ -931,6 +931,10 @@ impl Backend for MockBackend {
         let games = ids.into_iter().filter(|i| *i == 50).map(|id| phoenix_backend::types::profile_games::Game { id, name: "Ferris Quest".into(), cover: None, icon: Some(NAMES[5].avatar_url().into()) }).collect();
         Box::pin(async move { Ok(games) })
     }
+    fn profile_widgets(&self, user: Id) -> BoxFuture<Vec<phoenix_backend::types::profile_widgets::AppWidget>> {
+        let widgets: Vec<_> = (user == ME).then(parity::account_widget).flatten().into_iter().collect();
+        Box::pin(async move { Ok(widgets) })
+    }
     fn game_widgets(&self, user: Id) -> BoxFuture<Vec<phoenix_backend::types::profile_games::GameWidget>> {
         use phoenix_backend::types::profile_games::Game;
         use phoenix_backend::types::profile_games::GameWidget;

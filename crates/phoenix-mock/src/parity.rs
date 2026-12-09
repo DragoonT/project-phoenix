@@ -17,6 +17,19 @@ pub fn load() -> Option<&'static Value> {
     .as_ref()
 }
 
+pub fn account(key: &str) -> Option<&'static str> {
+    load()?.get("account")?.get(key)?.as_str()
+}
+
+pub fn account_widget() -> Option<phoenix_backend::types::profile_widgets::AppWidget> {
+    let w = load()?.get("account")?.get("widget")?;
+    Some(phoenix_backend::types::profile_widgets::AppWidget {
+        name: w.get("name")?.as_str()?.to_owned().into(),
+        title: w.get("title")?.as_str()?.to_owned().into(),
+        ..Default::default()
+    })
+}
+
 pub fn shop(key: &str) -> Value {
     load()
         .and_then(|d| d.get("shop")?.get(key)?.as_str().map(str::to_owned))

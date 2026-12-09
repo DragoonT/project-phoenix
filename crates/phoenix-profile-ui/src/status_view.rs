@@ -75,9 +75,9 @@ fn render_inner<H: StatusViewHost>(app: &H, window: &mut Window, cx: &mut Contex
     })
     .on_click(|_, w, _| set_sub(!status_open(), w))
     .when(sub_open, |d| {
-        d.child(deferred(
-            anchored().position_mode(gpui::AnchoredPositionMode::Local).position(point(px(252. + 12. - 8.), px(-14. - 8.))).snap_to_window().child(phoenix_theme::profile_theme::scoped(None, || status_submenu(cx))),
-        ))
+        d.child(div().absolute().top_0().left_0().child(deferred(
+            anchored().position_mode(gpui::AnchoredPositionMode::Local).position(point(z(252. + 12.), z(-14.))).snap_to_window().child(phoenix_theme::profile_theme::scoped(None, || status_submenu(cx))),
+        )))
     });
     let hover_off = |id: &'static str, ic: &str, label: SharedString| {
         pop_row(id, icon(ic), text(label), None, false).on_hover(|h, w, _| {
