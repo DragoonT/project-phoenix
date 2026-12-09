@@ -790,7 +790,15 @@ impl Backend for MockBackend {
         Box::pin(async move { Ok(v) })
     }
     fn shop_home(&self) -> BoxFuture<serde_json::Value> {
-        let v = parity::shop("home");
+        let v = parity::shop_home();
+        Box::pin(async move { Ok(v) })
+    }
+    fn storefront_promotions(&self) -> BoxFuture<serde_json::Value> {
+        let v = parity::shop_promo("promotions");
+        Box::pin(async move { Ok(v) })
+    }
+    fn sequenced_offers(&self) -> BoxFuture<serde_json::Value> {
+        let v = parity::shop_promo("sequenced_offers");
         Box::pin(async move { Ok(v) })
     }
     fn game_shops(&self) -> BoxFuture<serde_json::Value> {

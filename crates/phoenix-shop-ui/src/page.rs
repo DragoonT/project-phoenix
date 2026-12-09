@@ -167,8 +167,15 @@ fn ensure_loaded<H: ShopHost>(app: &H, cx: &mut Context<H>) {
         let h = home.await.unwrap_or(Value::Null);
         let p = promos.await.unwrap_or(Value::Null);
         PROMO_TAB.with(|t| *t.borrow_mut() = promotion_tab(&p));
+        let o = if crate::daily::has_sequenced_offer(&p) {
+            let Ok((offers, exps)) = this.update(cx, |a, _| (a.backend().sequenced_offers(), a.backend().user_experiments())) else { return };
+            let on = exps.await.is_ok_and(|l| phoenix_api::rest::experiments::bucket(&l, crate::daily::TWELVE_DAYS_EXPERIMENT) == 1);
+            if on { offers.await.unwrap_or(Value::Null) } else { Value::Null }
+        } else {
+            Value::Null
+        };
         let now = chrono::Utc::now().timestamp();
-        let built = cx.background_executor().spawn(async move { (parse(&v), parse_home_with(&h, &v, &p, now), crate::collection::parse_categories(&v)) }).await;
+        let built = cx.background_executor().spawn(async move { (parse(&v), parse_home_full(&h, &v, &p, &o, now), crate::collection::parse_categories(&v)) }).await;
         let ticking = built.1.blocks.iter().any(|b| matches!(b, Block::Hero { sale: Some(_), .. }));
         let skus = home_skus(&built.1);
         CARDS.with(|c| *c.borrow_mut() = Some(built.0));
@@ -816,7 +823,11 @@ pub fn card_sized<H: ShopHost>(app: &H, k: &ShopCard, width: f32, height: f32, s
         .into_any_element()
 }
 
-fn arrow<H: ShopHost>(id: SharedString, icon: &'static str, left: bool, block: usize, len: usize, fit: usize, cx: &mut Context<H>) -> impl IntoElement {
+pub fn carousel_index(block: usize, initial: usize) -> usize {
+    CAROUSEL.with(|c| c.borrow().get(&block).copied().unwrap_or(initial))
+}
+
+pub fn carousel_arrow<H: ShopHost>(id: SharedString, icon: &'static str, left: bool, block: usize, (len, fit, initial): (usize, usize, usize), cx: &mut Context<H>) -> impl IntoElement {
     let step = if left { -1 } else { 1 };
     div()
         .absolute()
@@ -842,7 +853,7 @@ fn arrow<H: ShopHost>(id: SharedString, icon: &'static str, left: bool, block: u
                 .on_click(cx.listener(move |_, _, _, cx| {
                     CAROUSEL.with(|c| {
                         let mut c = c.borrow_mut();
-                        let cur = c.get(&block).copied().unwrap_or(0);
+                        let cur = c.get(&block).copied().unwrap_or(initial);
                         c.insert(block, carousel_start(cur, len, fit, step));
                     });
                     cx.notify();
@@ -866,8 +877,8 @@ pub fn carousel<H: ShopHost>(app: &H, home: &Home, block: usize, skus: &[u64], i
         .h(z(CARD_SIZE))
         .overflow_hidden()
         .child(row)
-        .when(first > 0, |d| d.child(arrow(format!("shop-prev-{block}").into(), "nav/back", true, block, len, n, cx)))
-        .when(first + n < len, |d| d.child(arrow(format!("shop-next-{block}").into(), "nav/forward", false, block, len, n, cx)))
+        .when(first > 0, |d| d.child(carousel_arrow(format!("shop-prev-{block}").into(), "nav/back", true, block, (len, n, 0), cx)))
+        .when(first + n < len, |d| d.child(carousel_arrow(format!("shop-next-{block}").into(), "nav/forward", false, block, (len, n, 0), cx)))
         .into_any_element()
 }
 
@@ -953,7 +964,8 @@ fn countdown_banner<H: ShopHost>(sale: &CollectionSale, now_secs: i64, cx: &mut 
         timer = timer.child(div().flex().gap(z(2.)).child(tile(hi)).child(tile(lo)));
     }
     let category = sale.category;
-    let copy = phoenix_i18n::t!("shop.sale_off", percent = sale.percent_off, collection = sale.collection_name);
+    let copy = if sale.daily { phoenix_i18n::t!("shop.daily_copy") } else { phoenix_i18n::t!("shop.sale_off", percent = sale.percent_off, collection = sale.collection_name) };
+    let cta = if sale.daily { phoenix_i18n::t!("shop.daily_cta") } else { phoenix_i18n::t!("shop.sale_cta") };
     div()
         .flex_none()
         .w(z(292.))
@@ -996,21 +1008,67 @@ fn countdown_banner<H: ShopHost>(sale: &CollectionSale, now_secs: i64, cx: &mut 
                             cx.notify();
                         }
                     }))
-                    .child(phoenix_i18n::t!("shop.sale_cta")),
+                    .child(cta),
             )
         })
         .into_any_element()
 }
 
 pub fn hero<H: ShopHost>(app: &H, home: &Home, block: usize, b: &Block, inner: f32, cx: &mut Context<H>) -> AnyElement {
-    let Block::Hero { banner, logo, backdrop, skus, sale } = b else { return div().into_any_element() };
+    let Block::Hero { banner, logo, backdrop, skus, sale, daily } = b else { return div().into_any_element() };
     let (top, bottom) = backdrop.map_or((gpui::black(), gpui::black()), |(a, b)| (gpui::rgb(a).into(), gpui::rgb(b).into()));
     let now = chrono::Utc::now().timestamp();
     let active_sale = sale.as_ref().filter(|s| s.ends_at > now);
+    let height = block_height(b, inner);
+    let content = match daily {
+        Some(d) => {
+            let lines = crate::daily::copy_lines();
+            let countdown = active_sale.map(|s| countdown_banner(s, now, cx));
+            let left = active_sale.is_some_and(|s| s.align_left);
+            let logo_el = logo.clone().map(|u| img(u.to_string()).h(z(crate::daily::LOGO_H)).max_w(z(540.)).object_fit(gpui::ObjectFit::Contain));
+            let header = if left {
+                div().flex().flex_col().items_start().gap(z(crate::daily::HEADER_GAP)).children(logo_el).children(countdown)
+            } else {
+                div().flex().justify_between().items_start().gap(z(16.)).child(div().flex().flex_col().children(logo_el)).children(countdown)
+            };
+            div()
+                .node("region", move || format!("shop-hero-{block}"))
+                .relative()
+                .w_full()
+                .h(z(height))
+                .pb(z(HERO_PAD_BOTTOM))
+                .flex()
+                .flex_col()
+                .child(div().h(z(crate::daily::header_h(active_sale, lines))).pt(z(crate::daily::HEADER_PAD_TOP)).pl(z(crate::daily::HEADER_PAD_START)).child(header))
+                .child(crate::daily::carousel(app, home, block, d, inner, cx))
+                .into_any_element()
+        }
+        None => div()
+            .node("region", move || format!("shop-hero-{block}"))
+            .relative()
+            .w_full()
+            .h(z(HERO_H))
+            .flex()
+            .flex_col()
+            .child(
+                div()
+                    .h(z(HERO_HEADER))
+                    .pt(z(19.))
+                    .pb(z(16.))
+                    .flex()
+                    .items_center()
+                    .justify_between()
+                    .gap(z(16.))
+                    .children(logo.clone().map(|u| img(u.to_string()).w(z(200.)).h(z(90.)).mb(z(12.)).object_fit(gpui::ObjectFit::Contain)))
+                    .children(active_sale.map(|s| countdown_banner(s, now, cx))),
+            )
+            .child(carousel(app, home, block, skus, inner, cx))
+            .into_any_element(),
+    };
     div()
         .relative()
         .w_full()
-        .h(z(HERO_H))
+        .h(z(height))
         .px(z(FEED_PAD_X))
         .child(
             div()
@@ -1023,28 +1081,7 @@ pub fn hero<H: ShopHost>(app: &H, home: &Home, block: usize, b: &Block, inner: f
                 .bg(gpui::linear_gradient(180., gpui::linear_color_stop(top, 0.), gpui::linear_color_stop(bottom, 1.)))
                 .children(banner.clone().map(|u| img(u.to_string()).size_full().object_fit(gpui::ObjectFit::Cover))),
         )
-        .child(
-            div()
-                .node("region", move || format!("shop-hero-{block}"))
-                .relative()
-                .w_full()
-                .h(z(HERO_H))
-                .flex()
-                .flex_col()
-                .child(
-                    div()
-                        .h(z(HERO_HEADER))
-                        .pt(z(19.))
-                        .pb(z(16.))
-                        .flex()
-                        .items_center()
-                        .justify_between()
-                        .gap(z(16.))
-                        .children(logo.clone().map(|u| img(u.to_string()).w(z(200.)).h(z(90.)).mb(z(12.)).object_fit(gpui::ObjectFit::Contain)))
-                        .children(active_sale.map(|s| countdown_banner(s, now, cx))),
-                )
-                .child(carousel(app, home, block, skus, inner, cx)),
-        )
+        .child(content)
         .into_any_element()
 }
 
@@ -1279,6 +1316,7 @@ pub fn render<H: ShopHost>(app: &mut H, window: &mut Window, cx: &mut Context<H>
     }
     let zoom = phoenix_theme::zoom();
     let width = f32::from(window.viewport_size().width) / zoom - H::sidebar_width() - 72.;
+    crate::daily::measure_copy(window);
     let head = header(width, window, cx).into_any_element();
     let q = SEARCH.with(|s| s.borrow().clone()).map(|i| i.read(cx).value().to_lowercase()).unwrap_or_default();
     let cards = CARDS.with(|c| c.borrow().clone());
@@ -1451,7 +1489,7 @@ mod tests {
         let catalog = serde_json::json!({"categories": [{"products": [prod("3")]}]});
         let h = parse_home(&home, &catalog);
         assert_eq!(h.blocks.len(), 4);
-        assert_eq!(h.blocks[0], Block::Hero { banner: Some("b".into()), logo: Some("l".into()), backdrop: Some((0, 0x616161)), skus: vec![1, 2], sale: None });
+        assert_eq!(h.blocks[0], Block::Hero { banner: Some("b".into()), logo: Some("l".into()), backdrop: Some((0, 0x616161)), skus: vec![1, 2], sale: None, daily: None });
         assert!(matches!(&h.blocks[1], Block::Marketing(t) if t.len() == 2 && t[1].category == 51));
         assert!(matches!(&h.blocks[2], Block::Shelf { skus, button: Some(b), category: Some(60), .. } if skus == &vec![3] && b.as_ref() == "Tout voir"));
         assert_eq!(h.blocks[3], Block::Picks(vec![3, 1]));

@@ -372,6 +372,32 @@ impl MenuItem {
 
 pub const MENU_W: f32 = 220.;
 const MENU_MIN_W: f32 = 188.;
+const MANA_MIN_W: f32 = 144.;
+const MANA_VIEWPORT_PAD: f32 = 48.;
+const VIEWPORT_MAX_PAD: f32 = 16.;
+const MANA_SUB_SHIFT: f32 = 8.;
+pub const MANA_EXPERIMENT: &str = "2025-11-mana-context-menu";
+static MANA: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+pub fn set_mana(on: bool) {
+    MANA.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
+pub fn mana() -> bool {
+    MANA.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+fn min_w() -> f32 {
+    if mana() { MANA_MIN_W } else { MENU_MIN_W }
+}
+
+fn max_h_pad() -> f32 {
+    if mana() { MANA_VIEWPORT_PAD } else { VIEWPORT_MAX_PAD }
+}
+
+fn sub_overlap() -> f32 {
+    if mana() { SUB_OVERLAP } else { SUB_OVERLAP - MANA_SUB_SHIFT }
+}
 const MENU_MAX_W: f32 = 320.;
 const VIEWPORT_PAD: f32 = 8.;
 pub const EMOJI_ICON: &str = "emoji:";
@@ -399,9 +425,9 @@ struct Placed {
 }
 
 fn sub_flips(p: Placed) -> bool {
-    let w = if p.sub[2] > p.sub[0] { p.sub[2] - p.sub[0] } else { MENU_MIN_W };
-    let right = p.view_w - FLIP_PAD - (p.root[2] - SUB_OVERLAP);
-    let left = p.root[0] + SUB_OVERLAP - FLIP_PAD;
+    let w = if p.sub[2] > p.sub[0] { p.sub[2] - p.sub[0] } else { min_w() };
+    let right = p.view_w - FLIP_PAD - (p.root[2] - sub_overlap());
+    let left = p.root[0] + sub_overlap() - FLIP_PAD;
     p.view_w > 0. && w > right && left > right
 }
 
@@ -517,7 +543,7 @@ fn label_box(label: SharedString) -> gpui::Div {
 fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuItem>, dismiss: Dismiss) -> gpui::Stateful<gpui::Div> {
     let hl = if depth == 0 { HL_ROOT.with(|c| c.get()) } else { HL_SUB.with(|c| c.get()) };
     let open_sub = if depth == 0 { OPEN_SUB.with(|c| c.get()) } else { None };
-    let view_max = (VIEW_H.with(|v| v.get()) - 2. * FLIP_PAD).max(160.);
+    let view_max = (VIEW_H.with(|v| v.get()) - 2. * max_h_pad()).max(160.);
     let max_h = if depth == 0 { view_max } else { view_max.min(SUB_MAX_H) };
     let scroll = crate::scrollbar::handle(id);
     let mut list = div()
@@ -540,6 +566,7 @@ fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuI
                 div()
                     .flex_none()
                     .my(z(8.))
+                    .when(!mana(), |d| d.mx(z(8.)))
                     .h(z(crate::viewport::hairline_css()))
                     .bg(c(tok(idx::BORDER_SUBTLE)))
                     .node("separator", || format!("menu-separator-{id}-{ix}"))
@@ -567,7 +594,7 @@ fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuI
                         div()
                             .absolute()
                             .top(z(top) + scroll.offset().y)
-                            .map(|d| if flip { d.right(gpui::relative(1.)).mr(z(-SUB_OVERLAP)) } else { d.left_full().ml(z(-SUB_OVERLAP)) })
+                            .map(|d| if flip { d.right(gpui::relative(1.)).mr(z(-sub_overlap())) } else { d.left_full().ml(z(-sub_overlap())) })
                             .child(
                                 gpui::anchored()
                                     .anchor(if flip { gpui::Anchor::TopRight } else { gpui::Anchor::TopLeft })
@@ -812,7 +839,7 @@ fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuI
     div()
         .id(id)
         .relative()
-        .min_w(z(MENU_MIN_W))
+        .min_w(z(min_w()))
         .max_w(z(MENU_MAX_W))
         .rounded(z(8.))
         .p(gpui::px(HAIRLINE.with(|h| h.get())))
@@ -911,6 +938,16 @@ fn place_at(pos: Point<Pixels>, corner: gpui::Anchor, items: Vec<MenuItem>, dism
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_mana_menu_experiment_switches_the_menu_metrics() {
+        set_mana(true);
+        assert!(mana());
+        assert_eq!((min_w(), max_h_pad(), sub_overlap()), (144., 48., 5.));
+        set_mana(false);
+        assert!(!mana());
+        assert_eq!((min_w(), max_h_pad(), sub_overlap()), (188., 16., -3.));
+    }
 
     struct TestMenu;
 

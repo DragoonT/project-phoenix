@@ -570,6 +570,9 @@ impl Backend for ReadOnly {
     fn storefront_promotions(&self) -> BoxFuture<serde_json::Value> {
         self.0.storefront_promotions()
     }
+    fn sequenced_offers(&self) -> BoxFuture<serde_json::Value> {
+        self.0.sequenced_offers()
+    }
     fn game_shops(&self) -> BoxFuture<serde_json::Value> {
         self.0.game_shops()
     }

@@ -261,6 +261,14 @@ impl PhoenixApp {
         let first = self.guilds.first().map(|g| g.id);
         self.select_guild(first, cx);
         ui::settings::on_ready(self, cx);
+        let experiments = self.backend.user_experiments();
+        cx.spawn(async move |_, _| {
+            if let Ok(list) = experiments.await {
+                let menu = phoenix_ui_kit::context_menu::MANA_EXPERIMENT;
+                phoenix_ui_kit::context_menu::set_mana(phoenix_api::rest::experiments::bucket(&list, menu) == 1);
+            }
+        })
+        .detach();
     }
 
     pub fn select_guild(&mut self, guild: Option<Id>, cx: &mut Context<Self>) {

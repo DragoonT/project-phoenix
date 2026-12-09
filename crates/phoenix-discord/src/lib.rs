@@ -1821,6 +1821,9 @@ impl Backend for DiscordBackend {
     fn storefront_promotions(&self) -> BoxFuture<serde_json::Value> {
         self.with_session(move |_, s| async move { s.rest.get_storefront_promotions().await.map_err(api_err) })
     }
+    fn sequenced_offers(&self) -> BoxFuture<serde_json::Value> {
+        self.with_session(move |_, s| async move { s.rest.get_sequenced_offers().await.map_err(api_err) })
+    }
     fn game_shops(&self) -> BoxFuture<serde_json::Value> {
         self.with_session(move |_, s| async move {
             let cfg = s.rest.get_storefront_config().await.map_err(api_err)?;

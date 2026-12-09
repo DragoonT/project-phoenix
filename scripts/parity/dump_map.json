@@ -8662,7 +8662,8 @@
    "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump. The account has the 2026-09-a11y-chassis-target-size experiment (bucket 1, enlarged voice panel: padding-top 6, gap 10, label 24); PHX_MOCK_PARITY_TARGET_SIZE gives the demo the same bucket.",
    "env": {
     "PHX_MOCK_PARITY_CALL": "1",
-    "PHX_MOCK_PARITY_TARGET_SIZE": "1"
+    "PHX_MOCK_PARITY_TARGET_SIZE": "1",
+    "PHX_MOCK_PARITY_SHOP_PROMO": "1"
    }
   },
   "vanilla-shop-narrow.json": {
@@ -8822,7 +8823,8 @@
    "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump. The account has the 2026-09-a11y-chassis-target-size experiment (bucket 1, enlarged voice panel: padding-top 6, gap 10, label 24); PHX_MOCK_PARITY_TARGET_SIZE gives the demo the same bucket.",
    "env": {
     "PHX_MOCK_PARITY_CALL": "1",
-    "PHX_MOCK_PARITY_TARGET_SIZE": "1"
+    "PHX_MOCK_PARITY_TARGET_SIZE": "1",
+    "PHX_MOCK_PARITY_SHOP_PROMO": "1"
    }
   },
   "vanilla-game-shop.json": {
@@ -8999,7 +9001,8 @@
    "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump. The account has the 2026-09-a11y-chassis-target-size experiment (bucket 1, enlarged voice panel: padding-top 6, gap 10, label 24); PHX_MOCK_PARITY_TARGET_SIZE gives the demo the same bucket.",
    "env": {
     "PHX_MOCK_PARITY_CALL": "1",
-    "PHX_MOCK_PARITY_TARGET_SIZE": "1"
+    "PHX_MOCK_PARITY_TARGET_SIZE": "1",
+    "PHX_MOCK_PARITY_SHOP_PROMO": "1"
    }
   },
   "vanilla-shop-orbs.json": {
@@ -9154,7 +9157,8 @@
    "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump. The account has the 2026-09-a11y-chassis-target-size experiment (bucket 1, enlarged voice panel: padding-top 6, gap 10, label 24); PHX_MOCK_PARITY_TARGET_SIZE gives the demo the same bucket.",
    "env": {
     "PHX_MOCK_PARITY_CALL": "1",
-    "PHX_MOCK_PARITY_TARGET_SIZE": "1"
+    "PHX_MOCK_PARITY_TARGET_SIZE": "1",
+    "PHX_MOCK_PARITY_SHOP_PROMO": "1"
    }
   },
   "vanilla-shop-catalog.json": {
@@ -9314,7 +9318,8 @@
    "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump. The account has the 2026-09-a11y-chassis-target-size experiment (bucket 1, enlarged voice panel: padding-top 6, gap 10, label 24); PHX_MOCK_PARITY_TARGET_SIZE gives the demo the same bucket.",
    "env": {
     "PHX_MOCK_PARITY_CALL": "1",
-    "PHX_MOCK_PARITY_TARGET_SIZE": "1"
+    "PHX_MOCK_PARITY_TARGET_SIZE": "1",
+    "PHX_MOCK_PARITY_SHOP_PROMO": "1"
    }
   },
   "vanilla-shop-collection.json": {
@@ -9455,7 +9460,8 @@
    "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump. The account has the 2026-09-a11y-chassis-target-size experiment (bucket 1, enlarged voice panel: padding-top 6, gap 10, label 24); PHX_MOCK_PARITY_TARGET_SIZE gives the demo the same bucket.",
    "env": {
     "PHX_MOCK_PARITY_CALL": "1",
-    "PHX_MOCK_PARITY_TARGET_SIZE": "1"
+    "PHX_MOCK_PARITY_TARGET_SIZE": "1",
+    "PHX_MOCK_PARITY_SHOP_PROMO": "1"
    }
   },
   "vanilla-nitro-whats-new.json": {

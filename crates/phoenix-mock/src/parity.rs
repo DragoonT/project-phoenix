@@ -8,6 +8,7 @@ pub const DENY_ENV: &str = "PHX_MOCK_PARITY_DENY";
 pub const ABOVE_ENV: &str = "PHX_MOCK_PARITY_ABOVE";
 pub const CALL_ENV: &str = "PHX_MOCK_PARITY_CALL";
 pub const TARGET_SIZE_ENV: &str = "PHX_MOCK_PARITY_TARGET_SIZE";
+pub const SHOP_PROMO_ENV: &str = "PHX_MOCK_PARITY_SHOP_PROMO";
 pub const STREAMER: Id = Id(19_000_100);
 pub const TARGET: Id = Id(2);
 const DISCORD_EPOCH_MS: i64 = 1_420_070_400_000;
@@ -87,6 +88,39 @@ pub fn shop(key: &str) -> Value {
         .unwrap_or(Value::Null)
 }
 
+pub fn shop_promo(key: &str) -> Value {
+    if std::env::var_os(SHOP_PROMO_ENV).is_none() {
+        return Value::Null;
+    }
+    let mut v = shop(key);
+    relative_times(&mut v, chrono::Utc::now().timestamp());
+    v
+}
+
+pub fn shop_home() -> Value {
+    Some(shop_promo("home_promo")).filter(|v| !v.is_null()).unwrap_or_else(|| shop("home"))
+}
+
+fn relative_times(v: &mut Value, now: i64) {
+    match v {
+        Value::Object(map) => {
+            let shifted: Vec<(String, Value)> = map
+                .iter()
+                .filter_map(|(k, x)| {
+                    let at = k.strip_suffix("_in_secs")?;
+                    let t = chrono::DateTime::from_timestamp(now + x.as_i64()?, 0)?;
+                    Some((format!("{at}_at"), Value::String(t.to_rfc3339())))
+                })
+                .collect();
+            map.retain(|k, _| !k.ends_with("_in_secs"));
+            map.extend(shifted);
+            map.values_mut().for_each(|x| relative_times(x, now));
+        }
+        Value::Array(a) => a.iter_mut().for_each(|x| relative_times(x, now)),
+        _ => {}
+    }
+}
+
 pub fn guild_permissions(guild: Id) -> u64 {
     let listed = |d: &&Value| guild == crate::PARITY_GUILD || d.get("admin_guilds").and_then(Value::as_array).is_some_and(|a| a.iter().any(|v| v.as_u64() == Some(guild.0)));
     let base = load().filter(listed).and_then(|d| d.get("permissions")).and_then(Value::as_u64).unwrap_or(0);
@@ -161,7 +195,17 @@ pub fn streaming() -> bool {
 
 pub fn experiments() -> Vec<(u32, i64)> {
     let bucket = std::env::var(TARGET_SIZE_ENV).ok().and_then(|v| v.trim().parse::<i64>().ok());
-    target_size_assignment(bucket)
+    let mut list = target_size_assignment(bucket);
+    list.extend(account_assignments(load()));
+    list
+}
+
+fn account_assignments(data: Option<&Value>) -> Vec<(u32, i64)> {
+    data.and_then(|d| d.get("experiments")?.as_object())
+        .into_iter()
+        .flatten()
+        .filter_map(|(name, b)| Some((phoenix_api::rest::experiments::murmur3(name), b.as_i64().filter(|b| *b > 0)?)))
+        .collect()
 }
 
 fn target_size_assignment(bucket: Option<i64>) -> Vec<(u32, i64)> {
@@ -352,6 +396,22 @@ mod tests {
         let names: Vec<&str> = super::CALL_RECIPIENTS.iter().filter_map(|id| users.iter().find(|u| u.id == *id)).map(|u| u.display_name.as_ref()).collect();
         assert_eq!(names, ["Joris", "ninette", "Sixty-Nine"]);
         assert_eq!(super::call_names(&serde_json::json!({})), Vec::<String>::new());
+    }
+
+    #[test]
+    fn dump_experiments_and_promotion_times_follow_the_parity_file() {
+        use phoenix_api::rest::experiments::bucket;
+        let data = serde_json::json!({"experiments": {"2025-11-mana-context-menu": 1, "2026-10-shop-twelve-days-promo": 1, "off": 0}});
+        let list = super::account_assignments(Some(&data));
+        assert_eq!(bucket(&list, "2025-11-mana-context-menu"), 1);
+        assert_eq!(bucket(&list, "2026-10-shop-twelve-days-promo"), 1);
+        assert_eq!(list.len(), 2);
+        assert!(super::account_assignments(None).is_empty());
+        let mut v = serde_json::json!({"promotions": [{"ends_in_secs": 60, "starts_in_secs": -30, "id": "1"}]});
+        super::relative_times(&mut v, 1_800_000_000);
+        assert_eq!(v["promotions"][0]["ends_at"], "2027-01-15T08:01:00+00:00");
+        assert_eq!(v["promotions"][0]["starts_at"], "2027-01-15T07:59:30+00:00");
+        assert!(v["promotions"][0].get("ends_in_secs").is_none());
     }
 
     #[test]

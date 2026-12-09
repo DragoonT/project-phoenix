@@ -2,12 +2,17 @@
 import argparse
 import json
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 
 DUMPS = Path("/mnt/windata/project-phoenix/dumps")
 OUT = Path("/mnt/windata/project-phoenix/compare/parity-mock.json")
 SHOP_MOCK = Path("/mnt/windata/project-phoenix/compare/shop-mock")
 ADMINISTRATOR = 8
+MANA_MENU = "2025-11-mana-context-menu"
+TWELVE_DAYS = "2026-10-shop-twelve-days-promo"
+COLLECTIBLES_APP = "1096190356233670716"
+DAY = 86400
 
 
 def nodes(name):
@@ -67,6 +72,86 @@ def within_node(ns, root):
         return False
 
     return [n for n in ns if inside(n)]
+
+
+def cls_has(n, c):
+    return c in (n.get("cls") or "")
+
+
+def experiments():
+    margins = set()
+    for f in sorted(DUMPS.glob("vanilla-menu-*.json")):
+        margins |= {n["style"].get("margin") for n in nodes(f.name) if cls_has(n, "separator_M3qk4j")}
+    out = {}
+    if margins == {"8px 0px"}:
+        out[MANA_MENU] = 1
+    elif margins == {"8px"}:
+        out[MANA_MENU] = 0
+    if any(cls_has(n, "sequencedOfferCarousel_XBXDcd") for n in nodes("vanilla-shop-promotion.json")):
+        out[TWELVE_DAYS] = 1
+    return out
+
+
+def remaining_secs(text):
+    units = {"jour": DAY, "heure": 3600, "minute": 60, "seconde": 1}
+    return sum(int(v) * units[u] for v, u in re.findall(r"(\d+)\s(jour|heure|minute|seconde)", text.replace("\xa0", " ")))
+
+
+def shop_promotion():
+    ns = nodes("vanilla-shop-promotion.json")
+    home_p, store_p = SHOP_MOCK / "home.json", SHOP_MOCK / "storefront.json"
+    if not ns or not home_p.exists() or not store_p.exists():
+        return
+    by = {n["i"]: n for n in ns}
+    items = [n for n in ns if cls_has(n, "sequencedOfferItem_XBXDcd")]
+    if not items:
+        return
+    days, revealed, open_day = [], [], None
+    for k, it in enumerate(items, start=1):
+        inner = within_node(ns, it)
+        tile = next((n for n in inner if cls_has(n, "tile_IxwVgM")), {})
+        days.append({"position": k, "card_shape": "LARGE_SQUARE" if cls_has(tile, "largeSquareTile_") else "SMALL_SQUARE", "assets": {}})
+        if cls_has(tile, "openableTile_"):
+            open_day = k
+        if cls_has(tile, "productTile_"):
+            revealed.append(next(iter(texts(inner, lambda n: cls_has(n, "productName_UGbKo5"))), None))
+    if open_day is None:
+        return
+    left = next((remaining_secs(n["text"]) for n in ns if cls_has(n, "hiddenVisually_") and "Temps restant" in (n.get("text") or "")), DAY)
+    box = next((n for n in ns if cls_has(n, "container_arblTP")), {})
+    style = next((s for c, s in (("transparent_arblTP", "TRANSPARENT"), ("light_arblTP", "LIGHT"), ("gradient", "GRADIENT_V1")) if cls_has(box, c)), "DARK")
+    cta = any(n.get("tag") == "button" for n in within_node(ns, box)) if box else True
+    home = json.loads(home_p.read_text())
+    store = json.loads(store_p.read_text())
+    hero = next((b for b in home.get("shop_blocks", []) if b.get("type") == 0), None)
+    if not hero:
+        return
+    cat = hero["category_sku_id"]
+    catalog = {p["name"]: p for c in store.get("categories", []) + home.get("categories", []) for p in c.get("products", [])}
+    entry = next((c for c in home.get("categories", []) if c.get("sku_id") == cat), None)
+    if entry is None or not entry.get("products"):
+        return
+    base = entry["products"][0]
+    products = []
+    for k, name in enumerate(revealed, start=1):
+        p = catalog.get(name)
+        if p is None and name:
+            p = json.loads(json.dumps(base))
+            p["name"] = name
+            p["sku_id"] = str(int(base["sku_id"]) + 1000 + k)
+        if p is not None:
+            products.append(p)
+    entry["products"] = products
+    taken = int((DUMPS / "vanilla-shop-promotion.json").stat().st_mtime)
+    starts = taken + left - open_day * DAY
+    offers = {"collection_id": cat, "starts_at": datetime.fromtimestamp(starts, timezone.utc).isoformat(), "ends_in_secs": left + (len(days) - open_day) * DAY, "promotions": days}
+    if any(cls_has(n, "helpArticle_tQQC_c") for n in ns):
+        offers["help_center_article_id"] = "0"
+    meta = {"type": "COLLECTION_SEQUENCED_OFFER", "collection_id": cat, "position": open_day, "countdown_style": style, "show_countdown_cta": cta, "countdown_position": "LEFT" if cls_has(box, "alignStart_arblTP") else "RIGHT", "navigation": {"tab": {"title": hero.get("name", ""), "icon": "TAG"}}}
+    promos = {"promotions": [{"id": "0", "application_id": COLLECTIBLES_APP, "starts_in_secs": left - DAY, "ends_in_secs": left, "tenant_metadata": {"collectibles": meta}}]}
+    for name, v in (("home_promo", home), ("sequenced_offers", offers), ("promotions", promos)):
+        (SHOP_MOCK / f"{name}.json").write_text(json.dumps(v, ensure_ascii=False))
+    print(f"shop promotion: day {open_day} of {len(days)}, {len(products)} revealed products, {left}s left, {style}")
 
 
 def main():
@@ -145,6 +230,10 @@ def main():
     call = next(iter(under(nodes("vanilla-quests-home.json"), "channel_9U6LUN")), None)
     if call:
         data["call"] = {"recipients": call.split(", ", 2)}
+    exps = experiments()
+    if exps:
+        data["experiments"] = exps
+    shop_promotion()
     shop = {p.stem: str(p) for p in sorted(SHOP_MOCK.glob("*.json"))}
     if shop:
         data["shop"] = shop
