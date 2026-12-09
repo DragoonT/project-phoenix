@@ -1716,6 +1716,92 @@
         "w",
         "h"
       ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| status submenu |",
+      "dumps": [
+        "vanilla-account-status-sub.json"
+      ],
+      "elements": [
+        "status-submenu",
+        "status-item-*",
+        "status-caret-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| profile modal close |",
+      "dumps": [
+        "vanilla-profile-modal-tab1.json"
+      ],
+      "elements": [
+        "profile-modal-close"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| profile modal username row |",
+      "dumps": [
+        "vanilla-profile-modal-tab1.json"
+      ],
+      "elements": [
+        "profile-username"
+      ],
+      "check": [
+        "x",
+        "y",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| profile modal section heading |",
+      "dumps": [
+        "vanilla-profile-modal-tab1.json"
+      ],
+      "elements": [
+        "profile-heading-member-since"
+      ],
+      "check": [
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| ui_tree bounds of bordered nodes |",
+      "dumps": [
+        "vanilla-profile-popout.json",
+        "vanilla-voice-sidebar.json"
+      ],
+      "elements": [
+        "hdr-search"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ],
+      "from_warning": true
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| header | banner 105 (`banner_vNEdYY`",
+      "dumps": [
+        "vanilla-self-popout.json"
+      ],
+      "elements": [
+        "account-popout",
+        "profile-banner",
+        "profile-avatar",
+        "profile-username"
+      ],
+      "check": [
+        "x",
+        "y",
+        "h"
+      ]
     }
   ]
 }

@@ -285,11 +285,92 @@
      "tool": "click",
      "id": "user-panel",
      "wait": 0.8
+    },
+    {
+     "tool": "hover",
+     "id": "acct-status",
+     "wait": 0.8
     }
    ],
-   "pairs": [],
-   "view": "Account popout > status submenu",
-   "note": "ui_tree does not expose this surface yet; pairs will be added when uitree-detail lands"
+   "pairs": [
+    {
+     "phoenix": "status-submenu",
+     "dump": {
+      "cls": "statusPickerModalMenu_nitlyF"
+     }
+    },
+    {
+     "phoenix": "status-item-online",
+     "dump": {
+      "cls": "item_M3qk4j",
+      "within": [
+       471,
+       472
+      ]
+     }
+    },
+    {
+     "phoenix": "status-item-idle",
+     "dump": {
+      "cls": "item_M3qk4j",
+      "within": [
+       523,
+       524
+      ]
+     }
+    },
+    {
+     "phoenix": "status-item-dnd",
+     "dump": {
+      "cls": "item_M3qk4j",
+      "within": [
+       559,
+       560
+      ]
+     }
+    },
+    {
+     "phoenix": "status-item-invisible",
+     "dump": {
+      "cls": "item_M3qk4j",
+      "within": [
+       627,
+       628
+      ]
+     }
+    },
+    {
+     "phoenix": "status-caret-1",
+     "dump": {
+      "cls": "caret_M3qk4j",
+      "within": [
+       531,
+       532
+      ]
+     }
+    },
+    {
+     "phoenix": "status-caret-2",
+     "dump": {
+      "cls": "caret_M3qk4j",
+      "within": [
+       583,
+       584
+      ]
+     }
+    },
+    {
+     "phoenix": "status-caret-3",
+     "dump": {
+      "cls": "caret_M3qk4j",
+      "within": [
+       643,
+       644
+      ]
+     }
+    }
+   ],
+   "view": "Account popout > status submenu"
   },
   "vanilla-announcement.json": {
    "scene": "guild-chat",
@@ -4320,6 +4401,27 @@
    ],
    "pairs": [
     {
+     "phoenix": "profile-modal-close",
+     "dump": {
+      "cls": "button_F7qvhY",
+      "within": [
+       40,
+       41
+      ],
+      "x_within": [
+       1082,
+       1083
+      ]
+     }
+    },
+    {
+     "phoenix": "profile-heading-member-since",
+     "dump": {
+      "tag": "h2",
+      "text": "Membre depuis"
+     }
+    },
+    {
      "phoenix": "profile-modal",
      "dump": {
       "cls": "root_ZhNJfE"
@@ -6294,6 +6396,24 @@
     }
    ],
    "pairs": [
+    {
+     "phoenix": "profile-banner",
+     "dump": {
+      "cls": "banner_vNEdYY"
+     }
+    },
+    {
+     "phoenix": "profile-avatar",
+     "dump": {
+      "cls": "avatar_WRLIGC"
+     }
+    },
+    {
+     "phoenix": "profile-username",
+     "dump": {
+      "cls": "userTagUsername_C2XpHA"
+     }
+    },
     {
      "phoenix": "account-popout",
      "dump": {

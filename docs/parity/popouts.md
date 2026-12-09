@@ -577,3 +577,12 @@ Client: account popout from the user panel avatar, status submenu by hovering «
 | pins popout | `.messagesPopoutWrap_6bgemo{min-height:200px;max-height:80vh}` | same rule already; header 57 matches the dump; the 42 px gap comes from content (dump = empty state, demo = 3 pins) | ✅ measured 2026-12-02: private demo, heights 323 to 560 across channels, 560 = 80 % of 700 |
 | search options popout | vanilla-search-popout*.json | the dump has a recent-search row + divider (46 px) that the demo has no history for; filter rows line up (pixel scan compare/oneone-0212/hdr-search.png) | ✅ measured 2026-12-02: content difference only |
 | ui_tree bounds of bordered nodes | gpui insets absolute children by the border | `tag::outer` adds the border back, so `hdr-search` reads 1028,41 244×32 like `search_i16Ad0` (pixel scan matched already) | ⚠ fixed, remeasure pending |
+
+## Captures still needed
+
+Rows below have no reference dump that shows the measured state. Each capture is read-only on the official client (no click that writes, no channel change), saved as a DOM dump (`nodes` with `box` and computed `style`) plus a PNG at dpr 1.5, 1280×700, into `/mnt/windata/project-phoenix/dumps`.
+
+| row | dump name | state to capture | nodes the row needs |
+|---|---|---|---|
+| Avatar decoration masks, nameplates | `vanilla-profile-popout-decoration.json` | profile popout (member list click) of a member who has both an avatar decoration and a nameplate; a second dump `vanilla-members-nameplate.json` of the member list with that member's row visible | `avatarDecoration_` img box and its `mask` / `clip-path` style, `avatar_WRLIGC` box, the nameplate `container_` behind the member row (`background-image`, `opacity`, box) |
+| Sidebar voice card "…" | `vanilla-dm-profile-panel-voice.json` | DM profile panel (right sidebar of an open DM) while the peer sits in a guild voice channel, pointer over the voice card | voice card root box, every button in its header (or none), the hover background of the card |
