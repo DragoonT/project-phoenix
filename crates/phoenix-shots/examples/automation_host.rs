@@ -98,6 +98,8 @@ mod imp {
         }))
     }
 
+    const LOGGED_OUT_ENV: &str = "PHX_LOGGED_OUT";
+
     pub fn main() -> anyhow::Result<()> {
 
         phoenix_shots::isolate_prefs();
@@ -167,6 +169,8 @@ mod imp {
                 }
             }
             anyhow::ensure!(ready, "no READY on the real account (token missing from the keyring?)");
+        } else if std::env::var_os(LOGGED_OUT_ENV).is_some_and(|v| v == "1") {
+            pump(&mut cx, win, 30);
         } else {
             cx.update_window(win, |_, window, cx| {
                 app.update(cx, |a, cx| {

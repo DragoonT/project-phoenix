@@ -6598,6 +6598,7 @@ register.subtext_a: "En cliquant sur « Créer un compte », tu confirmes avoi
 register.subtext_b: " de Discord et lu la "
 register.subtext_c: ""
 register.submit: "Créer un compte"
+register.consent_needed: "Tu dois accepter nos conditions d'utilisation pour continuer"
 register.have_account: "Tu as déjà un compte ? Connecte-toi"
 register.underage_title: "Inscription impossible"
 register.underage_min: "L'âge requis pour utiliser Discord est de {age} ans minimum."

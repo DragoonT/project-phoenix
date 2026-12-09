@@ -14,7 +14,10 @@ use phoenix_backend::{
     types::auth::{LocationMetadata, RegisterFailure, RegisterRequest},
 };
 use phoenix_theme::{c, generated::idx, tok, z};
-use phoenix_ui_kit::controls::{BtnKind, button, checkbox_option_el};
+use phoenix_ui_kit::{
+    controls::{BtnKind, button, checkbox_option_el},
+    tag::Tag as _,
+};
 
 use crate::{
     host::{LoginAction, LoginHost},
@@ -32,6 +35,7 @@ pub const YEARS: i32 = 101;
 pub const DAYS: u32 = 31;
 pub const VISIBLE_OPTIONS: usize = 6;
 const OPTION_H: f32 = 40.;
+const LIST_GUTTER: f32 = 16.;
 
 static UNDERAGE_AT: Mutex<Option<Instant>> = Mutex::new(None);
 
@@ -412,7 +416,7 @@ pub fn action<H: LoginHost>(app: &mut H, action: RegisterAction, window: &mut Wi
     }
 }
 
-fn plain_label(text: SharedString) -> impl IntoElement {
+fn plain_label(text: SharedString) -> gpui::Div {
     div()
         .mb(z(8.))
         .text_size(z(16.))
@@ -455,6 +459,7 @@ fn dob_select<H: LoginHost>(f: &RegisterForm, part: DobPart, cx: &mut Context<H>
     let shown: SharedString = value.map_or_else(|| phoenix_i18n::t(part.key(), &[]), |v| option_label(part, v));
     let field = div()
         .id(SharedString::from(format!("register-dob-{}", part.slug())))
+        .tag(|| format!("register-dob-{}", part.slug()))
         .h(z(40.))
         .pl(z(12.))
         .flex()
@@ -492,9 +497,11 @@ fn dob_select<H: LoginHost>(f: &RegisterForm, part: DobPart, cx: &mut Context<H>
             let selected = value == Some(v);
             div()
                 .id(SharedString::from(format!("register-dob-{}-{v}", part.slug())))
+                .tag(|| format!("register-dob-{}-{v}", part.slug()))
                 .h(z(OPTION_H))
                 .flex_none()
-                .px(z(12.))
+                .pl(z(8.))
+                .pr(z(4.))
                 .flex()
                 .items_center()
                 .rounded(z(4.))
@@ -518,10 +525,19 @@ fn dob_select<H: LoginHost>(f: &RegisterForm, part: DobPart, cx: &mut Context<H>
             .border_1()
             .border_color(c(tok(idx::BORDER_SUBTLE)))
             .bg(c(tok(idx::BACKGROUND_SURFACE_HIGHER)))
+            .shadow(vec![gpui::BoxShadow {
+                color: gpui::hsla(0., 0., 0., 0.16),
+                offset: gpui::point(z(0.), z(2.)),
+                blur_radius: z(8.),
+                spread_radius: z(0.),
+                inset: false,
+            }])
             .p(z(4.))
+            .tag(|| format!("register-dob-{}-popout", part.slug()))
             .child(
                 div()
                     .id(SharedString::from(format!("register-dob-{}-list", part.slug())))
+                    .pr(z(LIST_GUTTER))
                     .max_h(z(OPTION_H * VISIBLE_OPTIONS as f32))
                     .overflow_y_scroll()
                     .flex()
@@ -588,7 +604,8 @@ fn consent_block<H: LoginHost>(f: &RegisterForm, cx: &mut Context<H>) -> AnyElem
             .mt(z(8.))
             .mb(z(8.))
             .child(
-                checkbox_option_el("register-consent", div().text_size(z(14.)).line_height(z(18.)).text_color(c(tok(idx::TEXT_SUBTLE))).child(text).into_any_element(), f.consent)
+                checkbox_option_el("register-consent", div().text_color(c(tok(idx::TEXT_SUBTLE))).child(text).into_any_element(), f.consent)
+                    .tag(|| "register-consent".into())
                     .on_click(cx.listener(|a, _, w, cx| a.login_action(LoginAction::Register(RegisterAction::ToggleConsent), w, cx))),
             )
             .into_any_element()
@@ -609,27 +626,27 @@ fn consent_block<H: LoginHost>(f: &RegisterForm, cx: &mut Context<H>) -> AnyElem
 
 fn promo_block<H: LoginHost>(f: &RegisterForm, cx: &mut Context<H>) -> Option<AnyElement> {
     f.meta.and_then(|m| m.promo_email).filter(|p| p.required)?;
-    let text = div().text_size(z(14.)).line_height(z(18.)).text_color(c(tok(idx::TEXT_SUBTLE))).child(phoenix_i18n::t!("register.promo"));
+    let text = div().text_color(c(tok(idx::TEXT_SUBTLE))).child(phoenix_i18n::t!("register.promo"));
     Some(
         div()
             .mt(z(8.))
             .child(
                 checkbox_option_el("register-promo", text.into_any_element(), f.promo)
+                    .tag(|| "register-promo".into())
                     .on_click(cx.listener(|a, _, w, cx| a.login_action(LoginAction::Register(RegisterAction::TogglePromo), w, cx))),
             )
             .into_any_element(),
     )
 }
 
-fn text_field(state: &Entity<InputState>, error: Option<&str>, trailing: Option<AnyElement>, window: &Window, cx: &gpui::App) -> AnyElement {
-    let h = if trailing.is_some() { 40. } else { 44. };
-    let pad = if trailing.is_some() { 12. } else { 10. };
-    div().flex().flex_col().child(field(state, h, pad, error.is_some(), trailing, window, cx)).children(error_line(error)).into_any_element()
+fn text_field(id: &'static str, state: &Entity<InputState>, error: Option<&str>, trailing: Option<AnyElement>, window: &Window, cx: &gpui::App) -> AnyElement {
+    div().flex().flex_col().child(field(state, 40., 12., error.is_some(), trailing, window, cx).tag(|| id.into())).children(error_line(error)).into_any_element()
 }
 
 fn reveal<H: LoginHost>(revealed: bool, cx: &mut Context<H>) -> AnyElement {
     div()
         .id("register-reveal")
+        .tag(|| "register-reveal".into())
         .size(z(32.))
         .flex_none()
         .flex()
@@ -707,20 +724,21 @@ pub fn render<H: LoginHost>(f: &RegisterForm, window: &mut Window, cx: &mut Cont
     let submit = button("register-submit", if f.busy { SharedString::from("…") } else { phoenix_i18n::t!("register.submit") }, BtnKind::Primary)
         .w_full()
         .when(!enabled, |b| b.opacity(0.5).cursor_not_allowed())
+        .when(!enabled && f.meta.is_some() && !f.consent && !f.rate_limited(), |b| b.tooltip(phoenix_ui_kit::tooltip::tip(phoenix_i18n::t!("register.consent_needed"))))
         .when(enabled, |b| b.on_click(cx.listener(|a, _, w, cx| a.login_action(LoginAction::Register(RegisterAction::Submit), w, cx))));
     let message = f.message.clone().map(|m| div().mt(z(20.)).text_size(z(14.)).line_height(z(18.)).text_color(c(tok(idx::TEXT_FEEDBACK_CRITICAL))).child(m));
     let body = div()
         .mt(z(20.))
         .flex()
         .flex_col()
-        .child(div().mb(z(20.)).flex().flex_col().child(label(phoenix_i18n::t!("register.email"))).child(text_field(&f.email, email_err.as_deref(), None, window, cx)))
+        .child(div().mb(z(20.)).flex().flex_col().child(label(phoenix_i18n::t!("register.email"))).child(text_field("register-email", &f.email, email_err.as_deref(), None, window, cx)))
         .child(
             div()
                 .mb(z(if name_focused { 8. } else { 20. }))
                 .flex()
                 .flex_col()
                 .child(plain_label(phoenix_i18n::t!("register.display_name")))
-                .child(text_field(&f.global_name, name_err.as_deref(), None, window, cx)),
+                .child(text_field("register-display-name", &f.global_name, name_err.as_deref(), None, window, cx)),
         )
         .when(name_focused, |d| d.child(div().mb(z(20.)).child(hint(phoenix_i18n::t!("register.display_name_hint"), idx::TEXT_DEFAULT).mt(z(0.)))))
         .child(
@@ -729,10 +747,10 @@ pub fn render<H: LoginHost>(f: &RegisterForm, window: &mut Window, cx: &mut Cont
                 .flex()
                 .flex_col()
                 .child(label(phoenix_i18n::t!("register.username")))
-                .child(text_field(&f.username, user_err.as_deref(), None, window, cx)),
+                .child(text_field("register-username", &f.username, user_err.as_deref(), None, window, cx)),
         )
         .children(user_hint.map(|h| div().mb(z(20.)).child(h.mt(z(0.)))))
-        .child(div().flex().flex_col().child(label(phoenix_i18n::t!("register.password"))).child(text_field(&f.password, pass_err.as_deref(), Some(reveal(f.reveal, cx)), window, cx)))
+        .child(div().flex().flex_col().child(label(phoenix_i18n::t!("register.password"))).child(text_field("register-password", &f.password, pass_err.as_deref(), Some(reveal(f.reveal, cx)), window, cx)))
         .child(dob_field(f, cx))
         .children(promo_block(f, cx))
         .child(consent_block(f, cx))
@@ -742,10 +760,11 @@ pub fn render<H: LoginHost>(f: &RegisterForm, window: &mut Window, cx: &mut Cont
             div()
                 .mt(z(20.))
                 .flex()
-                .child(text_link("register-login", phoenix_i18n::t!("register.have_account")).on_click(cx.listener(|a, _, w, cx| a.login_action(LoginAction::Register(RegisterAction::Close), w, cx)))),
+                .child(text_link("register-login", phoenix_i18n::t!("register.have_account")).tag(|| "register-login".into()).on_click(cx.listener(|a, _, w, cx| a.login_action(LoginAction::Register(RegisterAction::Close), w, cx)))),
         );
     card()
         .id("register-card")
+        .tag(|| "register-card".into())
         .w(z(480.))
         .p(z(32.))
         .flex()
@@ -757,7 +776,8 @@ pub fn render<H: LoginHost>(f: &RegisterForm, window: &mut Window, cx: &mut Cont
                 .font_weight(FontWeight::SEMIBOLD)
                 .text_color(c(tok(idx::TEXT_STRONG)))
                 .text_center()
-                .child(phoenix_i18n::t!("register.title")),
+                .child(phoenix_i18n::t!("register.title"))
+                .tag(|| "register-title".into()),
         )
         .child(body)
         .into_any_element()

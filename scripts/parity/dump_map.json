@@ -6587,6 +6587,818 @@
     }
    ],
    "view": "Custom status modal (container_dvN-MP 480 x 535)"
+  },
+  "vanilla-login.json": {
+   "isolate": true,
+   "env": {
+    "PHX_LOGGED_OUT": "1"
+   },
+   "steps": [
+    {
+     "tool": "sleep",
+     "id": "qr-panel",
+     "wait": 1
+    }
+   ],
+   "pairs": [
+    {
+     "phoenix": "login-logo",
+     "dump": {
+      "cls": "logoWithText__"
+     }
+    },
+    {
+     "phoenix": "login-card",
+     "dump": {
+      "cls": "authBoxExpanded_"
+     }
+    },
+    {
+     "phoenix": "login-form",
+     "dump": {
+      "cls": "mainLoginContainer_"
+     }
+    },
+    {
+     "phoenix": "login-title",
+     "dump": {
+      "tag": "h1"
+     }
+    },
+    {
+     "phoenix": "login-subtitle",
+     "dump": {
+      "cls": "body-md/normal_",
+      "within": [
+       210,
+       230
+      ],
+      "x_within": [
+       300,
+       400
+      ]
+     }
+    },
+    {
+     "phoenix": "login-email-label",
+     "dump": {
+      "tag": "label",
+      "within": [
+       250,
+       260
+      ]
+     }
+    },
+    {
+     "phoenix": "login-email",
+     "dump": {
+      "tag": "div",
+      "cls": "input_b-mzk1"
+     }
+    },
+    {
+     "phoenix": "login-password-label",
+     "dump": {
+      "tag": "label",
+      "within": [
+       340,
+       360
+      ]
+     }
+    },
+    {
+     "phoenix": "login-password",
+     "dump": {
+      "cls": "container_0PLWhS"
+     }
+    },
+    {
+     "phoenix": "login-reveal",
+     "dump": {
+      "aria": "Voir le mot de passe"
+     }
+    },
+    {
+     "phoenix": "login-forgot",
+     "dump": {
+      "cls": "textButton_",
+      "within": [
+       415,
+       425
+      ]
+     }
+    },
+    {
+     "phoenix": "login-btn",
+     "dump": {
+      "tag": "button",
+      "cls": "primary_F7qvhY"
+     }
+    },
+    {
+     "phoenix": "login-need-account",
+     "dump": {
+      "cls": "needAccount_"
+     }
+    },
+    {
+     "phoenix": "login-register",
+     "dump": {
+      "cls": "textButton_",
+      "within": [
+       500,
+       515
+      ]
+     }
+    },
+    {
+     "phoenix": "qr-panel",
+     "dump": {
+      "cls": "qrLoginInner_"
+     }
+    },
+    {
+     "phoenix": "qr-box",
+     "dump": {
+      "cls": "qrCode_"
+     }
+    },
+    {
+     "phoenix": "qr-title",
+     "dump": {
+      "tag": "h2"
+     }
+    },
+    {
+     "phoenix": "qr-body",
+     "dump": {
+      "cls": "body-md/normal_",
+      "within": [
+       440,
+       450
+      ]
+     }
+    },
+    {
+     "phoenix": "qr-passkey",
+     "dump": {
+      "cls": "textButton_",
+      "x_within": [
+       760,
+       800
+      ]
+     }
+    }
+   ],
+   "view": "Login, idle",
+   "note": "isolated logged-out Chromium on https://discord.com (fresh profile, 1280x700, dpr 1.5, fr), no form submitted; Phoenix: automation_host with PHX_LOGGED_OUT=1"
+  },
+  "vanilla-login-focus.json": {
+   "isolate": true,
+   "env": {
+    "PHX_LOGGED_OUT": "1"
+   },
+   "steps": [
+    {
+     "tool": "click",
+     "id": "login-email",
+     "wait": 0.4
+    },
+    {
+     "tool": "hover",
+     "id": "login-reveal",
+     "wait": 0.6
+    }
+   ],
+   "pairs": [
+    {
+     "phoenix": "login-logo",
+     "dump": {
+      "cls": "logoWithText__"
+     }
+    },
+    {
+     "phoenix": "login-card",
+     "dump": {
+      "cls": "authBoxExpanded_"
+     }
+    },
+    {
+     "phoenix": "login-form",
+     "dump": {
+      "cls": "mainLoginContainer_"
+     }
+    },
+    {
+     "phoenix": "login-title",
+     "dump": {
+      "tag": "h1"
+     }
+    },
+    {
+     "phoenix": "login-subtitle",
+     "dump": {
+      "cls": "body-md/normal_",
+      "within": [
+       210,
+       230
+      ],
+      "x_within": [
+       300,
+       400
+      ]
+     }
+    },
+    {
+     "phoenix": "login-email-label",
+     "dump": {
+      "tag": "label",
+      "within": [
+       250,
+       260
+      ]
+     }
+    },
+    {
+     "phoenix": "login-email",
+     "dump": {
+      "tag": "div",
+      "cls": "input_b-mzk1"
+     }
+    },
+    {
+     "phoenix": "login-password-label",
+     "dump": {
+      "tag": "label",
+      "within": [
+       340,
+       360
+      ]
+     }
+    },
+    {
+     "phoenix": "login-password",
+     "dump": {
+      "cls": "container_0PLWhS"
+     }
+    },
+    {
+     "phoenix": "login-reveal",
+     "dump": {
+      "aria": "Voir le mot de passe"
+     }
+    },
+    {
+     "phoenix": "login-forgot",
+     "dump": {
+      "cls": "textButton_",
+      "within": [
+       415,
+       425
+      ]
+     }
+    },
+    {
+     "phoenix": "login-btn",
+     "dump": {
+      "tag": "button",
+      "cls": "primary_F7qvhY"
+     }
+    },
+    {
+     "phoenix": "login-need-account",
+     "dump": {
+      "cls": "needAccount_"
+     }
+    },
+    {
+     "phoenix": "login-register",
+     "dump": {
+      "cls": "textButton_",
+      "within": [
+       500,
+       515
+      ]
+     }
+    },
+    {
+     "phoenix": "qr-panel",
+     "dump": {
+      "cls": "qrLoginInner_"
+     }
+    },
+    {
+     "phoenix": "qr-box",
+     "dump": {
+      "cls": "qrCode_"
+     }
+    },
+    {
+     "phoenix": "qr-title",
+     "dump": {
+      "tag": "h2"
+     }
+    },
+    {
+     "phoenix": "qr-body",
+     "dump": {
+      "cls": "body-md/normal_",
+      "within": [
+       440,
+       450
+      ]
+     }
+    },
+    {
+     "phoenix": "qr-passkey",
+     "dump": {
+      "cls": "textButton_",
+      "x_within": [
+       760,
+       800
+      ]
+     }
+    }
+   ],
+   "view": "Login, e-mail focused, eye hovered",
+   "note": "isolated logged-out Chromium on https://discord.com (fresh profile, 1280x700, dpr 1.5, fr), no form submitted; Phoenix: automation_host with PHX_LOGGED_OUT=1"
+  },
+  "vanilla-register.json": {
+   "isolate": true,
+   "env": {
+    "PHX_LOGGED_OUT": "1"
+   },
+   "steps": [
+    {
+     "tool": "click",
+     "id": "login-register",
+     "wait": 1
+    },
+    {
+     "tool": "sleep",
+     "id": "register-card",
+     "wait": 0.5
+    }
+   ],
+   "pairs": [
+    {
+     "phoenix": "register-card",
+     "dump": {
+      "cls": "authBox_"
+     }
+    },
+    {
+     "phoenix": "register-title",
+     "dump": {
+      "tag": "h1"
+     }
+    },
+    {
+     "phoenix": "register-email",
+     "dump": {
+      "cls": "container_0PLWhS",
+      "within": [
+       75,
+       85
+      ]
+     }
+    },
+    {
+     "phoenix": "register-display-name",
+     "dump": {
+      "cls": "container_0PLWhS",
+      "within": [
+       160,
+       175
+      ]
+     }
+    },
+    {
+     "phoenix": "register-username",
+     "dump": {
+      "cls": "container_0PLWhS",
+      "within": [
+       250,
+       260
+      ]
+     }
+    },
+    {
+     "phoenix": "register-password",
+     "dump": {
+      "cls": "container_0PLWhS",
+      "within": [
+       340,
+       350
+      ]
+     }
+    },
+    {
+     "phoenix": "register-reveal",
+     "dump": {
+      "aria": "Voir le mot de passe"
+     }
+    },
+    {
+     "phoenix": "register-dob-day",
+     "dump": {
+      "cls": "selectField_",
+      "x_within": [
+       430,
+       440
+      ]
+     }
+    },
+    {
+     "phoenix": "register-dob-month",
+     "dump": {
+      "cls": "selectField_",
+      "x_within": [
+       560,
+       570
+      ]
+     }
+    },
+    {
+     "phoenix": "register-dob-year",
+     "dump": {
+      "cls": "selectField_",
+      "x_within": [
+       720,
+       730
+      ]
+     }
+    },
+    {
+     "phoenix": "register-promo",
+     "dump": {
+      "cls": "checkboxOption_",
+      "within": [
+       490,
+       500
+      ]
+     }
+    },
+    {
+     "phoenix": "register-consent",
+     "dump": {
+      "cls": "checkboxOption_",
+      "within": [
+       555,
+       570
+      ]
+     }
+    },
+    {
+     "phoenix": "button-register-submit",
+     "dump": {
+      "tag": "button",
+      "cls": "primary_F7qvhY"
+     }
+    },
+    {
+     "phoenix": "register-login",
+     "dump": {
+      "cls": "textButton_",
+      "within": [
+       675,
+       690
+      ]
+     }
+    }
+   ],
+   "view": "Register, empty",
+   "note": "isolated logged-out Chromium on https://discord.com (fresh profile, 1280x700, dpr 1.5, fr), no form submitted; Phoenix: automation_host with PHX_LOGGED_OUT=1"
+  },
+  "vanilla-register-dob-open.json": {
+   "isolate": true,
+   "env": {
+    "PHX_LOGGED_OUT": "1"
+   },
+   "steps": [
+    {
+     "tool": "click",
+     "id": "login-register",
+     "wait": 1
+    },
+    {
+     "tool": "sleep",
+     "id": "register-card",
+     "wait": 0.5
+    },
+    {
+     "tool": "click",
+     "id": "register-dob-month",
+     "wait": 0.6
+    }
+   ],
+   "pairs": [
+    {
+     "phoenix": "register-card",
+     "dump": {
+      "cls": "authBox_"
+     }
+    },
+    {
+     "phoenix": "register-title",
+     "dump": {
+      "tag": "h1"
+     }
+    },
+    {
+     "phoenix": "register-email",
+     "dump": {
+      "cls": "container_0PLWhS",
+      "within": [
+       75,
+       85
+      ]
+     }
+    },
+    {
+     "phoenix": "register-display-name",
+     "dump": {
+      "cls": "container_0PLWhS",
+      "within": [
+       160,
+       175
+      ]
+     }
+    },
+    {
+     "phoenix": "register-username",
+     "dump": {
+      "cls": "container_0PLWhS",
+      "within": [
+       250,
+       260
+      ]
+     }
+    },
+    {
+     "phoenix": "register-password",
+     "dump": {
+      "cls": "container_0PLWhS",
+      "within": [
+       340,
+       350
+      ]
+     }
+    },
+    {
+     "phoenix": "register-reveal",
+     "dump": {
+      "aria": "Voir le mot de passe"
+     }
+    },
+    {
+     "phoenix": "register-dob-day",
+     "dump": {
+      "cls": "selectField_",
+      "x_within": [
+       430,
+       440
+      ]
+     }
+    },
+    {
+     "phoenix": "register-dob-month",
+     "dump": {
+      "cls": "selectField_",
+      "x_within": [
+       560,
+       570
+      ]
+     }
+    },
+    {
+     "phoenix": "register-dob-year",
+     "dump": {
+      "cls": "selectField_",
+      "x_within": [
+       720,
+       730
+      ]
+     }
+    },
+    {
+     "phoenix": "register-promo",
+     "dump": {
+      "cls": "checkboxOption_",
+      "within": [
+       490,
+       500
+      ]
+     }
+    },
+    {
+     "phoenix": "register-consent",
+     "dump": {
+      "cls": "checkboxOption_",
+      "within": [
+       555,
+       570
+      ]
+     }
+    },
+    {
+     "phoenix": "button-register-submit",
+     "dump": {
+      "tag": "button",
+      "cls": "primary_F7qvhY"
+     }
+    },
+    {
+     "phoenix": "register-login",
+     "dump": {
+      "cls": "textButton_",
+      "within": [
+       675,
+       690
+      ]
+     }
+    },
+    {
+     "phoenix": "register-dob-month-popout",
+     "dump": {
+      "cls": "selectDropdown_"
+     }
+    },
+    {
+     "phoenix": "register-dob-month-1",
+     "dump": {
+      "role": "option",
+      "within": [
+       180,
+       190
+      ]
+     }
+    },
+    {
+     "phoenix": "register-dob-month-2",
+     "dump": {
+      "role": "option",
+      "within": [
+       220,
+       230
+      ]
+     }
+    }
+   ],
+   "view": "Register, month list open",
+   "note": "isolated logged-out Chromium on https://discord.com (fresh profile, 1280x700, dpr 1.5, fr), no form submitted; Phoenix: automation_host with PHX_LOGGED_OUT=1"
+  },
+  "vanilla-register-consent-hover.json": {
+   "isolate": true,
+   "env": {
+    "PHX_LOGGED_OUT": "1"
+   },
+   "steps": [
+    {
+     "tool": "click",
+     "id": "login-register",
+     "wait": 1
+    },
+    {
+     "tool": "sleep",
+     "id": "register-card",
+     "wait": 0.5
+    },
+    {
+     "tool": "hover",
+     "id": "button-register-submit",
+     "wait": 1.2
+    }
+   ],
+   "pairs": [
+    {
+     "phoenix": "register-card",
+     "dump": {
+      "cls": "authBox_"
+     }
+    },
+    {
+     "phoenix": "register-title",
+     "dump": {
+      "tag": "h1"
+     }
+    },
+    {
+     "phoenix": "register-email",
+     "dump": {
+      "cls": "container_0PLWhS",
+      "within": [
+       75,
+       85
+      ]
+     }
+    },
+    {
+     "phoenix": "register-display-name",
+     "dump": {
+      "cls": "container_0PLWhS",
+      "within": [
+       160,
+       175
+      ]
+     }
+    },
+    {
+     "phoenix": "register-username",
+     "dump": {
+      "cls": "container_0PLWhS",
+      "within": [
+       250,
+       260
+      ]
+     }
+    },
+    {
+     "phoenix": "register-password",
+     "dump": {
+      "cls": "container_0PLWhS",
+      "within": [
+       340,
+       350
+      ]
+     }
+    },
+    {
+     "phoenix": "register-reveal",
+     "dump": {
+      "aria": "Voir le mot de passe"
+     }
+    },
+    {
+     "phoenix": "register-dob-day",
+     "dump": {
+      "cls": "selectField_",
+      "x_within": [
+       430,
+       440
+      ]
+     }
+    },
+    {
+     "phoenix": "register-dob-month",
+     "dump": {
+      "cls": "selectField_",
+      "x_within": [
+       560,
+       570
+      ]
+     }
+    },
+    {
+     "phoenix": "register-dob-year",
+     "dump": {
+      "cls": "selectField_",
+      "x_within": [
+       720,
+       730
+      ]
+     }
+    },
+    {
+     "phoenix": "register-promo",
+     "dump": {
+      "cls": "checkboxOption_",
+      "within": [
+       490,
+       500
+      ]
+     }
+    },
+    {
+     "phoenix": "register-consent",
+     "dump": {
+      "cls": "checkboxOption_",
+      "within": [
+       555,
+       570
+      ]
+     }
+    },
+    {
+     "phoenix": "button-register-submit",
+     "dump": {
+      "tag": "button",
+      "cls": "primary_F7qvhY"
+     }
+    },
+    {
+     "phoenix": "register-login",
+     "dump": {
+      "cls": "textButton_",
+      "within": [
+       675,
+       690
+      ]
+     }
+    }
+   ],
+   "view": "Register, disabled submit hovered",
+   "note": "isolated logged-out Chromium on https://discord.com (fresh profile, 1280x700, dpr 1.5, fr), no form submitted; Phoenix: automation_host with PHX_LOGGED_OUT=1; the tooltip is not a ui_tree node yet, so it is not compared"
   }
  },
  "scenes": {

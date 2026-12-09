@@ -757,7 +757,8 @@ def main():
             for n, d in items:
                 spec = resolve(cfg, n)
                 try:
-                    reset(inst)
+                    if not spec.get("env", {}).get("PHX_LOGGED_OUT"):
+                        reset(inst)
                     run_steps(inst, spec["steps"])
                     time.sleep(spec.get("settle", 0.8))
                     tree = inst.call("ui_tree")["elements"]

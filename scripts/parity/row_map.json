@@ -1893,6 +1893,177 @@
         "w"
       ],
       "from_warning": true
+    },
+    {
+      "doc": "docs/parity/login.md",
+      "contains": "| Logo |",
+      "dumps": [
+        "vanilla-login.json",
+        "vanilla-login-focus.json"
+      ],
+      "elements": [
+        "login-logo"
+      ]
+    },
+    {
+      "doc": "docs/parity/login.md",
+      "contains": "| Card |",
+      "dumps": [
+        "vanilla-login.json",
+        "vanilla-login-focus.json"
+      ],
+      "elements": [
+        "login-card"
+      ]
+    },
+    {
+      "doc": "docs/parity/login.md",
+      "contains": "| Columns |",
+      "dumps": [
+        "vanilla-login.json",
+        "vanilla-login-focus.json"
+      ],
+      "elements": [
+        "login-form",
+        "qr-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/login.md",
+      "contains": "| Title / subtitle |",
+      "dumps": [
+        "vanilla-login.json",
+        "vanilla-login-focus.json"
+      ],
+      "elements": [
+        "login-title",
+        "login-subtitle"
+      ]
+    },
+    {
+      "doc": "docs/parity/login.md",
+      "contains": "| Labels |",
+      "dumps": [
+        "vanilla-login.json",
+        "vanilla-login-focus.json"
+      ],
+      "elements": [
+        "login-email-label",
+        "login-password-label"
+      ]
+    },
+    {
+      "doc": "docs/parity/login.md",
+      "contains": "| Inputs |",
+      "dumps": [
+        "vanilla-login.json",
+        "vanilla-login-focus.json"
+      ],
+      "elements": [
+        "login-email",
+        "login-password",
+        "login-reveal"
+      ]
+    },
+    {
+      "doc": "docs/parity/login.md",
+      "contains": "| Forgot / button / footer |",
+      "dumps": [
+        "vanilla-login.json",
+        "vanilla-login-focus.json"
+      ],
+      "elements": [
+        "login-forgot",
+        "login-btn",
+        "login-need-account",
+        "login-register"
+      ]
+    },
+    {
+      "doc": "docs/parity/login.md",
+      "contains": "| QR box |",
+      "dumps": [
+        "vanilla-login.json",
+        "vanilla-login-focus.json"
+      ],
+      "elements": [
+        "qr-box"
+      ]
+    },
+    {
+      "doc": "docs/parity/login.md",
+      "contains": "| QR text |",
+      "dumps": [
+        "vanilla-login.json",
+        "vanilla-login-focus.json"
+      ],
+      "elements": [
+        "qr-title",
+        "qr-body",
+        "qr-passkey"
+      ]
+    },
+    {
+      "doc": "docs/parity/login.md",
+      "contains": "| Box | `AuthBox` 480, padding 32, title",
+      "dumps": [
+        "vanilla-register*.json"
+      ],
+      "elements": [
+        "register-card",
+        "register-title"
+      ]
+    },
+    {
+      "doc": "docs/parity/login.md",
+      "contains": "| Fields | email",
+      "dumps": [
+        "vanilla-register*.json"
+      ],
+      "elements": [
+        "register-email",
+        "register-display-name",
+        "register-username",
+        "register-password",
+        "register-reveal"
+      ]
+    },
+    {
+      "doc": "docs/parity/login.md",
+      "contains": "| Date of birth | `201505`",
+      "dumps": [
+        "vanilla-register*.json"
+      ],
+      "elements": [
+        "register-dob-day",
+        "register-dob-month",
+        "register-dob-year"
+      ]
+    },
+    {
+      "doc": "docs/parity/login.md",
+      "contains": "| Date of birth | `201505`",
+      "dumps": [
+        "vanilla-register-dob-open.json"
+      ],
+      "elements": [
+        "register-dob-month-popout",
+        "register-dob-month-1",
+        "register-dob-month-2"
+      ]
+    },
+    {
+      "doc": "docs/parity/login.md",
+      "contains": "| Consent | `nr`",
+      "dumps": [
+        "vanilla-register*.json"
+      ],
+      "elements": [
+        "register-promo",
+        "register-consent",
+        "button-register-submit",
+        "register-login"
+      ]
     }
   ]
 }
