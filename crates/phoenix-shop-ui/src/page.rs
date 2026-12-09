@@ -303,7 +303,9 @@ pub fn home_loaded() -> Option<std::rc::Rc<Home>> {
 fn header<H: ShopHost>(width: f32, window: &mut Window, cx: &mut Context<H>) -> impl IntoElement {
     let search = search_input(window, cx);
     let sel = TAB.with(Cell::get);
-    let compact = width < 980.;
+    let pad_l = phoenix_theme::space::md();
+    let tool_gap = phoenix_theme::space::xs();
+    let pad_r = tool_gap + 4.;
     let collapsed = search_collapsed(width, SEARCH_OPEN.with(Cell::get), &search.read(cx).value());
     let search_focus = search.clone();
     let promo = PROMO_TAB.with(|t| t.borrow().clone());
@@ -311,7 +313,7 @@ fn header<H: ShopHost>(width: f32, window: &mut Window, cx: &mut Context<H>) -> 
     let sel = if on_promo { usize::MAX } else { sel };
     let shops = GAME_SHOPS.with(|g| g.borrow().clone());
     let tabs = head_tabs(!shops.is_empty(), promo);
-    let gap = if compact { 16. } else { HEAD_TAB_GAP };
+    let gap = HEAD_TAB_GAP;
     let label = |t: &HeadTab| -> SharedString {
         match t {
             HeadTab::Page(0) => phoenix_i18n::t!("shop.tab_now"),
@@ -333,8 +335,8 @@ fn header<H: ShopHost>(width: f32, window: &mut Window, cx: &mut Context<H>) -> 
     let more_label = phoenix_i18n::t!("shop.tab_more");
     let more_w = text_w(window, &more_label, 16., FontWeight::MEDIUM) + 20.;
     let orbs_w = 24. + 20. + 2. + ORBS.with(Cell::get).map_or(0., |b| text_w(window, &b.to_string(), 16., FontWeight::SEMIBOLD));
-    let right_w = 10. + if collapsed { 32. } else { 256. } + 2. * if compact { 8. } else { 10. } + 32. + orbs_w;
-    let left_w = if compact { 14. + 24. + 16. } else { 20. + 24. + 44. } + 14.;
+    let right_w = tool_gap + if collapsed { 32. } else { 256. } + 2. * tool_gap + 32. + orbs_w;
+    let left_w = pad_l + 24. + 44. + pad_r;
     let last = last_visible_tab(&widths, width - left_w - right_w, more_w, gap);
     let (shown, hidden) = tabs.split_at((last + 1).min(tabs.len()));
     let hidden: Vec<HeadTab> = hidden.to_vec();
@@ -361,7 +363,7 @@ fn header<H: ShopHost>(width: f32, window: &mut Window, cx: &mut Context<H>) -> 
             .child(text)
             .when_some(caret, |d, open| d.child(glyph(if open { "chevron-up" } else { "chevron" }, 18., tk(idx::TEXT_DEFAULT))))
     };
-    let mut nav = div().min_w_0().overflow_hidden().flex().items_center().gap(z(gap)).ml(z(if compact { 16. } else { 44. }));
+    let mut nav = div().min_w_0().overflow_hidden().flex().items_center().gap(z(gap)).ml(z(44.));
     for t in shown {
         let tag = match t {
             HeadTab::Page(n) => format!("shop-tab-{n}"),
@@ -426,8 +428,8 @@ fn header<H: ShopHost>(width: f32, window: &mut Window, cx: &mut Context<H>) -> 
         .min_w_0()
         .overflow_hidden()
         .h(z(49.))
-        .pl(z(if compact { 14. } else { 20. }))
-        .pr(z(14.))
+        .pl(z(pad_l))
+        .pr(z(pad_r))
         .border_b_1()
         .border_color(tk(idx::BORDER_SUBTLE))
         .bg(tk(idx::BACKGROUND_BASE_LOWEST))
@@ -439,11 +441,11 @@ fn header<H: ShopHost>(width: f32, window: &mut Window, cx: &mut Context<H>) -> 
             div()
                 .flex_none()
                 .ml_auto()
-                .pl(z(10.))
+                .pl(z(tool_gap))
                 .flex()
                 .items_center()
                 .justify_end()
-                .gap(z(if compact { 8. } else { 10. }))
+                .gap(z(tool_gap))
                 .child(if collapsed {
                     pill("shop-search-icon")
                         .w(z(32.))
@@ -479,7 +481,7 @@ fn header<H: ShopHost>(width: f32, window: &mut Window, cx: &mut Context<H>) -> 
                         )
                         .into_any_element()
                 })
-                .child(pill("shop-wishlist").w(z(32.)).node("button", || "shop-wishlist".into()).child(glyph("heart", 16., tk(idx::INTERACTIVE_TEXT_DEFAULT))))
+                .child(pill("shop-wishlist").w(z(32.)).border_1().border_color(tk(idx::BORDER_MUTED)).node("button", || "shop-wishlist".into()).child(glyph("heart", 16., tk(idx::INTERACTIVE_TEXT_DEFAULT))))
                 .child(
                     pill("shop-orbs")
                         .node("button", || "shop-balance".into())

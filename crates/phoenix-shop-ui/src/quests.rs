@@ -851,7 +851,7 @@ fn header_bar<H: QuestHost>(cx: &mut Context<H>) -> AnyElement {
                         .bg(rgba(0x97979f1f))
                         .flex()
                         .items_center()
-                        .gap(z(8.))
+                        .gap(z(2.))
                         .child(orb_icon(20.))
                         .child(text(16., 20., FontWeight::SEMIBOLD, tk(idx::TEXT_STRONG), balance.map(|b| b.to_string()).unwrap_or_default()))
                         .node("button", || "quests-balance".into()),

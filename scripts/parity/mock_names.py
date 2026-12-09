@@ -6,6 +6,7 @@ from pathlib import Path
 
 DUMPS = Path("/mnt/windata/project-phoenix/dumps")
 OUT = Path("/mnt/windata/project-phoenix/compare/parity-mock.json")
+SHOP_MOCK = Path("/mnt/windata/project-phoenix/compare/shop-mock")
 ADMINISTRATOR = 8
 
 
@@ -93,6 +94,9 @@ def main():
         profile["tag"] = tag
     if profile:
         data["profile"] = profile
+    shop = {p.stem: str(p) for p in sorted(SHOP_MOCK.glob("*.json"))}
+    if shop:
+        data["shop"] = shop
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(data, ensure_ascii=False, indent=1))
     print(f"{a.out}: {len(users)} users, {len(roles)} roles, guild {guild!r}, channel {channel!r}")

@@ -882,6 +882,10 @@ impl Backend for MockBackend {
         });
         Box::pin(async move { Ok(v) })
     }
+    fn directory_get(&self, path: String) -> BoxFuture<serde_json::Value> {
+        let v = demo_directory_app(&path).unwrap_or(serde_json::Value::Null);
+        Box::pin(async move { Ok(v) })
+    }
     fn app_directory_collections(&self, _locale: String) -> BoxFuture<serde_json::Value> {
         let app = |id: u64, name: &str, desc: &str, pos: i64| {
             serde_json::json!({"position": pos, "application": {"id": id.to_string(), "name": name, "description": desc}})
@@ -1889,6 +1893,32 @@ static ARM_BEFORE_MAIN: extern "C" fn() = {
     }
     arm_before_main
 };
+
+fn demo_directory_app(path: &str) -> Option<serde_json::Value> {
+    let rest = path.strip_prefix("/application-directory-static/applications/")?;
+    let id = rest.split_once('?').map_or(rest, |(id, _)| id);
+    if let Some(id) = id.strip_suffix("/similar") {
+        id.parse::<u64>().ok()?;
+        return Some(serde_json::json!([]));
+    }
+    let (name, desc) = match id.parse::<u64>().ok()? {
+        9001 => ("Pixel Garden", "Grow a shared garden with friends."),
+        9002 => ("Word Ladder", "One daily word puzzle for the whole server."),
+        9003 => ("Tiny Racers", "Quick races for up to eight players."),
+        9004 => ("Watch Party", "Watch videos together in sync."),
+        9005 => ("Hex Tiles", "Slide hexagons into place."),
+        9006 => ("Sudoku Club", "Solve the daily grid together."),
+        9007 => ("Block Drop", "Clear lines before the stack fills."),
+        _ => return None,
+    };
+    Some(serde_json::json!({
+        "id": id,
+        "name": name,
+        "description": desc,
+        "categories": [{"id": 2, "name": "Games"}],
+        "directory_entry": {"short_description": desc, "guild_count": 12400, "supported_locales": ["en-US", "fr"]},
+    }))
+}
 
 #[cfg(test)]
 mod tests {

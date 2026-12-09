@@ -208,8 +208,13 @@ pub fn hero(lines: &[SharedString], desc: SharedString) -> AnyElement {
         .w_full()
         .h(z(HERO_H))
         .overflow_hidden()
-        .when(!light, |d| d.bg(gpui::black()))
-        .child(img(gpui::ImageSource::Render(hero_image(under))).absolute().inset_0().size_full().object_fit(gpui::ObjectFit::Fill))
+        .child(
+            div()
+                .absolute()
+                .inset_0()
+                .when(!light, |d| d.bg(gpui::black()))
+                .child(img(gpui::ImageSource::Render(hero_image(under))).size_full().object_fit(gpui::ObjectFit::Fill)),
+        )
         .child(
             div()
                 .absolute()
