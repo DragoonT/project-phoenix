@@ -593,6 +593,7 @@ fn button_with_bg(id: impl Into<ElementId>, label: impl Into<SharedString>, kind
     let fading = crate::hover::state(k).is_some_and(|(on, at)| on && at.elapsed() < std::time::Duration::from_millis(MANA_HOVER_MS));
     let root = crate::hover::track(crate::a11y::named(div().id(id), gpui::Role::Button, || label.clone()), k).relative();
     let base_bg = bg_override.unwrap_or_else(|| c(tok(bg)));
+    let hair = crate::viewport::hairline_css();
     let root = if fading {
         root.bg(gpui::transparent_black())
             .text_color(c(tok(hfg)))
@@ -611,7 +612,7 @@ fn button_with_bg(id: impl Into<ElementId>, label: impl Into<SharedString>, kind
                 k,
                 MANA_HOVER_MS,
                 crate::hover::EASE_OUT,
-                div().absolute().top(z(-1.)).left(z(-1.)).right(z(-1.)).bottom(z(-1.)).rounded(z(8.)).border_1(),
+                div().absolute().top(z(-hair)).left(z(-hair)).right(z(-hair)).bottom(z(-hair)).rounded(z(8.)).border(z(hair)),
                 move |d, t| d.border_color(crate::hover::mix(c(tok(border)), c(tok(hborder)), t)),
             ))
     } else {
@@ -621,11 +622,11 @@ fn button_with_bg(id: impl Into<ElementId>, label: impl Into<SharedString>, kind
         .flex_none()
         .items_center()
         .justify_center()
-        .h(z(40.))
+        .h(z(38. + hair * 2.))
         .min_w(z(100.))
         .px(z(14.67))
         .rounded(z(8.))
-        .border_1()
+        .border(z(hair))
         .active(move |s| s.bg(c(tok(abg))).text_color(c(tok(afg))).border_color(c(tok(aborder))))
         .cursor_pointer()
         .text_size(z(16.))
@@ -655,7 +656,7 @@ pub fn button_icon(id: impl Into<ElementId>, icon: &'static str, label: impl Int
 
 pub fn button_icon_sm(id: impl Into<ElementId>, icon: &'static str, label: impl Into<SharedString>, kind: BtnKind) -> gpui::Stateful<Div> {
     button_icon_sized(id, icon, 16., label, kind, None)
-        .h(z(32.))
+        .h(z(30. + crate::viewport::hairline_css() * 2.))
         .min_w(z(0.))
         .px(z(11.))
         .text_size(z(14.))
@@ -664,7 +665,7 @@ pub fn button_icon_sm(id: impl Into<ElementId>, icon: &'static str, label: impl 
 
 pub fn button_icon_sm_bg(id: impl Into<ElementId>, icon: &'static str, label: impl Into<SharedString>, kind: BtnKind, bg: gpui::Hsla) -> gpui::Stateful<Div> {
     button_icon_sized(id, icon, 16., label, kind, Some(bg))
-        .h(z(32.))
+        .h(z(30. + crate::viewport::hairline_css() * 2.))
         .min_w(z(0.))
         .px(z(11.))
         .text_size(z(14.))
@@ -692,7 +693,7 @@ fn button_icon_sized(id: impl Into<ElementId>, icon: &'static str, icon_px: f32,
 }
 
 pub fn button_sm(id: impl Into<ElementId>, label: impl Into<SharedString>, kind: BtnKind) -> gpui::Stateful<Div> {
-    button(id, label, kind).h(z(32.)).min_w(z(60.)).px(z(10.67)).text_size(z(14.)).line_height(z(18.))
+    button(id, label, kind).h(z(30. + crate::viewport::hairline_css() * 2.)).min_w(z(60.)).px(z(10.67)).text_size(z(14.)).line_height(z(18.))
 }
 
 pub fn select_field(id: impl Into<ElementId>, value: impl Into<SharedString>) -> gpui::Stateful<Div> {
