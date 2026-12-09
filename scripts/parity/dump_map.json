@@ -3644,7 +3644,10 @@
     }
    ],
    "view": "Member context menu",
-   "note": "different member/position in the dump; first demo member used; right click at x 1145.45, the right edge of the dump menu (members#2 center 1141.33 + 4.12 at 1.5x)"
+   "note": "different member/position in the dump; first demo member used; right click at x 1145.45, the right edge of the dump menu (members#2 center 1141.33 + 4.12 at 1.5x); PHX_MOCK_PARITY_DENY removes Manage Nicknames (1 << 27) for this dump only: it was taken without that permission (no Change Nickname row)",
+   "env": {
+    "PHX_MOCK_PARITY_DENY": "134217728"
+   }
   },
   "vanilla-menu-member-5.json": {
    "scene": "guild-chat",
@@ -3916,7 +3919,13 @@
     }
    ],
    "view": "Thread context menu",
-   "note": "demo forum #gallery (9160000), first post pinned and locked on the parity demo, shown as a list forum like the dump (not a media grid); right click at the dump pointer (833, 230) on the first post card (forum-post-<thread> in ui_tree)"
+   "note": "demo forum #gallery (9160000), first post pinned and locked on the parity demo, shown as a list forum like the dump (not a media grid); right click at the dump pointer (833, 230) on the first post card (forum-post-<thread> in ui_tree); a forum channel has no message list, composer, pins or threads button in the client (absent from the dump) nor in Phoenix, so those scene pairs are dropped",
+   "drop": [
+    "chat",
+    "composer",
+    "hdr-pin",
+    "hdr-threads"
+   ]
   },
   "vanilla-message-requests.json": {
    "scene": "home",

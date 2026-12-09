@@ -16,6 +16,7 @@ type ActiveMenu = (Rc<Vec<Nav>>, Point<Pixels>, Dismiss);
 pub enum MenuItem {
     Action { label: SharedString, icon: Option<SharedString>, subtext: Option<SharedString>, danger: bool, on_click: Handler },
     Separator,
+    Label(SharedString),
     Custom(AnyElement),
     Submenu { label: SharedString, items: Vec<MenuItem>, icon: Option<SharedString>, subtext: Option<SharedString>, danger: bool, on_click: Option<Handler> },
     Check {
@@ -460,6 +461,7 @@ pub fn debug_panels() -> ([f32; 4], [f32; 4], f32) {
 fn row_h(item: &MenuItem) -> f32 {
     match item {
         MenuItem::Separator => 16. + crate::viewport::hairline_css(),
+        MenuItem::Label(_) => 36.,
         MenuItem::Disabled { icon, .. } => if icon.is_some() { 36. } else { 34. },
         MenuItem::Leading { subtext, .. } => if subtext.is_some() { 52. } else { 36. },
         MenuItem::Custom(_) => 60.,
@@ -543,6 +545,19 @@ fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuI
                     .node("separator", || format!("menu-separator-{id}-{ix}"))
                     .into_any_element()
             }
+            MenuItem::Label(label) => div()
+                .flex_none()
+                .min_h(z(32.))
+                .p(z(8.))
+                .flex()
+                .items_center()
+                .text_size(z(14.))
+                .line_height(z(20.))
+                .font_weight(FontWeight::MEDIUM)
+                .text_color(c(tok(idx::TEXT_MUTED)))
+                .child(label_box(label))
+                .node("menu-label", move || format!("menu-label-{id}-{ix}"))
+                .into_any_element(),
             MenuItem::Custom(el) => el,
             MenuItem::Submenu { label, items, icon, subtext, danger, on_click } => {
                 let open = open_sub == Some(ix);

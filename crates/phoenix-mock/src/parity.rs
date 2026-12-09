@@ -4,6 +4,7 @@ use serde_json::Value;
 
 pub const ENV: &str = "PHX_MOCK_PARITY";
 pub const STREAM_ENV: &str = "PHX_MOCK_PARITY_STREAM";
+pub const DENY_ENV: &str = "PHX_MOCK_PARITY_DENY";
 pub const STREAMER: Id = Id(19_000_100);
 
 pub fn load() -> Option<&'static Value> {
@@ -23,7 +24,18 @@ pub fn shop(key: &str) -> Value {
 }
 
 pub fn guild_permissions(guild: Id) -> u64 {
-    load().filter(|_| guild == crate::PARITY_GUILD).and_then(|d| d.get("permissions")).and_then(Value::as_u64).unwrap_or(0)
+    let base = load().filter(|_| guild == crate::PARITY_GUILD).and_then(|d| d.get("permissions")).and_then(Value::as_u64).unwrap_or(0);
+    let deny = std::env::var(DENY_ENV).ok().and_then(|v| v.trim().parse::<u64>().ok()).unwrap_or(0);
+    without(base, deny)
+}
+
+fn without(base: u64, deny: u64) -> u64 {
+    const ADMINISTRATOR: u64 = 1 << 3;
+    if deny == 0 {
+        return base;
+    }
+    let all = if base & ADMINISTRATOR != 0 { !ADMINISTRATOR } else { base };
+    all & !deny
 }
 
 pub const CHANNEL: Id = Id(1006);
@@ -168,6 +180,17 @@ mod tests {
     use super::*;
 
     #[test]
+    fn deny_expands_administrator_then_removes_bits() {
+        let nick = 1 << 27;
+        assert_eq!(without(8, 0), 8);
+        let p = without(8, nick);
+        assert_eq!(p & 8, 0);
+        assert_eq!(p & nick, 0);
+        assert_ne!(p & (1 << 1), 0);
+        assert_eq!(without((1 << 1) | nick, nick), 1 << 1);
+    }
+
+    #[test]
     fn parity_names_replace_the_demo_ones() {
         let mut b = crate::MockBackend::new();
         let data = serde_json::json!({"guilds": ["Aperture"], "channels": {"general": "discussion"}, "users": [{"display": "Fox"}], "roles": ["A", "B", "C", "D"], "unread": [1006]});
@@ -206,3 +229,4 @@ mod tests {
         assert!(messages(DM, 0).is_empty());
     }
 }
+

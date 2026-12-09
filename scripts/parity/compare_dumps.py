@@ -409,7 +409,8 @@ def compare(spec, dump, tree, labels):
                 break
         else:
             if e.get("text") and e["role"] not in ("message", "list", "window"):
-                pairs.append({"phoenix": key, "dump": {"text": e["text"]}, "auto": "text"})
+                sel = {"text": e["text"], "climb": "menuitem"} if key.startswith("menu-item-") else {"text": e["text"]}
+                pairs.append({"phoenix": key, "dump": sel, "auto": "text"})
     rows = []
     for p in pairs:
         pe = phoenix_find(tree, p["phoenix"])

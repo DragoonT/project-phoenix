@@ -150,10 +150,8 @@ fn quick_strip<H: MenuHost>(e: &Entity<H>, ch: Id, id: Id, quick: Vec<QuickReact
 }
 
 fn reminder_items<H: MenuHost>(e: &Entity<H>, ch: Id, id: Id) -> Vec<MenuItem> {
-    let mut out: Vec<MenuItem> = REMINDERS
-        .iter()
-        .map(|&(k, secs)| item(t!(k), None, act(e, move |a, cx| a.remind_message(ch, id, due_for(secs), cx))))
-        .collect();
+    let mut out = vec![MenuItem::Label(t!("msg.remind.group"))];
+    out.extend(REMINDERS.iter().map(|&(k, secs)| item(t!(k), None, act(e, move |a, cx| a.remind_message(ch, id, due_for(secs), cx)))));
     if let Some(due) = next_monday_9am(chrono::Local::now()) {
         out.push(item(t!("msg.remind.monday"), None, act(e, move |a, cx| a.remind_message(ch, id, due, cx))));
     }
