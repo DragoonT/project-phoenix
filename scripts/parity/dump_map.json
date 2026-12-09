@@ -5730,10 +5730,10 @@
     {
      "phoenix": "pe-scope",
      "dump": {
-      "cls": "container_VrghH6",
+      "cls": "selectButton_VrghH6",
       "within": [
-       35,
-       37
+       39,
+       41
       ]
      }
     },
@@ -5755,7 +5755,10 @@
        84,
        86
       ]
-     }
+     },
+     "ignore": [
+      "w"
+     ]
     },
     {
      "phoenix": "button-pe-add-widget",
@@ -5769,7 +5772,7 @@
     }
    ],
    "view": "User Settings > Profiles editor",
-   "note": "profile switcher popout open on the main profile"
+   "note": "profile switcher popout open on the main profile; the reference list overflows (many servers) so its rows leave a stable scrollbar gutter, row width is not compared"
   },
   "vanilla-settings-profile-editor.json": {
    "scene": "settings",

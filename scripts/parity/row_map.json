@@ -1802,6 +1802,55 @@
         "y",
         "h"
       ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| tabs | #3479 `tabBarItem_y4ZEM5`",
+      "dumps": [
+        "vanilla-settings-profile-editor-activity.json",
+        "vanilla-settings-profile-editor-scrolled.json"
+      ],
+      "elements": [
+        "pe-tab-0",
+        "pe-tab-1",
+        "pe-tab-2",
+        "button-pe-add-widget"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| tabs | #3476-#3485",
+      "dumps": [
+        "vanilla-settings-profile-editor-activity.json",
+        "vanilla-settings-profile-editor-scrolled.json"
+      ],
+      "elements": [
+        "pe-tab-0",
+        "pe-tab-1",
+        "pe-tab-2",
+        "button-pe-add-widget"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| profile switcher | #3178",
+      "dumps": [
+        "vanilla-settings-profile-editor-switcher.json"
+      ],
+      "elements": [
+        "pe-scope"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| switcher popout |",
+      "dumps": [
+        "vanilla-settings-profile-editor-switcher.json"
+      ],
+      "elements": [
+        "pe-scope-list",
+        "pe-scope-main"
+      ]
     }
   ]
 }
