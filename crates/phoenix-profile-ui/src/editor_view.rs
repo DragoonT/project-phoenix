@@ -312,7 +312,7 @@ pub fn styles_panel<H: EditorHost>(app: &H, e: &EditorState, modal: Option<Modal
             .border_l_1()
             .border_color(c(tok(idx::BORDER_NORMAL)))
             .child(div().absolute().top_0().bottom_0().right_0().w(px(1.)).bg(c(tok(idx::BORDER_SUBTLE)))),
-        None => div().w(z(242.)).pt(z(32.)).bg(c(tok(idx::BACKGROUND_BASE_LOWEST))).border_l_1().border_r_1().border_color(c(tok(idx::BORDER_SUBTLE))),
+        None => div().w(z(242.)).pt(z(32.)).bg(c(tok(idx::MODAL_BACKGROUND))).border_l_1().border_r_1().border_color(c(tok(idx::BORDER_SUBTLE))),
     };
     panel
         .tag(|| "pe-styles-panel".into())
@@ -792,9 +792,9 @@ pub fn render<H: EditorHost>(app: &H, window: &mut Window, cx: &mut Context<H>) 
         .right(z(8.))
         .size(z(31.))
         .rounded(z(8.))
-        .bg(c(tok(idx::CONTROL_SECONDARY_BACKGROUND_DEFAULT)))
+        .bg(gpui::hsla(0., 0., 1., 0.08))
         .tag(|| "pe-close".into())
-        .hover(|s| s.bg(c(tok(idx::CONTROL_SECONDARY_BACKGROUND_HOVER))))
+        .hover(|s| s.bg(gpui::hsla(0., 0., 1., 0.16)))
         .flex()
         .items_center()
         .justify_center()
