@@ -35,6 +35,7 @@ pub fn profile(user: Id, users: &[User]) -> Profile {
         mutual_guild_ids: vec![Id(100), Id(101)],
         premium_since: Some(1_620_000_000),
         theme: parity.is_none().then_some((0x2b1a5e, 0x8a3ffc)),
+        badges: crate::parity::badges(user),
         ..Default::default()
     }
 }

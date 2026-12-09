@@ -9,6 +9,8 @@ pub const ABOVE_ENV: &str = "PHX_MOCK_PARITY_ABOVE";
 pub const CALL_ENV: &str = "PHX_MOCK_PARITY_CALL";
 pub const TARGET_SIZE_ENV: &str = "PHX_MOCK_PARITY_TARGET_SIZE";
 pub const STREAMER: Id = Id(19_000_100);
+pub const TARGET: Id = Id(2);
+const DISCORD_EPOCH_MS: i64 = 1_420_070_400_000;
 
 pub fn load() -> Option<&'static Value> {
     static DATA: std::sync::OnceLock<Option<Value>> = std::sync::OnceLock::new();
@@ -17,6 +19,52 @@ pub fn load() -> Option<&'static Value> {
         serde_json::from_str(&std::fs::read_to_string(path).ok()?).ok()
     })
     .as_ref()
+}
+
+fn profile_value(key: &str) -> Option<&'static Value> {
+    load()?.get("profile")?.get(key)
+}
+
+pub fn custom_status() -> Option<&'static str> {
+    profile_value("status")?.as_str()
+}
+
+pub fn badges(user: Id) -> Vec<phoenix_backend::types::presence::Badge> {
+    let n = profile_value("badges").and_then(Value::as_u64).filter(|_| user == TARGET).unwrap_or(0);
+    (1..=n)
+        .map(|k| phoenix_backend::types::presence::Badge {
+            id: format!("parity-{k}").into(),
+            description: format!("Badge {k}").into(),
+            icon: crate::demo_media::server_badge_url(20).into(),
+            link: None,
+            tip: None,
+        })
+        .collect()
+}
+
+pub fn feed(now_s: i64) -> Vec<phoenix_backend::types::commands::InventoryEntry> {
+    load().map(|d| feed_from(d, now_s)).unwrap_or_default()
+}
+
+fn feed_from(data: &Value, now_s: i64) -> Vec<phoenix_backend::types::commands::InventoryEntry> {
+    let Some(cards) = data.get("feed").and_then(Value::as_array) else { return Vec::new() };
+    cards
+        .iter()
+        .enumerate()
+        .filter_map(|(k, c)| {
+            let at_ms = (now_s - c.get("days")?.as_i64()? * 86_400) * 1000 - k as i64;
+            let flag = |key: &str| c.get(key).and_then(Value::as_bool).unwrap_or(false);
+            Some(phoenix_backend::types::commands::InventoryEntry {
+                id: Id(((at_ms - DISCORD_EPOCH_MS).max(0) as u64) << 22),
+                author: Id(c.get("user")?.as_u64()?),
+                game: Some(c.get("game")?.as_str()?.to_owned()),
+                content_type: 1,
+                first_time: flag("first_time"),
+                resurrected: flag("resurrected"),
+                ..Default::default()
+            })
+        })
+        .collect()
 }
 
 pub fn account(key: &str) -> Option<&'static str> {
@@ -178,8 +226,20 @@ pub fn apply(data: &Value, users: &mut [User], guilds: &mut [Guild], channels: &
         if let Some(me) = members.get_mut(gid).and_then(|ms| ms.iter_mut().find(|m| m.user == crate::ME)) {
             me.roles.push(mine.id);
         }
+        let mine_id = mine.id;
         out.insert(0, mine);
         *list = out;
+        let want = profile_value("roles").and_then(Value::as_u64).unwrap_or(0) as usize;
+        if let Some(m) = members.get_mut(gid).and_then(|ms| ms.iter_mut().find(|m| m.user == TARGET)) {
+            for r in list.iter().rev() {
+                if m.roles.len() >= want {
+                    break;
+                }
+                if r.id != mine_id && !m.roles.contains(&r.id) {
+                    m.roles.push(r.id);
+                }
+            }
+        }
     }
     if let Some(tag) = data.get("profile").and_then(|p| p.get("tag")).and_then(Value::as_str)
         && let Some((gid, list)) = roles.first()
@@ -309,6 +369,29 @@ mod tests {
         let top = list.iter().max_by_key(|r| r.position).unwrap();
         assert!(top.hoist);
         assert!(inner.members[gid].iter().any(|m| m.user == STREAMER && m.roles == [top.id]));
+    }
+
+    #[test]
+    fn the_target_member_gets_the_dump_role_count() {
+        let mut b = crate::MockBackend::new();
+        let data = serde_json::json!({"roles": ["A", "B", "C", "D", "E", "F"], "profile": {"roles": 5}});
+        let inner = std::sync::Arc::get_mut(&mut b.inner).unwrap().get_mut().unwrap();
+        apply(&data, &mut inner.users, &mut inner.guilds, &mut inner.channels, &mut inner.roles, &mut inner.members, &mut inner.settings);
+        let gid = inner.roles[0].0;
+        let m = inner.members[&gid].iter().find(|m| m.user == TARGET).unwrap();
+        assert_eq!(m.roles.len(), 5);
+    }
+
+    #[test]
+    fn feed_entries_are_dated_by_their_snowflake() {
+        let now = 1_800_000_000;
+        let data = serde_json::json!({"feed": [{"user": 3, "game": "Hearts of Iron IV", "days": 3, "first_time": true}, {"user": 5, "game": "VALORANT", "days": 1, "resurrected": true}]});
+        let f = feed_from(&data, now);
+        assert_eq!(f.len(), 2);
+        assert_eq!((now - phoenix_backend::snowflake_time(f[0].id.0)) / 86_400, 3);
+        assert_eq!((now - phoenix_backend::snowflake_time(f[1].id.0)) / 86_400, 1);
+        assert!(f[0].first_time && !f[0].resurrected && f[1].resurrected);
+        assert_eq!((f[0].author, f[0].game.as_deref(), f[0].content_type), (Id(3), Some("Hearts of Iron IV"), 1));
     }
 
     #[test]

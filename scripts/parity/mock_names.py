@@ -29,8 +29,35 @@ def unique(xs):
 
 
 def within(ns, cls):
-    by = {n["i"]: n for n in ns}
     root = next((n for n in ns if cls in (n.get("cls") or "")), None)
+    return within_node(ns, root) if root else []
+
+
+def under(ns, cls):
+    return texts(within(ns, cls), lambda n: True)
+
+
+def feed(ns, users):
+    cards, by = [], {n["i"]: n for n in ns}
+    for n in ns:
+        if n.get("tag") != "h3" or "lineClamp1_" not in (n.get("cls") or ""):
+            continue
+        card = by.get(n["p"])
+        while card and "Il y a" not in " ".join(t for t in texts(within_node(ns, card), lambda m: True)):
+            card = by.get(card["p"])
+        if not card:
+            continue
+        inner = within_node(ns, card)
+        name = next(iter(texts(inner, lambda m: "name_Wo4EpK" in (m.get("cls") or ""))), None)
+        days = next((int(m.group(1)) for t in texts(inner, lambda m: True) if (m := re.match(r"^Il y a (\d+)j$", t))), None)
+        labels = texts(inner, lambda m: "badgeLabel_" in (m.get("cls") or ""))
+        if name in users and days is not None:
+            cards.append({"user": users.index(name) + 2, "game": n["text"].strip(), "days": days, "first_time": "Nouveau joueur" in labels, "resurrected": "Résurrection" in labels})
+    return cards
+
+
+def within_node(ns, root):
+    by = {n["i"]: n for n in ns}
 
     def inside(n):
         while n:
@@ -39,11 +66,7 @@ def within(ns, cls):
             n = by.get(n["p"])
         return False
 
-    return [n for n in ns if inside(n)] if root else []
-
-
-def under(ns, cls):
-    return texts(within(ns, cls), lambda n: True)
+    return [n for n in ns if inside(n)]
 
 
 def main():
@@ -92,8 +115,18 @@ def main():
         profile["pronouns"] = " ".join(texts(row, lambda n: "pronouns_" in (n.get("cls") or "")))
     if tag:
         profile["tag"] = tag
+    popout = nodes("vanilla-profile-popout.json")
+    status = next(iter(texts(popout, lambda n: "statusText_" in (n.get("cls") or ""))), None)
+    if status:
+        profile["status"] = status
+    profile["badges"] = sum("badge_IqWmhA" in (n.get("cls") or "") for n in popout)
+    more = next((int(m.group(1)) for n in popout if (m := re.match(r"^Voir (\d+) de plus$", n.get("aria") or ""))), 0)
+    profile["roles"] = sum("roleTag_" in (n.get("cls") or "") for n in popout) + more
     if profile:
         data["profile"] = profile
+    cards = feed(nodes("vanilla-members.json"), users)
+    if cards:
+        data["feed"] = cards
     account = {}
     acct = nodes("vanilla-account-status-sub.json")
     acct_bio = " ".join(under(acct, "bioText_qjJ3Wv"))

@@ -976,7 +976,7 @@ impl Backend for MockBackend {
             wishlist: "7".into(),
             added_at: parse_ms(at),
         };
-        let items = if user == Id(2) {
+        let items = if user == Id(2) && parity::load().is_none() {
             vec![
                 it("3", "Fall Leaves", "2026-10-02T12:00:00+00:00"),
                 it("5", "Ramen", "2026-11-25T12:00:00+00:00"),
@@ -988,7 +988,7 @@ impl Backend for MockBackend {
         Box::pin(async move { Ok(items) })
     }
     fn wishlist_acked(&self, user: Id) -> BoxFuture<Option<i64>> {
-        let at = (user == Id(2)).then(|| phoenix_backend::types::wishlist::parse_ms("2026-11-01T00:00:00+00:00")).flatten();
+        let at = (user == Id(2) && parity::load().is_none()).then(|| phoenix_backend::types::wishlist::parse_ms("2026-11-01T00:00:00+00:00")).flatten();
         Box::pin(async move { Ok(at) })
     }
     fn nitro_tier(&self) -> Option<u8> {
@@ -1421,6 +1421,26 @@ impl Backend for MockBackend {
             if let Some(members) = members {
                 let playing: Vec<Id> = members.iter().filter(|m| m.presence != Presence::Offline && !(m.user == ME && crate::parity::load().is_some())).map(|m| m.user).take(3).collect();
                 self.emit_later(Duration::from_millis(60), move || AppEvent::GuildMembers { guild: g, members });
+                if let Some(text) = parity::custom_status() {
+                    let activities = vec![phoenix_backend::types::presence::Activity {
+                        kind: phoenix_backend::types::presence::ActivityKind::Custom,
+                        name: "Custom Status".into(),
+                        details: None,
+                        state: Some(text.into()),
+                        emoji: None,
+                        url: None,
+                        display_type: None,
+                        image: None,
+                        start: None,
+                        application_id: None,
+                        party: None,
+                        platform: None,
+                        flags: 0,
+                    }];
+                    let user = parity::TARGET;
+                    self.emit_later(Duration::from_millis(80), move || AppEvent::Activities { user, activities });
+                    return Box::pin(async { Ok(()) });
+                }
                 let games = ["Hearts of Iron IV", "Fortnite", "VALORANT"];
                 for (k, user) in playing.into_iter().enumerate() {
                     let activities = vec![phoenix_backend::types::presence::Activity {
@@ -1756,6 +1776,10 @@ impl Backend for MockBackend {
                     let users: Vec<Id> = inner.lock().map(|i| i.users.iter().map(|u| u.id).collect()).unwrap_or_default();
                     ParityReply::ForumPosts { posts: media_posts(&users), has_more: false }
                 })
+            }
+            ParityRequest::ContentInventory if parity::load().is_some() => {
+                let entries = parity::feed(now());
+                Box::pin(async move { Ok(ParityReply::Inventory(entries)) })
             }
             ParityRequest::ArchivedThreads { channel } if channel == MEDIA_CHANNEL => Box::pin(async { Ok(ParityReply::ForumPosts { posts: vec![], has_more: false }) }),
             ParityRequest::ArchivedThreads { .. } => {
