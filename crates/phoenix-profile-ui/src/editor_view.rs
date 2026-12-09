@@ -138,6 +138,7 @@ pub fn styles_panel<H: EditorHost>(app: &H, e: &EditorState, modal: Option<Modal
         .child(
             div().py(z(4.)).child(
                 div()
+                    .tag(|| "pe-scope".into())
                     .id("pe-scope")
                     .flex()
                     .items_center()
@@ -366,7 +367,9 @@ pub fn styles_panel<H: EditorHost>(app: &H, e: &EditorState, modal: Option<Modal
 
 pub fn switcher<H: EditorHost>(app: &H, e: &EditorState, cx: &mut Context<H>) -> Div {
     let row = |id: SharedString, icon: AnyElement, name: SharedString, sub: Option<SharedString>, sel: bool| {
+        let key = id.to_string();
         div()
+            .tag(move || key)
             .id(id)
             .flex()
             .items_center()
@@ -420,7 +423,7 @@ pub fn switcher<H: EditorHost>(app: &H, e: &EditorState, cx: &mut Context<H>) ->
         .border_1()
         .border_color(c(tok(idx::BORDER_SUBTLE)))
         .shadow(vec![gpui::BoxShadow { color: c(tok(idx::OPACITY_BLACK_16)), offset: gpui::point(z(0.), z(2.)), blur_radius: z(8.), spread_radius: z(0.), inset: false }])
-        .child(div().id("pe-scope-list").max_h(z(212.)).overflow_y_scroll().flex().flex_col().child(main).children(guilds))
+        .child(div().tag(|| "pe-scope-list".into()).id("pe-scope-list").max_h(z(212.)).overflow_y_scroll().flex().flex_col().child(main).children(guilds))
 }
 
 pub fn card<H: EditorHost>(app: &H, e: &EditorState, bio_focused: bool, cx: &mut Context<H>) -> Div {
@@ -689,6 +692,7 @@ pub fn tabs<H: EditorHost>(app: &H, e: &EditorState, cx: &mut Context<H>) -> Div
     let bar = div().flex().gap(z(30.)).border_b_1().border_color(c(tok(idx::BORDER_SUBTLE))).children(labels.iter().enumerate().map(|(i, k)| {
         let sel = e.tab == i;
         div()
+            .tag(|| format!("pe-tab-{i}"))
             .id(SharedString::from(format!("pe-tab-{i}")))
             .pb(z(16.))
             .border_b_2()

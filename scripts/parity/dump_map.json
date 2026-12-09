@@ -5466,9 +5466,57 @@
      "y": 417,
      "delta_y": 3000,
      "wait": 0.6
+    },
+    {
+     "tool": "click",
+     "id": "pe-tab-1",
+     "wait": 0.6
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "pe-tab-0",
+     "dump": {
+      "cls": "tabBarItem_y4ZEM5",
+      "within": [
+       99,
+       101
+      ],
+      "x_within": [
+       770,
+       771
+      ]
+     }
+    },
+    {
+     "phoenix": "pe-tab-1",
+     "dump": {
+      "cls": "tabBarItem_y4ZEM5",
+      "within": [
+       99,
+       101
+      ],
+      "x_within": [
+       848,
+       849
+      ]
+     }
+    },
+    {
+     "phoenix": "pe-tab-2",
+     "dump": {
+      "cls": "tabBarItem_y4ZEM5",
+      "within": [
+       99,
+       101
+      ],
+      "x_within": [
+       926,
+       927
+      ]
+     }
+    }
+   ],
    "detail": [
     {
      "glob": "button-pe-msg",
@@ -5480,7 +5528,7 @@
     }
    ],
    "view": "User Settings > Profiles editor",
-   "note": "profile editor; switcher/activity/scroll sub-states not reproduced yet"
+   "note": "profile editor, Activity tab selected in the preview"
   },
   "vanilla-settings-profile-editor-scrolled.json": {
    "scene": "settings",
@@ -5508,6 +5556,48 @@
        149
       ]
      }
+    },
+    {
+     "phoenix": "pe-tab-0",
+     "dump": {
+      "cls": "tabBarItem_y4ZEM5",
+      "within": [
+       99,
+       101
+      ],
+      "x_within": [
+       770,
+       771
+      ]
+     }
+    },
+    {
+     "phoenix": "pe-tab-1",
+     "dump": {
+      "cls": "tabBarItem_y4ZEM5",
+      "within": [
+       99,
+       101
+      ],
+      "x_within": [
+       848,
+       849
+      ]
+     }
+    },
+    {
+     "phoenix": "pe-tab-2",
+     "dump": {
+      "cls": "tabBarItem_y4ZEM5",
+      "within": [
+       99,
+       101
+      ],
+      "x_within": [
+       926,
+       927
+      ]
+     }
     }
    ],
    "view": "User Settings > Profiles editor",
@@ -5527,9 +5617,44 @@
      "y": 417,
      "delta_y": 3000,
      "wait": 0.6
+    },
+    {
+     "tool": "click",
+     "id": "pe-scope",
+     "wait": 0.6
     }
    ],
    "pairs": [
+    {
+     "phoenix": "pe-scope",
+     "dump": {
+      "cls": "container_VrghH6",
+      "within": [
+       35,
+       37
+      ]
+     }
+    },
+    {
+     "phoenix": "pe-scope-list",
+     "dump": {
+      "cls": "scrollerBase",
+      "within": [
+       84,
+       86
+      ]
+     }
+    },
+    {
+     "phoenix": "pe-scope-main",
+     "dump": {
+      "cls": "listBoxItem_b5PEJH",
+      "within": [
+       84,
+       86
+      ]
+     }
+    },
     {
      "phoenix": "button-pe-add-widget",
      "dump": {
@@ -5542,7 +5667,7 @@
     }
    ],
    "view": "User Settings > Profiles editor",
-   "note": "profile editor; switcher/activity/scroll sub-states not reproduced yet"
+   "note": "profile switcher popout open on the main profile"
   },
   "vanilla-settings-profile-editor.json": {
    "scene": "settings",
