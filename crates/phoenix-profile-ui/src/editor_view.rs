@@ -162,7 +162,7 @@ pub fn styles_panel<H: EditorHost>(app: &H, e: &EditorState, modal: Option<Modal
                     .child(
                         gpui::svg()
                             .path(icons::path("chevron"))
-                            .size(z(16.))
+                            .size(z(18.))
                             .text_color(c(tok(idx::ICON_STRONG)))
                             .when(e.switcher_open, |s| s.with_transformation(gpui::Transformation::rotate(gpui::radians(std::f32::consts::PI)))),
                     )
@@ -315,6 +315,7 @@ pub fn styles_panel<H: EditorHost>(app: &H, e: &EditorState, modal: Option<Modal
         None => div().w(z(242.)).pt(z(32.)).bg(c(tok(idx::BACKGROUND_BASE_LOWEST))).border_l_1().border_r_1().border_color(c(tok(idx::BORDER_SUBTLE))),
     };
     panel
+        .tag(|| "pe-styles-panel".into())
         .relative()
         .h_full()
         .flex_none()
@@ -792,6 +793,7 @@ pub fn render<H: EditorHost>(app: &H, window: &mut Window, cx: &mut Context<H>) 
         .size(z(31.))
         .rounded(z(8.))
         .bg(c(tok(idx::CONTROL_SECONDARY_BACKGROUND_DEFAULT)))
+        .tag(|| "pe-close".into())
         .hover(|s| s.bg(c(tok(idx::CONTROL_SECONDARY_BACKGROUND_HOVER))))
         .flex()
         .items_center()

@@ -647,7 +647,8 @@
         "pe-tile-name-style",
         "pe-tile-nameplate",
         "pe-tile-theme"
-      ]
+      ],
+      "from_warning": true
     },
     {
       "doc": "docs/parity/settings.md",
@@ -2276,6 +2277,117 @@
         "y",
         "w",
         "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| category title → first row |",
+      "dumps": [
+        "vanilla-settings-02*",
+        "vanilla-settings-03*",
+        "vanilla-settings-04*",
+        "vanilla-settings-09*",
+        "vanilla-settings-10*",
+        "vanilla-settings-13*"
+      ],
+      "elements": [
+        "heading-*",
+        "setting-row-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "y"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| 09 Accessibility | Text Readability and below |",
+      "dumps": [
+        "vanilla-settings-09*"
+      ],
+      "elements": [
+        "heading-lisibilité-du-texte",
+        "setting-row-taille-du-texte-dans-le-chat",
+        "setting-row-toujours-souligner-les-liens",
+        "switch-sw-knob-underline"
+      ],
+      "check": [
+        "x",
+        "y",
+        "h"
+      ],
+      "from_warning": true
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| profile-editor | « Your widgets » header |",
+      "dumps": [
+        "vanilla-settings-profile-editor.json",
+        "vanilla-settings-profile-editor-scrolled.json",
+        "vanilla-settings-profile-editor-switcher.json"
+      ],
+      "elements": [
+        "button-pe-add-widget"
+      ],
+      "check": [
+        "x",
+        "y",
+        "h"
+      ],
+      "from_warning": true
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| buttons 2-3 px wide |",
+      "dumps": [
+        "vanilla-settings-07*"
+      ],
+      "elements": [
+        "button-vs-mic-test"
+      ],
+      "check": [
+        "x",
+        "w",
+        "h"
+      ],
+      "from_warning": true
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| buttons 2-3 px wide |",
+      "dumps": [
+        "vanilla-settings-09*"
+      ],
+      "elements": [
+        "button-a11y-sample"
+      ],
+      "check": [
+        "x",
+        "w",
+        "h"
+      ],
+      "from_warning": true
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| styles panel | #3170",
+      "dumps": [
+        "vanilla-settings-profile-editor.json"
+      ],
+      "elements": [
+        "pe-styles-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| close | #3164",
+      "dumps": [
+        "vanilla-settings-profile-editor.json"
+      ],
+      "elements": [
+        "pe-close"
       ]
     }
   ]

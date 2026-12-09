@@ -6046,6 +6046,40 @@
        174
       ]
      }
+    },
+    {
+     "phoenix": "pe-styles-panel",
+     "dump": {
+      "cls": "panel_BfN7RR",
+      "within": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "phoenix": "pe-close",
+     "dump": {
+      "cls": "button_F7qvhY",
+      "within": [
+       40,
+       41
+      ],
+      "x_within": [
+       1193,
+       1194
+      ]
+     }
+    },
+    {
+     "phoenix": "button-pe-add-widget",
+     "dump": {
+      "cls": "button_F7qvhY",
+      "within": [
+       147,
+       149
+      ]
+     }
     }
    ],
    "view": "User Settings > Profiles editor",
