@@ -20,7 +20,7 @@ Fixed in this batch: Account Edit buttons (md size), search options popout borde
 | `vanilla-self-popout.json` | 2/25 | stale:11 false-match:10 unmapped:2 | stale-dump: same older layout as above |
 | `vanilla-modal-custom-status.json` | 7/29 | stale:10 false-match:10 unmapped:2 | stale-dump (layout); save button 40.7 vs 39 = 1 px border vs 0.67 px hairline at dpr 1.5 |
 | `vanilla-voice-channel-chat.json` | 7/24 | unmapped:8 gap:6 false-match:3 | unmapped header/members in the voice chat scene |
-| `vanilla-menu-guild.json` | 11/26 | gap:15 | REAL GAP (menus): guild context menu is 240 px wide in the client, 222 in Phoenix; every row is 18 px narrower |
+| `vanilla-menu-guild.json` | | | recaptured 2026-12-09, see context-menus.md |
 | `vanilla-settings-01-Compte.json` | 9/24 | false-match:10 gap:5 | REAL GAP fixed: Edit buttons were sm (32 px, 14 px text), client uses md (38 px + border, 16 px); title widths are text-node false matches |
 | `vanilla-inbox-0.json` | 11/24 | gap:11 false-match:2 | harness fixed: automation host drew no window buttons, so the inbox anchored 117 px further right; popout height 594 vs 465 and friend-request badge = demo data |
 | `vanilla-server-profile.json` | 1/14 | unmapped:11 false-match:2 | unmapped: server profile editor is not paired yet |
@@ -30,7 +30,7 @@ Fixed in this batch: Account Edit buttons (md size), search options popout borde
 | `vanilla-inbox-1.json` | 11/23 | gap:10 false-match:2 | same as inbox-0 |
 | `vanilla-inbox-2.json` | 11/23 | gap:10 false-match:2 | same as inbox-0 |
 | `vanilla-inbox-3.json` | 11/23 | gap:10 false-match:2 | same as inbox-0 |
-| `vanilla-menu-guild-other.json` | 11/22 | gap:11 | REAL GAP (menus): same 240 px guild menu width |
+| `vanilla-menu-guild-other.json` | | | recaptured 2026-12-09, see context-menus.md |
 | `vanilla-modal-create-guild.json` | 0/11 | false-match:10 gap:1 | false-match: sidebar text pairs from an older dump layout; modal-card bg/radius is a style read on a transparent wrapper |
 | `vanilla-modal-join-guild.json` | 0/11 | false-match:10 gap:1 | same as create-guild |
 | `search-date-calendar.json` | 0/11 | unmapped:11 | unmapped: date filter popouts have no pairs |
@@ -40,7 +40,6 @@ Fixed in this batch: Account Edit buttons (md size), search options popout borde
 | `search-date.json` | 0/11 | unmapped:11 | unmapped |
 | `vanilla-friends-all.json` | 27/37 | gap:9 unmapped:1 | demo-data: pending badge widens the tab, demo guild order moves rail icons; section/name widths are text-node false matches |
 | `vanilla-friends-online.json` | 27/37 | gap:9 unmapped:1 | same as friends-all |
-| `vanilla-menu-guild-other2.json` | 11/21 | gap:9 false-match:1 | REAL GAP (menus): same 240 px guild menu width |
 | `vanilla-forum-post-sidebar.json` | 2/10 | gap:4 unmapped:4 | stale-dump: captured with the post sidebar open at another width (header 384 px) |
 | `vanilla-guild-text-groups.json` | 3/11 | false-match:6 gap:2 | false-match: Account buttons paired to one dump node, settings nav shifted by the dump scroll |
 | `vanilla-shop-hover.json` | 4/12 | unmapped:5 gap:2 false-match:1 | unmapped: same |

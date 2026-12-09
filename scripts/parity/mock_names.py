@@ -64,13 +64,15 @@ def main():
                 break
         if channel:
             break
-    guild = next(iter(texts(nodes("vanilla-menu-guild.json"), lambda n: n.get("tag") == "h2" or "name_f37cb1" in (n.get("cls") or ""))), None)
+    guild = next(iter(texts(nodes("vanilla-guild-text.json"), lambda n: n.get("tag") == "h2" or "name_f37cb1" in (n.get("cls") or ""))), None)
+    admin_guilds = [101] if "Paramètres du serveur" in under(nodes("vanilla-menu-guild-other.json"), "menu_M3qk4j") else []
     data = {
         "guilds": [guild] if guild else [],
         "channels": {"general": channel} if channel else {},
         "users": [{"display": u} for u in users],
         "roles": roles,
         "permissions": ADMINISTRATOR,
+        "admin_guilds": admin_guilds,
         "developer_mode": True,
         "unread": [1006],
     }

@@ -25,7 +25,8 @@ pub fn shop(key: &str) -> Value {
 }
 
 pub fn guild_permissions(guild: Id) -> u64 {
-    let base = load().filter(|_| guild == crate::PARITY_GUILD).and_then(|d| d.get("permissions")).and_then(Value::as_u64).unwrap_or(0);
+    let listed = |d: &&Value| guild == crate::PARITY_GUILD || d.get("admin_guilds").and_then(Value::as_array).is_some_and(|a| a.iter().any(|v| v.as_u64() == Some(guild.0)));
+    let base = load().filter(listed).and_then(|d| d.get("permissions")).and_then(Value::as_u64).unwrap_or(0);
     let deny = std::env::var(DENY_ENV).ok().and_then(|v| v.trim().parse::<u64>().ok()).unwrap_or(0);
     without(base, deny)
 }

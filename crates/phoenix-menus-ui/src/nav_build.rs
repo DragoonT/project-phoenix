@@ -103,6 +103,7 @@ pub trait NavBuildHost: NavMenusHost + MenusHost + UiSlices + FavoritesHost {
     fn toggle_hide_muted(&mut self, guild: Id, cx: &mut Context<Self>);
     fn open_security_actions(&mut self, guild: Id, cx: &mut Context<Self>);
     fn open_report_raid(&mut self, guild: Id, cx: &mut Context<Self>);
+    fn open_report_guild(&mut self, guild: Id, cx: &mut Context<Self>);
     fn mark_nav_read(&mut self, target: Target, cx: &mut Context<Self>);
     fn mark_guilds_read(&mut self, guilds: Vec<Id>, cx: &mut Context<Self>);
     fn toggle_category_saved(&mut self, category: Id, cx: &mut Context<Self>);
@@ -466,6 +467,9 @@ fn guild_items<H: NavBuildHost>(app: &H, e: &Entity<H>, g: Id, items: &mut Vec<M
     if let Some(mv) = app.rail_move_item(e, RailRef::Guild(g)) {
         items.push(mv);
         items.push(MenuItem::Separator);
+    }
+    if !owner {
+        items.push(act(e, t!("menu.report_server"), move |a, _, cx| a.open_report_guild(g, cx)));
     }
     if app.guilds().iter().any(|x| x.id == g && x.community) && perms(app, g, app.incident_perms()) {
         let label = if app.under_lockdown(g) { t!("menu.security_actions_edit") } else { t!("menu.security_actions") };

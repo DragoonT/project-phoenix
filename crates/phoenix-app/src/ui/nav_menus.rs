@@ -252,6 +252,10 @@ impl NavBuildHost for PhoenixApp {
         PhoenixApp::open_report_raid(self, guild, cx)
     }
 
+    fn open_report_guild(&mut self, guild: Id, cx: &mut Context<Self>) {
+        PhoenixApp::open_report(self, phoenix_api::rest::reporting::ReportTarget::Guild { guild: phoenix_api::models::Snowflake(guild.0) }, cx)
+    }
+
     fn mark_nav_read(&mut self, target: Target, cx: &mut Context<Self>) {
         PhoenixApp::mark_nav_read(self, target, cx)
     }

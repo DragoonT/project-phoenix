@@ -3514,26 +3514,21 @@
      }
     }
    ],
-   "view": "Other guild context menu"
-  },
-  "vanilla-menu-guild-other2.json": {
-   "scene": "guild-chat",
-   "steps": [
-    {
-     "tool": "right_click",
-     "id": "guildsnav___102",
-     "wait": 0.6
-    }
-   ],
-   "pairs": [
-    {
-     "phoenix": "menu",
-     "dump": {
-      "cls": "menu_M3qk4j"
-     }
-    }
-   ],
-   "view": "Other guild context menu"
+   "view": "Other guild context menu",
+   "note": "captured 2026-12-09 on a group DM route, so only the menu is compared; the 23/11 capture had the old Copy Server ID row",
+   "drop": [
+    "user-panel",
+    "sidebar",
+    "channel-header",
+    "hdr-search",
+    "hdr-pin",
+    "hdr-threads",
+    "hdr-bell",
+    "hdr-members",
+    "chat",
+    "composer",
+    "members"
+   ]
   },
   "vanilla-menu-guild.json": {
    "scene": "guild-chat",
@@ -3552,7 +3547,21 @@
      }
     }
    ],
-   "view": "Guild context menu"
+   "view": "Guild context menu",
+   "note": "captured 2026-12-09 on a group DM route, so only the menu is compared; the 23/11 capture had the old Copy Server ID row",
+   "drop": [
+    "user-panel",
+    "sidebar",
+    "channel-header",
+    "hdr-search",
+    "hdr-pin",
+    "hdr-threads",
+    "hdr-bell",
+    "hdr-members",
+    "chat",
+    "composer",
+    "members"
+   ]
   },
   "vanilla-menu-image.json": {
    "scene": "dm",
