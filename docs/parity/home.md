@@ -296,7 +296,7 @@ Game shop page (02/12, lot 8). Sources: chunk `60f2e671c3405cca.js` (module 9807
 
 ## Captures still needed
 
-These ⚠/❌ rows have no reference dump yet, so `compare_dumps.py` cannot measure them. Each capture is a DOM dump (`.json` + `.png`, same dumper as the other `vanilla-*` files) taken at 1280×700, dpr 1.5, client zoom 125 %, saved to `/mnt/windata/project-phoenix/dumps`. All are read-only: no click that buys, claims, enrols or saves, no hover or opening of unread items, and no launcher (rocket) button.
+These open rows have no reference dump yet, so `compare_dumps.py` cannot measure them. Each capture is a DOM dump (`.json` + `.png`, same dumper as the other `vanilla-*` files) taken at 1280×700, dpr 1.5, client zoom 125 %, saved to `/mnt/windata/project-phoenix/dumps`. All are read-only: no click that buys, claims, enrols or saves, no hover or opening of unread items, and no launcher (rocket) button.
 
 | File | Rows | Client state and steps |
 |---|---|---|
