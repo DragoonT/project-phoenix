@@ -2064,6 +2064,21 @@
         "button-register-submit",
         "register-login"
       ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Opening a game shop |",
+      "dumps": [
+        "vanilla-game-shop.json"
+      ],
+      "elements": [
+        "game-shop-header",
+        "game-shop-home",
+        "game-shop-dropdown",
+        "game-shop-page-0",
+        "game-shop-page-1"
+      ],
+      "from_warning": true
     }
   ]
 }
