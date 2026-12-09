@@ -55,7 +55,7 @@ pub fn render<H: MyAccountHost>(app: &H, cx: &mut Context<H>) -> Div {
     };
     let trailing = |val: AnyElement, btn: Stateful<Div>| div().flex().items_center().gap(z(20.)).child(val).child(btn).into_any_element();
     let edit = |id: &'static str, label: SharedString, kind: AccountEdit| {
-        controls::button_sm(id, label, BtnKind::Secondary).on_click(cx.listener(move |a: &mut H, _, w, cx| a.edit_account(kind, w, cx)))
+        controls::button(id, label, BtnKind::Secondary).on_click(cx.listener(move |a: &mut H, _, w, cx| a.edit_account(kind, w, cx)))
     };
     let edit_em = edit("edit-em", if info.email.is_some() { t!("common.edit") } else { t!("common.add") }, AccountEdit::Email);
     let edit_ph = edit("edit-ph", if info.phone.is_some() { t!("common.edit") } else { t!("common.add") }, AccountEdit::Phone);

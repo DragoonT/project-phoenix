@@ -101,6 +101,9 @@ mod imp {
     pub fn main() -> anyhow::Result<()> {
 
         phoenix_shots::isolate_prefs();
+        if std::env::var_os("PHX_CSD").is_some_and(|v| v == "1") {
+            phoenix_app::ui::title_bar::FORCE_CLIENT_DECORATIONS.store(true, std::sync::atomic::Ordering::Relaxed);
+        }
         anyhow::ensure!(phoenix_app::automation::enabled(), "set {}=1 to start the automation host", phoenix_app::automation::AUTOMATION_ENV);
         let qa = qa_mode();
         let private = transport::addr_from_env();

@@ -58,7 +58,7 @@ class Instance:
                 raise RuntimeError(f"Xvfb {self.display} did not start")
             time.sleep(0.2)
         env = {k: v for k, v in os.environ.items() if k not in ("WAYLAND_DISPLAY", "DISPLAY", "PHX_QA_REAL")}
-        env.update(DISPLAY=self.display, PHOENIX_MOCK="1", PHOENIX_MULTI_INSTANCE="1", PHX_AGENT="1", PHX_AUTOMATION="1", PHX_DEV="1",
+        env.update(DISPLAY=self.display, PHOENIX_MOCK="1", PHOENIX_MULTI_INSTANCE="1", PHX_AGENT="1", PHX_AUTOMATION="1", PHX_DEV="1", PHX_CSD="1",
                    PHOENIX_CONFIG_DIR=str(self.run / "config"), PHX_AUTOMATION_NAME=name, PHX_W=str(w), PHX_H=str(h),
                    PHOENIX_LOCALE=os.environ.get("PHOENIX_LOCALE", "fr"))
         if PARITY_MOCK.exists():

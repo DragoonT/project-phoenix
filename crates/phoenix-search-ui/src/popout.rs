@@ -581,11 +581,12 @@ fn popout_frame<H: SearchHost>(input: Entity<InputState>, body: gpui::Div, pad: 
                 .when(pad, |d| d.px(z(8.)).py(z(12.)))
                 .when(!pad, |d| d.overflow_hidden())
                 .rounded(z(8.))
+                .border_1()
+                .border_color(tk(idx::BORDER_SUBTLE))
                 .bg(tk(idx::BACKGROUND_SURFACE_HIGH))
                 .shadow(phoenix_ui_kit::shadow::popout_shadow())
                 .occlude()
-                .child(body)
-                .child(div().absolute().inset_0().rounded(z(8.)).border_1().border_color(tk(idx::BORDER_SUBTLE))),
+                .child(body),
         )
         .into_any_element()
 }
