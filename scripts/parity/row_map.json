@@ -2260,6 +2260,23 @@
         "w",
         "h"
       ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| guild list | N-N #50 `nav.guilds_`",
+      "dumps": [
+        "vanilla-guild-heights-under-panel.json"
+      ],
+      "elements": [
+        "guilds",
+        "rail-home-icon"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
     }
   ]
 }

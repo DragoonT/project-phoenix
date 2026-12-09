@@ -281,8 +281,8 @@ pub fn thread_frame<H: ThreadHost>(root: Stateful<Div>, f: ThreadFrame, body: im
         .child(
             div()
                 .flex_none()
-                .mx(z(10.))
-                .mb(z(10.))
+                .mx(z(phoenix_theme::space::xs()))
+                .mb(z(phoenix_theme::space::xs()))
                 .rounded(z(8.))
                 .border_1()
                 .border_color(tk(idx::BORDER_SUBTLE))

@@ -105,18 +105,14 @@ pub fn channel_icon_override(kind: ChannelKind, rules: bool, locked: bool) -> Op
     if rules { Some("rules-channel") } else { lock_icon_name(kind).filter(|_| locked) }
 }
 
-pub fn decorated_icon(kind: ChannelKind, special: Option<&'static str>, color: gpui::Hsla, locked: bool, nsfw: bool, bg: gpui::Hsla, hover: Option<SharedString>) -> AnyElement {
-    let hov = move |g: gpui::Svg| match hover.clone() {
-        Some(h) => g.group_hover(h, |s| s.text_color(t(idx::INTERACTIVE_TEXT_HOVER))),
-        None => g,
-    };
+pub fn decorated_icon(kind: ChannelKind, special: Option<&'static str>, color: gpui::Hsla, locked: bool, nsfw: bool, bg: gpui::Hsla) -> AnyElement {
     div()
         .relative()
         .size(z(20.))
         .flex_none()
         .map(|d| match special.or_else(|| channel_icon_override(kind, false, locked && !nsfw)) {
-            Some(name) => d.child(hov(gpui::svg().path(phoenix_theme::icons::path(name)).size(z(20.)).flex_none().text_color(color))),
-            None => d.child(hov(icon(channel_icon(kind), 20., color))),
+            Some(name) => d.child(gpui::svg().path(phoenix_theme::icons::path(name)).size(z(20.)).flex_none().text_color(color)),
+            None => d.child(icon(channel_icon(kind), 20., color)),
         })
         .when(nsfw, |d| {
             d.child(

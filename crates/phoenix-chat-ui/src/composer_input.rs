@@ -253,16 +253,16 @@ pub struct Frame<H: 'static> {
     pub actions: gpui::Div,
 }
 
-pub const COMPOSER_INSET: f32 = 10.;
 pub const COMPOSER_BORDER: f32 = 2. / 3.;
 
 pub fn frame<H: AppHost>(f: Frame<H>, cx: &mut Context<H>) -> gpui::Div {
     let Frame { focused, above, typing, banners, has_banner, counter, on_key, voice_bar, attach, input, actions } = f;
+    let inset = phoenix_theme::space::xs();
     div().flex_none().relative().flex().flex_col().gap(z(8.)).children(above).child(
         div()
             .relative()
-            .px(z(COMPOSER_INSET))
-            .mb(z(COMPOSER_INSET))
+            .px(z(inset))
+            .mb(z(inset))
             .child(div().absolute().top(z(-24.)).left_0().right_0().child(typing))
             .child(
                 div()

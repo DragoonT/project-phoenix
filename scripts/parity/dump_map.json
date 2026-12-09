@@ -7547,9 +7547,40 @@
   "vanilla-guild-heights-under-panel.json": {
    "scene": "guild-chat",
    "steps": [],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "guilds",
+     "dump": {
+      "cls": "scroller_5dqHTG"
+     }
+    },
+    {
+     "phoenix": "rail-home-icon",
+     "dump": {
+      "cls": "wrapper_hqZPsU",
+      "within": [
+       30,
+       34
+      ]
+     }
+    },
+    {
+     "phoenix": "rail-separator-top",
+     "dump": {
+      "cls": "guildSeparator_3WHVfy",
+      "within": [
+       120,
+       135
+      ]
+     }
+    }
+   ],
    "view": "Guild channel list and chat heights under the user panel",
-   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+   "note": "reference dump taken 2026-12-09 on the official client, guild text channel at density-default while the account was in a group DM call (Voice Connected panel 101 px, 2026-09-a11y-chassis-target-size bucket 1), so the demo joins the parity call with the same bucket",
+   "env": {
+    "PHX_MOCK_PARITY_CALL": "1",
+    "PHX_MOCK_PARITY_TARGET_SIZE": "1"
+   }
   },
   "vanilla-quests-home.json": {
    "scene": "home",
