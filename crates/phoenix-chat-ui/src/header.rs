@@ -63,19 +63,19 @@ pub fn discovery_notice<H: ChatHeaderHost>(app: &H, cx: &mut Context<H>) -> Opti
     if ch.guild.is_none() || locked || thread || !guild_discoverable(app) || *NOTICES_HIDDEN || NOTICE_CLOSED.lock().ok()?.contains(&gid.0) {
         return None;
     }
+    let hair = z(phoenix_ui_kit::viewport::hairline_css());
     Some(
         div()
             .flex_none()
             .mt(z(-1.))
-            .py(z(3.))
+            .py(z(4.))
             .pl(z(16.))
             .pr(z(8.))
             .flex()
             .items_center()
             .gap(z(8.))
             .bg(tk(idx::BACKGROUND_FEEDBACK_MOD_INFO))
-            .border_t_1()
-            .border_b_1()
+            .border_b(hair)
             .border_color(tk(idx::INLINENOTICE_BORDER_INFO))
             .relative()
             .child(discovery_arrow())

@@ -347,6 +347,9 @@ impl MockBackend {
             if parity::streaming() {
                 parity::add_streamer(&mut users, &mut roles, &mut members);
             }
+            if let Some(u) = parity::above() {
+                parity::raise(u, &mut roles, &mut members);
+            }
         }
 
         Self {

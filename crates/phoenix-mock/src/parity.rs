@@ -5,6 +5,7 @@ use serde_json::Value;
 pub const ENV: &str = "PHX_MOCK_PARITY";
 pub const STREAM_ENV: &str = "PHX_MOCK_PARITY_STREAM";
 pub const DENY_ENV: &str = "PHX_MOCK_PARITY_DENY";
+pub const ABOVE_ENV: &str = "PHX_MOCK_PARITY_ABOVE";
 pub const STREAMER: Id = Id(19_000_100);
 
 pub fn load() -> Option<&'static Value> {
@@ -146,6 +147,21 @@ pub fn apply(data: &Value, users: &mut [User], guilds: &mut [Guild], channels: &
         out.insert(0, mine);
         *list = out;
     }
+}
+
+pub fn above() -> Option<Id> {
+    load()?;
+    std::env::var(ABOVE_ENV).ok()?.trim().parse::<u64>().ok().map(Id)
+}
+
+pub fn raise(user: Id, roles: &mut [(Id, Vec<Role>)], members: &mut std::collections::HashMap<Id, Vec<Member>>) {
+    let gid = crate::PARITY_GUILD;
+    let Some((_, list)) = roles.iter_mut().find(|(g, _)| *g == gid) else { return };
+    let Some(m) = members.get_mut(&gid).and_then(|ms| ms.iter_mut().find(|m| m.user == user)) else { return };
+    let top = list.iter().map(|r| r.position).max().unwrap_or(0) + 1;
+    let role = Role { id: Id(gid.0 * 1000 + 997), name: "Above".into(), color: None, position: top, hoist: false, icon: None, managed: false, connection: false };
+    list.insert(0, role.clone());
+    m.roles.push(role.id);
 }
 
 pub fn add_streamer(users: &mut Vec<User>, roles: &mut [(Id, Vec<Role>)], members: &mut std::collections::HashMap<Id, Vec<Member>>) {

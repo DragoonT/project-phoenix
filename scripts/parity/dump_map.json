@@ -3644,9 +3644,9 @@
     }
    ],
    "view": "Member context menu",
-   "note": "different member/position in the dump; first demo member used; right click at x 1145.45, the right edge of the dump menu (members#2 center 1141.33 + 4.12 at 1.5x); PHX_MOCK_PARITY_DENY removes Manage Nicknames (1 << 27) for this dump only: it was taken without that permission (no Change Nickname row)",
+   "note": "different member/position in the dump; first demo member used; right click at x 1145.45, the right edge of the dump menu (members#2 center 1141.33 + 4.12 at 1.5x); the dump has Open in Mod View but no Timeout, Kick, Ban or Change Nickname, so the member was above the account: PHX_MOCK_PARITY_ABOVE gives wumpus (id 2) a role above every other one for this dump only",
    "env": {
-    "PHX_MOCK_PARITY_DENY": "134217728"
+    "PHX_MOCK_PARITY_ABOVE": "2"
    }
   },
   "vanilla-menu-member-5.json": {

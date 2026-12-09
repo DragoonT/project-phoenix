@@ -216,11 +216,11 @@ class Dump:
                 continue
             if "x_within" in sel and not (sel["x_within"][0] <= n["box"][0] < sel["x_within"][1]):
                 continue
-            hit = n
-            if "climb" in sel:
-                hit = next((a for a in self.ancestors(n) if a["role"] == sel["climb"] or any(c.startswith(sel["climb"]) for c in a["cls"].split())), None)
-            if hit is not None and hit not in out:
-                out.append(hit)
+            climbs = sel["climb"] if isinstance(sel.get("climb"), list) else [sel.get("climb")]
+            for climb in climbs:
+                hit = n if climb is None else next((a for a in self.ancestors(n) if a["role"] == climb or any(c.startswith(climb) for c in a["cls"].split())), None)
+                if hit is not None and hit not in out:
+                    out.append(hit)
         return out
 
 
@@ -390,6 +390,9 @@ def unscroll(dump, u):
     return (c[0]["box"][1] + u.get("offset", 0)) - k[0]["box"][1] if c and k else 0
 
 
+ROW_CLIMB = {"channel": ["containerDefault_", "link_"], "voice_user": ["voiceUser_"]}
+
+
 def compare(spec, dump, tree, labels):
     dump.unscroll(spec.get("unscroll"))
     pa = phoenix_find(tree, spec.get("anchor", {}).get("phoenix", "window"))
@@ -409,7 +412,8 @@ def compare(spec, dump, tree, labels):
                 break
         else:
             if e.get("text") and e["role"] not in ("message", "list", "window"):
-                sel = {"text": e["text"], "climb": "menuitem"} if key.startswith("menu-item-") else {"text": e["text"]}
+                climb = "menuitem" if key.startswith("menu-item-") else ROW_CLIMB.get(e["role"])
+                sel = {"text": e["text"], "climb": climb} if climb else {"text": e["text"]}
                 pairs.append({"phoenix": key, "dump": sel, "auto": "text"})
     rows = []
     for p in pairs:
