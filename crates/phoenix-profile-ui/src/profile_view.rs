@@ -260,7 +260,6 @@ fn modal_card_inner<H: ProfileViewHost>(app: &H, uid: Id, guild: Option<Id>, vp:
     let mb = modal_box(f32::from(vw), f32::from(vp.height), false);
     let pw = modal_profile_w(f32::from(vw), false);
     let pad = if f32::from(vw) >= 1025. { 48. } else { 32. };
-    let system_bar = mb.system_bar;
     use card::BANNER;
 
     let e2 = e.clone();
@@ -328,7 +327,7 @@ fn modal_card_inner<H: ProfileViewHost>(app: &H, uid: Id, guild: Option<Id>, vp:
                 pbody = pbody.child(bio_block::<H>(p.bio.clone(), false, None));
             }
             let since = member_since_row(app, p, guild);
-            pbody = pbody.child(card::heading_group(section_heading(t!("profile.member_since")), since));
+            pbody = pbody.child(card::heading_group(section_heading(t!("profile.member_since")).node("heading", || "profile-heading-member-since".into()), since));
             if let Some(t) = rel_info.filter(|r| r.0 == RelationshipKind::Friend).and_then(|r| r.1) {
                 pbody = pbody.child(card::heading_group(section_heading(t!("profile.friends_since")), card::date_text(H::format_date(t))));
             }
@@ -488,7 +487,7 @@ fn modal_card_inner<H: ProfileViewHost>(app: &H, uid: Id, guild: Option<Id>, vp:
     let right = card::tabs_column(card::tab_bar(tabs), card::tab_scroller(sel, panel));
 
     let backdrop = i.prof.and_then(|p| p.banner.clone()).and_then(|b| profile_bg::get(&b, mb.w, cx));
-    let close = card::close_button(system_bar, e.clone());
+    let close = card::close_button(&mb, e.clone());
 
     card::modal_frame(&mb, pad, theme, backdrop)
         .child({

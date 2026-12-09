@@ -335,13 +335,14 @@ pub fn tabs_column(bar: Div, scroller: Div) -> Stateful<Div> {
     div().id("profile-modal-tabs").flex_1().min_w_0().flex().flex_col().pt(z(20.)).child(bar).child(scroller)
 }
 
-pub fn close_button<H: CardHost>(system_bar: f32, e: Entity<H>) -> Stateful<Div> {
+pub fn close_button<H: CardHost>(mb: &ModalBox, e: Entity<H>) -> Stateful<Div> {
     let hair = phoenix_ui_kit::viewport::hairline_css();
+    let side = if mb.border_inline { 1. } else { 0. };
     div()
         .id("profile-modal-close")
         .absolute()
-        .top(z(8. + system_bar))
-        .right(z(8.))
+        .top(z(8. + mb.system_bar))
+        .right(z(8. - side))
         .size(z(30. + 2. * hair))
         .rounded(z(8.))
         .flex()
