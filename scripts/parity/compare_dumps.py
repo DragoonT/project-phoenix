@@ -69,6 +69,8 @@ class Instance:
             env["PHX_SCALE"] = f"{dpr:g}"
         if widths.get("sidebar"):
             env["PHX_SIDEBAR_W"] = f"{widths['sidebar']:g}"
+        if widths.get("density"):
+            env["PHX_MOCK_DENSITY"] = widths["density"]
         if widths.get("notice") == 0:
             env["PHX_MOCK_NOTICE_CLOSED"] = "1"
         env.update(widths.get("env", {}))
@@ -160,6 +162,9 @@ class Dump:
         theme = next((i for c, i in (("theme-midnight", 3), ("theme-darker", 2), ("theme-light", 0), ("theme-dark", 1)) if c in cls), None)
         if theme is not None:
             self.widths["theme"] = theme
+        density = next((c[len("density-"):] for c in cls if c in ("density-compact", "density-default")), None)
+        if density:
+            self.widths["density"] = density
         if self.width("warning_vb4RFD"):
             self.widths["hwaccel"] = 0
         if not self.width("bar_8PBDGr"):

@@ -7785,6 +7785,7 @@ dependencies = [
  "phoenix-i18n",
  "phoenix-media",
  "phoenix-model",
+ "phoenix-theme",
  "phoenix-voice",
  "serde_json",
  "tokio",
