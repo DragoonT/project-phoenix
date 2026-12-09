@@ -1,7 +1,8 @@
 use std::ops::Range;
 
 use gpui::{AnyElement, App, ClickEvent, FontWeight, IntoElement, ParentElement, RenderOnce, SharedString, Styled, Window, div, prelude::*};
-use phoenix_theme::{Palette, c, ca, fz, generated::idx, z};
+use phoenix_text::richtext::{PreviewKind, PreviewSpan};
+use phoenix_theme::{Palette, c, ca, fz, generated::idx, tok, z};
 use phoenix_ui_kit::tag::Tag as _;
 
 use crate::tk;
@@ -14,7 +15,7 @@ enum PreviewPart {
     Emoji { range: Range<usize>, in_mention: bool },
 }
 
-fn preview_parts(text: &str, mentions: &[Range<usize>]) -> Vec<PreviewPart> {
+fn preview_parts(text: &str, spans: &[PreviewSpan]) -> Vec<PreviewPart> {
     let tokens = phoenix_text::richtext::emoji_ranges(text);
     if tokens.is_empty() {
         return Vec::new();
@@ -25,7 +26,7 @@ fn preview_parts(text: &str, mentions: &[Range<usize>]) -> Vec<PreviewPart> {
         if r.start > at {
             parts.push(PreviewPart::Text(at..r.start));
         }
-        let in_mention = mentions.iter().any(|m| m.start <= r.start && r.end <= m.end);
+        let in_mention = spans.iter().any(|m| m.kind == PreviewKind::Mention && m.range.start <= r.start && r.end <= m.range.end);
         parts.push(PreviewPart::Emoji { range: r.clone(), in_mention });
         at = r.end;
     }
@@ -35,18 +36,20 @@ fn preview_parts(text: &str, mentions: &[Range<usize>]) -> Vec<PreviewPart> {
     parts
 }
 
-pub fn preview_text(d: gpui::Stateful<gpui::Div>, text: SharedString, mentions: &[Range<usize>]) -> gpui::Stateful<gpui::Div> {
+fn span_highlight(kind: PreviewKind) -> gpui::HighlightStyle {
+    match kind {
+        PreviewKind::Mention => gpui::HighlightStyle { color: Some(c(Palette::MENTION_FG)), background_color: Some(ca(Palette::MENTION_BG)), font_weight: Some(FontWeight::MEDIUM), ..Default::default() },
+        PreviewKind::Link => gpui::HighlightStyle { color: Some(c(tok(idx::TEXT_LINK))), ..Default::default() },
+    }
+}
+
+fn segment_highlights(spans: &[PreviewSpan], a: usize, b: usize) -> Vec<(Range<usize>, PreviewKind)> {
+    spans.iter().filter(|s| s.range.start < b && s.range.end > a).map(|s| (s.range.start.max(a) - a..s.range.end.min(b) - a, s.kind)).collect()
+}
+
+pub fn preview_text(d: gpui::Stateful<gpui::Div>, text: SharedString, mentions: &[PreviewSpan]) -> gpui::Stateful<gpui::Div> {
     let seg = |a: usize, b: usize| -> AnyElement {
-        let hl: Vec<_> = mentions
-            .iter()
-            .filter(|r| r.start < b && r.end > a)
-            .map(|r| {
-                (
-                    r.start.max(a) - a..r.end.min(b) - a,
-                    gpui::HighlightStyle { color: Some(c(Palette::MENTION_FG)), background_color: Some(ca(Palette::MENTION_BG)), font_weight: Some(FontWeight::MEDIUM), ..Default::default() },
-                )
-            })
-            .collect();
+        let hl: Vec<_> = segment_highlights(mentions, a, b).into_iter().map(|(r, k)| (r, span_highlight(k))).collect();
         let t = SharedString::from(text[a..b].to_string());
         if hl.is_empty() { t.into_any_element() } else { gpui::StyledText::new(t).with_highlights(hl).into_any_element() }
     };
@@ -83,7 +86,7 @@ pub struct ReplyLine {
     pub author: AnyElement,
     pub server_tag: Option<AnyElement>,
     pub text: SharedString,
-    pub mentions: Vec<Range<usize>>,
+    pub mentions: Vec<PreviewSpan>,
     pub italic: bool,
     pub trailing: Option<AnyElement>,
     pub edited: Option<AnyElement>,
@@ -156,7 +159,7 @@ mod tests {
 
         let text = "no reply 😢 <:pepe:42> @User🔥";
         let mention_start = text.find("@User🔥").unwrap();
-        let mention = mention_start..text.len();
+        let mention = PreviewSpan { range: mention_start..text.len(), kind: PreviewKind::Mention };
         let cry = text.find('😢').unwrap()..text.find('😢').unwrap() + '😢'.len_utf8();
         let custom = text.find("<:pepe:42>").unwrap()..text.find("<:pepe:42>").unwrap() + "<:pepe:42>".len();
         let fire = text.find('🔥').unwrap()..text.find('🔥').unwrap() + '🔥'.len_utf8();
@@ -172,5 +175,20 @@ mod tests {
                 PreviewPart::Emoji { range: fire, in_mention: true },
             ]
         );
+    }
+
+    #[test]
+    fn preview_links_get_link_color_and_never_mention_emoji() {
+        let parsed = phoenix_text::markdown::parse("see https://github.com/RoxasYTB/project-phoenix/releases and [docs](https://example.com) 😢", &phoenix_text::markdown::NoResolve);
+        let (text, spans) = phoenix_text::richtext::preview_with_mentions(&parsed);
+        let url = text.find("https://github.com").unwrap();
+        let label = text.find("docs").unwrap();
+        let links: Vec<_> = spans.iter().filter(|s| s.kind == PreviewKind::Link).map(|s| &text[s.range.clone()]).collect();
+        assert_eq!(links, vec!["https://github.com/RoxasYTB/project-phoenix/releases", "docs"]);
+        assert_eq!(segment_highlights(&spans, url, text.len())[0], (0..links[0].len(), PreviewKind::Link));
+        assert_eq!(segment_highlights(&spans, label, label + 4), vec![(0..4, PreviewKind::Link)]);
+        assert_eq!(span_highlight(PreviewKind::Link).color, Some(c(tok(idx::TEXT_LINK))));
+        assert!(span_highlight(PreviewKind::Link).background_color.is_none());
+        assert!(preview_parts(&text, &spans).iter().all(|p| !matches!(p, PreviewPart::Emoji { in_mention: true, .. })));
     }
 }

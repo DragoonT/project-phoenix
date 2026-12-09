@@ -1,5 +1,4 @@
 use crate::ui::chat::state::ChatActionsHost;
-use std::ops::Range;
 
 use gpui::{AnyElement, App, Context, Entity, FontWeight, Hsla, Pixels, Point, SharedString, Window};
 use phoenix_api::rest::frecency::NewFavoriteGif;
@@ -256,7 +255,7 @@ impl phoenix_chat_ui::message_view::ChatViewHost for PhoenixApp {
     fn mv_upload_card(&self, entity: &Entity<Self>, msg: &crate::model::Message) -> Option<AnyElement> {
         crate::ui::chat::attach::upload_progress_card(self, entity, msg)
     }
-    fn mv_reply_preview(&self, id: crate::model::Id, text: &str) -> (SharedString, Vec<Range<usize>>) {
+    fn mv_reply_preview(&self, id: crate::model::Id, text: &str) -> (SharedString, Vec<crate::richtext::PreviewSpan>) {
         super::reply_preview_cached(id, text, || crate::richtext::preview_with_mentions(&crate::markdown::parse(text, &self.resolver())))
     }
     fn mv_reply_placeholder(&self, referenced: Option<&crate::model::Message>, voice: bool, preview_empty: bool) -> (Option<&'static str>, Option<AnyElement>) {
