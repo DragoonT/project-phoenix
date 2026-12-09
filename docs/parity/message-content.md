@@ -286,3 +286,16 @@ Note: the 2026 client has no image editor behind this pencil. It edits the attac
 ## Needs live CDP
 
 Audit 2026-12-02: no ✅ row of this page could be matched one-to-one between a vanilla dump and the Phoenix ui_tree of the demo instance. Every ✅ row not annotated "measured" needs a live CDP capture of the same view.
+
+## Captures still needed (2026-12-09)
+
+Checked on 2026-12-09: no dump in `/mnt/windata/project-phoenix/dumps` holds the elements of the open ⚠/❌ rows (`vp-legacy-*` show the legacy `MediaPlayer` `wrapper_FJ99sr`, not `DiscordVideoPlayer`; no dump has a voice channel status, a long card or a CLIP item), so none of them is in `row_map.json`. Read-only captures, 1280×657 CSS px, dpr 1.5, French locale, from a channel that already shows the content (no posting needed):
+
+| Dump name | State to capture | Row |
+|---|---|---|
+| `vanilla-link-title.json` + screenshot | pointer resting 2 s on a markdown link with a title (`[a](url "title")`) | Link tooltip (native title box look) |
+| `vanilla-dvp-idle.json`, `vanilla-dvp-hover.json`, `vanilla-dvp-volume.json` | a video attachment with the `2026-05-dvp-for-attachments` experiment on: idle, hovered controls, volume slider open | Inline video player (`discord-web-video-player`) |
+| `vanilla-embed-long-card.json` | the Lofi Girl card at 125 % zoom (dpr 1.25) and at 100 % | Long cards |
+| `vanilla-voice-status.json` | a voice channel with a status set by its owner, sidebar and chat header | Voice channel status |
+| `vanilla-media-actions-disabled.json` | hover actions of an attachment while the message is being edited or sending | Disabled input look (opacity 0.5) |
+| `vanilla-clip-single.json` | a message with a single CLIP attachment, hovered | Single CLIP item hides edit and download |

@@ -281,3 +281,20 @@ Mock (`phoenix_mock::register_mock`): location metadata = consent required, mini
 `slow@phoenix.demo` → `retry_after` 5 s; anything else logs into the demo account.
 Tests: `register::tests` (order, years, strict date parse, username rules, error joining, required checks, 2 h lock),
 `register_mock::tests`.
+
+## Captures still needed (2026-12-09)
+
+No reference dump of a logged-out client exists in `/mnt/windata/project-phoenix/dumps` (294 files checked), so `compare_dumps.py` cannot map any row of this page. Every capture below is read-only and must come from a separate logged-out client instance (its own temporary profile, or `https://discord.com/login` in an isolated headless Chromium as in the header), never by logging out the real account. Viewport 1280×700 CSS px, dpr 1.5, French locale, dark theme, same DOM dumper as the `vanilla-*` dumps (nodes with `box` and computed `style`).
+
+| Dump name | State to capture | Rows it would measure |
+|---|---|---|
+| `vanilla-login.json` | `/login` idle, QR loaded, no focus | Background, Logo, Card, Columns, Title / subtitle, Labels, Inputs, QR text |
+| `vanilla-login-focus.json` | e-mail field focused, password eye hovered | Inputs (focus ring, eye button 32) |
+| `vanilla-login-mfa-code.json` | MFA code step after a password submit on a throwaway test account with TOTP | Code (box 40×48, margin 4, spacer 16, font) |
+| `vanilla-login-mfa-webauthn.json` | MFA step with a security key offered (test account with a key) | Security key |
+| `vanilla-register.json` | `/register` empty, then `-dob-open.json` with the month list open and `-consent-hover.json` hovering the disabled submit | Display name hint, Username hint, Date of birth (option row 40, list surface), Consent (tooltip `AY4IVA`), Submit |
+| `vanilla-login-captcha.json` | hCaptcha modal shown after repeated bad passwords on a throwaway address | hCaptcha widget inside the modal, Escape closes |
+| `vanilla-login-suspended.json` | suspended account notice and appeal modal (only if a suspended test account exists) | Suspended user (appeal modal) |
+| `vanilla-age-gate.json` | existing-user age gate (`/age-gate` flow on a test account) | Age check, Existing-user age gate |
+
+Rows that are behaviour gaps rather than layout (WebAuthn transport, `username-attempt-unauthed` availability, real-backend registration, focus move on API errors, Linux browser captcha) stay ❌ until the feature exists; a dump only gives their look.
