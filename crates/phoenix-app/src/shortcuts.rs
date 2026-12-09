@@ -153,7 +153,8 @@ pub fn handlers(app: &PhoenixApp, root: Stateful<gpui::Div>, window: &gpui::Wind
         with(|s| s.keys = Some(sub));
     }
     use ui::pickers::{EmojiTarget, Tab};
-    root.on_action(cx.listener(|_, _: &ToggleHelp, _, cx| {
+    root.on_action(cx.listener(|a, _: &ToggleHelp, _, cx| {
+        a.close_popouts();
         keymap::toggle_help();
         cx.notify();
     }))

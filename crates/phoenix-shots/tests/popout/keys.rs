@@ -166,6 +166,17 @@ fn ctrl_t_opens_the_quick_switcher_from_the_composer(cx: &mut TestAppContext) {
 }
 
 #[gpui::test]
+fn ctrl_k_closes_an_open_profile_popout(cx: &mut TestAppContext) {
+    let mut h = keyed(cx);
+    let other = h.read(|a| a.users.keys().copied().find(|u| *u != a.me.id).unwrap());
+    h.act(|a, w, cx| a.open_profile(other, None, gpui::point(gpui::px(900.), gpui::px(200.)), w, cx));
+    assert!(h.read(|a| a.people.popout.is_some()));
+    h.keys("ctrl-k");
+    assert!(h.read(|a| a.switcher.is_some()), "Ctrl+K did not open the quick switcher");
+    assert!(h.read(|a| a.people.popout.is_none()), "profile popout stayed open over the quick switcher");
+}
+
+#[gpui::test]
 fn escape_closes_the_search_and_brings_the_hidden_thread_back(cx: &mut TestAppContext) {
     let mut h = keyed(cx);
     let t = h.channels[1];

@@ -526,7 +526,20 @@ impl PhoenixApp {
     }
 
 
+    pub fn close_popouts(&mut self) {
+        self.people.close_overlays();
+        self.chat.menu = None;
+        self.chat.emoji_target = None;
+        self.chat.attach_menu = false;
+        self.nav.guild_menu = false;
+        phoenix_menus_ui::nav_view::close();
+        phoenix_menus_ui::user_menu::close();
+        phoenix_chat_ui::emoji_popout::close();
+        ui::voice_panel::close_popout();
+    }
+
     pub fn open_switcher(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.close_popouts();
         ui::switcher::open(self, window, cx);
     }
 
