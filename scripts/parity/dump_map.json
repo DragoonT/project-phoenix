@@ -3716,7 +3716,12 @@
      "tool": "right_click",
      "id": "members#10",
      "dx": 4.12,
-     "wait": 0.6
+     "wait": 0.6,
+     "reveal": {
+      "inside": "members",
+      "x": 1145,
+      "y": 400
+     }
     }
    ],
    "pairs": [

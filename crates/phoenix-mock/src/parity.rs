@@ -212,6 +212,11 @@ pub fn apply(data: &Value, users: &mut [User], guilds: &mut [Guild], channels: &
             }
         }
     }
+    if let Some(name) = data.get("profile").and_then(|p| p.get("username")).and_then(Value::as_str)
+        && let Some(u) = users.iter_mut().find(|u| u.id == TARGET)
+    {
+        u.name = name.to_owned().into();
+    }
     let names = strs(data, "roles");
     if let Some((gid, list)) = roles.first_mut().filter(|_| !names.is_empty()) {
         let top = names.len() as i32;
@@ -374,12 +379,13 @@ mod tests {
     #[test]
     fn the_target_member_gets_the_dump_role_count() {
         let mut b = crate::MockBackend::new();
-        let data = serde_json::json!({"roles": ["A", "B", "C", "D", "E", "F"], "profile": {"roles": 5}});
+        let data = serde_json::json!({"roles": ["A", "B", "C", "D", "E", "F"], "profile": {"roles": 5, "username": "theclockmaker_y"}});
         let inner = std::sync::Arc::get_mut(&mut b.inner).unwrap().get_mut().unwrap();
         apply(&data, &mut inner.users, &mut inner.guilds, &mut inner.channels, &mut inner.roles, &mut inner.members, &mut inner.settings);
         let gid = inner.roles[0].0;
         let m = inner.members[&gid].iter().find(|m| m.user == TARGET).unwrap();
         assert_eq!(m.roles.len(), 5);
+        assert!(inner.users.iter().any(|u| u.id == TARGET && u.name.as_ref() == "theclockmaker_y"));
     }
 
     #[test]

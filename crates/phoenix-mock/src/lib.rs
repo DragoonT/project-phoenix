@@ -976,7 +976,7 @@ impl Backend for MockBackend {
             wishlist: "7".into(),
             added_at: parse_ms(at),
         };
-        let items = if user == Id(2) && parity::load().is_none() {
+        let items = if user == Id(2) {
             vec![
                 it("3", "Fall Leaves", "2026-10-02T12:00:00+00:00"),
                 it("5", "Ramen", "2026-11-25T12:00:00+00:00"),
@@ -988,7 +988,8 @@ impl Backend for MockBackend {
         Box::pin(async move { Ok(items) })
     }
     fn wishlist_acked(&self, user: Id) -> BoxFuture<Option<i64>> {
-        let at = (user == Id(2) && parity::load().is_none()).then(|| phoenix_backend::types::wishlist::parse_ms("2026-11-01T00:00:00+00:00")).flatten();
+        let seen = if parity::load().is_some() { "2026-12-01T00:00:00+00:00" } else { "2026-11-01T00:00:00+00:00" };
+        let at = (user == Id(2)).then(|| phoenix_backend::types::wishlist::parse_ms(seen)).flatten();
         Box::pin(async move { Ok(at) })
     }
     fn nitro_tier(&self) -> Option<u8> {

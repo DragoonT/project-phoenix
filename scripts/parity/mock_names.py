@@ -119,6 +119,9 @@ def main():
     status = next(iter(texts(popout, lambda n: "statusText_" in (n.get("cls") or ""))), None)
     if status:
         profile["status"] = status
+    username = next(iter(texts(popout, lambda n: "userTagUsername_" in (n.get("cls") or ""))), None)
+    if username:
+        profile["username"] = username
     profile["badges"] = sum("badge_IqWmhA" in (n.get("cls") or "") for n in popout)
     more = next((int(m.group(1)) for n in popout if (m := re.match(r"^Voir (\d+) de plus$", n.get("aria") or ""))), 0)
     profile["roles"] = sum("roleTag_" in (n.get("cls") or "") for n in popout) + more
