@@ -771,7 +771,7 @@ pub const DEMO_THREAD: Id = Id(9_170_000);
 
 fn demo_thread(channels: &[Channel]) -> Option<Channel> {
     std::env::var_os("PHX_MOCK_THREAD")?;
-    let parent = channels.iter().find(|c| c.guild == Some(Id(100)) && c.kind == ChannelKind::Text && c.name.as_ref() == "general")?;
+    let parent = channels.iter().find(|c| c.id == Id(1006) && c.kind == ChannelKind::Text)?;
     Some(Channel { id: DEMO_THREAD, parent: Some(parent.id), name: "Build notes".into(), topic: None, position: 0, unread: false, muted: false, mentions: 0, voice_users: vec![], ..parent.clone() })
 }
 

@@ -6108,7 +6108,7 @@
    ],
    "pairs": [],
    "view": "Thread channel",
-   "note": "PHX_MOCK_THREAD adds demo thread 9170000 under #general of guild 100 (like the dump's thread under a text channel), opened as a channel"
+   "note": "PHX_MOCK_THREAD adds demo thread 9170000 under channel 1006 (#general) of guild 100 (like the dump's thread under a text channel), opened as a channel"
   },
   "vanilla-threads-lrer.json": {
    "scene": "guild-chat",
