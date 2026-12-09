@@ -152,6 +152,15 @@ pub fn apply(data: &Value, users: &mut [User], guilds: &mut [Guild], channels: &
         out.insert(0, mine);
         *list = out;
     }
+    if let Some(tag) = data.get("profile").and_then(|p| p.get("tag")).and_then(Value::as_str)
+        && let Some((gid, list)) = roles.first()
+        && let Some(top) = list.get(1)
+        && let Some(m) = members.get(gid).and_then(|ms| ms.iter().find(|m| m.roles.contains(&top.id)))
+        && let Some(u) = users.iter_mut().find(|u| u.id == m.user)
+    {
+        u.tag = Some((tag.to_owned().into(), Some(crate::demo_media::server_badge_url(16).into())));
+        u.tag_guild = Some(crate::DEMO_TAG_GUILD);
+    }
 }
 
 pub fn above() -> Option<Id> {

@@ -21,7 +21,7 @@ pub fn profile(user: Id, users: &[User]) -> Profile {
         user,
         banner: Some(banner().into()),
         accent: Some(0x5865f2),
-        pronouns: "they/them".into(),
+        pronouns: parity.and_then(|d| d.get("profile")?.get("pronouns")?.as_str()).unwrap_or("they/them").into(),
         bio: parity.and_then(|d| d.get("profile")?.get("bio")?.as_str()).unwrap_or(BIO).into(),
         created: 1_600_000_000,
         joined: Some(1_650_000_000),

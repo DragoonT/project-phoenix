@@ -27,7 +27,7 @@ def unique(xs):
     return out
 
 
-def under(ns, cls):
+def within(ns, cls):
     by = {n["i"]: n for n in ns}
     root = next((n for n in ns if cls in (n.get("cls") or "")), None)
 
@@ -38,7 +38,11 @@ def under(ns, cls):
             n = by.get(n["p"])
         return False
 
-    return texts(ns, inside) if root else []
+    return [n for n in ns if inside(n)] if root else []
+
+
+def under(ns, cls):
+    return texts(within(ns, cls), lambda n: True)
 
 
 def main():
@@ -80,8 +84,15 @@ def main():
         "developer_mode": True,
         "unread": [1006],
     }
-    if bio:
-        data["profile"] = {"bio": bio}
+    profile = {"bio": bio} if bio else {}
+    row = within(nodes("vanilla-profile-modal-tab1.json"), "usernameAndPronounsRow_C2XpHA")
+    tag = next(iter(texts(row, lambda n: "tagText_" in (n.get("cls") or ""))), None)
+    if row:
+        profile["pronouns"] = " ".join(texts(row, lambda n: "pronouns_" in (n.get("cls") or "")))
+    if tag:
+        profile["tag"] = tag
+    if profile:
+        data["profile"] = profile
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(data, ensure_ascii=False, indent=1))
     print(f"{a.out}: {len(users)} users, {len(roles)} roles, guild {guild!r}, channel {channel!r}")
