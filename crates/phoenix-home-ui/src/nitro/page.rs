@@ -55,6 +55,7 @@ fn card<H: HomeHost>(ix: usize, p: &Perk, pill: Option<SharedString>, caption: O
         .border_color(c(tok(idx::BORDER_SUBTLE)))
         .overflow_hidden()
         .relative()
+        .node_opt("card", phoenix_ui_kit::tag::seq("nitro-card-inner"))
         .p(z(20.))
         .flex()
         .flex_col()

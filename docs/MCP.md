@@ -162,7 +162,7 @@ Nodes are recorded during paint through `phoenix_ui_kit::tag::Tag` (`tag`, `node
 | `search-bar`, `search-bar-close`, `search-group-N`, `search-row-<ix>`, `search-answer-<ix>` | `searchbox`, `button`, `heading`, `option` | search bar and options popout (rows counted from 0 in paint order) |
 | `search-results`, `search-results-header`, `search-results-title`, `search-results-filters`, `search-results-sort`, `search-results-dm-settings`, `search-results-list`, `search-result-channel-<channel>`, `search-result-<ix>` | tag, `header`, `heading`, `button`, `list`, `heading`, `listitem` | search results panel |
 | `report-row-<slug of element id>`, `report-check-<ix>` | `menuitem`, `checkbox(-on)` | report modal |
-| `nitro-nav`, `nitro-wishlist`, `nitro-hero`, `nitro-cards`, `nitro-card-N` | `header`, `button`, `region`, `list`, `card` | Nitro home (`/store`) |
+| `nitro-nav`, `nitro-wishlist`, `nitro-hero`, `nitro-cards`, `nitro-card-N` (wrapper `card_KD8RnX`), `nitro-card-inner-N` (inner `card_ualTdV`) | `header`, `button`, `region`, `list`, `card` | Nitro home (`/store`) |
 | `shop-header`, `shop-wishlist`, `shop-card-N`, `shop-hero-<block>`, `shop-marketing-<block>`, `shop-shelf-<block>`, `shop-picks-<block>` | `header`, `button`, `card`, `region` | Shop (`/shop`); with `PHX_MOCK_PARITY`, the demo serves the `shop.storefront` and `shop.home` JSON files named in that file |
 
 Older tags (`chat-messages-*`, `message-*`, `channels___*`, `guildsnav___*`, `hdr-*`, popouts) keep their ids and now carry `style` too.

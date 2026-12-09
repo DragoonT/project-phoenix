@@ -4080,6 +4080,20 @@
     {
      "phoenix": "nitro-card-1",
      "dump": {
+      "cls": "card_KD8RnX",
+      "within": [
+       380,
+       400
+      ],
+      "x_within": [
+       440,
+       460
+      ]
+     }
+    },
+    {
+     "phoenix": "nitro-card-inner-1",
+     "dump": {
       "cls": "card_ualTdV",
       "within": [
        380,
@@ -4093,6 +4107,20 @@
     },
     {
      "phoenix": "nitro-card-2",
+     "dump": {
+      "cls": "card_KD8RnX",
+      "within": [
+       380,
+       400
+      ],
+      "x_within": [
+       790,
+       820
+      ]
+     }
+    },
+    {
+     "phoenix": "nitro-card-inner-2",
      "dump": {
       "cls": "card_ualTdV",
       "within": [
@@ -4108,6 +4136,20 @@
     {
      "phoenix": "nitro-card-3",
      "dump": {
+      "cls": "card_KD8RnX",
+      "within": [
+       380,
+       400
+      ],
+      "x_within": [
+       1140,
+       1170
+      ]
+     }
+    },
+    {
+     "phoenix": "nitro-card-inner-3",
+     "dump": {
       "cls": "card_ualTdV",
       "within": [
        380,
@@ -4119,7 +4161,8 @@
       ]
      }
     }
-   ]
+   ],
+   "note": "Each Nitro card is compared twice: nitro-card-N is the 12 px transparent wrapper card_KD8RnX, nitro-card-inner-N the 16 px surface card_ualTdV inside it."
   },
   "vanilla-picker-emoji.json": {
    "scene": "guild-chat",
@@ -7563,10 +7606,99 @@
      "dump": {
       "cls": "wrapper_AOdYmi"
      }
+    },
+    {
+     "phoenix": "rtc-panel",
+     "dump": {
+      "cls": "container_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-status",
+     "dump": {
+      "cls": "rtcConnectionStatus_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-ping",
+     "dump": {
+      "cls": "clickablePing_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-status-title",
+     "dump": {
+      "cls": "text_Ybsmt1",
+      "within": [
+       535,
+       545
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-channel-link",
+     "dump": {
+      "cls": "channel_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-noise",
+     "dump": {
+      "aria": "Suppression du bruit optimisée par Krisp"
+     }
+    },
+    {
+     "phoenix": "voice-disconnect",
+     "dump": {
+      "aria": "Déconnecter",
+      "within": [
+       540,
+       550
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-actions",
+     "dump": {
+      "cls": "actionButtons_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-camera",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       18,
+       24
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-screen",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       100,
+       110
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-activity",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       186,
+       196
+      ]
+     }
     }
    ],
    "view": "Quest Home, first tab",
-   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump.",
+   "env": {
+    "PHX_MOCK_PARITY_CALL": "1"
+   }
   },
   "vanilla-quests-home-hover.json": {
    "scene": "home",
@@ -7633,10 +7765,99 @@
      "dump": {
       "cls": "wrapper_AOdYmi"
      }
+    },
+    {
+     "phoenix": "rtc-panel",
+     "dump": {
+      "cls": "container_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-status",
+     "dump": {
+      "cls": "rtcConnectionStatus_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-ping",
+     "dump": {
+      "cls": "clickablePing_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-status-title",
+     "dump": {
+      "cls": "text_Ybsmt1",
+      "within": [
+       535,
+       545
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-channel-link",
+     "dump": {
+      "cls": "channel_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-noise",
+     "dump": {
+      "aria": "Suppression du bruit optimisée par Krisp"
+     }
+    },
+    {
+     "phoenix": "voice-disconnect",
+     "dump": {
+      "aria": "Déconnecter",
+      "within": [
+       540,
+       550
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-actions",
+     "dump": {
+      "cls": "actionButtons_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-camera",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       18,
+       24
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-screen",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       100,
+       110
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-activity",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       186,
+       196
+      ]
+     }
     }
    ],
    "view": "Quest Home, second tab hovered",
-   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump.",
+   "env": {
+    "PHX_MOCK_PARITY_CALL": "1"
+   }
   },
   "vanilla-quests-claimed.json": {
    "scene": "home",
@@ -7697,10 +7918,99 @@
      "dump": {
       "cls": "container_0XT54_"
      }
+    },
+    {
+     "phoenix": "rtc-panel",
+     "dump": {
+      "cls": "container_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-status",
+     "dump": {
+      "cls": "rtcConnectionStatus_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-ping",
+     "dump": {
+      "cls": "clickablePing_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-status-title",
+     "dump": {
+      "cls": "text_Ybsmt1",
+      "within": [
+       535,
+       545
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-channel-link",
+     "dump": {
+      "cls": "channel_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-noise",
+     "dump": {
+      "aria": "Suppression du bruit optimisée par Krisp"
+     }
+    },
+    {
+     "phoenix": "voice-disconnect",
+     "dump": {
+      "aria": "Déconnecter",
+      "within": [
+       540,
+       550
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-actions",
+     "dump": {
+      "cls": "actionButtons_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-camera",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       18,
+       24
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-screen",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       100,
+       110
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-activity",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       186,
+       196
+      ]
+     }
     }
    ],
    "view": "Quest Home, claimed quests tab",
-   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump.",
+   "env": {
+    "PHX_MOCK_PARITY_CALL": "1"
+   }
   },
   "vanilla-discovery-home.json": {
    "scene": "home",
@@ -7768,10 +8078,99 @@
      "dump": {
       "cls": "sectionTitle_vA5YGD"
      }
+    },
+    {
+     "phoenix": "rtc-panel",
+     "dump": {
+      "cls": "container_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-status",
+     "dump": {
+      "cls": "rtcConnectionStatus_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-ping",
+     "dump": {
+      "cls": "clickablePing_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-status-title",
+     "dump": {
+      "cls": "text_Ybsmt1",
+      "within": [
+       535,
+       545
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-channel-link",
+     "dump": {
+      "cls": "channel_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-noise",
+     "dump": {
+      "aria": "Suppression du bruit optimisée par Krisp"
+     }
+    },
+    {
+     "phoenix": "voice-disconnect",
+     "dump": {
+      "aria": "Déconnecter",
+      "within": [
+       540,
+       550
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-actions",
+     "dump": {
+      "cls": "actionButtons_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-camera",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       18,
+       24
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-screen",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       100,
+       110
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-activity",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       186,
+       196
+      ]
+     }
     }
    ],
    "view": "Discover servers home",
-   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump.",
+   "env": {
+    "PHX_MOCK_PARITY_CALL": "1"
+   }
   },
   "vanilla-discovery-category.json": {
    "scene": "home",
@@ -7838,10 +8237,99 @@
      "dump": {
       "cls": "title_-6JdM0"
      }
+    },
+    {
+     "phoenix": "rtc-panel",
+     "dump": {
+      "cls": "container_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-status",
+     "dump": {
+      "cls": "rtcConnectionStatus_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-ping",
+     "dump": {
+      "cls": "clickablePing_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-status-title",
+     "dump": {
+      "cls": "text_Ybsmt1",
+      "within": [
+       535,
+       545
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-channel-link",
+     "dump": {
+      "cls": "channel_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-noise",
+     "dump": {
+      "aria": "Suppression du bruit optimisée par Krisp"
+     }
+    },
+    {
+     "phoenix": "voice-disconnect",
+     "dump": {
+      "aria": "Déconnecter",
+      "within": [
+       540,
+       550
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-actions",
+     "dump": {
+      "cls": "actionButtons_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-camera",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       18,
+       24
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-screen",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       100,
+       110
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-activity",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       186,
+       196
+      ]
+     }
     }
    ],
    "view": "Discover servers, Gaming category",
-   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump.",
+   "env": {
+    "PHX_MOCK_PARITY_CALL": "1"
+   }
   },
   "vanilla-app-directory.json": {
    "scene": "home",
@@ -8007,10 +8495,99 @@
      "dump": {
       "cls": "heroBlock_XBXDcd"
      }
+    },
+    {
+     "phoenix": "rtc-panel",
+     "dump": {
+      "cls": "container_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-status",
+     "dump": {
+      "cls": "rtcConnectionStatus_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-ping",
+     "dump": {
+      "cls": "clickablePing_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-status-title",
+     "dump": {
+      "cls": "text_Ybsmt1",
+      "within": [
+       535,
+       545
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-channel-link",
+     "dump": {
+      "cls": "channel_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-noise",
+     "dump": {
+      "aria": "Suppression du bruit optimisée par Krisp"
+     }
+    },
+    {
+     "phoenix": "voice-disconnect",
+     "dump": {
+      "aria": "Déconnecter",
+      "within": [
+       540,
+       550
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-actions",
+     "dump": {
+      "cls": "actionButtons_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-camera",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       18,
+       24
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-screen",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       100,
+       110
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-activity",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       186,
+       196
+      ]
+     }
     }
    ],
    "view": "Shop home during the 12 Days promotion",
-   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump.",
+   "env": {
+    "PHX_MOCK_PARITY_CALL": "1"
+   }
   },
   "vanilla-shop-narrow.json": {
    "scene": "home",
@@ -8077,10 +8654,99 @@
        595
       ]
      }
+    },
+    {
+     "phoenix": "rtc-panel",
+     "dump": {
+      "cls": "container_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-status",
+     "dump": {
+      "cls": "rtcConnectionStatus_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-ping",
+     "dump": {
+      "cls": "clickablePing_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-status-title",
+     "dump": {
+      "cls": "text_Ybsmt1",
+      "within": [
+       535,
+       545
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-channel-link",
+     "dump": {
+      "cls": "channel_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-noise",
+     "dump": {
+      "aria": "Suppression du bruit optimisée par Krisp"
+     }
+    },
+    {
+     "phoenix": "voice-disconnect",
+     "dump": {
+      "aria": "Déconnecter",
+      "within": [
+       540,
+       550
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-actions",
+     "dump": {
+      "cls": "actionButtons_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-camera",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       18,
+       24
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-screen",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       100,
+       110
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-activity",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       186,
+       196
+      ]
+     }
     }
    ],
    "view": "Shop header with the More menu open, Game Shops expanded",
-   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump.",
+   "env": {
+    "PHX_MOCK_PARITY_CALL": "1"
+   }
   },
   "vanilla-game-shop.json": {
    "scene": "home",
@@ -8164,10 +8830,99 @@
        700
       ]
      }
+    },
+    {
+     "phoenix": "rtc-panel",
+     "dump": {
+      "cls": "container_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-status",
+     "dump": {
+      "cls": "rtcConnectionStatus_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-ping",
+     "dump": {
+      "cls": "clickablePing_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-status-title",
+     "dump": {
+      "cls": "text_Ybsmt1",
+      "within": [
+       535,
+       545
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-channel-link",
+     "dump": {
+      "cls": "channel_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-noise",
+     "dump": {
+      "aria": "Suppression du bruit optimisée par Krisp"
+     }
+    },
+    {
+     "phoenix": "voice-disconnect",
+     "dump": {
+      "aria": "Déconnecter",
+      "within": [
+       540,
+       550
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-actions",
+     "dump": {
+      "cls": "actionButtons_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-camera",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       18,
+       24
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-screen",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       100,
+       110
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-activity",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       186,
+       196
+      ]
+     }
     }
    ],
    "view": "Game shop (Marvel Rivals) opened from the More menu",
-   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump.",
+   "env": {
+    "PHX_MOCK_PARITY_CALL": "1"
+   }
   },
   "vanilla-shop-orbs.json": {
    "scene": "home",
@@ -8229,10 +8984,99 @@
        595
       ]
      }
+    },
+    {
+     "phoenix": "rtc-panel",
+     "dump": {
+      "cls": "container_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-status",
+     "dump": {
+      "cls": "rtcConnectionStatus_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-ping",
+     "dump": {
+      "cls": "clickablePing_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-status-title",
+     "dump": {
+      "cls": "text_Ybsmt1",
+      "within": [
+       535,
+       545
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-channel-link",
+     "dump": {
+      "cls": "channel_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-noise",
+     "dump": {
+      "aria": "Suppression du bruit optimisée par Krisp"
+     }
+    },
+    {
+     "phoenix": "voice-disconnect",
+     "dump": {
+      "aria": "Déconnecter",
+      "within": [
+       540,
+       550
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-actions",
+     "dump": {
+      "cls": "actionButtons_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-camera",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       18,
+       24
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-screen",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       100,
+       110
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-activity",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       186,
+       196
+      ]
+     }
     }
    ],
    "view": "Shop Orbs tab",
-   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump.",
+   "env": {
+    "PHX_MOCK_PARITY_CALL": "1"
+   }
   },
   "vanilla-shop-catalog.json": {
    "scene": "home",
@@ -8299,10 +9143,99 @@
        595
       ]
      }
+    },
+    {
+     "phoenix": "rtc-panel",
+     "dump": {
+      "cls": "container_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-status",
+     "dump": {
+      "cls": "rtcConnectionStatus_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-ping",
+     "dump": {
+      "cls": "clickablePing_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-status-title",
+     "dump": {
+      "cls": "text_Ybsmt1",
+      "within": [
+       535,
+       545
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-channel-link",
+     "dump": {
+      "cls": "channel_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-noise",
+     "dump": {
+      "aria": "Suppression du bruit optimisée par Krisp"
+     }
+    },
+    {
+     "phoenix": "voice-disconnect",
+     "dump": {
+      "aria": "Déconnecter",
+      "within": [
+       540,
+       550
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-actions",
+     "dump": {
+      "cls": "actionButtons_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-camera",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       18,
+       24
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-screen",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       100,
+       110
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-activity",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       186,
+       196
+      ]
+     }
     }
    ],
    "view": "Shop Browse catalog with filters",
-   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump.",
+   "env": {
+    "PHX_MOCK_PARITY_CALL": "1"
+   }
   },
   "vanilla-shop-collection.json": {
    "scene": "home",
@@ -8350,10 +9283,99 @@
        465
       ]
      }
+    },
+    {
+     "phoenix": "rtc-panel",
+     "dump": {
+      "cls": "container_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-status",
+     "dump": {
+      "cls": "rtcConnectionStatus_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-ping",
+     "dump": {
+      "cls": "clickablePing_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-status-title",
+     "dump": {
+      "cls": "text_Ybsmt1",
+      "within": [
+       535,
+       545
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-channel-link",
+     "dump": {
+      "cls": "channel_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-noise",
+     "dump": {
+      "aria": "Suppression du bruit optimisée par Krisp"
+     }
+    },
+    {
+     "phoenix": "voice-disconnect",
+     "dump": {
+      "aria": "Déconnecter",
+      "within": [
+       540,
+       550
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-actions",
+     "dump": {
+      "cls": "actionButtons_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-camera",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       18,
+       24
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-screen",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       100,
+       110
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-activity",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       186,
+       196
+      ]
+     }
     }
    ],
    "view": "Shop collection page (12 Days of Discord)",
-   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared."
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump.",
+   "env": {
+    "PHX_MOCK_PARITY_CALL": "1"
+   }
   },
   "vanilla-nitro-whats-new.json": {
    "scene": "home",
@@ -8371,9 +9393,109 @@
    ],
    "pairs": [
     {
+     "phoenix": "rtc-panel",
+     "dump": {
+      "cls": "container_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-status",
+     "dump": {
+      "cls": "rtcConnectionStatus_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-ping",
+     "dump": {
+      "cls": "clickablePing_4LJE6I"
+     }
+    },
+    {
+     "phoenix": "voice-status-title",
+     "dump": {
+      "cls": "text_Ybsmt1",
+      "within": [
+       535,
+       545
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-channel-link",
+     "dump": {
+      "cls": "channel_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-noise",
+     "dump": {
+      "aria": "Suppression du bruit optimisée par Krisp"
+     }
+    },
+    {
+     "phoenix": "voice-disconnect",
+     "dump": {
+      "aria": "Déconnecter",
+      "within": [
+       540,
+       550
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-actions",
+     "dump": {
+      "cls": "actionButtons_9U6LUN"
+     }
+    },
+    {
+     "phoenix": "voice-camera",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       18,
+       24
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-screen",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       100,
+       110
+      ]
+     }
+    },
+    {
+     "phoenix": "voice-activity",
+     "dump": {
+      "cls": "button_9U6LUN",
+      "x_within": [
+       186,
+       196
+      ]
+     }
+    },
+    {
      "phoenix": "nitro-card-1",
      "dump": {
       "cls": "card_KD8RnX",
+      "within": [
+       385,
+       395
+      ],
+      "x_within": [
+       400,
+       410
+      ]
+     }
+    },
+    {
+     "phoenix": "nitro-card-inner-1",
+     "dump": {
+      "cls": "card_ualTdV",
       "within": [
        385,
        395
@@ -8397,14 +9519,31 @@
        840
       ]
      }
+    },
+    {
+     "phoenix": "nitro-card-inner-2",
+     "dump": {
+      "cls": "card_ualTdV",
+      "within": [
+       385,
+       395
+      ],
+      "x_within": [
+       830,
+       840
+      ]
+     }
     }
    ],
    "view": "Nitro home scrolled to What is new",
-   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The page was scrolled to the What is new cards; unscroll puts it back at the top, so the sticky nav bar is not compared here (vanilla-nitro-home measures it).",
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The page was scrolled to the What is new cards; unscroll puts it back at the top, so the sticky nav bar is not compared here (vanilla-nitro-home measures it). The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump. Each Nitro card is compared twice: nitro-card-N is the 12 px transparent wrapper card_KD8RnX, nitro-card-inner-N the 16 px surface card_ualTdV inside it.",
    "unscroll": {
     "container": "mainPageScroller_IRnLy8",
     "content": "container_IRnLy8",
     "offset": 0
+   },
+   "env": {
+    "PHX_MOCK_PARITY_CALL": "1"
    }
   }
  },

@@ -6,6 +6,7 @@ pub const ENV: &str = "PHX_MOCK_PARITY";
 pub const STREAM_ENV: &str = "PHX_MOCK_PARITY_STREAM";
 pub const DENY_ENV: &str = "PHX_MOCK_PARITY_DENY";
 pub const ABOVE_ENV: &str = "PHX_MOCK_PARITY_ABOVE";
+pub const CALL_ENV: &str = "PHX_MOCK_PARITY_CALL";
 pub const STREAMER: Id = Id(19_000_100);
 
 pub fn load() -> Option<&'static Value> {
@@ -107,6 +108,10 @@ pub fn messages(channel: Id, ts: i64) -> Vec<Message> {
 
 pub fn streaming() -> bool {
     load().is_some() && std::env::var_os(STREAM_ENV).is_some()
+}
+
+pub fn group_call() -> bool {
+    load().is_some() && std::env::var_os(CALL_ENV).is_some()
 }
 
 fn strs(v: &Value, key: &str) -> Vec<String> {

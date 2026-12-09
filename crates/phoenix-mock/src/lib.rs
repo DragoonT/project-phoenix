@@ -115,14 +115,16 @@ fn dm_peer_state() -> Option<String> {
 pub const GROUP_DM: Id = Id(950);
 
 fn group_dm_extra() -> Option<(Id, phoenix_backend::types::home::ChannelExtra)> {
-    let own = std::env::var("PHX_MOCK_GROUP_DM").ok()? == "own";
-    let members = vec![Id(2), Id(5), Id(4), Id(16), Id(18), Id(19)];
+    let mode = std::env::var("PHX_MOCK_GROUP_DM").ok().or_else(|| parity::group_call().then(String::new))?;
+    let own = mode == "own";
+    let call = mode.is_empty();
+    let members = if call { vec![Id(2), Id(5), Id(4)] } else { vec![Id(2), Id(5), Id(4), Id(16), Id(18), Id(19)] };
     Some((
         GROUP_DM,
         phoenix_backend::types::home::ChannelExtra {
             recipients: members.len(),
-            group_name: Some("Weekend crew".into()),
-            group_named: true,
+            group_name: (!call).then(|| "Weekend crew".into()),
+            group_named: !call,
             owner: Some(if own { ME } else { Id(2) }),
             members,
             ..Default::default()
@@ -1331,6 +1333,10 @@ impl Backend for MockBackend {
                 })
             });
         }
+        if ok && parity::group_call() {
+            self.emit_later(Duration::from_millis(45), || AppEvent::VoiceStateUpdate { guild: None, channel: Some(GROUP_DM), user: ME, own: true });
+            self.emit_later(Duration::from_millis(50), || AppEvent::Voice(phoenix_backend::types::voice::VoiceUiEvent::Status(phoenix_backend::types::voice::VoiceStatus::Connected)));
+        }
         if ok && parity::streaming() {
             let flags = phoenix_model::VoiceFlags { stream: true, ..Default::default() };
             self.emit_later(Duration::from_millis(40), move || AppEvent::VoiceFlags { user: parity::STREAMER, flags });
@@ -1367,7 +1373,10 @@ impl Backend for MockBackend {
                     id,
                     guild: None,
                     parent: None,
-                    name: ex.group_name.clone().unwrap_or_default(),
+                    name: ex.group_name.clone().unwrap_or_else(|| {
+                        let names: Vec<&str> = ex.members.iter().filter_map(|m| i.users.iter().find(|u| u.id == *m)).map(|u| u.display_name.as_ref()).collect();
+                        names.join(", ").into()
+                    }),
                     topic: None,
                     kind: ChannelKind::Text,
                     position: -1,
