@@ -229,7 +229,7 @@ pub fn apply(data: &Value, users: &mut [User], guilds: &mut [Guild], channels: &
         let mine_id = mine.id;
         out.insert(0, mine);
         *list = out;
-        let want = profile_value("roles").and_then(Value::as_u64).unwrap_or(0) as usize;
+        let want = data.get("profile").and_then(|p| p.get("roles")).and_then(Value::as_u64).unwrap_or(0) as usize;
         if let Some(m) = members.get_mut(gid).and_then(|ms| ms.iter_mut().find(|m| m.user == TARGET)) {
             for r in list.iter().rev() {
                 if m.roles.len() >= want {
