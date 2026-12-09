@@ -880,7 +880,7 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
                 .when(!enlarge, |d| d.h(z(32.)).items_center())
                 .when(enlarge, |d| d.items_start())
                 .flex()
-                .gap(z(4.))
+                .gap(z(10.))
                 .child(
                     div()
                         .id("voice-status")
@@ -923,6 +923,11 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
                                     div()
                                         .h(z(bx.label_h))
                                         .pt(z(bx.label_h - 20.))
+                                        .node("text", || "voice-status-title".into())
+                                        .text_size(z(16.))
+                                        .line_height(z(20.))
+                                        .font_weight(FontWeight::MEDIUM)
+                                        .text_color(color)
                                         .flex()
                                         .items_center()
                                         .gap(z(4.))
@@ -930,12 +935,7 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
                                             div()
                                                 .flex_1()
                                                 .min_w_0()
-                                                .text_size(z(16.))
-                                                .line_height(z(20.))
-                                                .font_weight(FontWeight::MEDIUM)
-                                                .text_color(color)
                                                 .text_ellipsis()
-                                                .node("text", || "voice-status-title".into())
                                                 .child(title),
                                         ),
                                 )
