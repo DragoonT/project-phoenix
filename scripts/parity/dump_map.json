@@ -2565,6 +2565,21 @@
       "y",
       "w"
      ]
+    },
+    {
+     "phoenix": "guilds",
+     "dump": {
+      "cls": "scroller_5dqHTG"
+     }
+    },
+    {
+     "phoenix": "channels___1001",
+     "dump": {
+      "cls": "containerDefault_yOdhm_"
+     },
+     "ignore": [
+      "y"
+     ]
     }
    ],
    "view": "Guild chat: guild text channel"

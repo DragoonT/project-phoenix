@@ -28,7 +28,7 @@ pub fn category_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyElem
         .group("cat")
         .pt(z(space::category_before()))
         .pl(z(20.))
-        .pr(z(6. + 8.))
+        .pr(z(6.))
         .h(z(24. + space::category_before()))
         .w_full()
         .flex()

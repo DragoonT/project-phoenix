@@ -1604,6 +1604,83 @@
       "elements": [
         "rail-separator-top"
       ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| guild list | #55/#60 |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "guilds"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| guild list | N-N #55 ",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "guilds"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| category | #716 |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "channels___1001"
+      ],
+      "check": [
+        "x",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| category | N-N #655..#663 ",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "channels___1001"
+      ],
+      "check": [
+        "x",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| guild icon | `--radius-md` (squircle mask) |",
+      "dumps": [
+        "vanilla-guild-text.json",
+        "vanilla-dm.json"
+      ],
+      "elements": [
+        "rail-home-icon",
+        "rail-guild-icon-100"
+      ],
+      "check": [
+        "style"
+      ]
     }
   ]
 }

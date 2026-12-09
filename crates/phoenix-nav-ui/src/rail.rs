@@ -319,7 +319,7 @@ pub fn jump_frame(window: &mut Window, _: &mut App) {
 
 pub const ICON: f32 = 40.;
 pub const FOLDER: f32 = 48.;
-pub const ICON_RADIUS: f32 = 12.;
+pub const ICON_RADIUS: f32 = 11.;
 pub const FOLDER_RADIUS: f32 = 16.;
 pub fn gap() -> f32 {
     phoenix_theme::space::xs()

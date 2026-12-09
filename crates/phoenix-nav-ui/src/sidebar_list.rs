@@ -6,6 +6,8 @@ use phoenix_ui_kit::{a11y, scrollbar};
 
 use crate::{channel_dnd, channel_list::drop_empty_categories, sidebar_resize, sidebar_view::SidebarHost};
 
+const SCROLL_GUTTER: f32 = 8.;
+
 pub trait SidebarListHost: SidebarHost + phoenix_host::SharedHost + phoenix_backend::state::Slices {
     fn channel_visible(&self, guild: Id, channel: Id) -> bool;
     fn view_as_active(guild: Id) -> bool;
@@ -250,7 +252,12 @@ fn row<H: SidebarListHost>(entity: &Entity<H>, ix: usize, cx: &mut App) -> AnyEl
         channel_dnd::set_over(None);
     }
     match r {
-        SidebarRow::Category(id) => crate::sidebar_view::reorderable(app, entity, id, crate::sidebar_rows::category_row(app, entity, id)),
+        SidebarRow::Category(id) => crate::sidebar_view::reorderable(
+            app,
+            entity,
+            id,
+            div().w_full().pr(z(SCROLL_GUTTER)).child(crate::sidebar_rows::category_row(app, entity, id)).into_any_element(),
+        ),
         SidebarRow::Channel(id) => crate::sidebar_view::reorderable(app, entity, id, crate::channel_row::channel_row(app, entity, id)),
         _ => other_row(app, entity, r, ix),
     }

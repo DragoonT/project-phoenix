@@ -313,6 +313,59 @@ def style_of(n):
             "font_weight": s.get("font-weight"), "font_family": s.get("font-family"), "radius": s.get("border-radius"), "opacity": s.get("opacity")}
 
 
+def bezier_points(d, steps=64):
+    head = re.match(r"M[^A-Za-z]*(?:C[^A-Za-z]*)+", d)
+    nums = [float(v) for v in re.findall(r"-?[\d.]+", head.group())] if head else []
+    if len(nums) < 8:
+        return []
+    cur, k, pts = (nums[0], nums[1]), 2, []
+    while k + 6 <= len(nums):
+        c = nums[k:k + 6]
+        ctrl = [cur, (c[0], c[1]), (c[2], c[3]), (c[4], c[5])]
+        for i in range(steps + 1):
+            t = i / steps
+            w = [(1 - t) ** 3, 3 * (1 - t) ** 2 * t, 3 * (1 - t) * t * t, t ** 3]
+            pts.append(tuple(sum(b * q[j] for b, q in zip(w, ctrl)) for j in (0, 1)))
+        cur, k = ctrl[3], k + 6
+    return pts
+
+
+def corner_fit(pts, size):
+    corner = [(x, y) for x, y in pts if x <= size / 2 and y <= size / 2]
+    if not corner:
+        return None
+
+    def dev(r):
+        out = 0.0
+        for x, y in corner:
+            if x < r and y < r:
+                out = max(out, abs(math.hypot(x - r, y - r) - r))
+            else:
+                out = max(out, min(x, y))
+        return out
+
+    best = min((r / 20 for r in range(0, int(size * 10) + 1)), key=dev)
+    return best, dev(best)
+
+
+def mask_style(dump, node):
+    box = node["box"]
+    for n in [node, *(m for m in dump.nodes if m["p"] == node["i"]), *(m for c in dump.nodes if c["p"] == node["i"] for m in dump.nodes if m["p"] == c["i"])]:
+        svg = n.get("svg") or ""
+        for use in re.finditer(r'<mask id="[^"]+"[^>]*>(?:(?!</mask>).)*?<use href="#([^"]+-blob_mask)" fill="white"', svg):
+            path = re.search(r'<path d="([^"]+)" id="' + re.escape(use.group(1)) + '"', svg)
+            obj = re.search(r'<foreignObject mask="url\(#' + re.escape(use.group(1)[:-len("-blob_mask")]) + r'\)"[^>]*width="([\d.]+)"', svg)
+            if not path or not obj:
+                continue
+            size = float(obj.group(1))
+            fit = corner_fit(bezier_points(path.group(1)), size)
+            if fit is None:
+                continue
+            scale = min(box[2], box[3]) / size if min(box[2], box[3]) > 0 else 1
+            return {"radius": f"{fit[0] * scale:g}px", "masked": f"blob mask {size:g}px, best rounded rect r {fit[0] * scale:g} (max {fit[1] * scale:.2f} px off)"}
+    return None
+
+
 def srgb(x):
     x = max(0.0, min(1.0, x))
     return 12.92 * x if x <= 0.0031308 else 1.055 * x ** (1 / 2.4) - 0.055
@@ -355,9 +408,12 @@ def radius_px(v, box):
     return min(px(first), half) if half is not None else px(first)
 
 
-def style_gaps(dump_node, pe, leaf=None):
+def style_gaps(dump_node, pe, leaf=None, dump=None):
     ps = pe.get("style") or {}
     ds = style_of(dump_node)
+    masked = mask_style(dump, dump_node) if dump is not None else None
+    if masked:
+        ds = {**ds, **masked}
     gaps = []
     text_node = leaf if leaf is not None else dump_node
     if text_node.get("text") and pe.get("text"):
@@ -371,7 +427,7 @@ def style_gaps(dump_node, pe, leaf=None):
             gaps.append(f"font-weight {ps['font_weight']} vs {ds['font_weight']}")
         if ds["font_family"] and ps.get("font_family") and norm(ps["font_family"]) not in norm(ds["font_family"]).split(",")[0].strip('" '):
             gaps.append(f"font-family {ps['font_family']} vs {ds['font_family'].split(',')[0]}")
-    if ps.get("background"):
+    if ps.get("background") and not ds.get("masked"):
         db, pb = rgba(ds["background"]), rgba(ps["background"])
         if pb and pb[3] > 0 and (db is None or max(abs(a - b) for a, b in zip(db[:3], pb[:3])) > 2 or abs(db[3] - pb[3]) > 0.02):
             gaps.append(f"background {ps['background']} vs {ds['background']}")
@@ -441,12 +497,13 @@ def compare(spec, dump, tree, labels):
         worst = max((abs(v) for k, v in enumerate(delta) if k not in {skip[a] for a in p.get("ignore", [])}), default=0)
         title = phoenix_find(tree, f"{pe['id']}-title") if pe["id"].startswith("setting-row-") else None
         tpe = {**pe, "style": {**(pe.get("style") or {}), **{k: v for k, v in (title.get("style") or {}).items() if k in ("color", "font_size", "font_weight", "font_family")}}} if title else pe
-        sg = style_gaps(best, tpe, p.get("leaf"))
+        sg = style_gaps(best, tpe, p.get("leaf"), dump)
+        masked = mask_style(dump, best)
         rows.append({
             "element": name, "match": p.get("auto", "map"), "dump_node": best["i"], "dump_cls": best["cls"][:60],
             "phoenix": [round(v, 1) for v in pb], "dump": db, "delta": delta, "worst": worst,
             "status": "OK" if worst <= TOL and not sg else "⚠", "geometry_ok": worst <= TOL, "style_gaps": sg,
-            "dump_style": style_of(best), "phoenix_style": pe.get("style"), "dump_text": (p.get("leaf") or best).get("text", "")[:80],
+            "dump_style": {**style_of(best), **(masked or {})}, "phoenix_style": pe.get("style"), "dump_text": (p.get("leaf") or best).get("text", "")[:80],
             **({"ignored": p["ignore"]} if p.get("ignore") else {}),
         })
     return rows
