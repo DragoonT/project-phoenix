@@ -1395,7 +1395,7 @@ impl Backend for MockBackend {
         if let Some(g) = guild {
             let members = self.inner.lock().ok().and_then(|i| i.members.get(&g).cloned());
             if let Some(members) = members {
-                let playing: Vec<Id> = members.iter().filter(|m| m.presence != Presence::Offline).map(|m| m.user).take(3).collect();
+                let playing: Vec<Id> = members.iter().filter(|m| m.presence != Presence::Offline && !(m.user == ME && crate::parity::load().is_some())).map(|m| m.user).take(3).collect();
                 self.emit_later(Duration::from_millis(60), move || AppEvent::GuildMembers { guild: g, members });
                 let games = ["Hearts of Iron IV", "Fortnite", "VALORANT"];
                 for (k, user) in playing.into_iter().enumerate() {

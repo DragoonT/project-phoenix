@@ -299,7 +299,7 @@ pub fn pop_group(rows: Vec<AnyElement>) -> gpui::Div {
     g
 }
 
-pub fn status_submenu<H: StatusHost>(app: &H, cx: &mut Context<H>) -> gpui::Stateful<gpui::Div> {
+pub fn status_submenu<H: StatusHost>(cx: &mut Context<H>) -> gpui::Stateful<gpui::Div> {
     let bg = c(tok(idx::BACKGROUND_SURFACE_HIGHER));
     let mut menu = div()
         .id("status-sub")
@@ -323,7 +323,6 @@ pub fn status_submenu<H: StatusHost>(app: &H, cx: &mut Context<H>) -> gpui::Stat
         if k == 1 {
             menu = menu.child(div().h(z(1.)).my(z(8.)).bg(c(tok(idx::BORDER_SUBTLE))));
         }
-        let selected = app.self_presence() == p;
         menu = menu.child(
             div()
                 .id(("status-item", k))
@@ -337,7 +336,6 @@ pub fn status_submenu<H: StatusHost>(app: &H, cx: &mut Context<H>) -> gpui::Stat
                 .line_height(z(18.))
                 .font_weight(FontWeight::MEDIUM)
                 .text_color(c(tok(idx::INTERACTIVE_TEXT_HOVER)))
-                .when(selected, |d| d.bg(c(tok(idx::BACKGROUND_MOD_SUBTLE))))
                 .hover(|s| s.bg(c(tok(idx::INTERACTIVE_BACKGROUND_HOVER))))
                 .node("menuitem", move || {
                     format!(
