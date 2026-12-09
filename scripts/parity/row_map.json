@@ -2079,6 +2079,187 @@
         "game-shop-page-1"
       ],
       "from_warning": true
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| panels card | 795186 `panels_pog62O`",
+      "dumps": [
+        "vanilla-quests-home.json",
+        "vanilla-quests-home-hover.json",
+        "vanilla-quests-claimed.json",
+        "vanilla-discovery-home.json",
+        "vanilla-discovery-category.json",
+        "vanilla-shop-promotion.json",
+        "vanilla-shop-narrow.json",
+        "vanilla-game-shop.json",
+        "vanilla-shop-orbs.json",
+        "vanilla-shop-catalog.json",
+        "vanilla-shop-collection.json",
+        "vanilla-nitro-whats-new.json",
+        "vanilla-nitro-home.json"
+      ],
+      "elements": [
+        "user-panel"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| voice panel | 593586 `container_9U6LUN`",
+      "dumps": [
+        "vanilla-quests-home.json",
+        "vanilla-quests-home-hover.json",
+        "vanilla-quests-claimed.json",
+        "vanilla-discovery-home.json",
+        "vanilla-discovery-category.json",
+        "vanilla-shop-promotion.json",
+        "vanilla-shop-narrow.json",
+        "vanilla-game-shop.json",
+        "vanilla-shop-orbs.json",
+        "vanilla-shop-catalog.json",
+        "vanilla-shop-collection.json",
+        "vanilla-nitro-whats-new.json"
+      ],
+      "elements": [
+        "rtc-panel",
+        "voice-status",
+        "voice-actions"
+      ],
+      "check": [
+        "x",
+        "w"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| ping glyph | 587669",
+      "dumps": [
+        "vanilla-quests-home.json",
+        "vanilla-quests-home-hover.json",
+        "vanilla-quests-claimed.json",
+        "vanilla-discovery-home.json",
+        "vanilla-discovery-category.json",
+        "vanilla-shop-promotion.json",
+        "vanilla-shop-narrow.json",
+        "vanilla-game-shop.json",
+        "vanilla-shop-orbs.json",
+        "vanilla-shop-catalog.json",
+        "vanilla-shop-collection.json",
+        "vanilla-nitro-whats-new.json"
+      ],
+      "elements": [
+        "voice-ping"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| status label | 587669",
+      "dumps": [
+        "vanilla-quests-home.json",
+        "vanilla-quests-home-hover.json",
+        "vanilla-quests-claimed.json",
+        "vanilla-discovery-home.json",
+        "vanilla-discovery-category.json",
+        "vanilla-shop-promotion.json",
+        "vanilla-shop-narrow.json",
+        "vanilla-game-shop.json",
+        "vanilla-shop-orbs.json",
+        "vanilla-shop-catalog.json",
+        "vanilla-shop-collection.json",
+        "vanilla-nitro-whats-new.json"
+      ],
+      "elements": [
+        "voice-status-title"
+      ],
+      "check": [
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| noise / disconnect | 593586",
+      "dumps": [
+        "vanilla-quests-home.json",
+        "vanilla-quests-home-hover.json",
+        "vanilla-quests-claimed.json",
+        "vanilla-discovery-home.json",
+        "vanilla-discovery-category.json",
+        "vanilla-shop-promotion.json",
+        "vanilla-shop-narrow.json",
+        "vanilla-game-shop.json",
+        "vanilla-shop-orbs.json",
+        "vanilla-shop-catalog.json",
+        "vanilla-shop-collection.json",
+        "vanilla-nitro-whats-new.json"
+      ],
+      "elements": [
+        "voice-noise",
+        "voice-disconnect"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| action button | 593586 `button_9U6LUN",
+      "dumps": [
+        "vanilla-quests-home.json",
+        "vanilla-quests-home-hover.json",
+        "vanilla-quests-claimed.json",
+        "vanilla-discovery-home.json",
+        "vanilla-discovery-category.json",
+        "vanilla-shop-promotion.json",
+        "vanilla-shop-narrow.json",
+        "vanilla-game-shop.json",
+        "vanilla-shop-orbs.json",
+        "vanilla-shop-catalog.json",
+        "vanilla-shop-collection.json",
+        "vanilla-nitro-whats-new.json"
+      ],
+      "elements": [
+        "voice-camera",
+        "voice-screen",
+        "voice-activity"
+      ],
+      "check": [
+        "w",
+        "h",
+        "style"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Quest Home sponsored hero |",
+      "dumps": [
+        "vanilla-quests-home.json",
+        "vanilla-quests-home-hover.json"
+      ],
+      "elements": [
+        "quests-hero"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Quest Home tabs |",
+      "dumps": [
+        "vanilla-quests-home.json",
+        "vanilla-quests-home-hover.json",
+        "vanilla-quests-claimed.json"
+      ],
+      "elements": [
+        "quests-header",
+        "quests-tab-all",
+        "quests-tab-claimed"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
     }
   ]
 }
