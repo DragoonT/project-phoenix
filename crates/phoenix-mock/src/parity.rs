@@ -221,6 +221,7 @@ pub fn billing() -> Option<phoenix_backend::types::billing::Billing> {
         country: Some("US".into()),
         sources: vec![phoenix_backend::types::billing::Source { brand: "PayPal".into(), sub: "demo@example.com".into(), default: true }],
         payments: history.receipts,
+        cursor: Some("19100009".into()),
         ..Default::default()
     })
 }

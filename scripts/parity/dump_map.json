@@ -5094,6 +5094,84 @@
       "text": "Modes de paiement",
       "climb": "stack_"
      }
+    },
+    {
+     "phoenix": "billing-history",
+     "dump": {
+      "cls": "paymentPane_VuWkDZ"
+     }
+    },
+    {
+     "phoenix": "billing-history-head",
+     "dump": {
+      "cls": "paymentRow_VuWkDZ"
+     }
+    },
+    {
+     "phoenix": "billing-receipt-0",
+     "dump": {
+      "cls": "payment_dlyOyM"
+     }
+    },
+    {
+     "phoenix": "billing-receipt-1",
+     "dump": {
+      "cls": "payment_dlyOyM"
+     }
+    },
+    {
+     "phoenix": "billing-receipt-2",
+     "dump": {
+      "cls": "payment_dlyOyM"
+     }
+    },
+    {
+     "phoenix": "billing-receipt-3",
+     "dump": {
+      "cls": "payment_dlyOyM"
+     }
+    },
+    {
+     "phoenix": "billing-receipt-4",
+     "dump": {
+      "cls": "payment_dlyOyM"
+     }
+    },
+    {
+     "phoenix": "billing-receipt-5",
+     "dump": {
+      "cls": "payment_dlyOyM"
+     }
+    },
+    {
+     "phoenix": "billing-receipt-6",
+     "dump": {
+      "cls": "payment_dlyOyM"
+     }
+    },
+    {
+     "phoenix": "billing-receipt-7",
+     "dump": {
+      "cls": "payment_dlyOyM"
+     }
+    },
+    {
+     "phoenix": "billing-receipt-8",
+     "dump": {
+      "cls": "payment_dlyOyM"
+     }
+    },
+    {
+     "phoenix": "billing-receipt-9",
+     "dump": {
+      "cls": "payment_dlyOyM"
+     }
+    },
+    {
+     "phoenix": "billing-pager",
+     "dump": {
+      "cls": "pageActions_icKWdt"
+     }
     }
    ]
   },

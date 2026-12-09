@@ -814,15 +814,16 @@ fn content_header<H: SettingsViewHost>(label: SharedString, nested: Option<Neste
                     .child(crumb(n.title(), true)),
             ),
     };
+    let hair = phoenix_ui_kit::viewport::hairline_css();
     div()
-        .h(z(48.))
+        .h(z(48. + hair))
         .flex_none()
         .pl(z(if nested.is_some() { 8. } else { 16. }))
         .pr(z(8.))
         .flex()
         .items_center()
         .justify_between()
-        .border_b_1()
+        .border_b(z(hair))
         .border_color(c(tok(idx::BORDER_MUTED)))
         .child(left)
         .child(
