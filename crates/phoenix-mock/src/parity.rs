@@ -3,6 +3,8 @@ use phoenix_backend::types::synced::SyncedSettings;
 use serde_json::Value;
 
 pub const ENV: &str = "PHX_MOCK_PARITY";
+pub const STREAM_ENV: &str = "PHX_MOCK_PARITY_STREAM";
+pub const STREAMER: Id = Id(2);
 
 pub fn load() -> Option<&'static Value> {
     static DATA: std::sync::OnceLock<Option<Value>> = std::sync::OnceLock::new();
@@ -25,17 +27,52 @@ pub fn guild_permissions(guild: Id) -> u64 {
 }
 
 pub const CHANNEL: Id = Id(1006);
+pub const DM: Id = Id(900);
 pub const EMOJI_MESSAGE: Id = Id(19_000_001);
 pub const LINK_MESSAGE: Id = Id(19_000_002);
+pub const APP_MESSAGE: Id = Id(19_000_003);
+pub const DM_EMOJI_MESSAGE: Id = Id(19_000_004);
+pub const DM_IMAGE_MESSAGE: Id = Id(19_000_005);
+const APP_AUTHOR: Id = Id(3);
+const APP_REACTIONS: [(&str, u32); 20] = [
+    ("🔥", 264), ("😂", 53), ("👍", 95), ("❤️", 90), ("🎉", 79), ("👀", 71), ("💯", 74), ("😮", 74), ("😢", 70), ("😡", 66),
+    ("🙏", 61), ("👏", 58), ("🤔", 52), ("😎", 47), ("✅", 41), ("❌", 38), ("⭐", 33), ("🌸", 29), ("🚀", 24), ("🫡", 19),
+];
+
+fn record_interaction(channel: Id) {
+    let v = serde_json::json!({
+        "id": APP_MESSAGE.0.to_string(), "channel_id": channel.0.to_string(), "type": 20, "content": "", "timestamp": "2026-01-01T00:00:00+00:00",
+        "author": {"id": APP_AUTHOR.0.to_string(), "username": "clyde", "discriminator": "0", "bot": true},
+        "application_id": APP_AUTHOR.0.to_string(),
+        "interaction_metadata": {"id": "19000013", "type": 2, "user": {"id": "2", "username": "wumpus", "discriminator": "0"}, "authorizing_integration_owners": {"0": crate::PARITY_GUILD.0.to_string()}}
+    });
+    if let Ok(m) = serde_json::from_value::<phoenix_api::models::Message>(v) {
+        phoenix_discord::message_store::record(&m);
+    }
+}
 
 pub fn messages(channel: Id, ts: i64) -> Vec<Message> {
-    if channel != CHANNEL || load().is_none() {
+    if load().is_none() || (channel != CHANNEL && channel != DM) {
         return Vec::new();
     }
     let at = |id: Id, k: i64, content: &str| Message { id, channel, author: Id(2), timestamp: ts + k * 60, content: content.to_owned().into(), ..Default::default() };
+    if channel == DM {
+        let mut image = at(DM_IMAGE_MESSAGE, 2, "best thing ever");
+        image.attachments = crate::demo_media::viewer_samples().into_iter().take(1).collect();
+        return vec![at(DM_EMOJI_MESSAGE, 1, "<:Keo_Wow:1144000000000000001>"), image];
+    }
     let mut link = at(LINK_MESSAGE, 2, "https://discord.com");
     link.reactions.push(Reaction { emoji: "👍".into(), count: 2, ..Default::default() });
-    vec![at(EMOJI_MESSAGE, 1, "wow <:Keo_Wow:1144000000000000001>"), link]
+    let mut app = at(APP_MESSAGE, 3, "Thanks for the report, the moderators will take a look.");
+    app.author = APP_AUTHOR;
+    app.application_id = Some(APP_AUTHOR);
+    app.reactions = APP_REACTIONS.iter().map(|(e, n)| Reaction { emoji: (*e).into(), count: *n, ..Default::default() }).collect();
+    record_interaction(channel);
+    vec![at(EMOJI_MESSAGE, 1, "wow <:Keo_Wow:1144000000000000001>"), link, app]
+}
+
+pub fn streaming() -> bool {
+    load().is_some() && std::env::var_os(STREAM_ENV).is_some()
 }
 
 fn strs(v: &Value, key: &str) -> Vec<String> {
@@ -50,6 +87,11 @@ pub fn apply(data: &Value, users: &mut [User], guilds: &mut [Guild], channels: &
     }
     if let Some(g) = guilds.iter_mut().find(|g| g.id == crate::PARITY_GUILD) {
         g.owner = None;
+    }
+    if streaming()
+        && let Some(c) = channels.iter_mut().find(|c| c.guild == Some(crate::PARITY_GUILD) && c.kind == phoenix_model::ChannelKind::Voice)
+    {
+        c.voice_users.push(STREAMER);
     }
     for (g, name) in guilds.iter_mut().zip(strs(data, "guilds")) {
         g.acronym = acronym(&name);
@@ -122,5 +164,6 @@ mod tests {
     #[test]
     fn parity_messages_stay_out_of_other_channels() {
         assert!(messages(Id(1003), 0).is_empty());
+        assert!(messages(DM, 0).is_empty());
     }
 }

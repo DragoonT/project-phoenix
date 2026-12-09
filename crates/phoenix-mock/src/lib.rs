@@ -755,7 +755,7 @@ fn media_posts(users: &[Id]) -> Vec<phoenix_backend::types::commands::ForumPost>
                 member_count: 3,
                 pinned: k == 0,
                 archived: false,
-                locked: false,
+                locked: k == 0 && parity::load().is_some(),
             }
         })
         .collect()
@@ -1301,6 +1301,10 @@ impl Backend for MockBackend {
                     spam_requests: vec![],
                 })
             });
+        }
+        if ok && parity::streaming() {
+            let flags = phoenix_model::VoiceFlags { stream: true, ..Default::default() };
+            self.emit_later(Duration::from_millis(40), move || AppEvent::VoiceFlags { user: parity::STREAMER, flags });
         }
         let stage = if ok && crate::stage::enabled() { self.stage_channel() } else { None };
         if let Some(stage) = stage {

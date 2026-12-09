@@ -3409,8 +3409,17 @@
    "scene": "dm",
    "steps": [
     {
+     "tool": "hover",
+     "id": "message-content-19000004",
+     "corner": "l",
+     "dx": 23.2,
+     "wait": 0.5
+    },
+    {
      "tool": "right_click",
-     "id": "chat",
+     "id": "message-content-19000004",
+     "corner": "l",
+     "dx": 23.2,
      "wait": 0.6
     }
    ],
@@ -3423,7 +3432,7 @@
     }
    ],
    "view": "Emoji context menu",
-   "note": "target emoji not addressable in ui_tree; ui_tree does not expose this surface yet; pairs will be added when uitree-detail lands"
+   "note": "parity DM message 19000004 (one jumbo custom emoji); right click on the emoji at the dump pointer x 520"
   },
   "vanilla-menu-folder.json": {
    "scene": "guild-chat",
@@ -3550,7 +3559,9 @@
    "steps": [
     {
      "tool": "right_click",
-     "glob": "message-attachment-*",
+     "glob": "message-attachment-19000005-*",
+     "corner": "l",
+     "dx": 267.2,
      "wait": 0.6
     }
    ],
@@ -3563,7 +3574,7 @@
     }
    ],
    "view": "Image context menu",
-   "note": "DM image context menu on the last demo image attachment of DM 900"
+   "note": "parity DM image message 19000005 (text and one image, no reactions); right click at the dump pointer x 764"
   },
   "vanilla-menu-link.json": {
    "scene": "guild-chat",
@@ -3572,14 +3583,14 @@
      "tool": "hover",
      "id": "message-content-19000002",
      "corner": "l",
-     "dx": 40,
+     "dx": 103.4,
      "wait": 0.5
     },
     {
      "tool": "right_click",
      "id": "message-content-19000002",
      "corner": "l",
-     "dx": 40,
+     "dx": 103.4,
      "wait": 0.6
     }
    ],
@@ -3728,14 +3739,26 @@
     }
    ],
    "view": "Member context menu",
-   "note": "right click at x 1145.45, the right edge of the dump menu (members#2 center 1141.33 + 4.12 at 1.5x)"
+   "note": "right click at x 1145.45, the right edge of the dump menu (members#2 center 1141.33 + 4.12 at 1.5x); PHX_MOCK_PARITY_STREAM puts the member in the first voice channel of guild 100, streaming",
+   "env": {
+    "PHX_MOCK_PARITY_STREAM": "1"
+   }
   },
   "vanilla-menu-message-addreaction.json": {
    "scene": "guild-chat",
    "steps": [
     {
+     "tool": "hover",
+     "id": "message-content-19000003",
+     "corner": "l",
+     "dx": -71.6,
+     "wait": 0.5
+    },
+    {
      "tool": "right_click",
-     "id": "message-content-19000001",
+     "id": "message-content-19000003",
+     "corner": "l",
+     "dx": -71.6,
      "wait": 0.6
     },
     {
@@ -3784,13 +3807,23 @@
    "scene": "guild-chat",
    "steps": [
     {
+     "tool": "hover",
+     "id": "message-content-19000003",
+     "corner": "l",
+     "dx": 192.4,
+     "wait": 0.5
+    },
+    {
      "tool": "right_click",
-     "id": "message-content-19000001",
+     "id": "message-content-19000003",
+     "corner": "l",
+     "dx": 192.4,
      "wait": 0.6
     },
     {
      "tool": "hover",
-     "id": "menu-item-menu-sub-10",
+     "glob": "menu-item-menu-sub-*",
+     "text": "Créer un rappel",
      "wait": 0.8
     }
    ],
@@ -3834,8 +3867,17 @@
    "scene": "guild-chat",
    "steps": [
     {
+     "tool": "hover",
+     "id": "message-content-19000003",
+     "corner": "l",
+     "dx": 192.4,
+     "wait": 0.5
+    },
+    {
      "tool": "right_click",
-     "id": "message-content-19000001",
+     "id": "message-content-19000003",
+     "corner": "l",
+     "dx": 192.4,
      "wait": 0.6
     }
    ],
@@ -3847,20 +3889,34 @@
      }
     }
    ],
-   "view": "Message context menu"
+   "view": "Message context menu",
+   "note": "parity app message 19000003 (bot author, interaction metadata, 20 reactions); right click at the dump pointer x 690"
   },
   "vanilla-menu-thread.json": {
    "scene": "guild-chat",
    "steps": [
     {
-     "tool": "click",
-     "id": "hdr-threads",
-     "wait": 0.8
+     "tool": "navigate",
+     "route": "/channels/100/9160000",
+     "wait": 1.5
+    },
+    {
+     "tool": "right_click",
+     "x": 833,
+     "y": 230,
+     "wait": 0.6
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "menu",
+     "dump": {
+      "cls": "menu_M3qk4j"
+     }
+    }
+   ],
    "view": "Thread context menu",
-   "note": "no thread row addressable in ui_tree; ui_tree does not expose this surface yet; pairs will be added when uitree-detail lands"
+   "note": "demo forum #gallery (9160000), first post pinned and locked on the parity demo; right click at the dump pointer (833, 230) on the first post card"
   },
   "vanilla-message-requests.json": {
    "scene": "home",
