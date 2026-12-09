@@ -289,6 +289,9 @@ Read in `vanilla-register.json` and `vanilla-register-dob-open.json` (computed s
 - Every register text field is `container_0PLWhS md_0PLWhS`: 40 high, input padding 1 12 (the e-mail too; only the login
   e-mail uses the 44 high `input_b-mzk1`). Phoenix drew 44 / 10 on the fields without the eye; now 40 / 12.
 - Promo and consent checkboxes: label `body-md/normal` 16/20 in `text-subtle`, indicator 20, gap 12. Phoenix forced 14/18.
+- First measure (09/12): the promo and consent labels did not wrap (20 high against 60 and 40), which made the register
+  card 44 shorter than the client. The label of `controls::checkbox_option_el` now takes the rest of the row (`flex: 1`), as
+  `label_vTUVyc` does.
 - Month list `selectDropdown_vWC4bk`: width of the field, 4 above it, border `border-subtle`, radius 8, shadow
   `0 2px 8px rgba(0,0,0,.16)`, list padding 4; rows `listBoxItem_b5PEJH` 40 high with content padding 3 4 3 8, 120 wide
   in the 136 scroller (`scrollbarGutterStable` keeps 16 on the right). Phoenix had padding 12 on both sides, no gutter and no shadow.

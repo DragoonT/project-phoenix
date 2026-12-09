@@ -440,6 +440,8 @@ pub fn checkbox_option_el(id: impl Into<ElementId>, label: gpui::AnyElement, sel
         )
         .child(
             div()
+                .flex_1()
+                .min_w_0()
                 .text_size(z(16.))
                 .line_height(z(20.))
                 .text_color(c(tok(idx::TEXT_DEFAULT)))
