@@ -37,7 +37,7 @@ No real-data compare ran for this pass: the user's Discord was on a guild channe
 | Blocked tab | the 2026 client removed the tab (Blocked lives in settings) | vanilla-friends-* (no tab) | not shown | ✅ |
 | "New Group DM" toolbar button | rest, hover, tooltip | `inviteToolbar_zrUwGA` padding-inline-end 8, `iconWrapper_ybUK7Z clickable_` 32px, `icon_ybUK7Z` --icon-muted → hover --icon-subtle (vanilla-friends-online #1132–#1134) | ui/home/friends.rs `fr-new-group-dm` | ✅ measured 2026-12-08: measured against reference dump vanilla-friends-addfriend.json (1 elements within 1 px, same colour and font, 4 dumps) |
 | Search bar | rest, typing | `searchBar_wVFOQW`, #1141–#1143 | ui/home/friends.rs `list` | ✅ measured 2026-12-08: measured against reference dump vanilla-friends-all.json (1 elements within 1 px, same colour and font, 3 dumps) |
-| Section title "Online — N" | rest | #1150 (em dash) | locales `friends.section` | ✅ (this pass, it used a hyphen) |
+| Section title "Online — N" | rest | #1150 (em dash) | locales `friends.section` | ✅ measured 2026-12-09: measured against reference dump vanilla-friends-all.json (x, y, w, h of 3 elements, 3 dumps); (this pass, it used a hyphen) |
 | Friend row | rest, hover (subtle bg, discriminator shown), 61px | `peopleListItem_y75PxA` | ui/home/friends.rs `friend_row` | ✅ measured 2026-12-08: measured against reference dump vanilla-friends-all.json (1 elements within 1 px, same colour and font, 2 dumps) |
 | Row action buttons (Message, More) | rest, hover; accept / deny on pending | `actionButton_5GqXgh` | ui/home/friends.rs `round_button` | ✅ |
 | Row action tooltips | hover | client strings Message / More / Accept / Ignore / Cancel / Unblock; glyph tinted on button hover (`actionButton_5GqXgh`, `actionAccept_`/`actionDeny_`) | ui/home/friends.rs `round_button` | ✅ |
@@ -191,7 +191,7 @@ Game shop page (02/12, lot 8). Sources: chunk `60f2e671c3405cca.js` (module 9807
 | Quick switcher protip divider | `.protip_a1DYes.hasContent_a1DYes` border-top 1px `--border-subtle` | missing | ✅ |
 | Add Friend username input and note textarea | `.inputText_jF-DiS` letter-spacing .04em (0.64px at 16px), weight 500 | `.letter_spacing(z(0.64))` on both fields (GPUI `TextStyle::letter_spacing`) | ✅ |
 | Friends Online / All / Pending / Add, inbox tabs | dumps vanilla-friends-*, vanilla-inbox-* | same layout and tokens at the dump's sidebar width (336) | ✅ |
-| Live CDP pass | the user was using the client (focused, guild route changing): not driven | — | ⚠ live CDP 2026-12-02 `/channels/@me` Friends Online vs Phoenix demo (Midnight, 1280×700 @1.5): tabs 32 high, padding 4 12, radius 8, gg sans 16/400, selected pill (36,36,38) on both; friend row pitch 62 on both but Phoenix rows sit 1.33 px higher (separators 190.67 / 252.67 vs 192 / 254); columns shifted by the 8 px rail gap (see navigation.md guild list). Inbox tabs not opened: the For You tab may call `notification-center/items/bulk-ack`, its caller is not in the cached chunks |
+| Live CDP pass | the user was using the client (focused, guild route changing): not driven | — | ✅ measured 2026-12-09: measured against reference dump vanilla-friends-online.json (x, y, h of 2 elements, 1 dumps); was ⚠ live CDP 2026-12-02 `/channels/@me` Friends Online vs Phoenix demo (Midnight, 1280×700 @1.5): tabs 32 high, padding 4 12, radius 8, gg sans 16/400, selected pill (36,36,38) on both; friend row pitch 62 on both but Phoenix rows sit 1.33 px higher (separators 190.67 / 252.67 vs 192 / 254); columns shifted by the 8 px rail gap (see navigation.md guild list). Inbox tabs not opened: the For You tab may call `notification-center/items/bulk-ack`, its caller is not in the cached chunks |
 | Quest bar « … » menu | `e8c3cefa34d8eee8.js` module 270045 `j` (navId `quests-entry`): major group = `play-game` (CTA label `M.wr`, LinkExternal icon) and `share-link` (`showShareLink` + shareable, `RDE0Sc`); minor group = `learn-more` « Voir plus de quêtes » (`Ws2Bl+`, QuestsIcon, `L.mA` opens the quest home) unless `hideLearnMore`, `display-disclosure` (`GcsZKJ`) only with `shouldShowDisclosure` (not passed by the bar), `hide-entrypoint` « Masquer » (`NN79E9`, subtext `RK9gxo`) when the content is dismissible (`x.vy`), POST `/quests/{id}/dismissible-content/10/dismiss` | `extra_menus::quest_bar_items` (`Target::QuestBarMore`), Masquer through `GuardedWrite::quest_dismiss` (blocked); header `quests.bar_available_until` « Disponible jusqu'au dd/mm/yyyy » | ✅ |
 
 ## Needs live CDP
@@ -293,3 +293,20 @@ Game shop page (02/12, lot 8). Sources: chunk `60f2e671c3405cca.js` (module 9807
 - line 180: Add Friend username input and note textarea (`.inputText_jF-DiS` letter-spacing .04em (0.64px at 16px), w)
 - line 181: Friends Online / All / Pending / Add, inbox tabs (dumps vanilla-friends-*, vanilla-inbox-*) (dump, not measurable)
 - line 183: Quest bar « … » menu (`e8c3cefa34d8eee8.js` module 270045 `j` (navId `quests-entry)
+
+## Captures still needed
+
+These ⚠/❌ rows have no reference dump yet, so `compare_dumps.py` cannot measure them. Each capture is a DOM dump (`.json` + `.png`, same dumper as the other `vanilla-*` files) taken at 1280×700, dpr 1.5, client zoom 125 %, saved to `/mnt/windata/project-phoenix/dumps`. All are read-only: no click that buys, claims, enrols or saves, no hover or opening of unread items, and no launcher (rocket) button.
+
+| File | Rows | Client state and steps |
+|---|---|---|
+| `vanilla-quests-home.json` | Quest Home tabs | Open Discover > Quests (`/quest-home`) from the DM list, first tab selected, pointer outside the tab bar. A second dump `vanilla-quests-home-hover.json` with the pointer resting on the second tab (hover only, no click). |
+| `vanilla-quest-bar-completed.json` | Completed state, Completed glow | Only when an enrolled quest is completed but not claimed: DM list with the quest bar above the account panel expanded. Do not press Claim. |
+| `vanilla-shop-promotion.json` | Shop header promotion tab, Promotion banner | Only while a shop sale or promotion is running: `/shop`, header tab list visible, scroll position 0. |
+| `vanilla-shop-narrow.json` | Shop header overflow and Game Shops | `/shop` at the narrowest window the user already has (do not resize), then open the « Plus » menu and dump with it open; close it with Escape. |
+| `vanilla-game-shop.json` | Opening a game shop, Header, Page background, Card | From the « Plus » menu of `/shop`, open the first Game Shop entry; dump at scroll 0 with the pointer outside the cards. |
+| `vanilla-shop-collection.json` | collection page | `/shop`, open the first collection from its breadcrumb or hero (navigation only), dump at scroll 0. |
+| `vanilla-shop-orbs.json` | Orbs tab | `/shop`, select the Orbs tab, dump at scroll 0. |
+| `vanilla-shop-checkout.json` | card Buy / Gift, details Buy / Gift | `/shop`, open a product's details, press Buy so the first step of the payment modal shows; dump, then close with Escape. Never confirm. |
+| `vanilla-nitro-whats-new.json` | What's New cards | `/store` scrolled so the What's New row is fully visible (wheel only). |
+| `vanilla-friends-online-activity.json` | Voice card | Friends > Online while a friend listens to Spotify, plays on Xbox or runs an embedded activity (wait for it, never ask). |
