@@ -189,7 +189,7 @@ fn move_items(app: &PhoenixApp, current: Id, guild: Id, user: Id, e: &Ent) -> Op
                 if me {
                     a.join_voice(Some(ch), cx);
                 } else {
-                    voice_moderate(a, guild, user, VoiceMod::Move(Some(ch)), cx);
+                    voice_moderate(a, guild, user, VoiceMod::Move(Some(sf(ch))), cx);
                 }
             })
         })
