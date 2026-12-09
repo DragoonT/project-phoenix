@@ -7,6 +7,7 @@ pub const STREAM_ENV: &str = "PHX_MOCK_PARITY_STREAM";
 pub const DENY_ENV: &str = "PHX_MOCK_PARITY_DENY";
 pub const ABOVE_ENV: &str = "PHX_MOCK_PARITY_ABOVE";
 pub const CALL_ENV: &str = "PHX_MOCK_PARITY_CALL";
+pub const TARGET_SIZE_ENV: &str = "PHX_MOCK_PARITY_TARGET_SIZE";
 pub const STREAMER: Id = Id(19_000_100);
 
 pub fn load() -> Option<&'static Value> {
@@ -108,6 +109,16 @@ pub fn messages(channel: Id, ts: i64) -> Vec<Message> {
 
 pub fn streaming() -> bool {
     load().is_some() && std::env::var_os(STREAM_ENV).is_some()
+}
+
+pub fn experiments() -> Vec<(u32, i64)> {
+    let bucket = std::env::var(TARGET_SIZE_ENV).ok().and_then(|v| v.trim().parse::<i64>().ok());
+    target_size_assignment(bucket)
+}
+
+fn target_size_assignment(bucket: Option<i64>) -> Vec<(u32, i64)> {
+    use phoenix_api::rest::experiments::{A11Y_TARGET_SIZE, murmur3};
+    bucket.filter(|b| *b > 0).map(|b| (murmur3(A11Y_TARGET_SIZE), b)).into_iter().collect()
 }
 
 pub fn group_call() -> bool {
@@ -246,6 +257,14 @@ pub fn billing() -> Option<phoenix_backend::types::billing::Billing> {
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn target_size_env_turns_on_the_account_bucket() {
+        use phoenix_api::rest::experiments::{A11Y_TARGET_SIZE, bucket};
+        assert_eq!(bucket(&super::target_size_assignment(Some(1)), A11Y_TARGET_SIZE), 1);
+        assert!(super::target_size_assignment(Some(0)).is_empty());
+        assert!(super::target_size_assignment(None).is_empty());
+    }
+
     use super::*;
 
     #[test]

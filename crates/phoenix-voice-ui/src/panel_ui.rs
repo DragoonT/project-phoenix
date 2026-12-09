@@ -914,7 +914,6 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
                         )
                         .child(
                             div()
-                                .flex_1()
                                 .min_w_0()
                                 .mt(z(bx.label_top))
                                 .when(enlarge, |d| d.pb(z(1.)))
@@ -929,6 +928,8 @@ pub fn voice_panel<H: VoicePanelHost>(app: &H, cx: &mut Context<H>) -> impl Into
                                         .gap(z(4.))
                                         .child(
                                             div()
+                                                .flex_1()
+                                                .min_w_0()
                                                 .text_size(z(16.))
                                                 .line_height(z(20.))
                                                 .font_weight(FontWeight::MEDIUM)

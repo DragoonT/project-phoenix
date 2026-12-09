@@ -394,11 +394,16 @@ fn frame_bg(fallback: u32) -> gpui::Hsla {
 
 pub const PANELS_OVERLAP: f32 = 16.;
 
+pub fn panels_spacing() -> f32 {
+    phoenix_theme::space::xs().min(8.)
+}
+
 pub fn panels<H: SidebarHost>(app: &H, cx: &mut Context<H>) -> impl IntoElement {
+    let spacing = panels_spacing();
     div()
         .flex_none()
         .w(z(m::SERVER_BAR_W + crate::sidebar_resize::width() - 1. + phoenix_ui_kit::viewport::hairline_css()))
-        .mt(z(-10. - PANELS_OVERLAP))
+        .mt(z(-spacing - PANELS_OVERLAP))
         .relative()
         .child(div().absolute().top(z(10.)).bottom_0().left_0().w(z(m::server_bar_w())).bg(frame_bg(Palette::BG_TERTIARY)))
         .child(
@@ -414,14 +419,14 @@ pub fn panels<H: SidebarHost>(app: &H, cx: &mut Context<H>) -> impl IntoElement 
         )
         .child(H::quest_probe())
         .child(panels_card(app, cx))
-        .children(app.quest_overlay(10. + 1. + m::USER_PANEL_H, 11., cx))
+        .children(app.quest_overlay(spacing + 1. + m::USER_PANEL_H, spacing + 1., cx))
 }
 
 fn panels_card<H: SidebarHost>(app: &H, cx: &mut Context<H>) -> impl IntoElement {
     use phoenix_theme::client_theme::{Level, fixed_bg, fixed_layer};
     a11y::named(div().id("user-area"), gpui::Role::Region, || phoenix_i18n::t!("a11y.user_area"))
         .flex_none()
-        .m(z(10.))
+        .m(z(panels_spacing()))
         .rounded(z(8.))
         .border_1()
         .border_color(t(idx::BORDER_MUTED))

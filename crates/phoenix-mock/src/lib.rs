@@ -865,6 +865,10 @@ impl Backend for MockBackend {
         Box::pin(async move { Ok(settings) })
     }
 
+    fn user_experiments(&self) -> BoxFuture<Vec<(u32, i64)>> {
+        let list = parity::experiments();
+        Box::pin(async move { Ok(list) })
+    }
     fn voice_regions(&self) -> BoxFuture<Vec<(gpui::SharedString, gpui::SharedString)>> {
         let regions = ["Atlanta", "Brazil", "Hong Kong", "India", "Japan", "Rotterdam", "Russia", "Singapore", "South Africa", "Sydney", "US Central", "US East", "US South", "US West"];
         Box::pin(async move { Ok(regions.iter().map(|n| (gpui::SharedString::from(n.to_lowercase().replace(' ', "-")), gpui::SharedString::from(*n))).collect()) })
