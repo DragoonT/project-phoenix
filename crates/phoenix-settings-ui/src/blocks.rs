@@ -418,7 +418,7 @@ pub fn related<H: SettingsHost>(app: &H, icon: &'static str, title: &'static str
 
 pub fn render_block<H: SettingsHost>(app: &H, b: &'static B<H>, out: &mut Vec<AnyElement>, cx: &mut Context<H>) {
     match b {
-        B::Title(t) => out.push(controls::section_heading(tr(t), None).mb(z(-9.)).into_any_element()),
+        B::Title(t) => out.push(controls::section_heading(tr(t), None).mb(z(-8.)).into_any_element()),
         B::Lead(t) => out.push(div().mt(z(-21.)).pb(z(15.)).child(desc_text(tr(t))).into_any_element()),
         B::Legend(t) => out.push(
             div()
@@ -608,7 +608,7 @@ pub fn render<H: SettingsHost>(app: &H, blocks: &'static [B<H>], cx: &mut Contex
     while let Some(b) = it.next() {
         if let (B::Title(t), Some(B::Lead(l))) = (b, it.peek()) {
             let lead = div().pt(z(1.)).child(desc_text(tr(l))).into_any_element();
-            out.push(controls::section_heading(tr(t), Some(lead)).mb(z(-9.)).into_any_element());
+            out.push(controls::section_heading(tr(t), Some(lead)).mb(z(-8.)).into_any_element());
             it.next();
             continue;
         }
