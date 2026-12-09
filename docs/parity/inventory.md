@@ -210,6 +210,8 @@ Captures privées dans `/mnt/windata/project-phoenix/compare/inventory/`.
 
 The ⚠ rows of this page have no reference dump that `compare_dumps.py` can pair one-to-one with the Phoenix `ui_tree`. Each capture is a DOM dump (`.json` + `.png`, same dumper as the `vanilla-*` files) at 1280×700, dpr 1.5, client zoom 125 %, saved to `/mnt/windata/project-phoenix/dumps`. Read-only: open, dump, close with Escape, never confirm or save. Captures that need no navigation come first.
 
+Taken 2026-12-09: `vanilla-quests-home.json`, `vanilla-quests-claimed.json`, `vanilla-discovery-home.json`, `vanilla-discovery-category.json` (Gaming), `vanilla-app-directory.json`, `vanilla-app-profile.json`. Opening a game shop sends `POST /partner-sdk/applications/{id}/storefront/skus/{sku}/eligibility` (a check, no account change).
+
 | File | Rows | Client state and steps |
 |---|---|---|
 | `vanilla-boost-modal.json` | Boost du serveur | On the guild the client already shows: server name menu › « Boosts de serveur », dump the boost page at scroll 0 with the pointer outside the tiers, then Escape. Never press a purchase button. |

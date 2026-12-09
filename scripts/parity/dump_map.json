@@ -7399,6 +7399,195 @@
    ],
    "view": "Register, disabled submit hovered",
    "note": "isolated logged-out Chromium on https://discord.com (fresh profile, 1280x700, dpr 1.5, fr), no form submitted; Phoenix: automation_host with PHX_LOGGED_OUT=1; the tooltip is not a ui_tree node yet, so it is not compared"
+  },
+  "vanilla-guild-heights-under-panel.json": {
+   "scene": "guild-chat",
+   "steps": [],
+   "pairs": [],
+   "view": "Guild channel list and chat heights under the user panel",
+   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+  },
+  "vanilla-quests-home.json": {
+   "scene": "home",
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/quest-home",
+     "wait": 2
+    }
+   ],
+   "pairs": [],
+   "view": "Quest Home, first tab",
+   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+  },
+  "vanilla-quests-home-hover.json": {
+   "scene": "home",
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/quest-home",
+     "wait": 2
+    }
+   ],
+   "pairs": [],
+   "view": "Quest Home, second tab hovered",
+   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+  },
+  "vanilla-quests-claimed.json": {
+   "scene": "home",
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/quest-home",
+     "wait": 2
+    }
+   ],
+   "pairs": [],
+   "view": "Quest Home, claimed quests tab",
+   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+  },
+  "vanilla-discovery-home.json": {
+   "scene": "home",
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/discovery",
+     "wait": 2
+    }
+   ],
+   "pairs": [],
+   "view": "Discover servers home",
+   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+  },
+  "vanilla-discovery-category.json": {
+   "scene": "home",
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/discovery",
+     "wait": 2
+    }
+   ],
+   "pairs": [],
+   "view": "Discover servers, Gaming category",
+   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+  },
+  "vanilla-app-directory.json": {
+   "scene": "home",
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/discovery/applications",
+     "wait": 2
+    }
+   ],
+   "pairs": [],
+   "view": "App directory home",
+   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+  },
+  "vanilla-app-profile.json": {
+   "scene": "home",
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/discovery/applications",
+     "wait": 2
+    }
+   ],
+   "pairs": [],
+   "view": "App directory, first featured app page",
+   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+  },
+  "vanilla-shop-promotion.json": {
+   "scene": "home",
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/shop",
+     "wait": 2
+    }
+   ],
+   "pairs": [],
+   "view": "Shop home during the 12 Days promotion",
+   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+  },
+  "vanilla-shop-narrow.json": {
+   "scene": "home",
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/shop",
+     "wait": 2
+    }
+   ],
+   "pairs": [],
+   "view": "Shop header with the More menu open, Game Shops expanded",
+   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+  },
+  "vanilla-game-shop.json": {
+   "scene": "home",
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/shop",
+     "wait": 2
+    }
+   ],
+   "pairs": [],
+   "view": "Game shop (Marvel Rivals) opened from the More menu",
+   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+  },
+  "vanilla-shop-orbs.json": {
+   "scene": "home",
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/shop",
+     "wait": 2
+    }
+   ],
+   "pairs": [],
+   "view": "Shop Orbs tab",
+   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+  },
+  "vanilla-shop-catalog.json": {
+   "scene": "home",
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/shop",
+     "wait": 2
+    }
+   ],
+   "pairs": [],
+   "view": "Shop Browse catalog with filters",
+   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+  },
+  "vanilla-shop-collection.json": {
+   "scene": "home",
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/shop",
+     "wait": 2
+    }
+   ],
+   "pairs": [],
+   "view": "Shop collection page (12 Days of Discord)",
+   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
+  },
+  "vanilla-nitro-whats-new.json": {
+   "scene": "home",
+   "steps": [
+    {
+     "tool": "navigate",
+     "route": "/store",
+     "wait": 2
+    }
+   ],
+   "pairs": [],
+   "view": "Nitro home scrolled to What is new",
+   "note": "reference dump taken 2026-12-09 on the official client; pairs will be added by the area owner"
   }
  },
  "scenes": {

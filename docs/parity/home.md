@@ -298,6 +298,8 @@ Game shop page (02/12, lot 8). Sources: chunk `60f2e671c3405cca.js` (module 9807
 
 These open rows have no reference dump yet, so `compare_dumps.py` cannot measure them. Each capture is a DOM dump (`.json` + `.png`, same dumper as the other `vanilla-*` files) taken at 1280×700, dpr 1.5, client zoom 125 %, saved to `/mnt/windata/project-phoenix/dumps`. All are read-only: no click that buys, claims, enrols or saves, no hover or opening of unread items, and no launcher (rocket) button.
 
+Taken 2026-12-09 on the official client (read-only, no purchase, no acknowledgement): `vanilla-quests-home.json`, `vanilla-quests-home-hover.json`, `vanilla-shop-promotion.json` (12 Days of Discord running), `vanilla-shop-narrow.json` (1280 wide, More menu open with Game Shops expanded), `vanilla-game-shop.json` (Marvel Rivals), `vanilla-shop-collection.json` (12 Days collection), `vanilla-shop-orbs.json`, `vanilla-shop-catalog.json` (Browse tab, bonus), `vanilla-nitro-whats-new.json`. Still missing: completed quest bar (no completed unclaimed quest), checkout (not opened, it starts a payment flow), friends online activity card.
+
 | File | Rows | Client state and steps |
 |---|---|---|
 | `vanilla-quests-home.json` | Quest Home tabs | Open Discover > Quests (`/quest-home`) from the DM list, first tab selected, pointer outside the tab bar. A second dump `vanilla-quests-home-hover.json` with the pointer resting on the second tab (hover only, no click). |
