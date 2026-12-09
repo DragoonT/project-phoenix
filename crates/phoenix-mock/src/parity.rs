@@ -31,6 +31,10 @@ pub fn guild_permissions(guild: Id) -> u64 {
     without(base, deny)
 }
 
+pub fn not_owned(guild: Id) -> bool {
+    load().and_then(|d| d.get("not_owned_guilds")).and_then(Value::as_array).is_some_and(|a| a.iter().any(|v| v.as_u64() == Some(guild.0)))
+}
+
 fn without(base: u64, deny: u64) -> u64 {
     const ADMINISTRATOR: u64 = 1 << 3;
     if deny == 0 {

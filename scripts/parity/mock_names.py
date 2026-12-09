@@ -65,7 +65,9 @@ def main():
         if channel:
             break
     guild = next(iter(texts(nodes("vanilla-guild-text.json"), lambda n: n.get("tag") == "h2" or "name_f37cb1" in (n.get("cls") or ""))), None)
-    admin_guilds = [101] if "Paramètres du serveur" in under(nodes("vanilla-menu-guild-other.json"), "menu_M3qk4j") else []
+    other_menu = under(nodes("vanilla-menu-guild-other.json"), "menu_M3qk4j")
+    admin_guilds = [101] if "Paramètres du serveur" in other_menu else []
+    not_owned_guilds = [101] if "Quitter le serveur" in other_menu else []
     data = {
         "guilds": [guild] if guild else [],
         "channels": {"general": channel} if channel else {},
@@ -73,6 +75,7 @@ def main():
         "roles": roles,
         "permissions": ADMINISTRATOR,
         "admin_guilds": admin_guilds,
+        "not_owned_guilds": not_owned_guilds,
         "developer_mode": True,
         "unread": [1006],
     }
