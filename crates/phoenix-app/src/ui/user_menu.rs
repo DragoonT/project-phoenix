@@ -38,9 +38,13 @@ impl UserMenuHost for PhoenixApp {
         crate::actions::user::can_manage_role(self, guild, role)
     }
 
+    fn can_manage_user(&self, guild: Id, user: Id) -> bool {
+        crate::actions::user::can_manage_user(self, guild, user)
+    }
+
     fn voice_menu(&self, user: Id, guild: Option<Id>, e: &Entity<Self>) -> VoiceMenu {
         let v = crate::actions::user::voice_items(self, user, guild, e);
-        VoiceMenu { watch: v.watch, mods: v.mods }
+        VoiceMenu { watch: v.watch, moves: v.moves, mods: v.mods }
     }
 
     fn local_voice_items(&self, user: Id, tile: bool, cx: &mut Context<Self>) -> Vec<MenuItem> {

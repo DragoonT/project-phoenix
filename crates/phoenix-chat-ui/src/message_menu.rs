@@ -255,6 +255,9 @@ pub fn message_menu<H: crate::favorites::ReactionPickerHost>(app: &H, m: MenuSta
         let label = if H::menu_speaking(ch, id) { t!("tts.stop") } else { t!("msg.speak") };
         items.push(item(label, Some(phoenix_theme::icons::path("menu/speak")), closing(&e, move |a, cx| a.menu_toggle_speak(ch, id, cx))));
     }
+    if let Some(info) = app.menu_interaction_item(id, &e) {
+        items.push(info);
+    }
     items.push(MenuItem::Separator);
     if has_reactions && manage {
         let emojis: Vec<MenuItem> = msg
@@ -282,9 +285,6 @@ pub fn message_menu<H: crate::favorites::ReactionPickerHost>(app: &H, m: MenuSta
     }
     if !own && rules.report {
         items.push(danger(t!("msg.report"), Some(phoenix_theme::icons::path("flag")), act(&e, move |a, cx| a.report_message(ch, id, cx))));
-    }
-    if let Some(info) = app.menu_interaction_item(id, &e) {
-        items.push(info);
     }
     items.extend(app.menu_tail_items(id, voice_file, cx));
     context_menu::render(m.pos, items, dismiss(&e))

@@ -344,6 +344,9 @@ impl MockBackend {
         let mut settings = phoenix_backend::types::synced::SyncedSettings::default();
         if let Some(p) = parity::load() {
             parity::apply(p, &mut users, &mut guilds, &mut channels, &mut roles, &mut members, &mut settings);
+            if parity::streaming() {
+                parity::add_streamer(&mut users, &mut roles, &mut members);
+            }
         }
 
         Self {
@@ -824,7 +827,7 @@ impl Backend for MockBackend {
         }
     }
     fn is_media_channel(&self, channel: Id) -> bool {
-        channel == MEDIA_CHANNEL
+        channel == MEDIA_CHANNEL && parity::load().is_none()
     }
 
     fn forum_tags(&self, forum: Id) -> Vec<phoenix_backend::types::commands::ForumTag> {

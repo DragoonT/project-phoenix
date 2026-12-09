@@ -6,6 +6,7 @@ use phoenix_backend::{
 use phoenix_model::{Attachment, AttachmentKind, ChannelKind, Id, Reaction, ThreadRef};
 use phoenix_theme::{Palette, c, generated::idx, tok, z};
 use phoenix_ui_kit::icon::{Icon, icon};
+use phoenix_ui_kit::tag::Tag as _;
 
 use phoenix_backend::file_types::is_gif;
 
@@ -100,6 +101,7 @@ pub fn post_card<H: ForumHost>(app: &H, p: &ForumPost, tags: &[ForumTag], now: i
     div().pb(z(16.)).child(
         div()
             .id(("forum-post", p.thread.0))
+            .node("listitem", || format!("forum-post-{}", p.thread.0))
             .py(z(12.))
             .px(z(10.))
             .rounded(z(12.))
@@ -335,6 +337,7 @@ pub fn grid_card<H: ForumHost>(app: &H, p: &ForumPost, tags: &[ForumTag], now: i
     let author_name: SharedString = author.map(|u| u.display_name.clone()).unwrap_or_else(|| phoenix_i18n::t!("forum.deleted_user"));
     div()
         .id(("forum-grid-post", p.thread.0))
+        .node("listitem", || format!("forum-post-{}", p.thread.0))
         .w(z(width))
         .h(z(mh + 120.))
         .flex_none()

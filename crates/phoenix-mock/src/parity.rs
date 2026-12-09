@@ -4,7 +4,7 @@ use serde_json::Value;
 
 pub const ENV: &str = "PHX_MOCK_PARITY";
 pub const STREAM_ENV: &str = "PHX_MOCK_PARITY_STREAM";
-pub const STREAMER: Id = Id(2);
+pub const STREAMER: Id = Id(19_000_100);
 
 pub fn load() -> Option<&'static Value> {
     static DATA: std::sync::OnceLock<Option<Value>> = std::sync::OnceLock::new();
@@ -59,6 +59,9 @@ pub fn messages(channel: Id, ts: i64) -> Vec<Message> {
     if channel == DM {
         let mut image = at(DM_IMAGE_MESSAGE, 2, "best thing ever");
         image.attachments = crate::demo_media::viewer_samples().into_iter().take(1).collect();
+        for a in &mut image.attachments {
+            a.original = format!("https://cdn.discordapp.com/attachments/{}/{}/{}", DM.0, DM_IMAGE_MESSAGE.0, a.filename).into();
+        }
         return vec![at(DM_EMOJI_MESSAGE, 1, "<:Keo_Wow:1144000000000000001>"), image];
     }
     let mut link = at(LINK_MESSAGE, 2, "https://discord.com");
@@ -115,10 +118,7 @@ pub fn apply(data: &Value, users: &mut [User], guilds: &mut [Guild], channels: &
         }
     }
     let names = strs(data, "roles");
-    if names.is_empty() {
-        return;
-    }
-    if let Some((gid, list)) = roles.first_mut() {
+    if let Some((gid, list)) = roles.first_mut().filter(|_| !names.is_empty()) {
         let top = names.len() as i32;
         let mut out = Vec::with_capacity(names.len());
         for (k, name) in names.into_iter().enumerate() {
@@ -133,6 +133,33 @@ pub fn apply(data: &Value, users: &mut [User], guilds: &mut [Guild], channels: &
         }
         out.insert(0, mine);
         *list = out;
+    }
+}
+
+pub fn add_streamer(users: &mut Vec<User>, roles: &mut [(Id, Vec<Role>)], members: &mut std::collections::HashMap<Id, Vec<Member>>) {
+    let gid = crate::PARITY_GUILD;
+    let Some((_, list)) = roles.iter_mut().find(|(g, _)| *g == gid) else { return };
+    let top = list.iter().map(|r| r.position).max().unwrap_or(0) + 1;
+    let role = Role { id: Id(gid.0 * 1000 + 998), name: "Stream".into(), color: None, position: top, hoist: true, icon: None, managed: true, connection: false };
+    list.insert(0, role.clone());
+    let mut bot = crate::user(0);
+    bot.id = STREAMER;
+    bot.name = "streambot".into();
+    bot.display_name = "Stream Bot".into();
+    bot.bot = true;
+    bot.verified_bot = true;
+    bot.tag = None;
+    bot.tag_guild = None;
+    users.push(bot);
+    if let Some(ms) = members.get_mut(&gid)
+        && let Some(mut m) = ms.first().cloned()
+    {
+        m.user = STREAMER;
+        m.roles = vec![role.id];
+        m.presence = phoenix_model::Presence::Online;
+        m.activity = None;
+        m.nick = None;
+        ms.push(m);
     }
 }
 
@@ -159,6 +186,18 @@ mod tests {
         assert_eq!(r[0].position, 5);
         let gid = inner.roles[0].0;
         assert!(inner.members[&gid].iter().any(|m| m.user == crate::ME && m.roles.contains(&r[0].id)));
+    }
+
+    #[test]
+    fn the_streamer_is_a_bot_above_every_role() {
+        let mut b = crate::MockBackend::new();
+        let inner = std::sync::Arc::get_mut(&mut b.inner).unwrap().get_mut().unwrap();
+        add_streamer(&mut inner.users, &mut inner.roles, &mut inner.members);
+        assert!(inner.users.iter().any(|u| u.id == STREAMER && u.bot));
+        let (gid, list) = inner.roles.iter().find(|(g, _)| *g == crate::PARITY_GUILD).unwrap();
+        let top = list.iter().max_by_key(|r| r.position).unwrap();
+        assert!(top.hoist);
+        assert!(inner.members[gid].iter().any(|m| m.user == STREAMER && m.roles == [top.id]));
     }
 
     #[test]

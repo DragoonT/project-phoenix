@@ -3739,7 +3739,7 @@
     }
    ],
    "view": "Member context menu",
-   "note": "right click at x 1145.45, the right edge of the dump menu (members#2 center 1141.33 + 4.12 at 1.5x); PHX_MOCK_PARITY_STREAM puts the member in the first voice channel of guild 100, streaming",
+   "note": "right click at x 1145.45, the right edge of the dump menu (members#2 center 1141.33 + 4.12 at 1.5x); PHX_MOCK_PARITY_STREAM adds a verified bot (not a friend) with a hoisted role above the account's, first in the member list, streaming in the first voice channel of guild 100",
    "env": {
     "PHX_MOCK_PARITY_STREAM": "1"
    }
@@ -3916,7 +3916,7 @@
     }
    ],
    "view": "Thread context menu",
-   "note": "demo forum #gallery (9160000), first post pinned and locked on the parity demo; right click at the dump pointer (833, 230) on the first post card"
+   "note": "demo forum #gallery (9160000), first post pinned and locked on the parity demo, shown as a list forum like the dump (not a media grid); right click at the dump pointer (833, 230) on the first post card (forum-post-<thread> in ui_tree)"
   },
   "vanilla-message-requests.json": {
    "scene": "home",
