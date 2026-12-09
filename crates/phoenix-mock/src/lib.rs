@@ -115,7 +115,7 @@ fn dm_peer_state() -> Option<String> {
 pub const GROUP_DM: Id = Id(950);
 
 fn group_dm_extra() -> Option<(Id, phoenix_backend::types::home::ChannelExtra)> {
-    std::env::var_os("PHX_MOCK_GROUP_DM")?;
+    let own = std::env::var("PHX_MOCK_GROUP_DM").ok()? == "own";
     let members = vec![Id(2), Id(5), Id(4), Id(16), Id(18), Id(19)];
     Some((
         GROUP_DM,
@@ -123,7 +123,7 @@ fn group_dm_extra() -> Option<(Id, phoenix_backend::types::home::ChannelExtra)> 
             recipients: members.len(),
             group_name: Some("Weekend crew".into()),
             group_named: true,
-            owner: Some(Id(2)),
+            owner: Some(if own { ME } else { Id(2) }),
             members,
             ..Default::default()
         },

@@ -2113,7 +2113,7 @@
     {
      "phoenix": "hdr-gdm-add",
      "dump": {
-      "aria": "Inviter dans le groupe priv\u00e9"
+      "aria": "Inviter dans le groupe privé"
      }
     },
     {
@@ -3317,7 +3317,27 @@
     }
    ],
    "view": "Channel menu > notification submenu",
-   "note": "Phoenix submenu id not exposed yet"
+   "note": "submenu rows paired with whole rows inside menu-sub",
+   "detail": [
+    {
+     "glob": "menu-item-*-d1",
+     "by": "text",
+     "scope": {
+      "phoenix": "menu-sub",
+      "dump": {
+       "cls": "submenu_M3qk4j"
+      }
+     },
+     "relative": true,
+     "dump": {
+      "climb": [
+       "menuitem",
+       "menuitemcheckbox",
+       "menuitemradio"
+      ]
+     }
+    }
+   ]
   },
   "vanilla-menu-channel.json": {
    "scene": "guild-chat",
@@ -3409,8 +3429,13 @@
    "scene": "guild-chat",
    "steps": [
     {
+     "tool": "click",
+     "id": "rail-folder-icon-2",
+     "wait": 0.6
+    },
+    {
      "tool": "right_click",
-     "id": "guildsnav___100",
+     "id": "guildsnav___folder-1",
      "wait": 0.6
     }
    ],
@@ -3419,19 +3444,31 @@
      "phoenix": "menu",
      "dump": {
       "cls": "menu_M3qk4j"
-     }
+     },
+     "ignore": [
+      "y"
+     ]
     }
    ],
    "view": "Guild folder context menu",
-   "note": "demo has no guild folder; guild menu used as stand-in"
+   "note": "PHX_MOCK_FOLDERS gives the demo rail two folders; folder 2 is opened first so Close All Folders shows like in the dump, then folder 1 is right-clicked; the folder sits lower in the demo rail than in the dump, so the menu y follows the pointer and is not compared",
+   "env": {
+    "PHX_MOCK_FOLDERS": "1"
+   }
   },
   "vanilla-menu-group-dm.json": {
    "scene": "dm",
    "steps": [
     {
      "tool": "right_click",
-     "id": "private-channels___906",
-     "wait": 0.6
+     "id": "private-channels___950",
+     "reveal": {
+      "inside": "sidebar",
+      "x": 240,
+      "y": 400
+     },
+     "wait": 0.6,
+     "dx": -2
     }
    ],
    "pairs": [
@@ -3439,11 +3476,17 @@
      "phoenix": "menu",
      "dump": {
       "cls": "menu_M3qk4j"
-     }
+     },
+     "ignore": [
+      "y"
+     ]
     }
    ],
    "view": "Group DM context menu",
-   "note": "demo DM 906 used as stand-in"
+   "note": "PHX_MOCK_GROUP_DM=own adds group DM 950 owned by the demo account (Invites shows like in the dump), scrolled into view; right click at x 246 like the dump; its row is not at the dump's height, so the menu y follows the pointer and is not compared",
+   "env": {
+    "PHX_MOCK_GROUP_DM": "own"
+   }
   },
   "vanilla-menu-guild-other.json": {
    "scene": "guild-chat",
@@ -3555,7 +3598,8 @@
    "steps": [
     {
      "tool": "right_click",
-     "id": "members#2",
+     "id": "members#10",
+     "dx": 4.12,
      "wait": 0.6
     }
    ],
@@ -3568,7 +3612,7 @@
     }
    ],
    "view": "Member context menu",
-   "note": "different member/position in the dump; first demo member used"
+   "note": "own member row (member-item-1, members#10 on the parity demo); right click at x 1145.45, the right edge of the dump menu (members#2 center 1141.33 + 4.12 at 1.5x)"
   },
   "vanilla-menu-member-2.json": {
    "scene": "guild-chat",
@@ -3576,7 +3620,8 @@
     {
      "tool": "right_click",
      "id": "members#2",
-     "wait": 0.6
+     "wait": 0.6,
+     "dx": 4.12
     }
    ],
    "pairs": [
@@ -3588,7 +3633,7 @@
     }
    ],
    "view": "Member context menu",
-   "note": "different member/position in the dump; first demo member used"
+   "note": "different member/position in the dump; first demo member used; right click at x 1145.45, the right edge of the dump menu (members#2 center 1141.33 + 4.12 at 1.5x)"
   },
   "vanilla-menu-member-5.json": {
    "scene": "guild-chat",
@@ -3596,7 +3641,8 @@
     {
      "tool": "right_click",
      "id": "members#2",
-     "wait": 0.6
+     "wait": 0.6,
+     "dx": 4.12
     }
    ],
    "pairs": [
@@ -3608,7 +3654,7 @@
     }
    ],
    "view": "Member context menu",
-   "note": "different member/position in the dump; first demo member used"
+   "note": "different member/position in the dump; first demo member used; right click at x 1145.45, the right edge of the dump menu (members#2 center 1141.33 + 4.12 at 1.5x)"
   },
   "vanilla-menu-member-roles.json": {
    "scene": "guild-chat",
@@ -3616,7 +3662,7 @@
     {
      "tool": "right_click",
      "id": "members#2",
-     "dx": 3.67,
+     "dx": 4.12,
      "wait": 0.6
     },
     {
@@ -3661,7 +3707,7 @@
      }
     }
    ],
-   "note": "PHX_MOCK_PARITY gives the demo guild the roles of the dump; Roles submenu opened by hover; right click at x 1145, the right edge of the dump menu (the client opens it from a 0x0 rect at the pointer)"
+   "note": "PHX_MOCK_PARITY gives the demo guild the roles of the dump; Roles submenu opened by hover; right click at x 1145.45, the right edge of the dump menu (members#2 center 1141.33 + 4.12 at 1.5x) (the client opens it from a 0x0 rect at the pointer)"
   },
   "vanilla-menu-member.json": {
    "scene": "guild-chat",
@@ -3669,7 +3715,8 @@
     {
      "tool": "right_click",
      "id": "members#2",
-     "wait": 0.6
+     "wait": 0.6,
+     "dx": 4.12
     }
    ],
    "pairs": [
@@ -3680,7 +3727,8 @@
      }
     }
    ],
-   "view": "Member context menu"
+   "view": "Member context menu",
+   "note": "right click at x 1145.45, the right edge of the dump menu (members#2 center 1141.33 + 4.12 at 1.5x)"
   },
   "vanilla-menu-message-addreaction.json": {
    "scene": "guild-chat",
@@ -3702,9 +3750,35 @@
      "dump": {
       "cls": "menu_M3qk4j"
      }
+    },
+    {
+     "phoenix": "menu-sub",
+     "dump": {
+      "cls": "submenu_M3qk4j"
+     }
     }
    ],
-   "view": "Message menu > add reaction submenu"
+   "view": "Message menu > add reaction submenu",
+   "detail": [
+    {
+     "glob": "menu-item-*-d1",
+     "by": "text",
+     "scope": {
+      "phoenix": "menu-sub",
+      "dump": {
+       "cls": "submenu_M3qk4j"
+      }
+     },
+     "relative": true,
+     "dump": {
+      "climb": [
+       "menuitem",
+       "menuitemcheckbox",
+       "menuitemradio"
+      ]
+     }
+    }
+   ]
   },
   "vanilla-menu-message-reminder.json": {
    "scene": "guild-chat",
@@ -3726,9 +3800,35 @@
      "dump": {
       "cls": "menu_M3qk4j"
      }
+    },
+    {
+     "phoenix": "menu-sub",
+     "dump": {
+      "cls": "submenu_M3qk4j"
+     }
     }
    ],
-   "view": "Message menu > reminder submenu"
+   "view": "Message menu > reminder submenu",
+   "detail": [
+    {
+     "glob": "menu-item-*-d1",
+     "by": "text",
+     "scope": {
+      "phoenix": "menu-sub",
+      "dump": {
+       "cls": "submenu_M3qk4j"
+      }
+     },
+     "relative": true,
+     "dump": {
+      "climb": [
+       "menuitem",
+       "menuitemcheckbox",
+       "menuitemradio"
+      ]
+     }
+    }
+   ]
   },
   "vanilla-menu-message.json": {
    "scene": "guild-chat",

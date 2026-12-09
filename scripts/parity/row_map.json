@@ -1500,6 +1500,27 @@
       "elements": [
         "picker-inspector-name"
       ]
+    },
+    {
+      "doc": "docs/parity/context-menus.md",
+      "contains": "| separators | separator_M3qk4j |",
+      "dumps": [
+        "vanilla-menu-channel.json",
+        "vanilla-menu-channel-notify.json",
+        "vanilla-menu-category.json",
+        "vanilla-menu-guild.json",
+        "vanilla-menu-member-roles.json",
+        "vanilla-menu-member-5.json"
+      ],
+      "elements": [
+        "menu-item-*"
+      ],
+      "match": [
+        "detail"
+      ],
+      "check": [
+        "y"
+      ]
     }
   ]
 }
