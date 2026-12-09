@@ -398,7 +398,7 @@ fn navigate<H: AutomationHost>(cx: &Ctx<H>, route: &str, app: &mut App) -> Resul
             let page = cx.app.update(app, |a, cx| a.open_settings_page(&r["settings:".len()..], cx))?;
             return Ok(json!({ "route": "settings", "page": page }));
         }
-        "/store" | "/shop" => {
+        "/store" | "/shop" | "/quest-home" | "/discovery" | "/discovery/applications" => {
             cx.app.update(app, |a, cx| a.open_home_page(&route[1..], cx))?;
             return Ok(json!({ "route": route }));
         }

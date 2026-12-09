@@ -106,6 +106,16 @@ impl AutomationHost for PhoenixApp {
         let view = match page {
             "store" => crate::ui::home::data::HomeView::Nitro,
             "shop" => crate::ui::home::data::HomeView::Shop,
+            "quest-home" => crate::ui::home::data::HomeView::Quests,
+            "discovery" | "discovery/applications" => {
+                self.settings = None;
+                self.select_guild(None, cx);
+                self.sel.channel = None;
+                let tab = if page == "discovery" { crate::ui::discovery::Tab::Servers } else { crate::ui::discovery::Tab::Apps };
+                crate::ui::discovery::open(tab);
+                cx.notify();
+                return Ok(());
+            }
             _ => return Err(format!("unknown home page {page}")),
         };
         self.settings = None;
