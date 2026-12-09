@@ -888,7 +888,7 @@ impl Backend for MockBackend {
     }
     fn app_directory_collections(&self, _locale: String) -> BoxFuture<serde_json::Value> {
         let app = |id: u64, name: &str, desc: &str, pos: i64| {
-            serde_json::json!({"position": pos, "application": {"id": id.to_string(), "name": name, "description": desc}})
+            serde_json::json!({"type": 1, "position": pos, "application": {"id": id.to_string(), "name": name, "description": desc}})
         };
         let v = serde_json::json!([
             {"title": "Promoted", "type": 5, "position": 1, "application_directory_collection_items": [
