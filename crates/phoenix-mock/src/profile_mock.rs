@@ -15,13 +15,14 @@ pub fn banner() -> String {
 }
 
 pub fn profile(user: Id, users: &[User]) -> Profile {
+    let parity = crate::parity::load().filter(|_| user != crate::ME);
     let mutual_friends: Vec<User> = MUTUAL.iter().filter(|id| **id != user.0).filter_map(|id| users.iter().find(|u| u.id.0 == *id).cloned()).collect();
     Profile {
         user,
         banner: Some(banner().into()),
         accent: Some(0x5865f2),
         pronouns: "they/them".into(),
-        bio: BIO.into(),
+        bio: parity.and_then(|d| d.get("profile")?.get("bio")?.as_str()).unwrap_or(BIO).into(),
         created: 1_600_000_000,
         joined: Some(1_650_000_000),
         mutual_guilds: 2,
@@ -29,7 +30,7 @@ pub fn profile(user: Id, users: &[User]) -> Profile {
         mutual_friends,
         mutual_guild_ids: vec![Id(100), Id(101)],
         premium_since: Some(1_620_000_000),
-        theme: Some((0x2b1a5e, 0x8a3ffc)),
+        theme: parity.is_none().then_some((0x2b1a5e, 0x8a3ffc)),
         ..Default::default()
     }
 }

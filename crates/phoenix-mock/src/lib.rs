@@ -1274,8 +1274,8 @@ impl Backend for MockBackend {
                     user: Id(n + 1),
                     kind: match n {
                         1 if peer.as_deref() == Some("incoming") => phoenix_backend::types::home::RelationshipKind::Incoming,
-                        12 => phoenix_backend::types::home::RelationshipKind::Incoming,
-                        13 => phoenix_backend::types::home::RelationshipKind::Outgoing,
+                        12 if parity::load().is_none() => phoenix_backend::types::home::RelationshipKind::Incoming,
+                        12 | 13 => phoenix_backend::types::home::RelationshipKind::Outgoing,
                         _ => phoenix_backend::types::home::RelationshipKind::Friend,
                     },
                     nickname: None,

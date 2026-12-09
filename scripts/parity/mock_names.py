@@ -68,6 +68,7 @@ def main():
     other_menu = under(nodes("vanilla-menu-guild-other.json"), "menu_M3qk4j")
     admin_guilds = [101] if "Paramètres du serveur" in other_menu else []
     not_owned_guilds = [101] if "Quitter le serveur" in other_menu else []
+    bio = " ".join(under(nodes("vanilla-profile-popout.json"), "bioText_qjJ3Wv")) or None
     data = {
         "guilds": [guild] if guild else [],
         "channels": {"general": channel} if channel else {},
@@ -79,6 +80,8 @@ def main():
         "developer_mode": True,
         "unread": [1006],
     }
+    if bio:
+        data["profile"] = {"bio": bio}
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(data, ensure_ascii=False, indent=1))
     print(f"{a.out}: {len(users)} users, {len(roles)} roles, guild {guild!r}, channel {channel!r}")
