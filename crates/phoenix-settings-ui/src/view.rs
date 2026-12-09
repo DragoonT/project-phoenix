@@ -51,7 +51,7 @@ pub fn divider() -> Div {
 }
 
 pub fn category(title: impl Into<SharedString>, rows: Vec<AnyElement>) -> Div {
-    div().flex().flex_col().child(h1(title)).child(div().flex().flex_col().gap(z(10.)).children(rows))
+    div().flex().flex_col().child(h1(title)).child(div().h(z(1.))).child(div().flex().flex_col().gap(z(10.)).children(rows))
 }
 
 pub fn secondary(id: impl Into<String>, label: impl Into<SharedString>) -> Stateful<Div> {
