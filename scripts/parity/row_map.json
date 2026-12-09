@@ -1521,6 +1521,67 @@
       "check": [
         "y"
       ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| sidebar width |",
+      "dumps": [
+        "vanilla-settings-01*"
+      ],
+      "elements": [
+        "settings-sidebar",
+        "settings-content"
+      ],
+      "check": [
+        "x",
+        "w"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| sidebar item |",
+      "dumps": [
+        "vanilla-settings-01*"
+      ],
+      "elements": [
+        "settings-nav-*"
+      ],
+      "check": [
+        "x",
+        "y",
+        "w",
+        "h"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| content column | titles",
+      "dumps": [
+        "vanilla-settings-01*"
+      ],
+      "elements": [
+        "heading-*"
+      ],
+      "check": [
+        "x"
+      ]
+    },
+    {
+      "doc": "docs/parity/settings.md",
+      "contains": "| Compte rows |",
+      "dumps": [
+        "vanilla-settings-01*"
+      ],
+      "elements": [
+        "setting-row-nom-d-utilisateur",
+        "setting-row-e-mail",
+        "setting-row-numéro-de-téléphone",
+        "setting-row-mot-de-passe"
+      ],
+      "check": [
+        "y",
+        "h"
+      ]
     }
   ]
 }

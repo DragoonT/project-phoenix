@@ -469,11 +469,11 @@ Client: the user's Discord, settings opened from the user panel cog over the cur
 
 | element | client | Phoenix | status |
 |---|---|---|---|
-| sidebar width | content header text at x 322 (sidebar 264.6 wide, `contentHeader_3Rvb29` at 304.6) | x 310.7 (content at 293.3) | ⚠ measured 2026-12-02: live CDP settings, sidebar 11.3 px narrower on all 18 pages |
-| sidebar item | `item_xyJHva` 36 high, 40 pitch (Compte 181, sub-items 36 pitch) | tabs 40 high, 44 pitch (ui_tree) | ⚠ measured 2026-12-02: live CDP settings, +4 px per item |
-| content column | titles and rows at x 425 | x 419.3 | ⚠ measured 2026-12-02: live CDP settings, 5.7 px left (follows the sidebar width) |
+| sidebar width | content header text at x 322 (sidebar 264.6 wide, `contentHeader_3Rvb29` at 304.6) | x 310.7 (content at 293.3) | ✅ measured 2026-12-09: measured against reference dump vanilla-settings-01-Compte.json (x, w of 2 elements, 1 dumps); was ⚠ measured 2026-12-02: live CDP settings, sidebar 11.3 px narrower on all 18 pages |
+| sidebar item | `item_xyJHva` 36 high, 40 pitch (Compte 181, sub-items 36 pitch) | tabs 40 high, 44 pitch (ui_tree) | ✅ measured 2026-12-09: measured against reference dump vanilla-settings-01-Compte.json (x, y, w, h of 6 elements, 1 dumps); was ⚠ measured 2026-12-02: live CDP settings, +4 px per item |
+| content column | titles and rows at x 425 | x 419.3 | ✅ measured 2026-12-09: measured against reference dump vanilla-settings-01-Compte.json (x of 2 elements, 1 dumps); was ⚠ measured 2026-12-02: live CDP settings, 5.7 px left (follows the sidebar width) |
 | text colours | title, row label, header | same values | ✅ measured 2026-12-02: live CDP settings (Midnight on both sides) |
-| Compte rows | `baseControlItem_FiiQ6I` 63.3 high, labels 71.3 apart | 73.7 apart | ⚠ measured 2026-12-02: live CDP Compte, +2.4 px per row |
+| Compte rows | `baseControlItem_FiiQ6I` 63.3 high, labels 71.3 apart | 73.7 apart | ⚠ measured 2026-12-02: live CDP Compte, +2.4 px per row; 2026-12-09 vanilla-settings-01-Compte.json: setting-row-nom-d-utilisateur off by 0 -1.3 0 1 px (x y w h) |
 | Facturation | « Modes de paiement » + country lead at +30, payment rows | no lead, no payment row in the demo | ⚠ measured 2026-12-02: live CDP Facturation, title matches (160), rest not comparable on demo data |
 | Nitro / Inventaire des cadeaux | hero at y 184 / title + code field | hero at 195.3 / hero only | ⚠ measured 2026-12-02: live CDP, Nitro hero 11.3 px lower |
 
