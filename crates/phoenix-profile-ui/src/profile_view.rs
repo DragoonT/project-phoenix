@@ -110,14 +110,14 @@ fn popout_card_inner<H: ProfileViewHost>(app: &H, uid: Id, guild: Option<Id>, cx
     let header = div()
         .relative()
         .flex_none()
-        .min_h(z(105. + 35.))
+        .min_h(z(105. + if theme.is_some() { 33. } else { 35. }))
         .child(banner::<H>(&i, 105., if theme.is_some() { 6. } else { 8. }))
         .child(
             div()
                 .id(("profile-avatar", uid.0))
                 .absolute()
-                .left(z(8.))
-                .top(z(53.))
+                .left(z(if theme.is_some() { 8. } else { 10. }))
+                .top(z(if theme.is_some() { 53. } else { 55. }))
                 .cursor_pointer()
                 .on_click(card::open_profile_click(e.clone(), uid))
                 .child(avatar_block::<H>(&i, 80., 6., bg)),
