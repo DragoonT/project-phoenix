@@ -1851,6 +1851,48 @@
         "pe-scope-list",
         "pe-scope-main"
       ]
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| Guild rail width |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "guilds"
+      ],
+      "check": [
+        "w"
+      ],
+      "from_warning": true
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| User panel width |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "user-panel"
+      ],
+      "check": [
+        "w"
+      ],
+      "from_warning": true
+    },
+    {
+      "doc": "docs/parity/chat.md",
+      "contains": "| Member list width |",
+      "dumps": [
+        "vanilla-guild-text.json"
+      ],
+      "elements": [
+        "members"
+      ],
+      "check": [
+        "w"
+      ],
+      "from_warning": true
     }
   ]
 }

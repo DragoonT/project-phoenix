@@ -205,3 +205,18 @@ Reste, par ordre de visibilité (après wt/inventory2) :
 | Bandeau programmé | non capturé (cliquer un créneau modifie le brouillon du client) | `phx-schedbar.png` | — |
 
 Captures privées dans `/mnt/windata/project-phoenix/compare/inventory/`.
+
+## Captures still needed (2026-12-09)
+
+The ⚠ rows of this page have no reference dump that `compare_dumps.py` can pair one-to-one with the Phoenix `ui_tree`. Each capture is a DOM dump (`.json` + `.png`, same dumper as the `vanilla-*` files) at 1280×700, dpr 1.5, client zoom 125 %, saved to `/mnt/windata/project-phoenix/dumps`. Read-only: open, dump, close with Escape, never confirm or save. Captures that need no navigation come first.
+
+| File | Rows | Client state and steps |
+|---|---|---|
+| `vanilla-boost-modal.json` | Boost du serveur | On the guild the client already shows: server name menu › « Boosts de serveur », dump the boost page at scroll 0 with the pointer outside the tiers, then Escape. Never press a purchase button. |
+| `vanilla-schedule-modal.json` | Programmer un message | Only when a text channel with a composer is already open: composer « + » › Programmer › « Personnalisé... », dump the Date / Heure modal with the calendar open on the current month, then Escape twice. Never submit. |
+| `vanilla-quests-home.json` | Quêtes | No-ack route: Discover › Quêtes (`/quest-home`), first tab, scroll 0. Second dump `vanilla-quests-claimed.json` on the « Quêtes récupérées » tab. |
+| `vanilla-discovery-home.json` | Découvrir | No-ack route `/discovery`, Serveurs tab, scroll 0, pointer outside the cards. Second dump `vanilla-discovery-category.json` after clicking the first category of the side list. |
+| `vanilla-app-directory.json` | Annuaire d'applications | No-ack route `/discovery/applications`, scroll 0; second dump `vanilla-app-profile.json` with the first featured application's page open. Never press « Ajouter l'application ». |
+| `vanilla-announcement-send-menu.json` | `send-announcement-options` | Needs an announcement channel open with a post composer (`CREATE_ANNOUNCEMENT_POST`); only if the user already has one open, never navigate there (read ack). Open the send options menu, dump, Escape. |
+
+`failed menu` in chat.md stays ⚠ on purpose (Phoenix keeps only the items that work on a local id) and needs no capture.

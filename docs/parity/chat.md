@@ -314,9 +314,9 @@ Official client measured by CDP on the route the user already had open (no navig
 | Channel header height | 49 (48 + 1 border) | 48 | ✅ measured 2026-12-02: read-only live check |
 | Composer height | 57 | 56 | ✅ measured 2026-12-02: read-only live check (1 px border) |
 | User panel height | 57 | 56 | ✅ measured 2026-12-02: read-only live check (1 px border) |
-| Guild rail width | 72 | 80 | ⚠ 8 px wider in Phoenix (`guilds` region) |
-| User panel width | 318 | 326 | ⚠ 8 px wider, follows the rail gap |
-| Member list width | 264 | 268 | ⚠ 4 px wider |
+| Guild rail width | 80 (dump `guilds_pog62O`; the live 72 was the inner list) | 80 | ✅ measured 2026-12-09: measured against reference dump vanilla-guild-text.json (w of 1 elements, 1 dumps); was ⚠ 8 px wider in Phoenix (`guilds` region) |
+| User panel width | 396 (dump `panels_`, spans under the rail; the live 318 was an inner box) | 396 | ✅ measured 2026-12-09: measured against reference dump vanilla-guild-text.json (w of 1 elements, 1 dumps); was ⚠ 8 px wider, follows the rail gap |
+| Member list width | 268 (dump `membersWrap_`; 264 is the inner list) | 268 | ✅ measured 2026-12-09: measured against reference dump vanilla-guild-text.json (w of 1 elements, 1 dumps); was ⚠ 4 px wider |
 ## Needs live CDP
 
 Audit 2026-12-02: the ✅ rows of this page not annotated "measured against reference dump" have no element in the vanilla dumps (vanilla-guild-text, vanilla-guild-text-groups, vanilla-guild-chat-busy, vanilla-reply-bar, vanilla-thread-channel, vanilla-forum*, vanilla-dm, vanilla-group-dm) that the Phoenix ui_tree can be matched against one-to-one. They need a live CDP capture of the same view.
