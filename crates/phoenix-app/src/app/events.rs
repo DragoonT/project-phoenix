@@ -107,7 +107,7 @@ impl PhoenixApp {
                         if !ui::members::remeasure_top(self) {
                             self.rebuild_members();
                         }
-                        self.rebuild_sidebar();
+                        ui::sidebar::refresh_rows(self);
                         MEMBERS_BUILT.set(Some((guild, USERS_GEN.get())));
                     }
                 }
@@ -130,7 +130,7 @@ impl PhoenixApp {
                 if own && user == self.me.id {
                     self.maybe_play_entrance_sound(cx);
                 }
-                self.rebuild_sidebar();
+                ui::sidebar::refresh_rows(self);
             }
             AppEvent::Voice(e) => {
                 if let crate::voice::VoiceUiEvent::Stream(crate::voice::StreamUiEvent::Preview { key, thumbnail }) = &e

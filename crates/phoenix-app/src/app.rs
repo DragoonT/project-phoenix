@@ -521,7 +521,7 @@ impl PhoenixApp {
                 self.lists.message_list.reset(0);
             }
         }
-        self.rebuild_sidebar();
+        ui::sidebar::refresh_rows(self);
     }
 
     fn set_guild_channels(&mut self, guild: Id, channels: Vec<crate::model::Channel>) {
