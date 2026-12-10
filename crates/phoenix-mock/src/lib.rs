@@ -82,6 +82,7 @@ struct Inner {
     sent_uploads: Vec<Vec<Upload>>,
     posts: HashMap<Id, Vec<phoenix_backend::types::commands::ForumPost>>,
     archived: HashMap<Id, Vec<phoenix_backend::types::commands::ForumPost>>,
+    saved: Vec<(Id, Id)>,
     acked_channels: Vec<Id>,
     captcha_replays: Vec<Vec<(&'static str, String)>>,
     mfa: Option<phoenix_backend::types::auth::MfaOptions>,
@@ -388,6 +389,7 @@ impl MockBackend {
                 sent_uploads: Vec::new(),
                 posts: HashMap::new(),
                 archived: HashMap::new(),
+                saved: Vec::new(),
                 acked_channels: Vec::new(),
                 captcha_replays: Vec::new(),
                 mfa: None,
@@ -891,6 +893,29 @@ const DEMO_WISHLIST: [(&str, &str, &str); 3] = [("3", "Fall Leaves", "2026-10-02
 
 const DEMO_EMOJIS: [(u64, &str); 3] = [(1572196395941892188, "a_Kanna1"), (1572196427612815391, "a_Kanna2"), (1572196459565158461, "a_Kanna3")];
 
+const DEMO_GIF_CATEGORIES: [&str; 6] = ["Happy", "Thumbs Up", "Excited", "Dance", "Thank You", "Hello"];
+
+fn demo_gifs() -> Vec<phoenix_backend::types::pickers::GifItem> {
+    let item = |url: String| {
+        let url: gpui::SharedString = url.into();
+        phoenix_backend::types::pickers::GifItem { url: url.clone(), preview: url, width: 160, height: 160 }
+    };
+    DEMO_EMOJIS
+        .iter()
+        .map(|(id, _)| item(format!("{}/emojis/{id}.gif?size=160", phoenix_api::models::CDN_BASE)))
+        .chain(NAMES.iter().filter(|p| p.avatar.1.starts_with("a_")).map(|p| item(p.avatar_url())))
+        .collect()
+}
+
+fn demo_gif_search(query: &str) -> Vec<phoenix_backend::types::pickers::GifItem> {
+    let mut gifs = demo_gifs();
+    if !gifs.is_empty() {
+        let shift = query.trim().chars().map(|c| c as usize).sum::<usize>() % gifs.len();
+        gifs.rotate_left(shift);
+    }
+    gifs
+}
+
 impl Backend for MockBackend {
     fn shop_storefront(&self) -> BoxFuture<serde_json::Value> {
         let v = parity::shop("storefront");
@@ -933,6 +958,26 @@ impl Backend for MockBackend {
         let emojis = DEMO_EMOJIS.iter().rev().map(|(id, _)| id.to_string().into()).collect();
         let reactions = parity::reaction_keys().into_iter().map(Into::into).collect();
         Box::pin(async move { Ok(phoenix_backend::types::pickers::Frecency { emojis, reactions, ..Default::default() }) })
+    }
+    fn gif_trending(&self) -> BoxFuture<phoenix_backend::types::pickers::GifHome> {
+        let gifs = demo_gifs();
+        let home = phoenix_backend::types::pickers::GifHome {
+            trending_preview: gifs.first().map(|g| g.preview.clone()),
+            categories: DEMO_GIF_CATEGORIES
+                .iter()
+                .zip(gifs.iter().cycle())
+                .map(|(name, g)| phoenix_backend::types::pickers::GifCategoryTile { name: (*name).into(), preview: g.preview.clone() })
+                .collect(),
+        };
+        Box::pin(async move { Ok(home) })
+    }
+    fn gif_trending_gifs(&self) -> BoxFuture<Vec<phoenix_backend::types::pickers::GifItem>> {
+        let gifs = demo_gifs();
+        Box::pin(async move { Ok(gifs) })
+    }
+    fn gif_search(&self, query: String) -> BoxFuture<Vec<phoenix_backend::types::pickers::GifItem>> {
+        let gifs = demo_gif_search(&query);
+        Box::pin(async move { Ok(gifs) })
     }
 
     fn nav(&self, req: phoenix_backend::types::home::NavRequest) -> BoxFuture<phoenix_backend::types::home::NavReply> {
@@ -1929,8 +1974,35 @@ impl Backend for MockBackend {
                 self.emit_later(Duration::from_millis(30), move || AppEvent::VoiceFlags { user, flags });
             }
         }
-        let users = self.inner.lock().unwrap().users.clone();
-        Box::pin(async move { crate::actions_mock::reply(req, users) })
+        if let phoenix_backend::types::actions::ActionRequest::CreateThread { channel, msg, .. } = &req {
+            let mut i = self.inner.lock().unwrap();
+            let starter = i.history.get(channel).and_then(|h| h.iter().find(|m| m.id == *msg)).cloned();
+            if let Some(mut s) = starter {
+                s.channel = *msg;
+                s.thread = None;
+                let h = i.history.entry(*msg).or_default();
+                if !h.iter().any(|m| m.id == s.id) {
+                    h.insert(0, s);
+                }
+            }
+        }
+        let (users, guild_name) = {
+            use phoenix_api::rest::guild_manage::AdminCall as C;
+            use phoenix_backend::types::actions::ActionRequest as R;
+            let i = self.inner.lock().unwrap();
+            let guild = match &req {
+                R::Admin(C::Guild { guild } | C::GuildProfile { guild }) | R::AdminMfa(C::Guild { guild } | C::GuildProfile { guild }, _, _) => Some(guild.0),
+                _ => None,
+            };
+            (i.users.clone(), guild.and_then(|g| i.guilds.iter().find(|x| x.id.0 == g)).map(|g| g.name.to_string()))
+        };
+        Box::pin(async move {
+            let mut reply = crate::actions_mock::reply(req, users);
+            if let (Ok(phoenix_backend::types::actions::ActionReply::Json(v)), Some(name)) = (&mut reply, guild_name) {
+                v["name"] = serde_json::Value::String(name);
+            }
+            reply
+        })
     }
 
     fn channel_permissions(&self, channel: Id) -> Option<u64> {
@@ -2129,7 +2201,23 @@ impl Backend for MockBackend {
                     ParityReply::Messages(forum_mock::mentions(&i.history, |c| i.channels.iter().find(|x| x.id == c).and_then(|x| x.guild), before, guild, everyone))
                 })
             }
-            ParityRequest::SavedMessages | ParityRequest::ScheduledMessages => Box::pin(async { Ok(ParityReply::Messages(vec![])) }),
+            ParityRequest::SetSaved { channel, message, saved } => {
+                let Ok(mut i) = self.inner.lock() else { return Box::pin(async { Err(BackendError("poisoned".into())) }) };
+                i.saved.retain(|&(_, m)| m != message);
+                if saved {
+                    i.saved.insert(0, (channel, message));
+                }
+                Box::pin(async { Ok(ParityReply::Done) })
+            }
+            ParityRequest::SavedMessages => {
+                let inner = self.inner.clone();
+                self.delayed(move || {
+                    let Ok(i) = inner.lock() else { return ParityReply::Messages(vec![]) };
+                    let msgs = i.saved.iter().filter_map(|(c, m)| i.history.get(c).and_then(|h| h.iter().find(|x| x.id == *m)).cloned()).collect();
+                    ParityReply::Messages(msgs)
+                })
+            }
+            ParityRequest::ScheduledMessages => Box::pin(async { Ok(ParityReply::Messages(vec![])) }),
             ParityRequest::CreateGroupDm(picked) => {
                 let Ok(mut i) = self.inner.lock() else { return Box::pin(async { Err(BackendError("poisoned".into())) }) };
                 let (ch, extra) = forum_mock::group_dm(&i.users, &picked);
