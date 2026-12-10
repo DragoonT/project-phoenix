@@ -253,3 +253,22 @@ Coûts par frame relevés dans le rendu (environ 30 lignes de message, 40 membre
 | `phoenix-members-ui/src/view.rs:262` | `group_name` parcourt deux fois les rôles par en-tête | à faire |
 
 Parité des lots ci-dessus : exemples `views` (6 scènes, avec et sans `PHX_MOCK_FOLDERS`) et `screenshot` (normal et `PHX_COMPACT`), sous Xvfb avec `PHX_FIXED_NOW`, identiques au pixel près avant et après. La scène `guild-menu` avec dossiers varie parfois d'un lancement à l'autre, sur les deux binaires.
+
+## Release CPU, Discord cache scans and dependencies (10/12)
+
+Details and numbers: `docs/optimization/2026-12-10-release-cpu.md`.
+
+| Item | Before | After |
+|---|---|---|
+| Backend CPU, 620-event replay (dev) | 676 ms | 384 ms |
+| Backend allocations per event | 815 | 295 |
+| GUILD_MEMBER_LIST_UPDATE adapt (dev) | 1194 us, 2300 allocations | 275 us, 690 allocations |
+| VOICE_STATE_UPDATE UI allocations | 20,145 | 8,017 |
+| SESSIONS_REPLACE redraw allocations | 19,577 | 2 |
+| Discord cache scan (31,547 files) | full header pass each time: 0.7 s warm, 8.9 s cold, about 14 scans at start-up | `read_dir` (36 ms) + index |
+| `notify_prefs()` | deep copy of every guild's settings, also while rendering | `Arc` clone |
+| Unused dependencies | tokio, reqwest, tracing-subscriber in phoenix-app, tokio in phoenix-modals-ui | removed |
+
+What is left of the UI cost per event is the redraw itself (about 8,000
+allocations for a full window redraw in the bench), which belongs to the
+frame time work.
