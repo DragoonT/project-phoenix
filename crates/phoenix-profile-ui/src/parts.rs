@@ -326,7 +326,11 @@ pub fn mutual_guild_icon(g: &phoenix_model::Guild, notched: bool) -> gpui::AnyEl
             .flex()
             .items_center()
             .justify_center()
-            .child(phoenix_ui_kit::squircle::shape().absolute().top_0().left_0().size_full().text_color(c(tok(idx::BACKGROUND_SURFACE_HIGH))))
+            .child(if notched {
+                phoenix_ui_kit::squircle::notched_fill(c(tok(idx::BACKGROUND_SURFACE_HIGH)), SIZE).absolute().top_0().left_0().size_full().into_any_element()
+            } else {
+                phoenix_ui_kit::squircle::shape().absolute().top_0().left_0().size_full().text_color(c(tok(idx::BACKGROUND_SURFACE_HIGH))).into_any_element()
+            })
             .child(div().text_size(z(6.)).line_height(z(8.)).font_weight(gpui::FontWeight::MEDIUM).text_color(c(tok(idx::TEXT_DEFAULT))).child(g.acronym.clone()))
             .into_any_element(),
     }
@@ -588,6 +592,7 @@ mod activity_header_tests {
             party: None,
             platform: None,
             flags: 0,
+            ..Default::default()
         }
     }
 

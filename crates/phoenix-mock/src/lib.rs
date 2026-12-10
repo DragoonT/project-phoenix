@@ -984,7 +984,11 @@ impl Backend for MockBackend {
         Box::pin(async move { Ok(v) })
     }
     fn directory_get(&self, path: String) -> BoxFuture<serde_json::Value> {
-        let v = demo_directory_app(&path).unwrap_or(serde_json::Value::Null);
+        let v = if path.contains("/sessions/demo-session/") {
+            serde_json::json!({"button_urls": ["https://github.com/RoxasYTB/project-phoenix", "https://github.com/RoxasYTB/project-phoenix/releases"]})
+        } else {
+            demo_directory_app(&path).unwrap_or(serde_json::Value::Null)
+        };
         Box::pin(async move { Ok(v) })
     }
     fn app_directory_collections(&self, _locale: String) -> BoxFuture<serde_json::Value> {
@@ -1574,6 +1578,7 @@ impl Backend for MockBackend {
                         party: None,
                         platform: None,
                         flags: 0,
+                        ..Default::default()
                     }];
                     let user = parity::TARGET;
                     self.emit_later(Duration::from_millis(80), move || AppEvent::Activities { user, activities });
@@ -1581,20 +1586,41 @@ impl Backend for MockBackend {
                 }
                 let games = ["Hearts of Iron IV", "Fortnite", "VALORANT"];
                 for (k, user) in playing.into_iter().enumerate() {
+                    if k == 1 {
+                        let start = (now() - 74) * 1000;
+                        let activities = vec![phoenix_backend::types::presence::Activity {
+                            kind: phoenix_backend::types::presence::ActivityKind::Listening,
+                            name: "Spotify".into(),
+                            details: Some("Clair de Lune".into()),
+                            state: Some("Claude Debussy; Philharmonia Orchestra".into()),
+                            start: Some(start),
+                            end: Some(start + 302_000),
+                            party: Some("spotify:1".into()),
+                            sync_id: Some("4u7EnebtmKWzUH433cf5Qv".into()),
+                            flags: 48,
+                            ..Default::default()
+                        }];
+                        self.emit_later(Duration::from_millis(80), move || AppEvent::Activities { user, activities });
+                        continue;
+                    }
                     let activities = vec![phoenix_backend::types::presence::Activity {
                         kind: phoenix_backend::types::presence::ActivityKind::Playing,
                         name: games[k].into(),
                         details: None,
-                        state: None,
                         emoji: None,
                         url: None,
                         display_type: None,
                         image: None,
                         start: Some((now() - 86_400 * (2 - k as i64).max(1)) * 1000),
                         application_id: None,
-                        party: None,
+                        party: (k == 0).then(|| "demo-party".into()),
                         platform: None,
                         flags: 0,
+                        state: (k == 0).then(|| "In a campaign".into()),
+                        party_size: (k == 0).then_some((2, 4)),
+                        buttons: if k == 0 { vec!["Join the campaign".into(), "Mod list".into()] } else { Vec::new() },
+                        session_id: (k == 0).then(|| "demo-session".into()),
+                        ..Default::default()
                     }];
                     self.emit_later(Duration::from_millis(80), move || AppEvent::Activities { user, activities });
                 }

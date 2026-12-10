@@ -64,6 +64,11 @@ pub fn parse_activity(a: &Value) -> Option<Activity> {
         party: a.get("party").and_then(|p| s(p, "id")),
         platform: s(a, "platform"),
         flags: a.get("flags").and_then(Value::as_u64).unwrap_or(0),
+        end: a.get("timestamps").and_then(|t| t.get("end")).and_then(Value::as_i64),
+        party_size: a.get("party").and_then(|p| p.get("size")).and_then(Value::as_array).and_then(|v| Some((v.first()?.as_u64()?, v.get(1)?.as_u64()?))),
+        buttons: a.get("buttons").and_then(Value::as_array).map(|b| b.iter().filter_map(|x| x.as_str().or_else(|| x.get("label").and_then(Value::as_str))).map(|x| SharedString::from(x.to_owned())).collect()).unwrap_or_default(),
+        sync_id: s(a, "sync_id"),
+        session_id: s(a, "session_id"),
     };
     let empty = match kind {
         ActivityKind::Custom => act.state.is_none() && act.emoji.is_none(),
@@ -340,7 +345,20 @@ pub fn profile_from_api(p: &phoenix_api::rest::profile::UserProfile, note: Strin
         discriminator: Some(u.discriminator.as_str()).filter(|d| !d.is_empty() && *d != "0").map(|d| d.to_owned().into()),
         connections: parse_connections(p.extra.get("connected_accounts")),
         private: p.extra.get("private").and_then(Value::as_bool).unwrap_or(false),
+        popular_commands: popular_commands(&p.extra),
     }
+}
+
+pub fn popular_commands(extra: &serde_json::Map<String, Value>) -> Vec<Id> {
+    extra
+        .get("application")
+        .and_then(|a| a.get("popular_application_command_ids"))
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter_map(|v| v.as_str().and_then(|s| s.parse().ok()).or_else(|| v.as_u64()))
+        .map(Id)
+        .collect()
 }
 
 pub fn sku_of(v: Option<&Value>) -> Option<u64> {
@@ -501,5 +519,16 @@ mod tests {
     #[test]
     fn snowflake_epoch() {
         assert_eq!(snowflake_time(0), 1_420_070_400);
+    }
+
+    #[test]
+    fn reads_bot_popular_commands_and_activity_extras() {
+        let extra = json!({"application": {"id": "5", "popular_application_command_ids": ["11", "12", "x"]}});
+        assert_eq!(popular_commands(extra.as_object().unwrap()), vec![Id(11), Id(12)]);
+        let a = parse_activity(&json!({"type": 0, "name": "Game", "state": "Squad", "party": {"id": "p", "size": [2, 4]}, "timestamps": {"start": 1, "end": 9}, "buttons": ["Join"], "session_id": "abc"})).unwrap();
+        assert_eq!(a.party_size, Some((2, 4)));
+        assert_eq!(a.end, Some(9));
+        assert_eq!(a.buttons, vec![SharedString::from("Join")]);
+        assert_eq!(a.session_id.as_deref(), Some("abc"));
     }
 }

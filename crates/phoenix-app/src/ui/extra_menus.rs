@@ -91,6 +91,18 @@ fn member_activity_items(app: &PhoenixApp, e: &Ent) -> Vec<MenuItem> {
     ]
 }
 
+fn feed_card_items(app: &PhoenixApp, e: &Ent, user: Id, application: Option<Id>) -> Vec<MenuItem> {
+    let mut items = vec![act(e, crate::t!("menu.feed_profile"), move |a, _, cx| a.open_profile_modal(user, cx))];
+    if app.prefs.synced.developer_mode {
+        items.push(MenuItem::Separator);
+        items.push(copy(crate::t!("common.copy_user_id"), user.0.to_string()).with_icon("id"));
+        if let Some(id) = application {
+            items.push(copy(crate::t!("menu.copy_application_id"), id.0.to_string()).with_icon("id"));
+        }
+    }
+    items
+}
+
 pub fn render(app: &PhoenixApp, cx: &mut Context<PhoenixApp>) -> Option<AnyElement> {
     let (target, pos) = phoenix_menus_ui::extra_state::current()?;
     let e = cx.entity();
@@ -142,6 +154,7 @@ pub fn render(app: &PhoenixApp, cx: &mut Context<PhoenixApp>) -> Option<AnyEleme
         Target::RoleMention { guild, role } => role_mention_items(app, &e, *guild, *role),
         Target::ProfileRole(role) => profile_role_items(role.0),
         Target::MemberActivity => member_activity_items(app, &e),
+        Target::FeedCard { user, app: application } => feed_card_items(app, &e, *user, *application),
         Target::Role { guild, role } => crate::ui::modals::server_settings::roles::menu_items(app, &e, *guild, *role),
     };
     phoenix_menus_ui::extra_state::place(&target, pos, items)

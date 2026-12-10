@@ -45,6 +45,7 @@ pub enum Target {
     ProfileRole(Id),
     SearchResult { channel: Id, msg: Id, author: Id, pinned: bool, kind: u8, link: Option<SharedString> },
     MemberActivity,
+    FeedCard { user: Id, app: Option<Id> },
 }
 
 thread_local! {

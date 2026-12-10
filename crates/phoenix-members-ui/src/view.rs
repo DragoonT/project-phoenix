@@ -135,6 +135,7 @@ pub fn activity_section<H: MembersHost>(app: &H, entity: &Entity<H>, g: Id) -> A
     let shown = if hidden { 0 } else if expanded { usize::MAX } else { 3 };
     for e in acts.into_iter().take(shown) {
         let uid = e.author;
+        let feed_app = e.app;
         let user_cow = app.member_user(Some(g), uid);
         let user = user_cow.as_deref();
         let mem = app.member_in(g, uid);
@@ -198,6 +199,10 @@ pub fn activity_section<H: MembersHost>(app: &H, entity: &Entity<H>, g: Id) -> A
                 .on_click(move |ev, window, cx| {
                     let at = ev.position();
                     ent.update(cx, |a, cx| a.open_member_profile(uid, Some(g), at, window, cx));
+                })
+                .on_mouse_down(gpui::MouseButton::Right, move |ev, window, cx| {
+                    cx.stop_propagation();
+                    H::open_feed_card_menu(uid, feed_app, ev.position, window);
                 })
                 .child(
                     div()

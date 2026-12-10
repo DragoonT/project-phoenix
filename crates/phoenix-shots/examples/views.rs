@@ -488,6 +488,7 @@ fn main() -> anyhow::Result<()> {
                                             party: None,
                                             platform: None,
                                             flags: 0,
+                                            ..Default::default()
                                         }],
                                     );
                                 }

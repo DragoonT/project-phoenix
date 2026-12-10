@@ -101,6 +101,7 @@ impl MembersHost for PhoenixApp {
     fn insert_member_mention(&mut self, user: Id, window: &mut Window, cx: &mut Context<Self>) { crate::ui::chat::rich_input::insert_mention(self, format!("<@{}>", user.0), window, cx) }
     fn open_user_menu(user: Id, guild: Option<Id>, at: Point<Pixels>, window: &mut Window) { crate::ui::user_menu::open(user, guild, at, window) }
     fn open_activity_menu(at: Point<Pixels>, window: &mut Window) { crate::ui::extra_menus::open(crate::ui::extra_menus::Target::MemberActivity, at, window) }
+    fn open_feed_card_menu(user: Id, app: Option<Id>, at: Point<Pixels>, window: &mut Window) { crate::ui::extra_menus::open(crate::ui::extra_menus::Target::FeedCard { user, app }, at, window) }
 }
 
 #[cfg(test)]
