@@ -3,7 +3,7 @@ use crate::ui::chat::state::ChatActionsHost;
 use gpui::Context;
 pub use phoenix_chat_ui::history::{
     PageResolver, load_first_page, load_older, on_refresh, page_resolver, preload, press_target, render_page,
-    unknown_channel_mentions, warm_recent,
+    unknown_channel_mentions,
 };
 use phoenix_chat_ui::history::HistoryHost;
 use phoenix_text::markdown::MentionResolver;

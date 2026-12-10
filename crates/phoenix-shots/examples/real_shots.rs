@@ -226,9 +226,6 @@ impl Backend for ReadOnly {
     fn page_is_fresh(&self, channel: Id) -> bool {
         self.0.page_is_fresh(channel)
     }
-    fn recent_cached_channels(&self, n: usize) -> Vec<Id> {
-        self.0.recent_cached_channels(n)
-    }
     fn select_guild(&self, guild: Option<Id>) -> BoxFuture<()> {
         self.0.select_guild(guild)
     }

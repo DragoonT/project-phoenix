@@ -1340,10 +1340,6 @@ impl Backend for DiscordBackend {
         msg_cache::fresh_page(channel.0).map(|msgs| msgs.iter().map(convert::message).collect())
     }
 
-    fn recent_cached_channels(&self, n: usize) -> Vec<Id> {
-        msg_cache::recent_on_disk(n).into_iter().map(Id).collect()
-    }
-
     fn restore_cached(&self) -> Option<BoxFuture<ReadyData>> {
         if !snapshot::exists() {
             return None;

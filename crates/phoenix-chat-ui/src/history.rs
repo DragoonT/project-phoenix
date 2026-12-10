@@ -175,24 +175,6 @@ pub fn press_target<H: HistoryHost>(app: &mut H, key: Id, cx: &mut Context<H>) {
     }
 }
 
-pub fn warm_recent<H: HistoryHost>(app: &H, cx: &mut Context<H>) {
-    if preload_off() {
-        return;
-    }
-    let backend = app.history_backend().clone();
-    cx.spawn(async move |this, cx| {
-        cx.background_executor().timer(std::time::Duration::from_millis(1500)).await;
-        let ids = cx.background_executor().spawn(async move { backend.recent_cached_channels(8) }).await;
-        for id in ids {
-            if this.update(cx, |a, cx| preload(a, id, cx)).is_err() {
-                return;
-            }
-            cx.background_executor().timer(std::time::Duration::from_millis(150)).await;
-        }
-    })
-    .detach();
-}
-
 #[derive(Default)]
 pub struct PageResolver {
     pub users: HashMap<u64, String>,

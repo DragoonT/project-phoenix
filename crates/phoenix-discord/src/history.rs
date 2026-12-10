@@ -88,7 +88,7 @@ pub(super) fn warm_recent(inner: &Arc<Inner>, s: &Arc<Session>) {
             m.sort_by_key(|x| std::cmp::Reverse(x.1));
             m.into_iter().take(8).map(|x| x.0).collect()
         };
-        let recent = tokio::task::spawn_blocking(|| msg_cache::recent_on_disk(6)).await.unwrap_or_default();
+        let recent = tokio::task::spawn_blocking(|| msg_cache::recent_on_disk(8)).await.unwrap_or_default();
         for c in recent {
             if !todo.contains(&c) {
                 todo.push(c);

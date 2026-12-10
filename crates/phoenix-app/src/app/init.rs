@@ -130,7 +130,6 @@ pub(super) fn wire(
             let res = fut.await;
             let _ = this.update(cx, |this, cx| {
                 let t0 = std::time::Instant::now();
-                let live = res.is_ok();
                 this.login.busy = false;
                 match res {
                     Ok(ready) if this.screen == Screen::Main => {
@@ -148,9 +147,6 @@ pub(super) fn wire(
                     }
                 }
                 crate::perf::span("ready_applied", t0);
-                if live {
-                    crate::history_ui::warm_recent(this, cx);
-                }
                 cx.notify();
             });
         })
