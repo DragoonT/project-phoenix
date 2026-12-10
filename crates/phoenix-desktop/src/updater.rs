@@ -549,9 +549,25 @@ pub fn download_and_install(release: ReleaseInfo, on_change: Arc<dyn Fn() + Send
     });
 }
 
-pub fn restart_app(path: &Path) {
-    let _ = std::process::Command::new(path).spawn();
-    std::process::exit(0);
+pub const RESTART_ENV: &str = "PHOENIX_RESTART_FROM";
+
+pub fn wait_for_restarted_instance() -> bool {
+    let Some(pid) = std::env::var(RESTART_ENV).ok().and_then(|v| v.parse::<u32>().ok()).filter(|p| *p != std::process::id()) else {
+        return false;
+    };
+    let deadline = std::time::Instant::now() + Duration::from_secs(10);
+    while process_alive(pid) && std::time::Instant::now() < deadline {
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    true
+}
+
+fn process_alive(pid: u32) -> bool {
+    std::fs::read_to_string(format!("/proc/{pid}/stat")).ok().as_deref().and_then(stat_state).is_some_and(|c| c != 'Z' && c != 'X')
+}
+
+fn stat_state(stat: &str) -> Option<char> {
+    stat.rsplit_once(')').and_then(|(_, rest)| rest.trim_start().chars().next())
 }
 
 
@@ -662,6 +678,17 @@ pub fn spawn_install<T: 'static>(release: ReleaseInfo, cx: &mut gpui::Context<T>
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn a_restart_waits_only_for_a_live_previous_instance() {
+        assert_eq!(super::stat_state("4242 (discord (phx)) Z 1 4242"), Some('Z'));
+        assert_eq!(super::stat_state("7 (phoenix) S 1 7"), Some('S'));
+        assert_eq!(super::stat_state("garbage"), None);
+        if cfg!(target_os = "linux") {
+            assert!(super::process_alive(std::process::id()));
+        }
+        assert!(!super::process_alive(u32::MAX));
+    }
+
     use super::*;
 
     #[test]

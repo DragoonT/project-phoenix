@@ -10,6 +10,7 @@ static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 fn main() {
     phoenix_app::perf::start();
     phoenix_app::logging::init();
+    let restarted = phoenix_desktop::updater::wait_for_restarted_instance();
     phoenix_app::hwaccel::apply_at_startup();
     let prefs = phoenix_app::ui::settings::LocalPrefs::load();
     phoenix_app::automation::set_allowed(prefs.mcp_automation());
@@ -32,7 +33,7 @@ fn main() {
     }
     let link = phoenix_app::deeplink::Message { token: phoenix_app::deeplink::launch_token(), url: phoenix_app::deeplink::url_from_args(&args) };
     let single = !mock && !phoenix_app::deeplink::multi_instance(&args);
-    if single && phoenix_app::deeplink::ipc::forward(&link) {
+    if single && !restarted && phoenix_app::deeplink::ipc::forward(&link) {
         return;
     }
     if !mock {
