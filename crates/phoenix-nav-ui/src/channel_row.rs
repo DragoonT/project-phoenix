@@ -71,6 +71,7 @@ pub fn channel_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyEleme
         .flatten()
         .map(|st| {
             div()
+                .id(("ch-timer", id.0))
                 .flex_none()
                 .group_hover(group.clone(), |s| s.hidden())
                 .ml(z(12.))
@@ -86,7 +87,7 @@ pub fn channel_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyEleme
     let limit_pill = (timer.is_none() && kind == ChannelKind::Voice)
         .then_some(p.user_limit)
         .flatten()
-        .map(|limit| div().flex_none().group_hover(group.clone(), |s| s.hidden()).child(user_limit_pill(voice_users, limit)));
+        .map(|limit| div().id(("ch-limit", id.0)).flex_none().group_hover(group.clone(), |s| s.hidden()).child(user_limit_pill(voice_users, limit)));
     let has_info = timer.is_some() || limit_pill.is_some();
     let is_voice = matches!(kind, ChannelKind::Voice | ChannelKind::Stage);
     let chat_entity = entity.clone();
@@ -94,6 +95,7 @@ pub fn channel_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyEleme
     let can_edit = p.can_edit;
     let invite_hover = (!is_dm).then(|| {
         div()
+            .id(("ch-actions", id.0))
             .flex()
             .flex_none()
             .my(z(-4.))

@@ -1201,6 +1201,7 @@ pub fn voice_user_row<H: VoicePanelHost>(app: &H, entity: &Entity<H>, user: Id) 
         )
         .child(
             div()
+                .id(("voice-row-opts", user.0))
                 .hidden()
                 .group_hover("voice-user-row", |s| s.flex())
                 .child(H::voice_row_options(user, guild, in_call)),

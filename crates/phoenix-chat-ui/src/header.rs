@@ -287,7 +287,7 @@ pub fn header<H: ChatHeaderHost>(app: &H, cx: &mut Context<H>, in_voice_panel: b
                                 .child(phoenix_ui_kit::emoji_text::label(name.clone(), 16.)),
                         )
                         .child(
-                            div().hidden().group_hover("gdm-name", |s| s.flex()).child(
+                            div().id("gdm-name-pen").hidden().group_hover("gdm-name", |s| s.flex()).child(
                                 gpui::svg().path(phoenix_theme::icons::path("pen")).size(z(16.)).flex_none().text_color(tk(idx::TEXT_DEFAULT)),
                             ),
                         )
