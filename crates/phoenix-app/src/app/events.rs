@@ -124,6 +124,7 @@ impl PhoenixApp {
                 self.voice.apply(e);
                 if connected {
                     self.maybe_play_entrance_sound(cx);
+                    crate::ui::device_suggest::watch(cx.weak_entity(), cx);
                 }
             }
             AppEvent::Users(users) => {

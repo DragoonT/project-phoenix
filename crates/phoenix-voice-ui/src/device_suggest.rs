@@ -86,6 +86,7 @@ impl Tracker {
 
 thread_local! {
     static TRACKER: std::cell::RefCell<Tracker> = std::cell::RefCell::new(Tracker::default());
+    static WATCHING: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -121,14 +122,16 @@ pub fn on_devices<H: AppHost>(app: &H, inputs: Vec<String>, outputs: Vec<String>
 }
 
 pub fn watch<H: DeviceSuggestHost>(app: WeakEntity<H>, cx: &mut gpui::App) {
+    if WATCHING.with(|w| w.replace(true)) {
+        return;
+    }
     cx.spawn(async move |cx| {
         let mut was_live = false;
         loop {
             cx.background_executor().timer(POLL).await;
             let Ok(live) = app.read_with(cx, |a, _| connected(a)) else { break };
             if !live {
-                was_live = false;
-                continue;
+                break;
             }
             if !was_live {
                 TRACKER.with_borrow_mut(|t| *t = Tracker::default());
@@ -146,6 +149,7 @@ pub fn watch<H: DeviceSuggestHost>(app: WeakEntity<H>, cx: &mut gpui::App) {
                 break;
             };
         }
+        WATCHING.with(|w| w.set(false));
     })
     .detach();
 }
