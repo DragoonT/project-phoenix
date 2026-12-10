@@ -207,7 +207,7 @@ impl DiscordBackend {
         let _ = std::thread::Builder::new().name("phoenix-buildinfo".into()).spawn(|| {
             phoenix_api::BuildInfo::refresh_cache();
         });
-        snapshot::preload();
+        snapshot::preload_once();
         Self {
             inner: Arc::new(Inner {
                 rt,

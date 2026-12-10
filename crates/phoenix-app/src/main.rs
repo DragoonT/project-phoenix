@@ -34,6 +34,9 @@ fn main() {
     if single && phoenix_app::deeplink::ipc::forward(&link) {
         return;
     }
+    if !mock {
+        phoenix_app::discord_backend::snapshot::preload_once();
+    }
     let (links, incoming) = phoenix_app::deeplink::channel();
     if single {
         phoenix_app::deeplink::ipc::listen(links.clone());
@@ -54,8 +57,6 @@ fn main() {
         phoenix_app::ui::boot::enable();
         phoenix_app::sounds::init();
         phoenix_app::notifications::go_live();
-        let splash = phoenix_desktop::splash::open(cx);
-        phoenix_app::perf::mark("splash_opened");
         let backend: Arc<dyn Backend> = if mock {
             phoenix_app::demo_account::start_offline();
             cx.set_http_client(phoenix_app::demo_media::client());
@@ -65,6 +66,8 @@ fn main() {
             cx.set_http_client(Arc::new(phoenix_app::media::cache::CachingHttpClient::new(b.http_client())));
             Arc::new(b)
         };
+        let splash = phoenix_desktop::splash::open(cx);
+        phoenix_app::perf::mark("splash_opened");
         cx.spawn(async move |cx| {
             let started = std::time::Instant::now();
             while !phoenix_app::fonts::fallback::ready() && started.elapsed() < SPLASH_MAX {

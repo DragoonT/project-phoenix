@@ -391,6 +391,12 @@ pub fn preload() {
     }
 }
 
+pub fn preload_once() {
+    if SHARED.lock().unwrap_or_else(|e| e.into_inner()).is_none() {
+        preload();
+    }
+}
+
 pub fn resume_hint() -> Option<ResumeState> {
     let rx = HINT.lock().unwrap_or_else(|e| e.into_inner()).take()?;
     rx.recv().ok().flatten()
