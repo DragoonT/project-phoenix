@@ -90,7 +90,15 @@ pub fn collect_guild_tooltip<H: RailSource>(app: &H, g: &Guild) -> GuildTooltipS
             }
         }
     }
-    GuildTooltipState { muted_until, ..guild_tooltip_state(guild_muted, &participants, &activity_users) }
+    let mut stage = Vec::new();
+    for ch in chans.iter().filter(|c| live.stages.values().any(|s| *s == c.0) && g.afk_channel != Some(**c)).filter_map(|c| app.channel(*c)) {
+        for &u in &ch.voice_users {
+            let hidden_user = app.nav().is_blocked(u) || app.nav().is_ignored(u);
+            stage.push(StageParticipant { user: u, speaker: !flags(u).suppress, hidden_user });
+        }
+    }
+    let (speakers, listeners) = stage_row(&stage);
+    GuildTooltipState { stage: speakers, listeners, muted_until, ..guild_tooltip_state(guild_muted, &participants, &activity_users) }
 }
 
 pub fn guild_media<H: RailSource>(app: &H, g: &Guild) -> MediaState {

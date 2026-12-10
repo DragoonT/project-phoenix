@@ -147,42 +147,70 @@ pub fn track_hover<H: RailHost>(el: gpui::Stateful<gpui::Div>, key: u64, entity:
     })
 }
 
+fn facepile_row<H: RailHost>(app: &H, icon_name: &'static str, users: &[Id], max: usize) -> gpui::Div {
+    let (shown, more) = tooltip_avatar_slice_max(users.len(), max);
+    let tok = |i| c(tok(i));
+    div()
+        .mt(z(8.))
+        .flex()
+        .items_center()
+        .child(svg().path(phoenix_theme::icons::path(icon_name)).size(z(20.)).mr(z(8.)).flex_none().text_color(tok(idx::INTERACTIVE_TEXT_DEFAULT)))
+        .children(users.iter().take(shown).enumerate().map(|(k, u)| {
+            let last = k + 1 == shown && more == 0;
+            div().flex_none().size(z(24.)).when(!last, |d| d.mr(z(-6.))).child(phoenix_ui_kit::avatar::avatar(app.user(*u), 24.))
+        }))
+        .when(more > 0, |d| {
+            d.child(
+                div()
+                    .flex_none()
+                    .h(z(24.))
+                    .min_w(z(24.))
+                    .px(z(8.))
+                    .rounded(z(12.))
+                    .flex()
+                    .items_center()
+                    .justify_center()
+                    .bg(tok(idx::BACKGROUND_BASE_LOWEST))
+                    .text_color(tok(idx::TEXT_DEFAULT))
+                    .text_size(z(12.))
+                    .line_height(z(12.))
+                    .font_weight(FontWeight::SEMIBOLD)
+                    .child(format!("+{more}")),
+            )
+        })
+}
+
 pub fn activity_row<H: RailHost>(app: &H, icon_name: &'static str, users: &[Id]) -> Option<gpui::Div> {
-    if users.is_empty() {
+    (!users.is_empty()).then(|| facepile_row(app, icon_name, users, TOOLTIP_MAX_USERS))
+}
+
+pub fn stage_row<H: RailHost>(app: &H, speakers: &[Id], listeners: usize) -> Option<gpui::Div> {
+    if speakers.is_empty() {
         return None;
     }
-    let (shown, more) = tooltip_avatar_slice(users.len());
     let tok = |i| c(tok(i));
-    use idx;
     Some(
-        div()
-            .mt(z(8.))
-            .flex()
-            .items_center()
-            .child(svg().path(phoenix_theme::icons::path(icon_name)).size(z(20.)).mr(z(8.)).flex_none().text_color(tok(idx::INTERACTIVE_TEXT_DEFAULT)))
-            .children(users.iter().take(shown).enumerate().map(|(k, u)| {
-                let last = k + 1 == shown && more == 0;
-                div().flex_none().size(z(24.)).when(!last, |d| d.mr(z(-6.))).child(phoenix_ui_kit::avatar::avatar(app.user(*u), 24.))
-            }))
-            .when(more > 0, |d| {
-                d.child(
+        facepile_row(app, "stage", speakers, TOOLTIP_MAX_SPEAKERS).child(
+            div()
+                .flex_none()
+                .h(z(24.))
+                .ml(z(8.))
+                .px(z(8.))
+                .rounded(z(12.))
+                .flex()
+                .items_center()
+                .bg(tok(idx::BACKGROUND_BASE_LOWEST))
+                .child(svg().path(phoenix_theme::icons::path("headphones")).size(z(16.)).flex_none().text_color(tok(idx::INTERACTIVE_TEXT_DEFAULT)))
+                .child(
                     div()
-                        .flex_none()
-                        .h(z(24.))
-                        .min_w(z(24.))
-                        .px(z(8.))
-                        .rounded(z(12.))
-                        .flex()
-                        .items_center()
-                        .justify_center()
-                        .bg(tok(idx::BACKGROUND_BASE_LOWEST))
-                        .text_color(tok(idx::TEXT_DEFAULT))
+                        .ml(z(4.))
                         .text_size(z(12.))
-                        .line_height(z(12.))
-                        .font_weight(FontWeight::SEMIBOLD)
-                        .child(format!("+{more}")),
-                )
-            }),
+                        .line_height(z(16.))
+                        .font_weight(FontWeight::NORMAL)
+                        .text_color(tok(idx::TEXT_DEFAULT))
+                        .child(listeners.to_string()),
+                ),
+        ),
     )
 }
 
@@ -200,6 +228,7 @@ pub fn guild_tooltip_extra<H: RailHost>(app: &H, g: &Guild) -> Option<gpui::Div>
         div()
             .flex()
             .flex_col()
+            .children(stage_row(app, &state.stage, state.listeners))
             .children(activity_row(app, "speaker", &state.voice))
             .children(activity_row(app, "voice/screen", &state.stream))
             .children(activity_row(app, "apps", &state.activity))

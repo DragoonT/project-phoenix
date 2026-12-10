@@ -352,17 +352,25 @@ pub fn right_tooltip(text: SharedString, item_h: f32) -> AnyElement {
 
 pub const TOOLTIP_MAX_USERS: usize = 6;
 
+pub const TOOLTIP_MAX_SPEAKERS: usize = 3;
+
 pub fn tooltip_avatar_slice(len: usize) -> (usize, usize) {
-    if len <= TOOLTIP_MAX_USERS {
+    tooltip_avatar_slice_max(len, TOOLTIP_MAX_USERS)
+}
+
+pub fn tooltip_avatar_slice_max(len: usize, max: usize) -> (usize, usize) {
+    if len <= max {
         (len, 0)
     } else {
-        let shown = TOOLTIP_MAX_USERS - 1;
+        let shown = max - 1;
         (shown, (len - shown).min(99))
     }
 }
 
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct GuildTooltipState {
+    pub stage: Vec<Id>,
+    pub listeners: usize,
     pub voice: Vec<Id>,
     pub stream: Vec<Id>,
     pub activity: Vec<Id>,
@@ -372,8 +380,28 @@ pub struct GuildTooltipState {
 
 impl GuildTooltipState {
     pub fn is_empty(&self) -> bool {
-        !self.muted && self.voice.is_empty() && self.stream.is_empty() && self.activity.is_empty()
+        !self.muted && self.stage.is_empty() && self.voice.is_empty() && self.stream.is_empty() && self.activity.is_empty()
     }
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct StageParticipant {
+    pub user: Id,
+    pub speaker: bool,
+    pub hidden_user: bool,
+}
+
+pub fn stage_row(participants: &[StageParticipant]) -> (Vec<Id>, usize) {
+    let mut speakers = Vec::new();
+    let mut listeners = 0;
+    for p in participants {
+        if !p.speaker {
+            listeners += 1;
+        } else if !p.hidden_user && !speakers.contains(&p.user) {
+            speakers.push(p.user);
+        }
+    }
+    (speakers, listeners)
 }
 
 #[derive(Clone, Copy, Debug)]
@@ -971,6 +999,18 @@ mod media_tests {
         assert_eq!(tooltip_avatar_slice(6), (6, 0));
         assert_eq!(tooltip_avatar_slice(7), (5, 2));
         assert_eq!(tooltip_avatar_slice(200), (5, 99));
+    }
+
+    #[test]
+    fn stage_row_lists_visible_speakers_and_counts_every_listener() {
+        let sp = |u, speaker, hidden_user| StageParticipant { user: Id(u), speaker, hidden_user };
+        let (speakers, listeners) = stage_row(&[sp(1, true, false), sp(2, false, false), sp(3, true, true), sp(4, false, true), sp(1, true, false)]);
+        assert_eq!(speakers, vec![Id(1)]);
+        assert_eq!(listeners, 2);
+        assert_eq!(tooltip_avatar_slice_max(3, TOOLTIP_MAX_SPEAKERS), (3, 0));
+        assert_eq!(tooltip_avatar_slice_max(5, TOOLTIP_MAX_SPEAKERS), (2, 3));
+        let s = GuildTooltipState { stage: speakers, listeners, ..Default::default() };
+        assert!(!s.is_empty());
     }
 
     #[test]
