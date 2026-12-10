@@ -19,6 +19,7 @@ pub fn register() {
     if phoenix_base::paths::is_sandboxed() {
         return;
     }
+    set_process_app_id();
     std::thread::spawn(|| {
         if let Err(e) = write_registration() {
             tracing::warn!(error = %e, "could not register the notification app id");
@@ -27,6 +28,14 @@ pub fn register() {
             tracing::warn!(error = %e, "could not write the Start menu shortcut for notifications");
         }
     });
+}
+
+fn set_process_app_id() {
+    use windows::{Win32::UI::Shell::SetCurrentProcessExplicitAppUserModelID, core::HSTRING};
+    // SAFETY: the id is a valid, NUL-terminated wide string that outlives the call.
+    if let Err(e) = unsafe { SetCurrentProcessExplicitAppUserModelID(&HSTRING::from(APP_USER_MODEL_ID)) } {
+        tracing::warn!(error = %e, "could not set the process app id");
+    }
 }
 
 pub fn show(t: &super::Toast) {
