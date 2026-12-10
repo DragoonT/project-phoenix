@@ -33,8 +33,24 @@ pub fn avatar_ref(img_ref: ImageRef, size: f32) -> AnyElement {
             .flex_none()
             .rounded_full()
             .bg(c(DEFAULT_AVATAR[ix as usize % DEFAULT_AVATAR.len()]))
-            .child(phoenix_media::avatar_image(format!("https://cdn.discordapp.com/embed/avatars/{ix}.png").into(), size))
+            .child(phoenix_media::avatar_image(default_avatar_url(ix), size))
             .into_any_element(),
+    }
+}
+
+const DEFAULT_AVATAR_URLS: [&str; 6] = [
+    "https://cdn.discordapp.com/embed/avatars/0.png",
+    "https://cdn.discordapp.com/embed/avatars/1.png",
+    "https://cdn.discordapp.com/embed/avatars/2.png",
+    "https://cdn.discordapp.com/embed/avatars/3.png",
+    "https://cdn.discordapp.com/embed/avatars/4.png",
+    "https://cdn.discordapp.com/embed/avatars/5.png",
+];
+
+fn default_avatar_url(ix: u8) -> SharedString {
+    match DEFAULT_AVATAR_URLS.get(ix as usize) {
+        Some(url) => SharedString::new_static(url),
+        None => format!("https://cdn.discordapp.com/embed/avatars/{ix}.png").into(),
     }
 }
 
