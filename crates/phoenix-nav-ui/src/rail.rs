@@ -425,6 +425,7 @@ pub fn right_tooltip_el(head: AnyElement, extra: Option<gpui::Div>, item_h: f32)
         .line_height(z(20.))
         .font_weight(FontWeight::SEMIBOLD)
         .text_color(c(Palette::TEXT_NORMAL))
+        .tag(|| "rail-tooltip".into())
         .child(head)
         .children(extra);
     let mut pointer = div().flex().flex_col().justify_center().items_end().w(z(5.));

@@ -7,6 +7,7 @@ use gpui::{
 use phoenix_api::{models::Snowflake, rest::guild_manage::AdminCall};
 use phoenix_model::Id;
 use phoenix_theme::{c, generated::idx, tok, z};
+use phoenix_ui_kit::tag::Tag as _;
 
 pub use phoenix_modals_ui::create_event::{CalPick, local, slots};
 
@@ -448,6 +449,7 @@ pub fn calendar_view<H: 'static>(
         .border_1()
         .border_color(c(tok(idx::BORDER_SUBTLE)))
         .bg(c(tok(idx::BACKGROUND_SURFACE_HIGHER)))
+        .tag(|| "sched-calendar".into())
         .flex()
         .flex_col()
         .child(
@@ -467,7 +469,7 @@ pub fn calendar_view<H: 'static>(
         .child(nav_button("sched-prev", false, -1, month, pick.clone(), cx))
         .child(nav_button("sched-next", true, 1, month, pick, cx))
         .child(names)
-        .child(grid);
+        .child(grid.tag(|| "sched-month".into()));
     gpui::deferred(cal).with_priority(30).into_any_element()
 }
 

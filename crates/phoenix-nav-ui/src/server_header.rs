@@ -4,6 +4,7 @@ use phoenix_theme::{Palette, c, generated::idx, m, z};
 use phoenix_ui_kit::{
     a11y,
     icon::{Icon, icon},
+    tag::Tag as _,
 };
 
 use crate::{
@@ -122,6 +123,7 @@ pub fn render<H: RailHost>(app: &H, cx: &mut Context<H>) -> AnyElement {
                         .child(
                             a11y::named(div().id("guild-header"), gpui::Role::Button, || phoenix_i18n::t!("a11y.guild_actions", name = g.name))
                                 .when(a11y::on(), |d| d.aria_expanded(menu_open))
+                                .tag(|| "guild-header".into())
                                 .h(z(32.))
                                 .min_w_0()
                                 .px(z(10.))
