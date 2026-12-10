@@ -72,6 +72,11 @@ fn route_key(app: &mut PhoenixApp, ks: &Keystroke, window: &mut Window, cx: &mut
         ui::search::open(app, window, cx);
         return true;
     }
+    if plain && ks.key == "escape" && soundboard::is_open(cx) {
+        soundboard::close(cx);
+        cx.notify();
+        return true;
+    }
     if is_open(cx) {
         return plain && picker_key(app, &ks.key, m.shift, window, cx);
     }
