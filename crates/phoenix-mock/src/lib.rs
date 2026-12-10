@@ -355,6 +355,9 @@ impl MockBackend {
             if let Some(u) = parity::above() {
                 parity::raise(u, &mut roles, &mut members);
             }
+            if parity::layout_wanted() {
+                parity::add_layout(&mut channels);
+            }
         }
 
         Self {
@@ -1108,6 +1111,9 @@ impl Backend for MockBackend {
     }
     fn premium_tier2(&self) -> bool {
         std::env::var_os("PHX_NO_PREMIUM").is_none()
+    }
+    fn premium_group_member(&self) -> bool {
+        parity::boost_wanted()
     }
     fn has_premium(&self) -> bool {
         std::env::var_os("PHX_NO_PREMIUM").is_none()

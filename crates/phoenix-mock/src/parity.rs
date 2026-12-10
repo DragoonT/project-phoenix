@@ -13,6 +13,8 @@ pub const MANA_ENV: &str = "PHX_MOCK_PARITY_MANA";
 pub const REACTIONS_ENV: &str = "PHX_MOCK_PARITY_REACTIONS";
 const MANA_MENU: &str = "2025-11-mana-context-menu";
 const REACTION_EMOJI_BASE: u64 = 19_200_000;
+pub const BOOST_ENV: &str = "PHX_MOCK_PARITY_BOOST";
+pub const LAYOUT_ENV: &str = "PHX_MOCK_PARITY_LAYOUT";
 pub const STREAMER: Id = Id(19_000_100);
 pub const TARGET: Id = Id(2);
 const DISCORD_EPOCH_MS: i64 = 1_420_070_400_000;
@@ -295,6 +297,10 @@ pub fn apply(data: &Value, users: &mut [User], guilds: &mut [Guild], channels: &
     }
     if let Some(g) = guilds.iter_mut().find(|g| g.id == crate::PARITY_GUILD) {
         g.owner = None;
+        if boost_wanted() {
+            g.boosts = 0;
+            g.boost_tier = 0;
+        }
     }
     if streaming()
         && let Some(c) = channels.iter_mut().find(|c| c.guild == Some(crate::PARITY_GUILD) && c.kind == phoenix_model::ChannelKind::Voice)
@@ -368,6 +374,36 @@ pub fn apply(data: &Value, users: &mut [User], guilds: &mut [Guild], channels: &
         u.tag = Some((tag.to_owned().into(), Some(crate::demo_media::server_badge_url(16).into())));
         u.tag_guild = Some(crate::DEMO_TAG_GUILD);
     }
+}
+
+pub fn boost_wanted() -> bool {
+    load().is_some() && std::env::var_os(BOOST_ENV).is_some()
+}
+
+pub fn layout_wanted() -> bool {
+    load().is_some() && std::env::var_os(LAYOUT_ENV).is_some()
+}
+
+pub fn add_layout(channels: &mut Vec<Channel>) {
+    let gid = crate::PARITY_GUILD;
+    let info = channels.iter().find(|c| c.guild == Some(gid) && c.kind == phoenix_model::ChannelKind::Category).map(|c| (c.id, c.position));
+    let Some((info, cat_pos)) = info else { return };
+    let last = channels.iter().filter(|c| c.parent == Some(info)).map(|c| c.position).max().unwrap_or(cat_pos);
+    let row = |id: u64, parent: Option<Id>, name: &str, position: i32| Channel {
+        id: Id(id),
+        guild: Some(gid),
+        parent,
+        name: name.into(),
+        topic: None,
+        kind: phoenix_model::ChannelKind::Text,
+        position,
+        unread: false,
+        muted: false,
+        mentions: 0,
+        voice_users: vec![],
+    };
+    channels.push(row(1901, None, "🔑┆moderation", cat_pos - 1));
+    channels.push(row(1902, Some(info), "🖍️┆auto-rôles", last));
 }
 
 pub fn above() -> Option<Id> {
@@ -539,6 +575,18 @@ mod tests {
         let top = list.iter().max_by_key(|r| r.position).unwrap();
         assert!(top.hoist);
         assert!(inner.members[gid].iter().any(|m| m.user == STREAMER && m.roles == [top.id]));
+    }
+
+    #[test]
+    fn the_dump_layout_adds_a_top_channel_and_a_fourth_information_channel() {
+        let mut b = crate::MockBackend::new();
+        let inner = std::sync::Arc::get_mut(&mut b.inner).unwrap().get_mut().unwrap();
+        let gid = crate::PARITY_GUILD;
+        let info = inner.channels.iter().find(|c| c.guild == Some(gid) && c.kind == phoenix_model::ChannelKind::Category).unwrap().id;
+        let before = inner.channels.iter().filter(|c| c.parent == Some(info)).count();
+        add_layout(&mut inner.channels);
+        assert_eq!(inner.channels.iter().filter(|c| c.parent == Some(info)).count(), before + 1);
+        assert!(inner.channels.iter().any(|c| c.guild == Some(gid) && c.parent.is_none() && c.kind == phoenix_model::ChannelKind::Text));
     }
 
     #[test]

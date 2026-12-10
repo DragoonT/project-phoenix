@@ -6296,12 +6296,13 @@
     {
      "phoenix": "account-popout",
      "dump": {
-      "cls": "accountPopout_g6VwXp"
-     }
+      "cls": "outer_P1YEjQ"
+     },
+     "name": "account-popout"
     }
    ],
    "view": "Status popout",
-   "note": "retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; account popout open from the user panel avatar over a DM (the 23 Nov copy had no popout open, only the button wrapper)"
+   "note": "retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; account popout open from the user panel avatar over a DM (the 23 Nov copy had no popout open, only the button wrapper); account-popout is paired with the visible card outer_P1YEjQ (r8, same 304×584 box as its transparent accountPopout_g6VwXp wrapper, which has no radius)"
   },
   "vanilla-thread-channel.json": {
    "scene": "guild-chat",
@@ -6366,9 +6367,17 @@
      "wait": 0.8
     }
    ],
-   "pairs": [],
+   "pairs": [
+    {
+     "phoenix": "rail-tooltip",
+     "dump": {
+      "cls": "tooltip_ZDdyhE"
+     },
+     "name": "guild tooltip box"
+    }
+   ],
    "view": "Guild tooltip",
-   "note": "tooltips not exposed by ui_tree; retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; pointer on the first guild of the rail (a read guild in a folder)"
+   "note": "retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; pointer on the first guild of the rail (a read guild in a folder, Aperture Sciences with a voice row of 2 avatars and the Discovery badge); the tooltip box is centred on the hovered rail item, so its y follows the demo rail order"
   },
   "vanilla-tooltip-header.json": {
    "scene": "guild-chat",
@@ -9680,10 +9689,39 @@
      "dump": {
       "cls": "nowPlayingColumn_zrUwGA"
      }
+    },
+    {
+     "phoenix": {
+      "glob": "active-now-card-*"
+     },
+     "dump": {
+      "cls": "itemCard_-7KzVR",
+      "within": [
+       130,
+       135
+      ]
+     },
+     "name": "first Active Now card",
+     "ignore": [
+      "h"
+     ]
+    },
+    {
+     "phoenix": {
+      "glob": "active-now-head-*"
+     },
+     "dump": {
+      "cls": "headerFull_o3hXTo",
+      "within": [
+       130,
+       135
+      ]
+     },
+     "name": "first Active Now card header"
     }
    ],
    "view": "Friends > Online with the Active Now column (voice card, game and app activities)",
-   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; the column shows a friend in a guild voice channel (voice card with avatars), plus VLC, GTA V and Visual Studio Code activity cards"
+   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; the column shows a friend in a guild voice channel (voice card with avatars), plus VLC, GTA V and Visual Studio Code activity cards; the first card and its header are paired (the header is a fixed 36 px grid plus 16 px padding, so it measures whatever the demo activity is; the card height follows its sections, which follow the demo activities, so only its x, y and w are compared)"
   },
   "vanilla-members-nameplate.json": {
    "scene": "guild-chat",
@@ -9741,24 +9779,311 @@
   },
   "vanilla-guild-channel-hover.json": {
    "scene": "guild-chat",
-   "steps": [],
-   "pairs": [],
+   "steps": [
+    {
+     "tool": "hover",
+     "id": "channels___1007",
+     "wait": 0.8
+    }
+   ],
+   "pairs": [
+    {
+     "phoenix": "channels___1006",
+     "dump": {
+      "cls": "link_TNyK-N",
+      "within": [
+       504,
+       512
+      ]
+     },
+     "name": "selected channel link"
+    },
+    {
+     "phoenix": "channels___1007",
+     "dump": {
+      "cls": "link_TNyK-N",
+      "within": [
+       538,
+       546
+      ]
+     },
+     "name": "hovered channel link"
+    },
+    {
+     "phoenix": "channels___1008",
+     "dump": {
+      "cls": "link_TNyK-N",
+      "within": [
+       572,
+       580
+      ]
+     },
+     "name": "next channel link"
+    },
+    {
+     "phoenix": "channel-action-invite-1007",
+     "dump": {
+      "aria": "Inviter dans le salon",
+      "within": [
+       540,
+       548
+      ]
+     },
+     "name": "hovered row invite"
+    },
+    {
+     "phoenix": "channel-action-gear-1007",
+     "dump": {
+      "aria": "Modifier le salon",
+      "within": [
+       540,
+       548
+      ]
+     },
+     "name": "hovered row edit"
+    },
+    {
+     "phoenix": "g-events",
+     "dump": {
+      "cls": "basicChannelRowLink_TNyK-N",
+      "within": [
+       95,
+       96
+      ]
+     },
+     "name": "events row"
+    },
+    {
+     "phoenix": "g-browse",
+     "dump": {
+      "cls": "basicChannelRowLink_TNyK-N",
+      "within": [
+       129,
+       130
+      ]
+     },
+     "name": "channels and roles row"
+    },
+    {
+     "phoenix": "g-members",
+     "dump": {
+      "cls": "basicChannelRowLink_TNyK-N",
+      "within": [
+       163,
+       164
+      ]
+     },
+     "name": "members row"
+    },
+    {
+     "phoenix": "g-boosts",
+     "dump": {
+      "cls": "basicChannelRowLink_TNyK-N",
+      "within": [
+       197,
+       198
+      ]
+     },
+     "name": "server boosts row"
+    },
+    {
+     "phoenix": "guild-top-divider",
+     "dump": {
+      "cls": "sectionDivider_ysO7Gy"
+     },
+     "name": "guild top divider"
+    }
+   ],
    "view": "Guild channel list with the pointer resting on an unselected, unmuted, read text channel",
-   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; hovered row is the unmuted text channel at y 544 (name box 116,544); computed icon colour oklab(0.584697 0.0022063 -0.0119632) at opacity 1, name oklab(0.895351 0.00118113 -0.00387758): the icon keeps its rest colour on hover; no muted channel was visible on this guild, so the muted half of the row is still open"
+   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; hovered row is the unmuted text channel at y 544 (name box 116,544); computed icon colour oklab(0.584697 0.0022063 -0.0119632) at opacity 1, name oklab(0.895351 0.00118113 -0.00387758): the icon keeps its rest colour on hover; no muted channel was visible on this guild, so the muted half of the row is still open; Phoenix hovers #help (1007), the row right under the selected #general like the dump; ui_tree reports the base style of the row, not the gpui hover refinement, so only the boxes and radius of the hovered row compare, not its hover background or name colour; PHX_MOCK_PARITY_LAYOUT adds the uncategorised 🔑┆moderation channel and a fourth Information channel the dump guild has, so the channel rows sit at the dump y",
+   "env": {
+    "PHX_MOCK_PARITY_LAYOUT": "1"
+   }
   },
   "vanilla-schedule-modal.json": {
    "scene": "dm",
-   "steps": [],
-   "pairs": [],
+   "steps": [
+    {
+     "tool": "click",
+     "id": "composer-upload",
+     "wait": 0.6
+    },
+    {
+     "tool": "hover",
+     "glob": "menu-item-*",
+     "text": "Programmer un message",
+     "wait": 0.8
+    },
+    {
+     "tool": "click",
+     "glob": "menu-item-*",
+     "text": "Personnalisé...",
+     "wait": 0.8
+    },
+    {
+     "tool": "click",
+     "id": "sched-date",
+     "wait": 0.8
+    }
+   ],
+   "pairs": [
+    {
+     "phoenix": "modal-programmer-un-message",
+     "dump": {
+      "cls": "container_dvN-MP"
+     }
+    },
+    {
+     "phoenix": "modal-close",
+     "dump": {
+      "aria": "Fermer",
+      "within": [
+       230,
+       240
+      ],
+      "x_within": [
+       820,
+       880
+      ]
+     }
+    },
+    {
+     "phoenix": "sched-date",
+     "dump": {
+      "cls": "container_tafmhI"
+     }
+    },
+    {
+     "phoenix": "sched-time",
+     "dump": {
+      "cls": "selectField_vWC4bk"
+     }
+    },
+    {
+     "phoenix": "button-sched-cancel",
+     "dump": {
+      "cls": "secondary_F7qvhY",
+      "within": [
+       400,
+       415
+      ]
+     }
+    },
+    {
+     "phoenix": "button-sched-set",
+     "dump": {
+      "cls": "primary_F7qvhY",
+      "within": [
+       400,
+       415
+      ]
+     }
+    },
+    {
+     "phoenix": "sched-calendar",
+     "dump": {
+      "cls": "calendarContainer_tafmhI"
+     }
+    },
+    {
+     "phoenix": "sched-month",
+     "dump": {
+      "cls": "react-datepicker__month",
+      "within": [
+       430,
+       440
+      ]
+     }
+    }
+   ],
    "view": "Schedule message modal (Date / Heure) with the calendar open on the current month",
-   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; opened from the composer « + » › Programmer un message › Personnalisé... in a DM, then the Date field clicked; modal container_dvN-MP size-md (480x245 at 400,228), calendar calendarPicker_7yAVe6 (321x366 at 425,334) with react-datepicker__month 280x240; Phoenix steps need the composer menu ids before pairs can be added"
+   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; opened from the composer « + » › Programmer un message › Personnalisé... in a DM, then the Date field clicked; modal container_dvN-MP size-md (480x245 at 400,228), calendar calendarPicker_7yAVe6 (321x366 at 425,334) with react-datepicker__month 280x240; Phoenix opens it with composer-upload › « Programmer un message » › « Personnalisé... » then clicks sched-date; the calendar shows the month of the run, so it is only the same grid when measured in December 2026"
   },
   "vanilla-boost-modal.json": {
    "scene": "guild-chat",
-   "steps": [],
-   "pairs": [],
+   "steps": [
+    {
+     "tool": "click",
+     "id": "guild-header",
+     "wait": 0.6
+    },
+    {
+     "tool": "click",
+     "glob": "menu-item-*",
+     "text": "Boost de serveur",
+     "wait": 1.5
+    },
+    {
+     "tool": "sleep",
+     "id": "boost-layer",
+     "wait": 1
+    }
+   ],
+   "pairs": [
+    {
+     "phoenix": "boost-layer",
+     "dump": {
+      "cls": "root_oez3v3"
+     }
+    },
+    {
+     "phoenix": "boost-layer-close",
+     "dump": {
+      "cls": "closeButton_0jpYct"
+     }
+    },
+    {
+     "phoenix": "boost-count",
+     "dump": {
+      "cls": "guildBoostCount_mQ3T6n"
+     }
+    },
+    {
+     "phoenix": "boost-heading",
+     "dump": {
+      "cls": "heading_mQ3T6n"
+     }
+    },
+    {
+     "phoenix": "boost-unavailable",
+     "dump": {
+      "cls": "guildBoostUnavailableNotice_Jru8ph"
+     }
+    },
+    {
+     "phoenix": "button-boost-layer-cta",
+     "dump": {
+      "cls": "button_F7qvhY",
+      "within": [
+       550,
+       560
+      ],
+      "x_within": [
+       460,
+       470
+      ]
+     }
+    },
+    {
+     "phoenix": "button-boost-layer-nitro",
+     "dump": {
+      "cls": "button_F7qvhY",
+      "within": [
+       550,
+       560
+      ],
+      "x_within": [
+       660,
+       670
+      ]
+     }
+    }
+   ],
    "view": "Server Boost page opened from the server name menu",
-   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; server name menu › Boost de serveur (guild-header-popout-premium-subscribe) on a guild with no boost, page at scroll 0 with the pointer on the title bar; full window layer_Fd0FEH, close button closeButton_0jpYct 40x40 at 1216,24, boost count guildBoostCount_mQ3T6n; purchase is unavailable on the account (« Achat de boosts actuellement indisponible » pill)"
+   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; server name menu › Boost de serveur (guild-header-popout-premium-subscribe) on a guild with no boost, page at scroll 0 with the pointer on the title bar; full window layer_Fd0FEH, close button closeButton_0jpYct 40x40 at 1216,24, boost count guildBoostCount_mQ3T6n; purchase is unavailable on the account (« Achat de boosts actuellement indisponible » pill); PHX_MOCK_PARITY_BOOST drops demo guild 100 to 0 boosts and makes the demo account a premium group member, Phoenix opens it with guild-header › « Boost de serveur »; the server name is not paired (the demo guild has another name, the column is as wide as the name)",
+   "env": {
+    "PHX_MOCK_PARITY_BOOST": "1"
+   }
   }
  },
  "scenes": {

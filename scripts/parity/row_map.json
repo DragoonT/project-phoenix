@@ -2389,6 +2389,64 @@
       "elements": [
         "pe-close"
       ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| row actions | #691..#696",
+      "dumps": [
+        "vanilla-guild-channel-hover.json"
+      ],
+      "elements": [
+        "hovered row invite",
+        "hovered row edit"
+      ]
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| channel hover actions |",
+      "dumps": [
+        "vanilla-guild-channel-hover.json"
+      ],
+      "elements": [
+        "hovered row invite",
+        "hovered row edit"
+      ]
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Card header box |",
+      "dumps": [
+        "vanilla-friends-online-activity.json"
+      ],
+      "elements": [
+        "first Active Now card header"
+      ],
+      "from_warning": true
+    },
+    {
+      "doc": "docs/parity/navigation.md",
+      "contains": "| top rows | #663..#678 |",
+      "dumps": [
+        "vanilla-guild-channel-hover.json"
+      ],
+      "elements": [
+        "events row",
+        "channels and roles row",
+        "members row",
+        "server boosts row",
+        "guild top divider"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| position | layer `layer_VVADeK` at the account button",
+      "dumps": [
+        "vanilla-status-popout.json"
+      ],
+      "elements": [
+        "account-popout"
+      ],
+      "from_warning": true
     }
   ]
 }
