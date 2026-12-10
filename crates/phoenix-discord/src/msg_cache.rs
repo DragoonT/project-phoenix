@@ -6,7 +6,7 @@ use std::{
     io::Write,
     path::PathBuf,
     sync::{
-        LazyLock,
+        Arc, LazyLock,
         atomic::{AtomicU64, Ordering},
     },
     time::SystemTime,
@@ -20,7 +20,7 @@ const PAGE: usize = 50;
 const DISK_CAP: usize = 400;
 
 struct Page {
-    msgs: Vec<api::Message>,
+    msgs: Vec<Arc<api::Message>>,
     fresh: bool,
     tick: u64,
 }
@@ -43,23 +43,27 @@ fn file(channel: u64) -> Option<PathBuf> {
     Some(dir()?.join(format!("{channel}.json")))
 }
 
+fn owned(msgs: &[Arc<api::Message>]) -> Vec<api::Message> {
+    msgs.iter().map(|m| (**m).clone()).collect()
+}
+
 pub fn get(channel: u64) -> Option<(Vec<api::Message>, bool)> {
     {
         let mut st = STATE.lock();
         if let Some(p) = st.pages.get_mut(&channel) {
             p.tick = TICK.fetch_add(1, Ordering::Relaxed);
-            return Some((p.msgs.clone(), p.fresh && !urls_expired(&p.msgs)));
+            return Some((owned(&p.msgs), p.fresh && !urls_expired(&p.msgs)));
         }
     }
     let raw = fs::read(file(channel)?).ok()?;
     let mut msgs: Vec<api::Message> = serde_json::from_slice(&raw).ok()?;
     msgs.sort_by_key(|m| m.id);
-    insert(channel, msgs.clone(), false);
+    insert(channel, msgs.iter().cloned().map(Arc::new).collect(), false);
     Some((msgs, false))
 }
 
 pub fn peek(channel: u64) -> Option<Vec<api::Message>> {
-    STATE.lock().pages.get(&channel).map(|p| p.msgs.clone())
+    STATE.lock().pages.get(&channel).map(|p| owned(&p.msgs))
 }
 
 pub fn has_fresh(channel: u64) -> bool {
@@ -70,10 +74,10 @@ pub fn fresh_page(channel: u64) -> Option<Vec<api::Message>> {
     let mut st = STATE.lock();
     let p = st.pages.get_mut(&channel).filter(|p| p.fresh && !urls_expired(&p.msgs))?;
     p.tick = TICK.fetch_add(1, Ordering::Relaxed);
-    Some(p.msgs.clone())
+    Some(owned(&p.msgs))
 }
 
-fn urls_expired(msgs: &[api::Message]) -> bool {
+fn urls_expired(msgs: &[Arc<api::Message>]) -> bool {
     let now = chrono::Utc::now().timestamp();
     let exp = |u: &str| phoenix_media::signed_url_expired(u, now);
     msgs.iter().any(|m| {
@@ -92,7 +96,7 @@ pub fn end_fetch(channel: u64) {
     STATE.lock().inflight.remove(&channel);
 }
 
-fn insert(channel: u64, msgs: Vec<api::Message>, fresh: bool) {
+fn insert(channel: u64, msgs: Vec<Arc<api::Message>>, fresh: bool) {
     let mut st = STATE.lock();
     let tick = TICK.fetch_add(1, Ordering::Relaxed);
     st.pages.insert(channel, Page { msgs, fresh, tick });
@@ -108,7 +112,7 @@ pub fn put(channel: u64, msgs: &[api::Message]) {
 }
 
 pub fn put_with(channel: u64, msgs: &[api::Message], fresh: bool) {
-    insert(channel, msgs.to_vec(), fresh);
+    insert(channel, msgs.iter().cloned().map(Arc::new).collect(), fresh);
     let Ok(json) = serde_json::to_vec(msgs) else { return };
     let _ = std::thread::Builder::new().name("phoenix-msgcache".into()).spawn(move || write(channel, &json));
 }
@@ -176,13 +180,28 @@ fn mark_stale(channel: u64) {
     }
 }
 
+pub fn share(channel: u64, cache: &phoenix_api::Cache) {
+    let Some(ids) = STATE.lock().pages.get(&channel).map(|p| p.msgs.iter().map(|m| m.id).collect::<Vec<_>>()) else { return };
+    let latest: Vec<Option<Arc<api::Message>>> = ids.iter().map(|id| cache.message(api::Snowflake(channel), *id)).collect();
+    let mut st = STATE.lock();
+    let Some(p) = st.pages.get_mut(&channel) else { return };
+    for (slot, m) in p.msgs.iter_mut().zip(latest) {
+        if let Some(m) = m
+            && m.id == slot.id
+            && *m == **slot
+        {
+            *slot = m;
+        }
+    }
+}
+
 fn refresh_message(channel: u64, id: u64, cache: &phoenix_api::Cache) {
     let latest = cache.message(api::Snowflake(channel), api::Snowflake(id));
     let mut st = STATE.lock();
     let Some(p) = st.pages.get_mut(&channel) else { return };
     let Some(slot) = p.msgs.iter_mut().find(|m| m.id.0 == id) else { return };
     match latest {
-        Some(m) => *slot = (*m).clone(),
+        Some(m) => *slot = m,
         None => p.fresh = false,
     }
 }
@@ -218,11 +237,12 @@ fn remove(channel: u64, ids: &[api::Snowflake]) {
 pub fn on_gateway(ev: &GatewayEvent, cache: &phoenix_api::Cache) {
     match ev {
         GatewayEvent::MessageCreate(m) => {
+            let shared = cache.message(m.channel_id, m.id).filter(|c| **c == **m);
             let mut st = STATE.lock();
             if let Some(p) = st.pages.get_mut(&m.channel_id.0)
                 && !p.msgs.iter().any(|x| x.id == m.id)
             {
-                p.msgs.push((**m).clone());
+                p.msgs.push(shared.unwrap_or_else(|| Arc::new((**m).clone())));
                 if p.msgs.len() > PAGE {
                     let extra = p.msgs.len() - PAGE;
                     p.msgs.drain(..extra);

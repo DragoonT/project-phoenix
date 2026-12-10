@@ -76,6 +76,7 @@ async fn refresh(inner: Arc<Inner>, s: Arc<Session>, channel: Id) {
         inner.emit(AppEvent::HistoryRefresh { channel, messages: msgs.iter().map(convert::message).collect() });
     }
     s.cache.insert_messages(sf(channel), msgs);
+    msg_cache::share(channel.0, &s.cache);
 }
 
 pub(super) fn warm_recent(inner: &Arc<Inner>, s: &Arc<Session>) {
@@ -163,7 +164,11 @@ impl DiscordBackend {
                 msg_cache::put(channel.0, &msgs);
             }
             let out: Vec<Message> = msgs.iter().map(convert::message).collect();
+            let page = before.is_none() && limit == PAGE;
             s.cache.insert_messages(sf(channel), msgs);
+            if page {
+                msg_cache::share(channel.0, &s.cache);
+            }
             Ok(out)
         })
     }
