@@ -65,6 +65,15 @@ fn side_panel<H: FriendsHost>(app: &mut H, ids: &[Id], cx: &mut Context<H>) -> O
         app.close_side_panel(cx);
         return None;
     }
+    if app.side_panel_replied() {
+        let n = app.nav_mut();
+        n.request_panel = None;
+        n.message_requests.retain(|c| *c != ch);
+        n.spam_requests.retain(|c| *c != ch);
+        let entity = cx.entity();
+        cx.defer(move |cx| entity.update(cx, |a, cx| a.select_channel(ch, cx)));
+        return None;
+    }
     app.request_side_panel(cx)
 }
 
