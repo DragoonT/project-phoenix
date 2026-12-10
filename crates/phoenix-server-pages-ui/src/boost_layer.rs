@@ -459,7 +459,7 @@ pub fn render<H: BoostHost>(app: &H, window: &mut Window, cx: &mut Context<H>) -
         .child(icon)
         .child(div().flex().flex_col().items_center().gap(z(4.)).child(text(20., 24., FontWeight::SEMIBOLD, white, g.name.clone()).tag(|| "boost-guild-name".into())).child(count));
     let group_member = app.backend().premium_group_member();
-    let disable = |b: gpui::Stateful<gpui::Div>| b.opacity(0.5).cursor_not_allowed().hover(|s| s).active(|s| s);
+    let disable = |b: gpui::Stateful<gpui::Div>| b.opacity(0.5).child(div().absolute().top_0().left_0().right_0().bottom_0().occlude().cursor_not_allowed());
     let boost_btn = phoenix_ui_kit::controls::button_icon("boost-layer-cta", "boost", phoenix_i18n::t!("boost.cta"), phoenix_ui_kit::controls::BtnKind::Expressive);
     let boost_btn = if group_member { disable(boost_btn) } else { boost_btn.on_click(cx.listener(|a, _, _, cx| a.stub(&phoenix_i18n::t!("boost.cta"), cx))) };
     let tier2 = app.backend().premium_tier2();
