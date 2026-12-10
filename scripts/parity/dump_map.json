@@ -4637,7 +4637,7 @@
     }
    ],
    "view": "Profiles > decoration picker",
-   "note": "reference dump was taken over Voix & Vidéo; only the picker dialog is paired"
+   "note": "only the picker dialog is paired; retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; picker opened from the decoration tile, over the profile editor as in the Phoenix steps (the 23 Nov copy was taken over Voix & Vidéo)"
   },
   "vanilla-profile-picker-effect.json": {
    "scene": "settings",
@@ -4666,7 +4666,7 @@
     }
    ],
    "view": "Profiles > effect picker",
-   "note": "reference dump was taken over Voix & Vidéo; only the picker dialog is paired"
+   "note": "only the picker dialog is paired; retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; picker opened from the profile effect tile, over the profile editor as in the Phoenix steps (the 23 Nov copy was taken over Voix & Vidéo)"
   },
   "vanilla-profile-picker-frame.json": {
    "scene": "settings",
@@ -4695,7 +4695,7 @@
     }
    ],
    "view": "Profiles > frame picker",
-   "note": "reference dump was taken over Voix & Vidéo; only the picker dialog is paired"
+   "note": "only the picker dialog is paired; retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; picker opened from the frame tile, over the profile editor as in the Phoenix steps (the 23 Nov copy was taken over Voix & Vidéo)"
   },
   "vanilla-profile-picker-nameplate.json": {
    "scene": "settings",
@@ -4724,7 +4724,7 @@
     }
    ],
    "view": "Profiles > nameplate picker",
-   "note": "reference dump was taken over Voix & Vidéo; only the picker dialog is paired"
+   "note": "only the picker dialog is paired; retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; picker opened from the nameplate tile, over the profile editor as in the Phoenix steps (the 23 Nov copy was taken over Voix & Vidéo)"
   },
   "vanilla-profile-popout.json": {
    "scene": "guild-chat",
@@ -5013,7 +5013,8 @@
      ]
     }
    ],
-   "pairs": []
+   "pairs": [],
+   "note": "retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix"
   },
   "vanilla-settings-02-Donnesetconfid.json": {
    "scene": "settings",
@@ -5033,7 +5034,8 @@
     }
    ],
    "rows": [],
-   "pairs": []
+   "pairs": [],
+   "note": "retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix"
   },
   "vanilla-settings-03-Permissionsdem.json": {
    "scene": "settings",
@@ -5053,7 +5055,8 @@
     }
    ],
    "rows": [],
-   "pairs": []
+   "pairs": [],
+   "note": "retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix"
   },
   "vanilla-settings-04-Notifications.json": {
    "scene": "settings",
@@ -5073,7 +5076,8 @@
     }
    ],
    "rows": [],
-   "pairs": []
+   "pairs": [],
+   "note": "retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix"
   },
   "vanilla-settings-05-Nitro.json": {
    "scene": "settings",
@@ -5240,7 +5244,8 @@
       "cls": "pageActions_icKWdt"
      }
     }
-   ]
+   ],
+   "note": "retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix"
   },
   "vanilla-settings-07-VoixVido.json": {
    "scene": "settings",
@@ -5397,7 +5402,8 @@
      }
     }
    ],
-   "rows": []
+   "rows": [],
+   "note": "retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix"
   },
   "vanilla-settings-08b-Apparence.json": {
    "scene": "settings",
@@ -5501,7 +5507,8 @@
      }
     }
    ],
-   "rows": []
+   "rows": [],
+   "note": "retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix"
   },
   "vanilla-settings-10-Systme.json": {
    "scene": "settings",
@@ -5521,7 +5528,8 @@
     }
    ],
    "rows": [],
-   "pairs": []
+   "pairs": [],
+   "note": "retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix"
   },
   "vanilla-settings-11-Langueetheure.json": {
    "scene": "settings",
@@ -5541,7 +5549,8 @@
     }
    ],
    "rows": [],
-   "pairs": []
+   "pairs": [],
+   "note": "retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix"
   },
   "vanilla-settings-12-Jeuxenregistrs.json": {
    "scene": "settings",
@@ -5561,7 +5570,8 @@
     }
    ],
    "rows": [],
-   "pairs": []
+   "pairs": [],
+   "note": "retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix"
   },
   "vanilla-settings-13-Confidentialit.json": {
    "scene": "settings",
@@ -5581,7 +5591,8 @@
     }
    ],
    "rows": [],
-   "pairs": []
+   "pairs": [],
+   "note": "retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix"
   },
   "vanilla-settings-14-Applicationsco.json": {
    "scene": "settings",
@@ -5601,7 +5612,8 @@
     }
    ],
    "rows": [],
-   "pairs": []
+   "pairs": [],
+   "note": "retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix"
   },
   "vanilla-settings-14b-Connexions-top.json": {
    "scene": "settings",
@@ -5640,7 +5652,8 @@
     }
    ],
    "rows": [],
-   "pairs": []
+   "pairs": [],
+   "note": "retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix"
   },
   "vanilla-settings-16-1.json": {
    "scene": "settings",
@@ -5659,7 +5672,8 @@
      "wait": 0.6
     }
    ],
-   "pairs": []
+   "pairs": [],
+   "note": "retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix"
   },
   "vanilla-settings-16-2.json": {
    "scene": "settings",
@@ -5678,7 +5692,8 @@
      "wait": 0.6
     }
    ],
-   "pairs": []
+   "pairs": [],
+   "note": "retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix"
   },
   "vanilla-settings-16-3.json": {
    "scene": "settings",
@@ -5776,7 +5791,7 @@
     }
    ],
    "view": "User Settings > Profiles editor",
-   "note": "profile editor, Activity tab selected in the preview"
+   "note": "profile editor, Activity tab selected in the preview; retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; Activité tab selected"
   },
   "vanilla-settings-profile-editor-scrolled.json": {
    "scene": "settings",
@@ -5918,7 +5933,7 @@
     }
    ],
    "view": "User Settings > Profiles editor",
-   "note": "profile switcher popout open on the main profile; the reference list overflows (many servers) so its rows leave a stable scrollbar gutter, row width is not compared"
+   "note": "profile switcher popout open on the main profile; the reference list overflows (many servers) so its rows leave a stable scrollbar gutter, row width is not compared; retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; « Profil principal » select open"
   },
   "vanilla-settings-profile-editor.json": {
    "scene": "settings",
@@ -6085,7 +6100,7 @@
     }
    ],
    "view": "User Settings > Profiles editor",
-   "note": "profile editor; switcher/activity/scroll sub-states not reproduced yet"
+   "note": "profile editor; switcher/activity/scroll sub-states not reproduced yet; retaken 2026-12-10 on the official client from a DM route (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; editor opened from « Modifier les profils », Tableau tab, left column at scroll 0"
   },
   "vanilla-shop-hover.json": {
    "scene": "home",
