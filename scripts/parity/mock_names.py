@@ -15,6 +15,8 @@ NOTIFY_STATUS = "2026-11-notify-friends-on-custom-status-update"
 COLLECTIBLES_APP = "1096190356233670716"
 DAY = 86400
 EMOJI_DATA = Path(__file__).resolve().parents[2] / "crates/phoenix-text/src/emoji_data.rs"
+ROOT = Path(__file__).resolve().parents[2]
+CDN = "https://cdn.discordapp.com"
 
 
 def nodes(name):
@@ -174,6 +176,51 @@ def shop_promotion():
     print(f"shop promotion: day {open_day} of {len(days)}, {len(products)} revealed products, {left}s left, {style}")
 
 
+def palettes():
+    table = (ROOT / "crates/phoenix-backend/src/rest/nameplate.rs").read_text()
+    return {int(rgb, 16): name for name, rgb in re.findall(r'"(\w+)" => 0x([0-9A-Fa-f]{6})', table)}
+
+
+def shop_nameplates():
+    p = SHOP_MOCK / "storefront.json"
+    if not p.exists():
+        return {}
+    out = {}
+    for c in json.loads(p.read_text()).get("categories", []):
+        for prod in c.get("products", []):
+            for it in prod.get("items", []):
+                asset, pal = it.get("asset") or "", it.get("palette")
+                if asset.startswith("nameplates/") and pal and pal not in out:
+                    out[pal] = f"{CDN}/assets/collectibles/{asset}{'' if asset.endswith('/') else '/'}static.png"
+    return out
+
+
+def deco_src(n):
+    m = re.search(r'class="avatarDecoration_XpIUHy"[^>]*src="([^"]+)"', n.get("svg") or "")
+    return m.group(1) if m else None
+
+
+def collectibles():
+    ns = nodes("vanilla-members-nameplate.json")
+    by_rgb, plates = palettes(), shop_nameplates()
+    rows = []
+    for row in sorted((n for n in ns if cls_has(n, "nameplated_J1Adu_")), key=lambda n: n["box"][1]):
+        inner = within_node(ns, row)
+        deco = next((d for d in map(deco_src, (n for n in inner if cls_has(n, "avatarDecorationContainer_XpIUHy"))) if d), None)
+        grad = next((n["style"].get("background-image", "") for n in inner if cls_has(n, "container_AFi54G")), "")
+        rgb = next((int(r) << 16 | int(g) << 8 | int(b) for r, g, b, a in re.findall(r"rgba\((\d+), (\d+), (\d+), ([\d.]+)\)", grad) if float(a) > 0), None)
+        entry = {"decoration": deco} if deco else {}
+        if rgb is not None and by_rgb.get(rgb) in plates:
+            entry.update(nameplate=plates[by_rgb[rgb]], palette=rgb)
+        if entry:
+            rows.append(entry)
+    popout = nodes("vanilla-profile-popout-decoration.json")
+    card = within(popout, "outer_P1YEjQ")
+    opened = next((d for d in map(deco_src, (n for n in card if cls_has(n, "avatarDecorationContainer_XpIUHy"))) if d), None)
+    rows.sort(key=lambda r: r.get("decoration") != opened)
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser(description="Build the PHX_MOCK_PARITY file (visible names of the reference dumps) outside git")
     ap.add_argument("--out", type=Path, default=OUT)
@@ -253,6 +300,9 @@ def main():
     reacts = reactions()
     if reacts:
         data["reactions"] = reacts
+    items = collectibles()
+    if items:
+        data["collectibles"] = items
     exps = experiments()
     if exps:
         data["experiments"] = exps

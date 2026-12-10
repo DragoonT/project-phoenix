@@ -8,6 +8,8 @@ use gpui::{div, img, prelude::*, AnyElement, App, Global, Hsla, ImageCacheError,
 use phoenix_model::User;
 use phoenix_theme::z;
 
+use crate::tag::Tag as _;
+
 fn palette_for_theme(dark: u32) -> u32 {
     if !phoenix_theme::is_light() {
         return dark;
@@ -48,6 +50,14 @@ pub fn layer(user: &User, h: f32, place: Place, hovered: bool, selected: bool) -
 struct Widths(HashMap<(u8, u64), f32>);
 
 impl Global for Widths {}
+
+fn place_name(place: Place) -> &'static str {
+    match place {
+        Place::Member => "member",
+        Place::Channel => "channel",
+        Place::Account => "account",
+    }
+}
 
 fn place_key(place: Place) -> u8 {
     match place {
@@ -283,41 +293,38 @@ pub fn layer_with_fade(user: &User, h: f32, place: Place, hovered: bool, selecte
     }
 
     let img_w = h * (16. / 3.);
+    let tag = place_name(place);
+    let uid = user.id.0;
+    let frame = div()
+        .absolute()
+        .top_0()
+        .right_0()
+        .h_full()
+        .w(z(img_w))
+        .opacity(base_opacity)
+        .node("img", move || format!("{tag}-nameplate-img-{uid}"));
     if place == Place::Account {
         let src = if url.starts_with('/') {
             gpui::ImageSource::from(std::path::PathBuf::from(url.as_ref()))
         } else {
             gpui::ImageSource::from(url)
         };
-        d = d.child(
-            img(src)
-                .h_full()
-                .w(z(img_w))
-                .object_fit(gpui::ObjectFit::Fill)
-                .opacity(base_opacity)
-                .absolute()
-                .top_0()
-                .right_0()
-                .rounded_r(z(8.)),
-        );
+        d = d.child(frame.child(img(src).size_full().object_fit(gpui::ObjectFit::Fill).rounded_r(z(8.))));
     } else {
         d = d.child(
-            img(move |_: &mut gpui::Window, cx: &mut App| {
-                let f = fade.resolve(cx);
-                load_masked(&url, (f / img_w).max(0.), ((f + 50.) / img_w).max(0.), cx)
-            })
-            .h_full()
-            .w(z(img_w))
-            .object_fit(gpui::ObjectFit::Fill)
-            .opacity(base_opacity)
-            .absolute()
-            .top_0()
-            .right_0()
-            .rounded_r(z(8.)),
+            frame.child(
+                img(move |_: &mut gpui::Window, cx: &mut App| {
+                    let f = fade.resolve(cx);
+                    load_masked(&url, (f / img_w).max(0.), ((f + 50.) / img_w).max(0.), cx)
+                })
+                .size_full()
+                .object_fit(gpui::ObjectFit::Fill)
+                .rounded_r(z(8.)),
+            ),
         );
     }
 
-    Some(d.into_any_element())
+    Some(d.node("nameplate", move || format!("{tag}-nameplate-{uid}")).into_any_element())
 }
 
 #[cfg(test)]

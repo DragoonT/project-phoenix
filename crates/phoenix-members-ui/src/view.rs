@@ -451,10 +451,10 @@ pub fn member_row_in<H: MembersHost>(app: &H, entity: &Entity<H>, g: Option<Id>,
                             let play = sel || H::deco_plays(key);
                             if typing {
                                 let pill = if streaming { c(tok(idx::PLATFORM_TWITCH)) } else { avatar::presence_color(mem.presence) };
-                                phoenix_shell_ui::widgets::typing_cutout_colored(deco_avatar(user, deco, play), 32., pill)
+                                phoenix_shell_ui::widgets::typing_cutout_colored(deco_avatar(user, deco, play, uid), 32., pill)
                                     .node("avatar", move || format!("member-avatar-{}", uid.0))
                             } else if mem.presence == Presence::Online && phoenix_backend::mobile_status::is_mobile(uid.0) {
-                                mobile_avatar_at(deco_avatar(user, deco, play), 32.)
+                                mobile_avatar_at(deco_avatar(user, deco, play, uid), 32.)
                                     .node("avatar", move || format!("member-avatar-{}", uid.0))
                             } else {
                                 avatar::avatar_with_status_tagged(
@@ -537,8 +537,14 @@ pub fn member_row_in<H: MembersHost>(app: &H, entity: &Entity<H>, g: Option<Id>,
         .into_any_element()
 }
 
-fn deco_avatar(user: Option<&User>, deco: Option<SharedString>, play: bool) -> gpui::Div {
-    div().relative().size(px(32.)).child(avatar::avatar_hover(user, 32., play)).when_some(deco, |d, src| d.child(phoenix_ui_kit::deco::layer(src, 32.)))
+fn deco_avatar(user: Option<&User>, deco: Option<SharedString>, play: bool, uid: Id) -> gpui::Div {
+    let id = deco.as_ref().and_then(|_| phoenix_ui_kit::tag::id_for(|| format!("deco-member-avatar-{}", uid.0)));
+    div()
+        .relative()
+        .size(px(32.))
+        .child(avatar::avatar_hover(user, 32., play))
+        .when_some(deco, |d, src| d.child(phoenix_ui_kit::deco::layer(src, 32.)))
+        .when_some(id, |d, id| d.child(phoenix_ui_kit::deco::marker(32., id)))
 }
 
 pub fn dm_sub_text<H: MembersHost>(app: &H, uid: Id, selected: bool) -> Option<gpui::Div> {

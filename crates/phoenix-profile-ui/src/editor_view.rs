@@ -737,7 +737,7 @@ pub fn tabs<H: EditorHost>(app: &H, e: &EditorState, cx: &mut Context<H>) -> Div
                     })),
             ),
         1 => {
-            let current = app.editor_current_activity(e.scope, voice::Colors { header: strong, strong, subtle: dim, card: wcol.card, themed, popout: false, header_size: 12. }, cx);
+            let current = app.editor_current_activity(e.scope, voice::Colors { header: strong, strong, subtle: dim, card: wcol.card, themed, popout: false, menu: true, header_size: 12. }, cx);
             let recent = (!e.recent.is_empty()).then(|| {
                 profile_activity::render(
                     &e.recent,

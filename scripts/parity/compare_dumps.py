@@ -229,9 +229,19 @@ class Dump:
             climbs = sel["climb"] if isinstance(sel.get("climb"), list) else [sel.get("climb")]
             for climb in climbs:
                 hit = n if climb is None else next((a for a in self.ancestors(n) if a["role"] == climb or any(c.startswith(climb) for c in a["cls"].split())), None)
+                if hit is not None and sel.get("foreign"):
+                    hit = foreign(hit)
                 if hit is not None and hit not in out:
                     out.append(hit)
         return out
+
+
+def foreign(n):
+    m = re.search(r'<foreignObject x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"', n.get("svg") or "")
+    if not m:
+        return n
+    x, y, w, h = map(float, m.groups())
+    return {**n, "box": [n["box"][0] + x, n["box"][1] + y, w, h]}
 
 
 def climb_to(dump, n, climb, outer=False, prefer=False):
@@ -271,9 +281,11 @@ def detail_pairs(rules, dump, tree, seen):
             if rule["by"] != "order" and not (n.get("text") or "").strip():
                 continue
             hit = climb_to(dump, n, sel.get("climb"), sel.get("outer", False), sel.get("prefer", False))
+            if hit is not None and sel.get("foreign"):
+                hit = foreign(hit)
             if hit is None or not inside(hit["box"], darea) or not inside(hit["box"], view):
                 continue
-            if all(h is not hit for h, _ in cands):
+            if all(h["i"] != hit["i"] for h, _ in cands):
                 cands.append((hit, n))
         mine = [e for e in tree if fnmatch.fnmatchcase(e["id"], rule["glob"]) and e["id"] not in seen
                 and (not rule.get("role") or e["role"] in rule["role"]) and inside(e["bounds"], parea) and inside(e["bounds"], view)]

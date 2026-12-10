@@ -4521,6 +4521,12 @@
      "dump": {
       "aria": "Liste de souhaits"
      }
+    },
+    {
+     "phoenix": "profile-username",
+     "dump": {
+      "cls": "userTagUsername_C2XpHA"
+     }
     }
    ],
    "view": "Full profile modal (tab1)",
@@ -9735,7 +9741,122 @@
     }
    ],
    "view": "Member list rows with nameplates and avatar decorations",
-   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; two rows (y 485 and 529) carry both a nameplate (container_AFi54G behind childContainer_J1Adu_ nameplated_J1Adu_) and an avatar decoration (avatarDecoration_2i8Bfm); the demo needs members with a nameplate and a decoration before rows can be paired"
+   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, density default, no voice call; two rows (y 485 and 529) carry a nameplate (container_AFi54G behind childContainer_J1Adu_ nameplated_J1Adu_) and an avatar decoration (avatarDecorationContainer_XpIUHy, measured on its foreignObject); PHX_MOCK_PARITY_COLLECTIBLES gives the same collectibles to demo members 2 and 5 (parity file key collectibles, from scripts/parity/mock_names.py) and each row is compared relative to its own member row",
+   "detail": [
+    {
+     "glob": "member-nameplate-[0-9]*",
+     "by": "order",
+     "scope": {
+      "phoenix": "member-item-2",
+      "dump": {
+       "cls": "childContainer_J1Adu_",
+       "within": [
+        485,
+        486
+       ]
+      }
+     },
+     "relative": true,
+     "dump": {
+      "cls": "container_AFi54G"
+     }
+    },
+    {
+     "glob": "member-nameplate-img-*",
+     "by": "order",
+     "scope": {
+      "phoenix": "member-item-2",
+      "dump": {
+       "cls": "childContainer_J1Adu_",
+       "within": [
+        485,
+        486
+       ]
+      }
+     },
+     "relative": true,
+     "dump": {
+      "cls": "img_AFi54G"
+     }
+    },
+    {
+     "glob": "deco-member-avatar-*",
+     "by": "order",
+     "scope": {
+      "phoenix": "member-item-2",
+      "dump": {
+       "cls": "childContainer_J1Adu_",
+       "within": [
+        485,
+        486
+       ]
+      }
+     },
+     "relative": true,
+     "dump": {
+      "cls": "avatarDecorationContainer_XpIUHy",
+      "foreign": true
+     }
+    },
+    {
+     "glob": "member-nameplate-[0-9]*",
+     "by": "order",
+     "scope": {
+      "phoenix": "member-item-5",
+      "dump": {
+       "cls": "childContainer_J1Adu_",
+       "within": [
+        529,
+        530
+       ]
+      }
+     },
+     "relative": true,
+     "dump": {
+      "cls": "container_AFi54G"
+     }
+    },
+    {
+     "glob": "member-nameplate-img-*",
+     "by": "order",
+     "scope": {
+      "phoenix": "member-item-5",
+      "dump": {
+       "cls": "childContainer_J1Adu_",
+       "within": [
+        529,
+        530
+       ]
+      }
+     },
+     "relative": true,
+     "dump": {
+      "cls": "img_AFi54G"
+     }
+    },
+    {
+     "glob": "deco-member-avatar-*",
+     "by": "order",
+     "scope": {
+      "phoenix": "member-item-5",
+      "dump": {
+       "cls": "childContainer_J1Adu_",
+       "within": [
+        529,
+        530
+       ]
+      }
+     },
+     "relative": true,
+     "dump": {
+      "cls": "avatarDecorationContainer_XpIUHy",
+      "foreign": true
+     }
+    }
+   ],
+   "env": {
+    "PHX_MOCK_PARITY_COLLECTIBLES": "1"
+   }
   },
   "vanilla-profile-popout-decoration.json": {
    "scene": "guild-chat",
@@ -9775,7 +9896,44 @@
     }
    ],
    "view": "User profile popout of a member with an avatar decoration, a nameplate and a profile effect",
-   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; opened from the member list, the popout carries avatarDecoration_ over avatar_WRLIGC, a profileEffects_ZjcCyW layer (300x603) and a light custom theme; the demo member clicked must have the same collectibles for the decoration rows to compare"
+   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; opened from the member list, the popout carries avatarDecoration_ over avatar_WRLIGC, a profileEffects_ZjcCyW layer (300x603) and a light custom theme; PHX_MOCK_PARITY_COLLECTIBLES gives demo member 2 the same decoration; the avatar is compared relative to the popout and the decoration (its foreignObject) relative to the avatar",
+   "env": {
+    "PHX_MOCK_PARITY_COLLECTIBLES": "1"
+   },
+   "detail": [
+    {
+     "glob": "avatar-*",
+     "by": "order",
+     "role": [
+      "avatar"
+     ],
+     "scope": {
+      "phoenix": "user-popout",
+      "dump": {
+       "role": "dialog"
+      }
+     },
+     "relative": true,
+     "dump": {
+      "cls": "avatar_WRLIGC"
+     }
+    },
+    {
+     "glob": "deco-avatar-*",
+     "by": "order",
+     "scope": {
+      "phoenix": "profile-avatar",
+      "dump": {
+       "cls": "avatar_WRLIGC"
+      }
+     },
+     "relative": true,
+     "dump": {
+      "cls": "avatarDecorationContainer_XpIUHy",
+      "foreign": true
+     }
+    }
+   ]
   },
   "vanilla-guild-channel-hover.json": {
    "scene": "guild-chat",

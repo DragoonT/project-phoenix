@@ -2447,6 +2447,44 @@
         "account-popout"
       ],
       "from_warning": true
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| status submenu | `menu_M3qk4j statusPickerModalMenu` at (296, 462)",
+      "dumps": [
+        "vanilla-account-status-sub.json"
+      ],
+      "elements": [
+        "status-submenu",
+        "status-item-*",
+        "status-caret-*"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| Avatar decoration masks, nameplates |",
+      "dumps": [
+        "vanilla-members-nameplate.json"
+      ],
+      "elements": [
+        "member-nameplate-2",
+        "member-nameplate-img-2",
+        "deco-member-avatar-2",
+        "member-nameplate-5",
+        "member-nameplate-img-5",
+        "deco-member-avatar-5"
+      ]
+    },
+    {
+      "doc": "docs/parity/popouts.md",
+      "contains": "| Avatar decoration masks, nameplates |",
+      "dumps": [
+        "vanilla-profile-popout-decoration.json"
+      ],
+      "elements": [
+        "avatar-2",
+        "deco-avatar-2"
+      ]
     }
   ]
 }

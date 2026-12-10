@@ -102,6 +102,7 @@ pub fn avatar_with_status_tagged(
             (nid, dot)
         }
     };
+    let deco_id = deco.as_ref().and(nid.as_ref()).map(|n| format!("deco-{n}"));
     if user.is_some_and(User::is_system) {
         return div()
             .relative()
@@ -110,7 +111,8 @@ pub fn avatar_with_status_tagged(
             .node_opt("avatar", nid)
             .child(avatar_hover(user, size, play))
             .children(speaking)
-            .when_some(deco, |d, src| d.child(deco::layer(src, size)));
+            .when_some(deco, |d, src| d.child(deco::layer(src, size)))
+            .when_some(deco_id, |d, id| d.child(deco::marker(size, id)));
     }
     div()
         .relative()
@@ -123,7 +125,8 @@ pub fn avatar_with_status_tagged(
                 .size(px(size))
                 .child(avatar_hover(user, size, play))
                 .children(speaking)
-                .when_some(deco, |d, src| d.child(deco::layer(src, size))),
+                .when_some(deco, |d, src| d.child(deco::layer(src, size)))
+                .when_some(deco_id, |d, id| d.child(deco::marker(size, id))),
             [blob_mask::status_hole(size)],
         ))
         .child(div().absolute().left(px(cx - s / 2.)).top(px(cx - s / 2.)).node_opt("badge", dot).child(status_dot(p, s, ring)))
