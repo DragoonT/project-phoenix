@@ -209,6 +209,7 @@ fn background(url: &'static str) -> impl IntoElement {
 pub fn render<H: AppHost>(has_xbox: bool, cx: &mut Context<H>) -> Option<AnyElement> {
     let offer = offer(crate::subscriptions::get().as_ref())?;
     let footer = offer == Offer::Upsell && !has_xbox;
+    let narrow = narrow(phoenix_ui_kit::viewport::viewport_w_css());
     let (title, cta): (SharedString, _) = match offer {
         Offer::Claim => (
             phoenix_i18n::t!("sp.cn.xbox_claim"),
@@ -236,12 +237,8 @@ pub fn render<H: AppHost>(has_xbox: bool, cx: &mut Context<H>) -> Option<AnyElem
         .child(gpui::svg().path(phoenix_theme::icons::path("nitro")).size(z(16.)).text_color(c(tok(idx::ICON_DEFAULT))));
     let top = div()
         .relative()
-        .min_h(z(100.))
-        .px(z(24.))
-        .py(z(16.))
         .flex()
-        .items_center()
-        .gap(z(16.))
+        .map(|d| if narrow { d.flex_col().items_stretch().gap(z(12.)).p(z(16.)) } else { d.min_h(z(100.)).px(z(24.)).py(z(16.)).items_center().gap(z(16.)) })
         .child(
             div()
                 .flex_1()
@@ -261,20 +258,18 @@ pub fn render<H: AppHost>(has_xbox: bool, cx: &mut Context<H>) -> Option<AnyElem
                         .child(title),
                 ),
         )
-        .child(div().flex_none().child(cta));
+        .child(div().flex_none().child(cta.when(narrow, |b| b.w_full())));
     let bottom = footer.then(|| {
         div()
             .relative()
             .flex()
             .flex_col()
-            .child(div().h(z(1.)).w_full().bg(c(tok(idx::BORDER_SUBTLE))))
+            .child(div().h(z(1.)).w_full().bg(c(tok(if narrow { idx::BORDER_STRONG } else { idx::BORDER_SUBTLE }))))
             .child(
                 div()
                     .flex()
                     .items_center()
-                    .gap(z(8.))
-                    .px(z(24.))
-                    .py(z(12.))
+                    .map(|d| if narrow { d.gap(z(12.)).pt(z(12.)).px(z(16.)).pb(z(16.)) } else { d.gap(z(8.)).px(z(24.)).py(z(12.)) })
                     .child(gpui::svg().path(phoenix_theme::icons::path("gift")).flex_none().size(z(16.)).text_color(c(tok(idx::ICON_STRONG))))
                     .child(
                         div()
@@ -312,6 +307,12 @@ pub fn render<H: AppHost>(has_xbox: bool, cx: &mut Context<H>) -> Option<AnyElem
     Some(div().flex().flex_col().child(header).child(card).into_any_element())
 }
 
+pub fn narrow(viewport_css: f32) -> bool {
+    viewport_css > 0. && viewport_css <= NARROW_MAX
+}
+
+pub const NARROW_MAX: f32 = 485.;
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -319,6 +320,14 @@ mod tests {
 
     fn sub(tier: u8) -> Subscription {
         Subscription { plan: "p", tier, period_end: None, canceled: false }
+    }
+
+    #[test]
+    fn the_card_stacks_under_the_client_breakpoint() {
+        assert!(narrow(485.));
+        assert!(narrow(400.));
+        assert!(!narrow(486.));
+        assert!(!narrow(0.));
     }
 
     #[test]
