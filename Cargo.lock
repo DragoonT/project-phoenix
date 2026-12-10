@@ -7526,9 +7526,7 @@ dependencies = [
  "phoenix-ui-kit",
  "phoenix-voice",
  "phoenix-voice-ui",
- "reqwest",
  "serde_json",
- "tokio",
  "tracing",
  "url",
 ]
@@ -7661,10 +7659,8 @@ dependencies = [
  "parking_lot 0.13.0",
  "phoenix-base",
  "regex",
- "reqwest",
  "serde_json",
  "sys-locale",
- "tokio",
 ]
 
 [[package]]
@@ -8105,9 +8101,7 @@ dependencies = [
  "phoenix-model",
  "phoenix-theme",
  "regex",
- "reqwest",
  "serde_json",
- "tokio",
  "tracing",
  "ttf-parser",
  "unicode-segmentation",
