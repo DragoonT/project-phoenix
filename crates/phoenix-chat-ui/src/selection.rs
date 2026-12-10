@@ -302,6 +302,25 @@ pub fn probe(layout: TextLayout, msg: u64, block: usize, start: usize, len: usiz
     .size_0()
 }
 
+pub fn probe_all(msg: u64, block: usize, parts: Vec<(TextLayout, usize, usize)>) -> impl IntoElement {
+    canvas(
+        move |_, window, _| {
+            let view = window.current_view();
+            CELLS.with(|c| {
+                let mut c = c.borrow_mut();
+                for (layout, start, len) in &parts {
+                    c.push(Cell { msg, block, start: *start, len: *len, bounds: layout.bounds(), layout: layout.clone(), view });
+                }
+            });
+        },
+        |_, _, _, _| {},
+    )
+    .absolute()
+    .top_0()
+    .left_0()
+    .size_0()
+}
+
 fn cell_pos(c: &Cell, p: Point<Pixels>) -> Pos {
     let ix = match c.layout.index_for_position(p) {
         Ok(i) | Err(i) => i,
