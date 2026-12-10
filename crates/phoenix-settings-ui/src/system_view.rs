@@ -209,7 +209,7 @@ pub fn a11y_preview<H: SettingsHost>(app: &H, _: &mut Context<H>) -> AnyElement 
         .child(controls::button_sm(eid("a11y-sample"), tr("sp.ac.sample_btn"), BtnKind::Primary));
     div()
         .tag(|| "a11y-preview".into())
-        .mb(z(38.))
+        .mb(z(48. - phoenix_theme::space::xs()))
         .flex()
         .flex_col()
         .gap(z(8.))

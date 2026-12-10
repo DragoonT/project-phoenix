@@ -603,7 +603,7 @@ pub fn render_block<H: SettingsHost>(app: &H, b: &'static B<H>, out: &mut Vec<An
 pub fn render<H: SettingsHost>(app: &H, blocks: &'static [B<H>], cx: &mut Context<H>) -> Div {
     let q = query(app, cx);
     let mut out = Vec::new();
-    let kept = filter(blocks, &q);
+    let kept: Vec<&'static B<H>> = filter(blocks, &q).into_iter().filter(|b| shown(app, b, cx)).collect();
     let mut it = kept.into_iter().peekable();
     while let Some(b) = it.next() {
         if let (B::Title(t), Some(B::Lead(l))) = (b, it.peek()) {
@@ -615,6 +615,29 @@ pub fn render<H: SettingsHost>(app: &H, blocks: &'static [B<H>], cx: &mut Contex
         render_block(app, b, &mut out, cx);
     }
     div().flex().flex_col().gap(z(phoenix_theme::space::xs())).children(out)
+}
+
+const GATED: &[(&str, &str)] = &[("act-status", phoenix_api::rest::experiments::NOTIFY_FRIENDS_ON_CUSTOM_STATUS)];
+
+thread_local! {
+    static EXPERIMENTS: std::cell::RefCell<Option<Vec<(u32, i64)>>> = const { std::cell::RefCell::new(None) };
+    static FETCHING: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+fn shown<H: SettingsHost>(app: &H, b: &B<H>, cx: &mut Context<H>) -> bool {
+    let B::Switch(id, ..) = b else { return true };
+    let Some(&(_, name)) = GATED.iter().find(|(g, _)| g == id) else { return true };
+    let on = EXPERIMENTS.with(|e| e.borrow().as_ref().map(|l| phoenix_api::rest::experiments::bucket(l, name) == 1));
+    if on.is_none() && !FETCHING.with(|f| f.replace(true)) {
+        let fut = phoenix_backend::backend::Backend::user_experiments(app.backend().as_ref());
+        cx.spawn(async move |this, cx| {
+            let list = fut.await.unwrap_or_default();
+            EXPERIMENTS.with(|e| *e.borrow_mut() = Some(list));
+            let _ = this.update(cx, |_, cx| cx.notify());
+        })
+        .detach();
+    }
+    on.unwrap_or(false)
 }
 
 fn title_block(t: SharedString, lead: Option<AnyElement>) -> AnyElement {

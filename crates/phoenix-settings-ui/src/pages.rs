@@ -348,6 +348,7 @@ impl<H: PagesHost> Pages<H> {
         B::Title("sp.at.t1"),
         B::Switch("act-share", "sp.at.share", "sp.at.share_d", Bind::Proto),
         B::Switch("act-online", "sp.at.online", "sp.at.online_d", Bind::Proto),
+        B::Switch("act-status", "sp.at.status", "sp.at.status_d", Bind::Proto),
         B::Switch("act-stream", "sp.at.stream", "sp.at.stream_d", Bind::Proto),
         B::Related("game-controller", "sp.games", "sp.games_d", Page::RegisteredGames),
         B::Divider,
