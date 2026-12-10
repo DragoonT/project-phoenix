@@ -128,6 +128,7 @@ fn guild_rows<H: SidebarListHost>(app: &H, g: Id) -> Vec<SidebarRow> {
             .into_iter()
             .flatten()
             .filter(|t| all_threads || (t.unread && !t.muted) || Some(t.id) == sel)
+            .chain(nav.other_threads.get(&id).into_iter().flatten().filter(|t| Some(t.id) == sel))
             .map(|t| t.id)
             .collect();
         let mentioned = ch.mentions > 0;

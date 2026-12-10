@@ -85,6 +85,7 @@ pub trait RailHost: AppHost + phoenix_home_ui::slices::UiSlices + phoenix_host::
     fn thread_unread(&self, id: Id) -> (bool, u32);
     fn toggle_category(&mut self, id: Id, cx: &mut Context<Self>);
     fn select_thread(&mut self, id: Id, cx: &mut Context<Self>);
+    fn open_thread_browser(&mut self, channel: Id, cx: &mut Context<Self>);
     fn open_create_channel(&mut self, guild: Id, parent: Option<Id>, kind: phoenix_model::ChannelKind, cx: &mut Context<Self>);
     fn channel_row_parts(&self, entity: &gpui::Entity<Self>, id: Id) -> Option<crate::channel_row::ChannelRowParts>;
     fn set_row_avatar_hover(id: Id, hovered: bool, cx: &mut gpui::App) -> bool;

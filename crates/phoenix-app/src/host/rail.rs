@@ -108,6 +108,14 @@ impl phoenix_nav_ui::rail_host::RailHost for PhoenixApp {
         PhoenixApp::toggle_category_saved(self, id, cx)
     }
 
+    fn open_thread_browser(&mut self, channel: Id, cx: &mut Context<Self>) {
+        let forum = self.channels.get(&channel).is_some_and(|c| c.kind == crate::model::ChannelKind::Forum);
+        self.select_channel(channel, cx);
+        if !forum && !self.parity.threads_open {
+            self.toggle_threads_popout(cx);
+        }
+    }
+
     fn select_thread(&mut self, id: Id, cx: &mut Context<Self>) {
         PhoenixApp::select_thread(self, id, cx)
     }

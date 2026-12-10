@@ -111,6 +111,7 @@ pub enum NavEvent {
     GameRequest { user: Id, app: Id, incoming: bool },
     Activity { user: Id, activity: Option<SharedString> },
     ThreadUpsert(Channel),
+    ThreadActive(Channel),
     ThreadDelete(Id),
     Extras(Vec<(Id, ChannelExtra)>),
     Banners(Vec<(Id, Option<String>)>),

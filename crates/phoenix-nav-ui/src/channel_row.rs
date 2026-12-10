@@ -64,6 +64,8 @@ pub fn channel_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyEleme
                 None => icon(i, 16., col).group_hover("ch-action", hov).id("g").group_active("ch-action", act).into_any_element(),
             })
     };
+    let more_threads = !is_dm && matches!(kind, ChannelKind::Text | ChannelKind::Announcement | ChannelKind::Forum) && app.nav().other_threads.get(&id).is_some_and(|v| !v.is_empty());
+    let more_popout = more_threads.then(|| crate::thread_more::popout_for(app, entity, id)).flatten();
     let can_set_status = p.can_set_status;
     let status_line = p.has_status || can_set_status;
     let timer = (matches!(kind, ChannelKind::Voice | ChannelKind::Stage) && voice_users > 0)
@@ -185,15 +187,26 @@ pub fn channel_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyEleme
                 .children(p.deco_guard)
                 .on_hover({
                     let e = e.clone();
-                    move |hovered: &bool, _, cx| {
+                    move |hovered: &bool, window, cx| {
                         if is_dm && H::set_row_avatar_hover(id, *hovered, cx) {
                             e.update(cx, |_, cx| cx.notify());
+                        }
+                        if more_threads {
+                            crate::thread_more::row_hover(&e, id, *hovered, window, cx);
                         }
                     }
                 })
                 .on_mouse_down(gpui::MouseButton::Left, {
                     let e = e.clone();
-                    move |_, _, cx| e.update(cx, |a, cx| a.preload_channel(id, cx))
+                    move |_, _, cx| {
+                        let closed = crate::thread_more::close();
+                        e.update(cx, |a, cx| {
+                            a.preload_channel(id, cx);
+                            if closed {
+                                cx.notify();
+                            }
+                        })
+                    }
                 })
                 .on_click(move |_, _, cx| e.update(cx, |a, cx| a.select_channel(id, cx)))
                 .on_mouse_down(gpui::MouseButton::Right, move |ev, w, cx| {
@@ -201,6 +214,7 @@ pub fn channel_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyEleme
                     H::open_rail_menu(RailMenu::Channel(id), ev.position, w)
                 })
                 .relative()
+                .children(more_popout)
                 .children(p.nameplate)
                 .child(
                     if guild_dim {

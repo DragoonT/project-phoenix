@@ -443,10 +443,9 @@ pub fn on_gateway(cache: &Cache, ev: &GatewayEvent) -> Vec<AppEvent> {
                 data.get("members").and_then(Value::as_array).into_iter().flatten().filter_map(|m| m.get("id").and_then(snowflake)).collect();
             for t in data.get("threads").and_then(Value::as_array).into_iter().flatten() {
                 if let Ok(c) = serde_json::from_value::<api::Channel>(t.clone())
-                    && joined.contains(&c.id.0)
                     && let Some(t) = thread(&c)
                 {
-                    out.push(AppEvent::Nav(NavEvent::ThreadUpsert(t)));
+                    out.push(AppEvent::Nav(if joined.contains(&c.id.0) { NavEvent::ThreadUpsert(t) } else { NavEvent::ThreadActive(t) }));
                 }
             }
         }
@@ -1135,7 +1134,7 @@ mod tests {
     }
 
     #[test]
-    fn thread_list_sync_lists_only_joined_threads() {
+    fn thread_list_sync_keeps_unjoined_threads_apart() {
         let t = |i: u64| json!({"id": i.to_string(), "type": 11, "guild_id": "1", "parent_id": "2", "name": format!("t{i}"),
             "thread_metadata": {"archived": false, "locked": false, "auto_archive_duration": 1440, "archive_timestamp": "2026-11-24T00:00:00+00:00"}});
         let data = json!({"guild_id": "1", "threads": [t(10), t(11)], "members": [{"id": "11", "user_id": "5", "flags": 1, "join_timestamp": "2026-11-24T00:00:00+00:00"}]});
@@ -1143,6 +1142,8 @@ mod tests {
         let out = on_gateway(&Cache::default(), &ev);
         let ids: Vec<Id> = out.iter().filter_map(|e| match e { AppEvent::Nav(NavEvent::ThreadUpsert(c)) => Some(c.id), _ => None }).collect();
         assert_eq!(ids, vec![Id(11)]);
+        let other: Vec<Id> = out.iter().filter_map(|e| match e { AppEvent::Nav(NavEvent::ThreadActive(c)) => Some(c.id), _ => None }).collect();
+        assert_eq!(other, vec![Id(10)]);
     }
 
     #[test]
