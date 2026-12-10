@@ -384,7 +384,7 @@ pub fn guild_top<H: SidebarHost>(app: &H, entity: Entity<H>, cx: &App) -> impl I
                 })
                 .child(item("g-boosts", "boost", phoenix_i18n::t!("guild.top.boosts"), false)),
         )
-        .child(div().mt(z(space::sm() - 1.)).ml(z(space::md())).mr(z(space::md() - 9.)).h(z(1.)).bg(t(idx::BORDER_SUBTLE)).tag(|| "guild-top-divider".into()))
+        .child(div().mt(z(space::sm() - 1.)).ml(z(space::md())).mr(z(space::md() - 9. + 8.)).h(z(1.)).bg(t(idx::BORDER_SUBTLE)).tag(|| "guild-top-divider".into()))
         .child(div().h(z(12.)))
 }
 
