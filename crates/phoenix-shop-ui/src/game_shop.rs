@@ -78,6 +78,7 @@ thread_local! {
     static WIDE: Cell<Option<bool>> = const { Cell::new(None) };
     static HOVER_TICKET: Cell<u64> = const { Cell::new(0) };
     static CLOSING: Cell<bool> = const { Cell::new(false) };
+    static ARMED: Cell<bool> = const { Cell::new(true) };
 }
 
 pub const HOVER_DELAY_MS: u64 = 100;
@@ -338,7 +339,11 @@ fn header<H: ShopHost>(front: &Storefront, page: usize, window_w: f32, shops: &[
         .relative()
         .on_hover(cx.listener(|_, hovered: &bool, _, cx| {
             let ticket = bump();
-            if !*hovered || MENU.with(Cell::get) {
+            if !*hovered {
+                ARMED.with(|a| a.set(true));
+                return;
+            }
+            if MENU.with(Cell::get) || !ARMED.with(Cell::get) {
                 return;
             }
             cx.spawn(async move |this, cx| {
@@ -390,6 +395,8 @@ fn header<H: ShopHost>(front: &Storefront, page: usize, window_w: f32, shops: &[
             .collect();
         let dismiss: Dismiss = Rc::new(|w: &mut Window, _: &mut gpui::App| {
             bump();
+            let on_trigger = TRIGGER.with(Cell::get).is_some_and(|b| b.contains(&w.mouse_position()));
+            ARMED.with(|a| a.set(!on_trigger));
             set_menu(false);
             w.refresh();
         });
