@@ -862,6 +862,26 @@ fn demo_thread(channels: &[Channel]) -> Option<Channel> {
     Some(Channel { id: DEMO_THREAD, parent: Some(parent.id), name: "Build notes".into(), topic: None, position: 0, unread: false, muted: false, mentions: 0, voice_users: vec![], ..parent.clone() })
 }
 
+fn other_active_threads(parent: &Channel) -> Vec<Channel> {
+    let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(0, |d| d.as_millis() as u64);
+    ["release notes draft", "bug triage for the voice panel", "weekend game night", "screenshots"]
+        .iter()
+        .enumerate()
+        .map(|(i, name)| Channel {
+            id: Id((now.saturating_sub(1_420_070_400_000 + (i as u64 + 1) * 2_700_000)) << 22),
+            parent: Some(parent.id),
+            name: (*name).into(),
+            topic: None,
+            position: 0,
+            unread: false,
+            muted: false,
+            mentions: 0,
+            voice_users: vec![],
+            ..parent.clone()
+        })
+        .collect()
+}
+
 const DEMO_INVITE: &str = "phoenix-demo";
 
 const DEMO_EMOJIS: [(u64, &str); 3] = [(1572196395941892188, "a_Kanna1"), (1572196427612815391, "a_Kanna2"), (1572196459565158461, "a_Kanna3")];
@@ -1469,6 +1489,12 @@ impl Backend for MockBackend {
                     spam_requests: if mock_requests() { vec![SPAM_DM] } else { vec![] },
                 })
             });
+            let general = inner.lock().ok().and_then(|i| i.channels.iter().find(|c| c.name.as_ref() == "general" && c.guild.is_some()).cloned());
+            if let Some(general) = general.filter(|_| parity::load().is_none()) {
+                for t in other_active_threads(&general) {
+                    self.emit_later(Duration::from_millis(40), move || AppEvent::Nav(phoenix_backend::types::home::NavEvent::ThreadActive(t)));
+                }
+            }
         }
         if ok && parity::group_call() {
             self.emit_later(Duration::from_millis(45), || AppEvent::VoiceStateUpdate { guild: None, channel: Some(GROUP_DM), user: ME, own: true });
