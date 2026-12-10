@@ -211,7 +211,7 @@ pub fn guild_tooltip_extra<H: RailHost>(app: &H, g: &Guild) -> Option<gpui::Div>
                         .line_height(z(16.))
                         .font_weight(FontWeight::MEDIUM)
                         .text_color(c(tok(idx::TEXT_MUTED)))
-                        .child(phoenix_i18n::t!("rail.muted")),
+                        .child(state.muted_until.and_then(phoenix_i18n::stamps::muted_until).unwrap_or_else(|| phoenix_i18n::t!("rail.muted"))),
                 )
             }),
     )

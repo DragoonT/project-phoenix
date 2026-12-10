@@ -19,6 +19,12 @@ pub fn format_time_short(ts: i64) -> SharedString {
         .unwrap_or_default()
 }
 
+pub fn muted_until(end_ms: i64) -> Option<SharedString> {
+    let dt = Local.timestamp_millis_opt(end_ms).single()?;
+    let time = if crate::locale() == "en" { dt.format("%-m/%-d, %-I:%M %p") } else { dt.format("%d/%m %H:%M") };
+    Some(crate::t!("thread.muted_until", time = time.to_string()))
+}
+
 pub fn format_day(ts: i64) -> SharedString {
     Local
         .timestamp_opt(ts, 0)

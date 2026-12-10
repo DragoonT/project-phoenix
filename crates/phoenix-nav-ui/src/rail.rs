@@ -367,6 +367,7 @@ pub struct GuildTooltipState {
     pub stream: Vec<Id>,
     pub activity: Vec<Id>,
     pub muted: bool,
+    pub muted_until: Option<i64>,
 }
 
 impl GuildTooltipState {

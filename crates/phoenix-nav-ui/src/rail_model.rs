@@ -61,8 +61,9 @@ pub fn flat_guild_order<H: RailSource>(app: &H) -> Vec<Id> {
 pub fn collect_guild_tooltip<H: RailSource>(app: &H, g: &Guild) -> GuildTooltipState {
     let prefs = app.backend().notify_prefs();
     let guild_muted = prefs.as_ref().is_some_and(|p| p.is_guild_muted(Some(g.id.0)));
+    let muted_until = prefs.as_ref().and_then(|p| p.guilds.get(&g.id.0)).and_then(|p| p.until).filter(|_| guild_muted);
     let Some(chans) = app.guild_channel_ids(g.id) else {
-        return GuildTooltipState { muted: guild_muted, ..Default::default() };
+        return GuildTooltipState { muted: guild_muted, muted_until, ..Default::default() };
     };
     let connected = app.vc().voice_channel.is_some_and(|v| chans.contains(&v));
     let me = app.me().id;
@@ -89,7 +90,7 @@ pub fn collect_guild_tooltip<H: RailSource>(app: &H, g: &Guild) -> GuildTooltipS
             }
         }
     }
-    guild_tooltip_state(guild_muted, &participants, &activity_users)
+    GuildTooltipState { muted_until, ..guild_tooltip_state(guild_muted, &participants, &activity_users) }
 }
 
 pub fn guild_media<H: RailSource>(app: &H, g: &Guild) -> MediaState {
