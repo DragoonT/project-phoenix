@@ -110,7 +110,21 @@ fn attachment_inner<H: ChatHost>(a: &Attachment, node_id: Option<String>, cx: &A
                     let gif = media::is_animated(&a.filename) || media::is_animated(&a.url) || media::is_animated(&a.original);
                     let still = gif && !media::gif_plays(&a.url);
                     let im = media_image_with(&a.url, a.original.clone(), a.filename.clone(), (a.width, a.height), size, still);
-                    if gif { media::gif_hover(a.url.clone(), im).into_any_element() } else { im.into_any_element() }
+                    if gif {
+                        let (w, h) = (media::device_px(size.0), media::device_px(size.1));
+                        let source = |play: bool| media::gif_image_sources(&a.url, &a.original, w, h, play).into_iter().next();
+                        let poster = if still { None } else { source(true).filter(|s| !media::lru::ready(s)).and_then(|_| source(false)) };
+                        match poster {
+                            Some(p) => {
+                                let under = media::lru::cached(img(p)).absolute().top_0().left_0().size_full().rounded(z(8.)).object_fit(gpui::ObjectFit::Cover);
+                                let im = im.with_loading(|| div().size_full().into_any_element());
+                                media::gif_hover(a.url.clone(), div().relative().w(z(size.0)).max_w_full().child(under).child(im)).into_any_element()
+                            }
+                            None => media::gif_hover(a.url.clone(), im).into_any_element(),
+                        }
+                    } else {
+                        im.into_any_element()
+                    }
                 })
                 .children(alt.map(|t| H::alt_badge(a.url.clone(), t)))
                 .when_some(fav, |d, g| d.child(H::gif_favorite(fav_id, g, hover.clone(), cx)))

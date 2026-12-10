@@ -191,11 +191,14 @@ pub fn avatar_image(url: SharedString, size: f32) -> AnyElement {
     if hovered && let Some(cache) = lru::chat() {
         im = im.image_cache(&cache);
     }
+    let still = (hovered && !lru::ready(&url)).then(|| img(static_variant(&url)).absolute().top_0().left_0().size(px(size)).rounded_full());
     let key = url.clone();
     div()
         .id(gpui::ElementId::Name(format!("avatar-hover-{url}").into()))
         .flex_none()
+        .relative()
         .size(px(size))
+        .children(still)
         .child(im.id(anim_id(&url)).size(px(size)).rounded_full())
         .on_hover(move |h, window, _| {
             let changed = HOVERED_AVATAR.with(|cur| {

@@ -1,6 +1,6 @@
 use std::{
     cell::RefCell,
-    collections::{HashMap, VecDeque},
+    collections::{HashMap, HashSet, VecDeque},
     sync::{
         Arc,
         atomic::{AtomicU64, Ordering},
@@ -10,7 +10,7 @@ use std::{
 
 use gpui::{
     AnyElement, App, AppContext, Bounds, Element, ElementId, Entity, Global, GlobalElementId, ImageCache, ImageCacheError, ImageCacheItem, InspectorElementId, IntoElement, LayoutId,
-    ParentElement, Pixels, RenderImage, Resource, Styled, WeakEntity, Window, hash,
+    ParentElement, Pixels, RenderImage, Resource, SharedString, Styled, WeakEntity, Window, hash,
 };
 
 pub const BUDGET_BYTES: u64 = 80 * 1024 * 1024;
@@ -32,6 +32,7 @@ thread_local! {
     static DRAW: std::cell::Cell<u64> = const { std::cell::Cell::new(1) };
     static REGION: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
     static LAID_OUT: RefCell<[u64; REGIONS]> = const { RefCell::new([0; REGIONS]) };
+    static READY: RefCell<HashSet<u64>> = RefCell::new(HashSet::new());
 }
 
 const REGIONS: usize = 8;
@@ -311,6 +312,7 @@ impl LruImageCache {
         let hot_idle = env_mb("PHX_IMAGE_HOT_MB", HOT_IDLE_BYTES);
         let e = cx.new(|cx| Self { this: cx.weak_entity(), items: HashMap::new(), retired: Vec::new(), loads: 0, budget, recent_extra, hot_idle });
         cx.observe_release(&e, |c, cx| {
+            READY.with_borrow_mut(HashSet::clear);
             for (_, mut e) in c.items.drain() {
                 e.release(None, cx);
             }
@@ -385,6 +387,7 @@ impl LruImageCache {
         }
         let victims = select_evictions(&mut entries, self.budget, self.recent_extra);
         for k in victims {
+            READY.with_borrow_mut(|r| r.remove(&k));
             if let Some(mut e) = self.items.remove(&k) {
                 e.release(Some(&mut *window), cx);
             }
@@ -533,11 +536,19 @@ impl ImageCache for LruImageCache {
                 (_, Some(still)) => Some(Ok(still)),
             }
         };
+        if matches!(out, Some(Ok(_))) {
+            READY.with_borrow_mut(|r| r.insert(key));
+        }
         if inserted || self.loads.is_multiple_of(SWEEP_EVERY) {
             self.evict(key, window, cx);
         }
         out
     }
+}
+
+pub fn ready(url: &SharedString) -> bool {
+    let key = hash(&Resource::Uri(gpui::SharedUri::from(url.clone())));
+    READY.with_borrow(|r| r.contains(&key))
 }
 
 struct SharedCache(#[allow(dead_code)] Entity<LruImageCache>);
