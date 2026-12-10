@@ -169,6 +169,26 @@ fn mark_stale(channel: u64) {
     }
 }
 
+fn refresh_message(channel: u64, id: u64, cache: &phoenix_api::Cache) {
+    let latest = cache.message(api::Snowflake(channel), api::Snowflake(id));
+    let mut st = STATE.lock();
+    let Some(p) = st.pages.get_mut(&channel) else { return };
+    let Some(slot) = p.msgs.iter_mut().find(|m| m.id.0 == id) else { return };
+    match latest {
+        Some(m) => *slot = (*m).clone(),
+        None => p.fresh = false,
+    }
+}
+
+fn stale_if_holds(channel: u64, id: u64) {
+    let mut st = STATE.lock();
+    if let Some(p) = st.pages.get_mut(&channel)
+        && p.msgs.iter().any(|m| m.id.0 == id)
+    {
+        p.fresh = false;
+    }
+}
+
 pub fn mark_all_stale() {
     for p in STATE.lock().pages.values_mut() {
         p.fresh = false;
@@ -188,7 +208,7 @@ fn remove(channel: u64, ids: &[api::Snowflake]) {
     }
 }
 
-pub fn on_gateway(ev: &GatewayEvent) {
+pub fn on_gateway(ev: &GatewayEvent, cache: &phoenix_api::Cache) {
     match ev {
         GatewayEvent::MessageCreate(m) => {
             let mut st = STATE.lock();
@@ -205,13 +225,27 @@ pub fn on_gateway(ev: &GatewayEvent) {
         GatewayEvent::MessageDelete(d) => remove(d.channel_id.0, &[d.id]),
         GatewayEvent::MessageDeleteBulk(d) => remove(d.channel_id.0, &d.ids),
         GatewayEvent::MessageUpdate(v) => {
-            if let Some(c) = v.get("channel_id").and_then(|c| c.as_str()).and_then(|c| c.parse().ok()) {
+            let field = |k: &str| v.get(k).and_then(|c| c.as_str()).and_then(|c| c.parse::<u64>().ok());
+            match (field("channel_id"), field("id")) {
+                (Some(c), Some(id)) => refresh_message(c, id, cache),
+                (Some(c), None) => mark_stale(c),
+                _ => {}
+            }
+        }
+        GatewayEvent::MessageReactionAdd(r) | GatewayEvent::MessageReactionRemove(r) => refresh_message(r.channel_id.0, r.message_id.0, cache),
+        GatewayEvent::MessageReactionAddMany(r) => refresh_message(r.channel_id.0, r.message_id.0, cache),
+        GatewayEvent::MessageReactionRemoveAll(r) | GatewayEvent::MessageReactionRemoveEmoji(r) => refresh_message(r.channel_id.0, r.message_id.0, cache),
+        GatewayEvent::PollVoteAddMany(p) => stale_if_holds(p.channel_id.0, p.message_id.0),
+        GatewayEvent::ThreadCreate(t) | GatewayEvent::ThreadUpdate(t) | GatewayEvent::ThreadDelete(t) => {
+            if let Some(parent) = t.parent_id {
+                stale_if_holds(parent.0, t.id.0);
+            }
+        }
+        GatewayEvent::Unknown { name, data } if name.starts_with("MESSAGE_") => {
+            if let Some(c) = data.get("channel_id").and_then(|c| c.as_str()).and_then(|c| c.parse().ok()) {
                 mark_stale(c);
             }
         }
-        GatewayEvent::MessageReactionAdd(r) | GatewayEvent::MessageReactionRemove(r) => mark_stale(r.channel_id.0),
-        GatewayEvent::MessageReactionAddMany(r) => mark_stale(r.channel_id.0),
-        GatewayEvent::MessageReactionRemoveAll(r) | GatewayEvent::MessageReactionRemoveEmoji(r) => mark_stale(r.channel_id.0),
         GatewayEvent::Ready(_) => mark_all_stale(),
         _ => {}
     }

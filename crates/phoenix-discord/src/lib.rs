@@ -548,7 +548,7 @@ async fn pump(inner: Arc<Inner>, s: Arc<Session>, mut rx: UnboundedReceiver<Gate
         if !s.cache.apply(&ev) && !ui_only(&ev) {
             phoenix_backend::live_revision::bump();
         }
-        msg_cache::on_gateway(&ev);
+        msg_cache::on_gateway(&ev, &s.cache);
         if matches!(
             ev,
             GatewayEvent::VoiceStateUpdate(_)
