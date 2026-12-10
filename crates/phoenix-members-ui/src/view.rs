@@ -11,6 +11,8 @@ use crate::{MembersHost, parts::*};
 
 static ACTIVITY_EXPANDED: AtomicBool = AtomicBool::new(false);
 
+pub const ACTIVITY_HIDDEN: &str = "member-activity-hidden";
+
 pub fn empty_thread() -> gpui::Div {
     div()
         .absolute()
@@ -64,6 +66,7 @@ pub fn activity_section<H: MembersHost>(app: &H, entity: &Entity<H>, g: Id) -> A
     let acts = app.feed_cards(g);
     let count = acts.len();
     let expanded = ACTIVITY_EXPANDED.load(Ordering::Relaxed);
+    let hidden = app.local_prefs().flag(ACTIVITY_HIDDEN, false);
     if acts.is_empty() || !app.activity_feed_shown(g) {
         return div().into_any_element();
     }
@@ -88,15 +91,21 @@ pub fn activity_section<H: MembersHost>(app: &H, entity: &Entity<H>, g: Id) -> A
                     .child(t!("members.activity", n = count))
                     .child(
                         div()
+                            .id("activity-settings")
                             .size(z(24.))
                             .p(z(4.))
                             .flex()
                             .items_center()
                             .justify_center()
+                            .cursor_pointer()
+                            .on_click(|ev, window, cx| {
+                                cx.stop_propagation();
+                                H::open_activity_menu(ev.position(), window);
+                            })
                             .child(gpui::svg().path(icons::path("gear")).size(z(12.)).text_color(muted)),
                     )
                     .child(div().flex_1())
-                    .when(acts.len() > 3, |d| {
+                    .when(!hidden && acts.len() > 3, |d| {
                         let ent = entity.clone();
                         d.child(
                             div()
@@ -123,7 +132,8 @@ pub fn activity_section<H: MembersHost>(app: &H, entity: &Entity<H>, g: Id) -> A
                     }),
             ),
     );
-    for e in acts.into_iter().take(if expanded { usize::MAX } else { 3 }) {
+    let shown = if hidden { 0 } else if expanded { usize::MAX } else { 3 };
+    for e in acts.into_iter().take(shown) {
         let uid = e.author;
         let user_cow = app.member_user(Some(g), uid);
         let user = user_cow.as_deref();

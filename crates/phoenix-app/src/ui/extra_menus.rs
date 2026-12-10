@@ -74,6 +74,23 @@ pub fn soundboard_volume_items(app: &PhoenixApp, e: &Ent, guild: Option<Id>, cx:
     items
 }
 
+fn member_activity_items(app: &PhoenixApp, e: &Ent) -> Vec<MenuItem> {
+    let key = phoenix_members_ui::view::ACTIVITY_HIDDEN;
+    let hidden = app.prefs.local.flag(key, false);
+    let e = e.clone();
+    vec![
+        MenuItem::check(crate::t!("members.hide_activity_cards"), hidden, move |_, _, cx: &mut gpui::App| {
+            e.update(cx, |a, cx| {
+                a.prefs.local.ui.insert(key.into(), u64::from(!hidden));
+                a.prefs.local.save();
+                a.lists.member_list.remeasure();
+                cx.notify();
+            })
+        })
+        .with_icon("eye-slash"),
+    ]
+}
+
 pub fn render(app: &PhoenixApp, cx: &mut Context<PhoenixApp>) -> Option<AnyElement> {
     let (target, pos) = phoenix_menus_ui::extra_state::current()?;
     let e = cx.entity();
@@ -124,6 +141,7 @@ pub fn render(app: &PhoenixApp, cx: &mut Context<PhoenixApp>) -> Option<AnyEleme
         Target::ChannelMention(ch) => channel_mention_items(app, &e, *ch),
         Target::RoleMention { guild, role } => role_mention_items(app, &e, *guild, *role),
         Target::ProfileRole(role) => profile_role_items(role.0),
+        Target::MemberActivity => member_activity_items(app, &e),
         Target::Role { guild, role } => crate::ui::modals::server_settings::roles::menu_items(app, &e, *guild, *role),
     };
     phoenix_menus_ui::extra_state::place(&target, pos, items)

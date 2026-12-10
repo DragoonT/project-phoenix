@@ -32,4 +32,5 @@ pub trait MembersHost: AppHost + phoenix_host::SharedHost {
     fn open_member_profile(&mut self, user: Id, guild: Option<Id>, at: Point<Pixels>, window: &mut Window, cx: &mut Context<Self>);
     fn insert_member_mention(&mut self, user: Id, window: &mut Window, cx: &mut Context<Self>);
     fn open_user_menu(user: Id, guild: Option<Id>, at: Point<Pixels>, window: &mut Window);
+    fn open_activity_menu(at: Point<Pixels>, window: &mut Window);
 }
