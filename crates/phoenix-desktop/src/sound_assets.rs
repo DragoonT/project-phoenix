@@ -265,15 +265,7 @@ fn download_any(file: &str) -> Option<Vec<u8>> {
     if phoenix_api::offline::active() {
         return None;
     }
-    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().ok()?;
-    rt.block_on(async {
-        let client = reqwest::Client::builder().timeout(std::time::Duration::from_secs(20)).build().ok()?;
-        let r = client.get(format!("https://discord.com/assets/{file}")).send().await.ok()?;
-        if !r.status().is_success() {
-            return None;
-        }
-        Some(r.bytes().await.ok()?.to_vec())
-    })
+    phoenix_base::net::get(&format!("https://discord.com/assets/{file}"), Some(std::time::Duration::from_secs(20)))
 }
 
 fn fetch_into(dir: &Path, name: &str, cached: &HashMap<String, PathBuf>) -> Option<Vec<u8>> {

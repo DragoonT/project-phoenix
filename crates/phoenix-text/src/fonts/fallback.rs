@@ -687,19 +687,14 @@ fn download_web_noto() {
         return;
     }
     std::thread::spawn(move || {
-        let Ok(rt) = tokio::runtime::Builder::new_current_thread().enable_all().build() else { return };
-        rt.block_on(async {
-            let client = reqwest::Client::new();
-            let _ = std::fs::create_dir_all(&dir);
-            for (weight, asset) in assets {
-                let url = format!("https://discord.com/assets/{}", asset.trim_start_matches("/assets/"));
-                let Ok(r) = client.get(url).send().await else { continue };
-                let Ok(b) = r.bytes().await else { continue };
-                if let Some(ttf) = super::to_ttf(&b) {
-                    let _ = std::fs::write(dir.join(format!("Noto_Sans-{weight}.ttf")), ttf);
-                }
+        let _ = std::fs::create_dir_all(&dir);
+        for (weight, asset) in assets {
+            let url = format!("https://discord.com/assets/{}", asset.trim_start_matches("/assets/"));
+            let Some(b) = phoenix_base::net::get(&url, None) else { continue };
+            if let Some(ttf) = super::to_ttf(&b) {
+                let _ = std::fs::write(dir.join(format!("Noto_Sans-{weight}.ttf")), ttf);
             }
-        });
+        }
     });
 }
 

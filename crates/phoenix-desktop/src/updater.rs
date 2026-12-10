@@ -402,14 +402,7 @@ pub fn check_now(include_beta: bool, on_change: Arc<dyn Fn() + Send + Sync>) {
     }
     set_status(UpdateStatus::Checking, &*on_change);
     std::thread::spawn(move || {
-        let rt = match tokio::runtime::Builder::new_current_thread().enable_all().build() {
-            Ok(rt) => rt,
-            Err(e) => {
-                set_status(UpdateStatus::Error(e.to_string()), &*on_change);
-                return;
-            }
-        };
-        let res = rt.block_on(async move {
+        let res = phoenix_base::net::block_on(async move {
             let client = http_client()?;
             let resp = client
                 .get(RELEASES_API_URL)
@@ -486,16 +479,9 @@ pub fn download_and_install(release: ReleaseInfo, on_change: Arc<dyn Fn() + Send
     };
     set_status(UpdateStatus::Downloading { release: release.clone(), downloaded: 0, total: asset.size }, &*on_change);
     std::thread::spawn(move || {
-        let rt = match tokio::runtime::Builder::new_current_thread().enable_all().build() {
-            Ok(rt) => rt,
-            Err(e) => {
-                set_status(UpdateStatus::Error(e.to_string()), &*on_change);
-                return;
-            }
-        };
         let on_c = on_change.clone();
         let rel = release.clone();
-        let res: Result<PathBuf, String> = rt.block_on(async move {
+        let res: Result<PathBuf, String> = phoenix_base::net::block_on(async move {
             let dir = updates_dir()?;
             let part_path = dir.join(format!("{}.part", asset.name));
             let final_path = dir.join(&asset.name);
@@ -637,14 +623,12 @@ pub fn spawn_changelog<T: 'static>(cx: &mut gpui::Context<T>) {
     *CHANGELOG.write() = Some(Changelog::Loading);
     let (tx, rx) = futures::channel::oneshot::channel::<Changelog>();
     std::thread::spawn(move || {
-        let res = tokio::runtime::Builder::new_current_thread().enable_all().build().map_err(|e| e.to_string()).and_then(|rt| {
-            rt.block_on(async {
-                let resp = http_client()?.get(RELEASES_API_URL).header("Accept", "application/vnd.github+json").send().await.map_err(|e| e.to_string())?;
-                if !resp.status().is_success() {
-                    return Err(format!("HTTP {}", resp.status().as_u16()));
-                }
-                resp.text().await.map_err(|e| e.to_string())
-            })
+        let res = phoenix_base::net::block_on(async {
+            let resp = http_client()?.get(RELEASES_API_URL).header("Accept", "application/vnd.github+json").send().await.map_err(|e| e.to_string())?;
+            if !resp.status().is_success() {
+                return Err(format!("HTTP {}", resp.status().as_u16()));
+            }
+            resp.text().await.map_err(|e| e.to_string())
         });
         let _ = tx.send(match res {
             Ok(body) => Changelog::Loaded(parse_changelog(&body)),

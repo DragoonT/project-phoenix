@@ -400,15 +400,7 @@ fn set_icon(d: IconDraft) {
 }
 
 fn download_png(url: String) -> Option<Vec<u8>> {
-    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().ok()?;
-    rt.block_on(async {
-        let client = reqwest::Client::builder().timeout(std::time::Duration::from_secs(20)).build().ok()?;
-        let r = client.get(url).send().await.ok()?;
-        if !r.status().is_success() {
-            return None;
-        }
-        Some(r.bytes().await.ok()?.to_vec())
-    })
+    phoenix_base::net::get(&url, Some(std::time::Duration::from_secs(20)))
 }
 
 pub fn custom_emoji_png(id: u64) -> String {

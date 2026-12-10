@@ -54,12 +54,7 @@ fn avatar_file(url: &str) -> Option<std::path::PathBuf> {
     if path.exists() {
         return Some(path);
     }
-    let rt = tokio::runtime::Builder::new_current_thread().enable_all().build().ok()?;
-    let bytes = rt.block_on(async {
-        let http = reqwest::Client::builder().timeout(std::time::Duration::from_secs(3)).build().ok()?;
-        let r = http.get(url).send().await.ok()?.error_for_status().ok()?;
-        r.bytes().await.ok()
-    })?;
+    let bytes = phoenix_base::net::get(url, Some(std::time::Duration::from_secs(3)))?;
     let img = image::load_from_memory(&bytes).ok()?;
     std::fs::create_dir_all(&dir).ok()?;
     img.save_with_format(&path, image::ImageFormat::Png).ok()?;

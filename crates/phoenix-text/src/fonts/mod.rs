@@ -148,23 +148,15 @@ fn download(missing: Vec<(PathBuf, String)>) -> Vec<PathBuf> {
     if missing.is_empty() || std::env::var_os("PHX_NO_FONT_DOWNLOAD").is_some() {
         return Vec::new();
     }
-    let Ok(rt) = tokio::runtime::Builder::new_current_thread().enable_all().build() else { return Vec::new() };
-    rt.block_on(async {
-        let client = reqwest::Client::new();
-        let mut got = Vec::new();
-        for (target, asset) in missing {
-            let url = format!("https://discord.com/assets/{}", asset.trim_start_matches("/assets/"));
-            let Ok(r) = client.get(url).send().await else { continue };
-            if !r.status().is_success() {
-                continue;
-            }
-            let Ok(b) = r.bytes().await else { continue };
-            if is_font(&b) && std::fs::write(&target, &b).is_ok() {
-                got.push(target);
-            }
+    let mut got = Vec::new();
+    for (target, asset) in missing {
+        let url = format!("https://discord.com/assets/{}", asset.trim_start_matches("/assets/"));
+        let Some(b) = phoenix_base::net::get(&url, None) else { continue };
+        if is_font(&b) && std::fs::write(&target, &b).is_ok() {
+            got.push(target);
         }
-        got
-    })
+    }
+    got
 }
 
 pub fn init() -> Vec<PathBuf> {

@@ -146,7 +146,7 @@ struct Session {
 }
 
 struct Inner {
-    rt: tokio::runtime::Runtime,
+    rt: tokio::runtime::Handle,
     sink: Mutex<Option<EventSink>>,
     session: Mutex<Option<Arc<Session>>>,
     mfa_ticket: Mutex<Option<Secret>>,
@@ -198,12 +198,7 @@ impl DiscordBackend {
     }
 
     pub fn with_store(store: Arc<dyn TokenStore>) -> Self {
-        let rt = tokio::runtime::Builder::new_multi_thread()
-            .worker_threads(2)
-            .thread_name("phoenix-net")
-            .enable_all()
-            .build()
-            .expect("tokio runtime");
+        let rt = phoenix_api::net::handle();
         let _ = std::thread::Builder::new().name("phoenix-buildinfo".into()).spawn(|| {
             phoenix_api::BuildInfo::refresh_cache();
         });
@@ -227,7 +222,7 @@ impl DiscordBackend {
     }
 
     pub fn http_client(&self) -> Arc<dyn gpui::http_client::HttpClient> {
-        Arc::new(http::CdnHttpClient::new(self.inner.rt.handle().clone(), self.inner.props.user_agent()))
+        Arc::new(http::CdnHttpClient::new(self.inner.rt.clone(), self.inner.props.user_agent()))
     }
 
     fn spawn<T, F>(&self, f: impl FnOnce(Arc<Inner>) -> F) -> BoxFuture<T>
