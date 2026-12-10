@@ -154,6 +154,7 @@ struct Row {
     adapt: Cost,
     app_events: u64,
     ui: Cost,
+    handler: Cost,
     frame: Cost,
     notifies: u64,
 }
@@ -347,12 +348,16 @@ fn main() -> anyhow::Result<()> {
             phoenix_api::live_revision::bump();
         }
         let before = notified.get();
+        let mut c_handler = Cost::default();
         let (_, c_ui) = measure(|| {
             cx.update(|cx| {
                 v.update(cx, |app, cx| {
-                    for e in evs {
-                        app.handle_event(e, cx);
-                    }
+                    c_handler = measure(|| {
+                        for e in evs {
+                            app.handle_event(e, cx);
+                        }
+                    })
+                    .1;
                 })
             })
         });
@@ -362,6 +367,7 @@ fn main() -> anyhow::Result<()> {
         drawn_allocs += c_frame.allocs;
         let r = rows.entry(l.name.clone()).or_default();
         r.ui.add(c_ui);
+        r.handler.add(c_handler);
         r.frame.add(c_frame);
         r.notifies += n;
     }
@@ -374,15 +380,15 @@ fn main() -> anyhow::Result<()> {
         drawn_allocs
     );
     println!();
-    println!("| event | n | inflate us | envelope us | parse us | apply us | adapt us | backend allocs/ev | backend KB/ev | app events/ev | ui us/ev | ui allocs/ev | notify/ev | frame us/ev | frame allocs/ev |");
-    println!("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
+    println!("| event | n | inflate us | envelope us | parse us | apply us | adapt us | backend allocs/ev | backend KB/ev | app events/ev | ui us/ev | ui allocs/ev | handler us/ev | handler allocs/ev | notify/ev | frame us/ev | frame allocs/ev |");
+    println!("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
     let mut sum = Row::default();
     for (name, r) in &rows {
         let n = r.n;
         let ba = r.inflate.allocs + r.envelope.allocs + r.parse.allocs + r.apply.allocs + r.adapt.allocs;
         let bb = r.inflate.bytes + r.envelope.bytes + r.parse.bytes + r.apply.bytes + r.adapt.bytes;
         println!(
-            "| {name} | {n} | {} | {} | {} | {} | {} | {} | {:.1} | {} | {} | {} | {} | {} | {} |",
+            "| {name} | {n} | {} | {} | {} | {} | {} | {} | {:.1} | {} | {} | {} | {} | {} | {} | {} | {} |",
             us(r.inflate, n),
             us(r.envelope, n),
             us(r.parse, n),
@@ -393,6 +399,8 @@ fn main() -> anyhow::Result<()> {
             per(r.app_events, n),
             us(r.ui, n),
             per(r.ui.allocs, n),
+            us(r.handler, n),
+            per(r.handler.allocs, n),
             per(r.notifies, n),
             us(r.frame, n),
             per(r.frame.allocs, n),
@@ -405,6 +413,7 @@ fn main() -> anyhow::Result<()> {
         sum.adapt.add(r.adapt);
         sum.app_events += r.app_events;
         sum.ui.add(r.ui);
+        sum.handler.add(r.handler);
         sum.frame.add(r.frame);
         sum.notifies += r.notifies;
     }
@@ -412,7 +421,7 @@ fn main() -> anyhow::Result<()> {
     let ba = sum.inflate.allocs + sum.envelope.allocs + sum.parse.allocs + sum.apply.allocs + sum.adapt.allocs;
     let bb = sum.inflate.bytes + sum.envelope.bytes + sum.parse.bytes + sum.apply.bytes + sum.adapt.bytes;
     println!(
-        "| **all** | {n} | {} | {} | {} | {} | {} | {} | {:.1} | {} | {} | {} | {} | {} | {} |",
+        "| **all** | {n} | {} | {} | {} | {} | {} | {} | {:.1} | {} | {} | {} | {} | {} | {} | {} | {} |",
         us(sum.inflate, n),
         us(sum.envelope, n),
         us(sum.parse, n),
@@ -423,6 +432,8 @@ fn main() -> anyhow::Result<()> {
         per(sum.app_events, n),
         us(sum.ui, n),
         per(sum.ui.allocs, n),
+        us(sum.handler, n),
+        per(sum.handler.allocs, n),
         per(sum.notifies, n),
         us(sum.frame, n),
         per(sum.frame.allocs, n),
