@@ -9127,34 +9127,6 @@
      }
     },
     {
-     "phoenix": "game-shop-card-1-details",
-     "dump": {
-      "cls": "details_RGwqSL",
-      "within": [
-       710,
-       715
-      ],
-      "x_within": [
-       395,
-       405
-      ]
-     }
-    },
-    {
-     "phoenix": "game-shop-card-1-label",
-     "dump": {
-      "cls": "container_5H91PZ",
-      "within": [
-       704,
-       708
-      ],
-      "x_within": [
-       410,
-       420
-      ]
-     }
-    },
-    {
      "phoenix": "game-shop-card-1-wishlist",
      "dump": {
       "cls": "wishlistButton_M2FQyv",
@@ -9165,20 +9137,6 @@
       "x_within": [
        610,
        620
-      ]
-     }
-    },
-    {
-     "phoenix": "game-shop-card-1-buttons",
-     "dump": {
-      "cls": "stack_TWWX0S",
-      "within": [
-       790,
-       795
-      ],
-      "x_within": [
-       410,
-       420
       ]
      }
     },
@@ -9204,7 +9162,7 @@
     }
    ],
    "view": "Game shop (Marvel Rivals) opened from the More menu",
-   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero). 2026-12-10: the demo storefront is the account's storefront read on 02/12 (same SKUs, older prices), so the full-width card, the first small card, their details, labels, wishlist and hover buttons are compared too (button widths follow the price text and are not compared on the full-width card); the account is in bucket 1 of 2026-10-slayer-storefront-single-sku-wide-header (full-width card and hero background in the dump), which mock_names.py writes into the demo experiments. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump. The account has the 2026-09-a11y-chassis-target-size experiment (bucket 1, enlarged voice panel: padding-top 6, gap 10, label 24); PHX_MOCK_PARITY_TARGET_SIZE gives the demo the same bucket.",
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero). 2026-12-10: the demo storefront is the account's storefront read on 02/12 (same SKUs, older prices), so the full-width card with its details, label, name, wishlist and hover buttons, and the first small card with its wishlist, are compared too (button widths follow the price text and are not compared on the full-width card; the small card details, label and buttons sit below the 700 px viewport in both the dump and Phoenix, and ui_tree only lists on-screen nodes); the account is in bucket 1 of 2026-10-slayer-storefront-single-sku-wide-header (full-width card and hero background in the dump), which mock_names.py writes into the demo experiments. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump. The account has the 2026-09-a11y-chassis-target-size experiment (bucket 1, enlarged voice panel: padding-top 6, gap 10, label 24); PHX_MOCK_PARITY_TARGET_SIZE gives the demo the same bucket.",
    "env": {
     "PHX_MOCK_PARITY_CALL": "1",
     "PHX_MOCK_PARITY_TARGET_SIZE": "1",
