@@ -173,6 +173,7 @@ pub const MAP: &[(&str, &[&str])] = &[
     ("search/attachment", &["AttachmentIcon", "PaperclipIcon"]),
     ("search/at", &["AtIcon"]),
     ("chat", &["ChatIcon"]),
+    ("topics", &["TopicsIcon"]),
     ("more-vertical", &["MoreVerticalIcon"]),
     ("new-group-dm", &["ChatPlusIcon"]),
     ("flag", &["FlagIcon"]),

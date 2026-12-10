@@ -13,11 +13,17 @@ pub struct NewMessagesBar {
     text: SharedString,
     on_jump: Handler,
     on_mark_read: Handler,
+    pill: Option<gpui::AnyElement>,
 }
 
 impl NewMessagesBar {
     pub fn new(text: SharedString, on_jump: impl Fn(&mut Window, &mut App) + 'static, on_mark_read: impl Fn(&mut Window, &mut App) + 'static) -> Self {
-        Self { text, on_jump: Rc::new(on_jump), on_mark_read: Rc::new(on_mark_read) }
+        Self { text, on_jump: Rc::new(on_jump), on_mark_read: Rc::new(on_mark_read), pill: None }
+    }
+
+    pub fn pill(mut self, pill: Option<gpui::AnyElement>) -> Self {
+        self.pill = pill;
+        self
     }
 }
 
@@ -48,6 +54,7 @@ impl RenderOnce for NewMessagesBar {
             .text_size(z(14.))
             .font_weight(FontWeight::MEDIUM)
             .text_color(tk(idx::WHITE))
+            .children(self.pill.map(|p| div().flex_none().ml(z(-8.)).child(p)))
             .child(
                 div()
                     .id("new-messages-jump")
@@ -185,7 +192,7 @@ pub fn new_messages_text<H: BarsHost>(nm: crate::state::NewMessages) -> SharedSt
     }
 }
 
-pub fn new_messages_bar<H: BarsHost>(nm: Option<crate::state::NewMessages>, cx: &mut gpui::Context<H>) -> Option<gpui::AnyElement> {
+pub fn new_messages_bar<H: BarsHost>(nm: Option<crate::state::NewMessages>, pill: Option<gpui::AnyElement>, cx: &mut gpui::Context<H>) -> Option<gpui::AnyElement> {
     let text = new_messages_text::<H>(nm?);
     let (j, r) = (cx.entity().downgrade(), cx.entity().downgrade());
     Some(
@@ -198,6 +205,7 @@ pub fn new_messages_bar<H: BarsHost>(nm: Option<crate::state::NewMessages>, cx: 
                 r.update(cx, |a, cx| a.bar_mark_read(cx)).ok();
             },
         )
+        .pill(pill)
         .into_any_element(),
     )
 }

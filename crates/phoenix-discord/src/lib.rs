@@ -1805,6 +1805,9 @@ impl Backend for DiscordBackend {
             s.rest.request_json(reqwest::Method::GET, &path, None).await.map_err(api_err)
         })
     }
+    fn channel_summaries(&self, channel: Id) -> BoxFuture<serde_json::Value> {
+        self.with_session(move |_, s| async move { s.rest.request_json(reqwest::Method::GET, &format!("/channels/{}/summaries", channel.0), None).await.map_err(api_err) })
+    }
     fn directory_get(&self, path: String) -> BoxFuture<serde_json::Value> {
         self.with_session(move |_, s| async move {
             if !phoenix_backend::rest::discovery::directory_path_allowed(&path) {

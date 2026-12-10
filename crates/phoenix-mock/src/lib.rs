@@ -1750,8 +1750,51 @@ impl Backend for MockBackend {
         let mut f = vec!["COMMUNITY".to_owned()];
         if guild == DEMO_TAG_GUILD {
             f.push("GUILD_TAGS".into());
+            f.push("SUMMARIES_ENABLED_GA".into());
+            f.push("SUMMARIES_ENABLED_BY_USER".into());
         }
         f
+    }
+
+    fn channel_summaries(&self, channel: Id) -> BoxFuture<serde_json::Value> {
+        let inner = self.inner.clone();
+        self.delayed(move || {
+            let Ok(mut i) = inner.lock() else { return serde_json::Value::Null };
+            let text = i.channels.iter().any(|c| c.id == channel && c.guild == Some(DEMO_TAG_GUILD) && c.kind == ChannelKind::Text);
+            if !text {
+                return serde_json::json!({ "summaries": [] });
+            }
+            let h = Self::history(&mut i, channel);
+            let topics = [
+                ("Weekend plans", "The group compares ideas for Saturday and settles on a picnic if the weather holds."),
+                ("New build feedback", "People try the latest build, report a crash when resizing and share screenshots of the fix."),
+                ("Music recommendations", "Everyone swaps albums they had on repeat this week."),
+            ];
+            let chunk = (h.len() / topics.len()).max(1);
+            let list: Vec<serde_json::Value> = h
+                .chunks(chunk)
+                .take(topics.len())
+                .zip(topics)
+                .enumerate()
+                .filter_map(|(n, (part, (topic, short)))| {
+                    let (first, last) = (part.first()?, part.last()?);
+                    let mut people: Vec<String> = part.iter().map(|m| m.author.0.to_string()).collect();
+                    people.dedup();
+                    Some(serde_json::json!({
+                        "id": (first.id.0 + n as u64).to_string(),
+                        "topic": topic,
+                        "summ_short": short,
+                        "people": people,
+                        "start_id": first.id.0.to_string(),
+                        "end_id": last.id.0.to_string(),
+                        "count": part.len(),
+                        "type": 1,
+                        "source": 0,
+                    }))
+                })
+                .collect();
+            serde_json::json!({ "summaries": list })
+        })
     }
 
     fn guild_tag(&self, guild: Id) -> Option<(String, Option<String>)> {

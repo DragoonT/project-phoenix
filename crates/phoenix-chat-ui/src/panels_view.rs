@@ -207,8 +207,20 @@ pub fn thread_panel<H: ChatPanelsHost>(app: &H, width: gpui::Pixels, cx: &mut Co
     Some(thread_frame(root, frame, body, cx))
 }
 
-pub fn new_messages_bar<H: ChatPanelsHost>(app: &H, cx: &mut Context<H>) -> Option<AnyElement> {
-    crate::bars::new_messages_bar(app.chat().new_messages, cx)
+pub fn new_messages_bar<H: crate::summaries::SummariesHost>(app: &H, cx: &mut Context<H>) -> Option<AnyElement> {
+    let nm = app.chat().new_messages;
+    let Some((ch, list)) = app.sel().channel.and_then(|c| crate::summaries::for_channel(app, c, cx).map(|l| (c, l))) else {
+        return crate::bars::new_messages_bar(nm, None, cx);
+    };
+    let bar = match nm {
+        Some(_) => {
+            let pill = crate::summaries::pill(ch, &list, true, cx);
+            crate::bars::new_messages_bar(nm, Some(pill), cx)?
+        }
+        None => crate::summaries::standalone_bar(ch, &list, cx),
+    };
+    let drop = crate::summaries::dropdown(app, ch, &list, cx);
+    Some(div().absolute().top_0().left_0().right_0().child(bar).children(drop).into_any_element())
 }
 
 pub fn jump_bar<H: ChatPanelsHost>(app: &H, cx: &mut Context<H>) -> Option<AnyElement> {

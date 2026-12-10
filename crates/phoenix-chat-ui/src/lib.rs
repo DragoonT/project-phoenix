@@ -75,6 +75,7 @@ pub mod slash_state;
 pub mod slash_view;
 pub mod spoiler;
 pub mod state;
+pub mod summaries;
 pub mod sticker_popout;
 pub mod system;
 pub mod system_view;

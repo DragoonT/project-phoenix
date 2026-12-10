@@ -220,6 +220,12 @@ impl ThreadHost for PhoenixApp {
     }
 }
 
+impl phoenix_chat_ui::summaries::SummariesHost for PhoenixApp {
+    fn summaries_channel_nsfw(&self, channel: crate::model::Id) -> bool {
+        self.nav.extras.get(&channel).is_some_and(|e| e.nsfw)
+    }
+}
+
 impl phoenix_chat_ui::bars::BarsHost for PhoenixApp {
     fn bar_mark_read(&mut self, cx: &mut Context<Self>) {
         PhoenixApp::mark_channel_read(self, cx)

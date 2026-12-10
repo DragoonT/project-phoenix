@@ -616,6 +616,9 @@ pub trait Backend: Send + Sync + 'static {
     fn activity_shelf(&self, _guild: Option<Id>) -> BoxFuture<serde_json::Value> {
         Box::pin(async { Ok(serde_json::Value::Null) })
     }
+    fn channel_summaries(&self, _channel: Id) -> BoxFuture<serde_json::Value> {
+        Box::pin(async { Ok(serde_json::Value::Null) })
+    }
     fn orbs_balance(&self) -> BoxFuture<Option<u64>> {
         Box::pin(async { Ok(None) })
     }
