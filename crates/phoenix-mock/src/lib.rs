@@ -1331,22 +1331,28 @@ impl Backend for MockBackend {
                 self.emit_later(Duration::from_millis(35), || AppEvent::Nav(phoenix_backend::types::home::NavEvent::GameRequests(vec![(Id(2), Id(50))])));
             }
             let thread = inner.lock().ok().and_then(|i| demo_thread(&i.channels));
+            let folders = if std::env::var("PHX_MOCK_FOLDERS").is_ok_and(|v| v == "first") {
+                let rest: Vec<Id> = inner.lock().map(|i| i.guilds.iter().map(|g| g.id).filter(|g| !(100..104).contains(&g.0)).collect()).unwrap_or_default();
+                std::iter::once(phoenix_backend::types::home::GuildFolder { id: Some(1), name: None, color: None, guilds: (100..104).map(Id).collect() })
+                    .chain(rest.into_iter().map(|g| phoenix_backend::types::home::GuildFolder { id: None, name: None, color: None, guilds: vec![g] }))
+                    .collect()
+            } else if std::env::var_os("PHX_MOCK_FOLDERS").is_some() {
+                vec![
+                    phoenix_backend::types::home::GuildFolder {
+                        id: Some(1),
+                        name: Some("Desktop".into()),
+                        color: Some(0x5865F2),
+                        guilds: (104..108).map(Id).collect(),
+                    },
+                    phoenix_backend::types::home::GuildFolder { id: Some(2), name: None, color: None, guilds: vec![Id(108), Id(109)] },
+                ]
+            } else {
+                vec![]
+            };
             self.emit_later(Duration::from_millis(30), move || {
                 AppEvent::Nav(phoenix_backend::types::home::NavEvent::Snapshot {
                     relationships: rels,
-                    folders: if std::env::var_os("PHX_MOCK_FOLDERS").is_some() {
-                        vec![
-                            phoenix_backend::types::home::GuildFolder {
-                                id: Some(1),
-                                name: Some("Desktop".into()),
-                                color: Some(0x5865F2),
-                                guilds: (104..108).map(Id).collect(),
-                            },
-                            phoenix_backend::types::home::GuildFolder { id: Some(2), name: None, color: None, guilds: vec![Id(108), Id(109)] },
-                        ]
-                    } else {
-                        vec![]
-                    },
+                    folders,
                     threads: thread.into_iter().collect(),
                     extras: group_dm_extra().into_iter().collect(),
                     message_requests: vec![],

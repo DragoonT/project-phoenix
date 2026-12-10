@@ -271,7 +271,7 @@ pub fn guild_tooltip_name<H: RailHost>(app: &H, g: &Guild) -> AnyElement {
     div()
         .flex()
         .items_start()
-        .children(badge.map(|b| div().flex_none().mt(z(2.)).mr(z(8.)).child(b)))
+        .children(badge.map(|b| div().flex_none().h(z(24.667)).pt(z(2.)).mr(z(8.)).child(b)))
         .child(div().min_w_0().line_clamp(2).text_ellipsis().child(g.name.clone()))
         .into_any_element()
 }

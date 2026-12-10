@@ -6369,6 +6369,11 @@
    "scene": "dm",
    "steps": [
     {
+     "tool": "click",
+     "id": "rail-folder-icon-1",
+     "wait": 0.6
+    },
+    {
      "tool": "hover",
      "id": "guildsnav___100",
      "wait": 0.8
@@ -6384,7 +6389,10 @@
     }
    ],
    "view": "Guild tooltip",
-   "note": "retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; pointer on the first guild of the rail (a read guild in a folder, Aperture Sciences with a voice row of 2 avatars and the Discovery badge); the tooltip box is centred on the hovered rail item, so its y follows the demo rail order"
+   "note": "retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; pointer on the first guild of the rail (a read guild in a folder, Aperture Sciences with a voice row of 2 avatars and the Discovery badge); PHX_MOCK_FOLDERS=first puts demo guilds 100 to 103 in a folder at the top of the rail, opened first, so guild 100 sits where Aperture Sciences sits in the dump and the tooltip, centred on it, gets the same y",
+   "env": {
+    "PHX_MOCK_FOLDERS": "first"
+   }
   },
   "vanilla-tooltip-header.json": {
    "scene": "guild-chat",
