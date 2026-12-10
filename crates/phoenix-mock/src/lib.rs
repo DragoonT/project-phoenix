@@ -80,6 +80,7 @@ struct Inner {
     roles: Vec<(Id, Vec<Role>)>,
     sent_uploads: Vec<Vec<Upload>>,
     posts: HashMap<Id, Vec<phoenix_backend::types::commands::ForumPost>>,
+    archived: HashMap<Id, Vec<phoenix_backend::types::commands::ForumPost>>,
     acked_channels: Vec<Id>,
     captcha_replays: Vec<Vec<(&'static str, String)>>,
     mfa: Option<phoenix_backend::types::auth::MfaOptions>,
@@ -385,6 +386,7 @@ impl MockBackend {
                 roles,
                 sent_uploads: Vec::new(),
                 posts: HashMap::new(),
+                archived: HashMap::new(),
                 acked_channels: Vec::new(),
                 captcha_replays: Vec::new(),
                 mfa: None,
@@ -2021,10 +2023,13 @@ impl Backend for MockBackend {
                 Box::pin(async move { Ok(ParityReply::Inventory(entries)) })
             }
             ParityRequest::ArchivedThreads { channel } if channel == MEDIA_CHANNEL => Box::pin(async { Ok(ParityReply::ForumPosts { posts: vec![], has_more: false }) }),
-            ParityRequest::ArchivedThreads { .. } => {
+            ParityRequest::ArchivedThreads { channel } => {
                 let inner = self.inner.clone();
                 self.delayed(move || {
                     let Ok(mut i) = inner.lock() else { return ParityReply::ForumPosts { posts: vec![], has_more: false } };
+                    if let Some(posts) = i.archived.get(&channel) {
+                        return ParityReply::ForumPosts { posts: posts.clone(), has_more: false };
+                    }
                     let users: Vec<Id> = i.users.iter().map(|u| u.id).collect();
                     let titles = ["wayland fractional scaling", "release checklist", "gpui text rendering"];
                     let mut posts = Vec::new();
@@ -2045,8 +2050,32 @@ impl Backend for MockBackend {
                             locked: false,
                         });
                     }
+                    i.archived.insert(channel, posts.clone());
                     ParityReply::ForumPosts { posts, has_more: false }
                 })
+            }
+            ParityRequest::FetchThread { id } => {
+                let found = self.inner.lock().ok().and_then(|i| {
+                    let (parent, post) = i.archived.iter().find_map(|(c, posts)| posts.iter().find(|p| p.thread == id).map(|p| (*c, p.clone())))?;
+                    let guild = i.channels.iter().find(|c| c.id == parent).and_then(|c| c.guild);
+                    Some(Channel {
+                        id,
+                        guild,
+                        parent: Some(parent),
+                        name: post.title.into(),
+                        topic: None,
+                        kind: ChannelKind::Text,
+                        position: 0,
+                        unread: false,
+                        muted: false,
+                        mentions: 0,
+                        voice_users: vec![],
+                    })
+                });
+                match found {
+                    Some(ch) => self.delayed(move || ParityReply::Thread(ch)),
+                    None => Box::pin(async { Err(phoenix_backend::backend::BackendError("Not available offline.".into())) }),
+                }
             }
             ParityRequest::ForumPosts { forum, tags, offset, by_creation, archived: false, match_all } => {
                 let inner = self.inner.clone();
