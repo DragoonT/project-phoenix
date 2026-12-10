@@ -671,24 +671,24 @@ pub fn corners<E: Styled>(el: E, r: [f32; 4]) -> E {
     el.rounded_tl(z(r[0])).rounded_tr(z(r[1])).rounded_br(z(r[2])).rounded_bl(z(r[3]))
 }
 
-pub fn guild_inner(g: &Guild, size: f32, r: [f32; 4]) -> AnyElement {
+pub fn guild_inner(g: &Guild, size: f32, r: [f32; 4], play: bool) -> AnyElement {
     match &g.icon {
         ImageRef::Url(u) if phoenix_media::is_animated(u) => {
-            let group = SharedString::new_static("phx-guild-icon");
+            let still = corners(phoenix_media::lru::cached(img(phoenix_media::static_variant(u))).size(z(size)), r);
+            if !(play && phoenix_media::emoji::window_focused()) {
+                return still.into_any_element();
+            }
             div()
                 .relative()
                 .size(z(size))
-                .group(group.clone())
-                .child(corners(img(phoenix_media::static_variant(u)).size(z(size)), r))
+                .when(!phoenix_media::lru::ready(u), |d| d.child(still))
                 .child(corners(
-                    img(u.clone())
+                    phoenix_media::lru::cached(img(u.clone()))
                         .id(phoenix_media::anim_id(u))
                         .absolute()
                         .top_0()
                         .left_0()
-                        .size(z(size))
-                        .invisible()
-                        .group_hover(group, |s| s.visible()),
+                        .size(z(size)),
                     r,
                 ))
                 .into_any_element()

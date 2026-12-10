@@ -440,7 +440,7 @@ pub fn guild<H: RailHost>(app: &H, entity: &Entity<H>, g: &Guild, folder: Option
         .when(!has_icon, |d| d.bg(c(if active { Palette::BLURPLE } else { Palette::GUILD_ICON_BG })))
         .text_color(if active && !has_icon { gpui::white() } else { c(Palette::TEXT_NORMAL) })
         .node("button", move || format!("rail-guild-icon-{}", id.0))
-        .child(guild_inner(g, ICON, [ICON_RADIUS; 4]));
+        .child(guild_inner(g, ICON, [ICON_RADIUS; 4], hover));
     drop_target(row(("guild", id.0), id.0, entity).tag(move || format!("guildsnav___{}", id.0)), RailNode::Guild(id), folder, last, entity)
         .map(|d| a11y::named(d, gpui::Role::TreeItem, || crate::a11y::guild(&g.name, g.mentions, g.unread, app.guild_media(g.id))))
         .when(a11y::on(), |d| d.aria_selected(selected).aria_level(if folder.is_some() { 2 } else { 1 }))
@@ -522,7 +522,7 @@ pub fn folder<H: RailHost>(
                     .items_center()
                     .justify_center()
                     .text_color(c(Palette::TEXT_NORMAL))
-                    .child(guild_inner(g, cell, r)),
+                    .child(guild_inner(g, cell, r, false)),
             );
         }
         div()
