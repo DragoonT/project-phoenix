@@ -88,6 +88,7 @@ pub mod server_bar;
 pub mod server_pages;
 pub mod sidebar;
 pub use phoenix_nav_ui::sidebar_resize;
+pub use phoenix_nav_ui::thread_more;
 pub use phoenix_forum_ui::thread_resize;
 pub mod states;
 pub use phoenix_ui_kit::popout_motion;

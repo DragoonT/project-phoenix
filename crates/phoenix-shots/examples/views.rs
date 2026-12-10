@@ -203,6 +203,39 @@ fn main() -> anyhow::Result<()> {
                             _ => phoenix_app::ui::search::open(app, window, cx),
                         }
                     }
+                    "thread-more" => {
+                        let g = app.guilds.first().map(|g| g.id);
+                        app.select_guild(g, cx);
+                        let parent = g
+                            .and_then(|g| app.guild_channels.get(&g))
+                            .into_iter()
+                            .flatten()
+                            .copied()
+                            .find(|c| app.channels.get(c).is_some_and(|c| c.kind == phoenix_app::model::ChannelKind::Text));
+                        if let Some(parent) = parent {
+                            let base = (1_764_590_400_000u64 - 1_420_070_400_000) << 22;
+                            let names = ["release notes draft", "bug triage for the voice panel", "weekend game night", "screenshots"];
+                            let threads = names
+                                .iter()
+                                .enumerate()
+                                .map(|(i, n)| phoenix_app::model::Channel {
+                                    id: phoenix_app::model::Id(base - ((i as u64 + 1) * 2_700_000 << 22)),
+                                    guild: g,
+                                    parent: Some(parent),
+                                    name: (*n).into(),
+                                    topic: None,
+                                    kind: phoenix_app::model::ChannelKind::Text,
+                                    position: 0,
+                                    unread: false,
+                                    muted: false,
+                                    mentions: 0,
+                                    voice_users: Vec::new(),
+                                })
+                                .collect();
+                            app.nav.other_threads.insert(parent, threads);
+                            phoenix_app::ui::thread_more::show(parent);
+                        }
+                    }
                     "pin-confirm" | "unpin-confirm" => {
                         let g = app.guilds.first().map(|g| g.id);
                         app.select_guild(g, cx);

@@ -35,6 +35,10 @@ pub fn shown(channel: Id) -> bool {
     STATE.with_borrow(|s| s.shown == Some(channel))
 }
 
+pub fn show(channel: Id) {
+    STATE.with_borrow_mut(|s| s.shown = Some(channel));
+}
+
 pub fn more_threads<H: RailHost>(app: &H, channel: Id) -> Vec<Channel> {
     let mut v: Vec<Channel> = app.nav().other_threads.get(&channel).cloned().unwrap_or_default();
     v.sort_by_key(|t| std::cmp::Reverse(last_activity(t)));
