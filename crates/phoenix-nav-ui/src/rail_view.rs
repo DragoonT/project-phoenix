@@ -157,34 +157,46 @@ fn facepile_row<H: RailHost>(app: &H, icon_name: &'static str, users: &[Id], max
         .child(svg().path(phoenix_theme::icons::path(icon_name)).size(z(20.)).mr(z(8.)).flex_none().text_color(tok(idx::INTERACTIVE_TEXT_DEFAULT)))
         .children(users.iter().take(shown).enumerate().map(|(k, u)| {
             let last = k + 1 == shown && more == 0;
-            div().flex_none().size(z(24.)).when(!last, |d| d.mr(z(-6.))).child(phoenix_ui_kit::avatar::avatar(app.user(*u), 24.))
+            div()
+                .flex_none()
+                .relative()
+                .size(z(24.))
+                .when(!last, |d| d.mr(z(-6.)))
+                .when(k > 0, |d| d.child(facepile_cut()))
+                .child(phoenix_ui_kit::avatar::avatar(app.user(*u), 24.))
         }))
         .when(more > 0, |d| {
             d.child(
-                div()
-                    .flex_none()
-                    .h(z(24.))
-                    .min_w(z(24.))
-                    .px(z(8.))
-                    .rounded(z(12.))
-                    .flex()
-                    .items_center()
-                    .justify_center()
-                    .bg(tok(idx::BACKGROUND_BASE_LOWEST))
-                    .text_color(tok(idx::TEXT_DEFAULT))
-                    .text_size(z(12.))
-                    .line_height(z(12.))
-                    .font_weight(FontWeight::SEMIBOLD)
-                    .child(format!("+{more}")),
+                div().flex_none().relative().when(shown > 0, |d| d.child(facepile_cut())).child(
+                    div()
+                        .flex_none()
+                        .h(z(24.))
+                        .min_w(z(24.))
+                        .px(z(8.))
+                        .rounded(z(12.))
+                        .flex()
+                        .items_center()
+                        .justify_center()
+                        .bg(tok(idx::BACKGROUND_BASE_LOWEST))
+                        .text_color(tok(idx::TEXT_DEFAULT))
+                        .text_size(z(12.))
+                        .line_height(z(12.))
+                        .font_weight(FontWeight::SEMIBOLD)
+                        .child(format!("+{more}")),
+                ),
             )
         })
+}
+
+fn facepile_cut() -> gpui::Div {
+    div().absolute().left(z(-2.)).top(z(-1.)).size(z(26.)).rounded_full().bg(c(tok(idx::BACKGROUND_SURFACE_HIGH)))
 }
 
 pub fn activity_row<H: RailHost>(app: &H, icon_name: &'static str, users: &[Id]) -> Option<gpui::Div> {
     (!users.is_empty()).then(|| facepile_row(app, icon_name, users, TOOLTIP_MAX_USERS))
 }
 
-pub fn stage_row<H: RailHost>(app: &H, speakers: &[Id], listeners: usize) -> Option<gpui::Div> {
+pub fn stage_facepile_row<H: RailHost>(app: &H, speakers: &[Id], listeners: usize) -> Option<gpui::Div> {
     if speakers.is_empty() {
         return None;
     }
@@ -214,12 +226,11 @@ pub fn stage_row<H: RailHost>(app: &H, speakers: &[Id], listeners: usize) -> Opt
     )
 }
 
-pub fn voice_row<H: RailHost>(app: &H, users: &[Id]) -> Option<gpui::Div> {
-    activity_row(app, "speaker", users)
+pub fn guild_tooltip_extra<H: RailHost>(app: &H, g: &Guild) -> Option<gpui::Div> {
+    tooltip_rows(app, &app.guild_tooltip(g.id))
 }
 
-pub fn guild_tooltip_extra<H: RailHost>(app: &H, g: &Guild) -> Option<gpui::Div> {
-    let state = app.guild_tooltip(g.id);
+pub fn tooltip_rows<H: RailHost>(app: &H, state: &GuildTooltipState) -> Option<gpui::Div> {
     if state.is_empty() {
         return None;
     }
@@ -228,7 +239,7 @@ pub fn guild_tooltip_extra<H: RailHost>(app: &H, g: &Guild) -> Option<gpui::Div>
         div()
             .flex()
             .flex_col()
-            .children(stage_row(app, &state.stage, state.listeners))
+            .children(stage_facepile_row(app, &state.stage, state.listeners))
             .children(activity_row(app, "speaker", &state.voice))
             .children(activity_row(app, "voice/screen", &state.stream))
             .children(activity_row(app, "apps", &state.activity))
@@ -377,7 +388,7 @@ pub fn favorites<H: RailHost>(app: &H, entity: &Entity<H>) -> Option<AnyElement>
                 None,
                 count(mentions),
             ))
-            .when(hover, |d| d.child(right_tooltip_with(phoenix_i18n::t!("fav.title"), voice_row(app, &app.favorites_voice_users()), ICON)))
+            .when(hover, |d| d.child(right_tooltip_with(phoenix_i18n::t!("fav.title"), tooltip_rows(app, &app.favorites_tooltip()), ICON)))
             .into_any_element(),
     )
 }

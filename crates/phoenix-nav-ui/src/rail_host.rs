@@ -40,7 +40,7 @@ pub trait RailHost: AppHost + phoenix_home_ui::slices::UiSlices + phoenix_host::
     fn home_click(&mut self, cx: &mut Context<Self>);
     fn favorites_enabled(&self) -> bool;
     fn favorites_badge(&self) -> (bool, u32);
-    fn favorites_voice_users(&self) -> Vec<Id>;
+    fn favorites_tooltip(&self) -> crate::rail::GuildTooltipState;
     fn open_favorites(&mut self, cx: &mut Context<Self>);
     fn hover_guild(&mut self, guild: Id, cx: &mut Context<Self>);
     fn toggle_folder(&mut self, id: u64, cx: &mut Context<Self>);

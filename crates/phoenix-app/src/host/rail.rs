@@ -42,8 +42,8 @@ impl phoenix_nav_ui::rail_host::RailHost for PhoenixApp {
         ui::favorites::badge(self)
     }
 
-    fn favorites_voice_users(&self) -> Vec<Id> {
-        ui::favorites::voice_users(self)
+    fn favorites_tooltip(&self) -> ui::server_bar::GuildTooltipState {
+        ui::favorites::tooltip(self)
     }
 
     fn open_favorites(&mut self, cx: &mut Context<Self>) {
