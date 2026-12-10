@@ -272,8 +272,9 @@ Source: web chunk `dd476ff1959306ee.js` (mosaic item hover group, function `T`),
 | Button count capped at floor((width - 8) / 32), keeping the last ones | ✅ |
 | Pencil opens the Modify Attachment modal: filename disabled, description (images and videos, 1024 max), Mark as spoiler, Save; submit sends `PATCH /channels/{c}/messages/{m}` with every `{id}` plus `description` and `is_spoiler` on the edited one | ✅ |
 | Trash asks "Are you sure?" / "This will remove this attachment from this message permanently." / Remove Attachment, then PATCHes the remaining attachments | ✅ |
-| Disabled input look (opacity 0.5) | ❌ not measured against the client yet |
-| Single CLIP item hides edit and download (`"CLIP"===type&&isSingleMosaicItem`) | ❌ clips are not a separate kind in Phoenix |
+| Disabled input look (opacity 0.5) | ➖ no such state in the 2026 client (checked 2026-12-10): the hover group `T` of `dd476ff1959306ee.js` only adds or drops buttons (`canEditItem`, `canRemoveItem` = owner and more than one attachment or some text, the CLIP rule below), and `hoverButtonGroup_n2rO26` / `hoverButton_n2rO26` carry no disabled or `opacity: .5` rule |
+| Single CLIP item hides edit and download (`"CLIP"===type&&isSingleMosaicItem`) | ⚠ done from the JS, not measured (no CLIP attachment in any dump): a video attachment with flag `IS_CLIP` (1) is a clip (`NI` in `c30b23bab1166ada.js`), and when it is the single item of its mosaic row (`ec`, `isSingleItem:!0`: one visual item, or the first row when the count is 3n+1 above 4) Modify Attachment and Download are dropped, Remove stays; `media_actions::actions`, test `a_clip_alone_keeps_only_remove` |
+| Thumbnail attachments | ⚠ done from the JS, not measured: `renderAttachments` (`2420b0c09d1ff9a5.js`) drops attachments flagged `IS_THUMBNAIL` (2) before laying out the mosaic, and `canRemoveItem` counts the remaining ones; Phoenix skips them in `message_view` and in the remove rule (test `thumbnails_do_not_count_as_a_second_attachment`) |
 
 Note: the 2026 client has no image editor behind this pencil. It edits the attachment's alt text and spoiler flag on the sent message. "Edit Image" (`DxAYCF`, crop/rotate) exists only in the composer upload preview.
 
@@ -297,5 +298,4 @@ Checked on 2026-12-09: no dump in `/mnt/windata/project-phoenix/dumps` holds the
 | `vanilla-dvp-idle.json`, `vanilla-dvp-hover.json`, `vanilla-dvp-volume.json` | a video attachment with the `2026-05-dvp-for-attachments` experiment on: idle, hovered controls, volume slider open | Inline video player (`discord-web-video-player`) |
 | `vanilla-embed-long-card.json` | the Lofi Girl card at 125 % zoom (dpr 1.25) and at 100 % | Long cards |
 | `vanilla-voice-status.json` | a voice channel with a status set by its owner, sidebar and chat header | Voice channel status |
-| `vanilla-media-actions-disabled.json` | hover actions of an attachment while the message is being edited or sending | Disabled input look (opacity 0.5) |
 | `vanilla-clip-single.json` | a message with a single CLIP attachment, hovered | Single CLIP item hides edit and download |

@@ -112,7 +112,7 @@ Sources: every `navId:"…"` in the client JS (cache `current-client/js*`, the 5
 | `search-results` | not a menu: the keyboard list navigator of the search panel | | n/a |
 | `mentions-filter`, `recents-notifications`, `recents-thread-notifications` | inbox popouts (filter and bell), not right-click | bell done in Part B | ✅ |
 | `favorite-guild-header-context`, `favorite-guild-header-add-context`, `favorite-server-context` | Favorites server header | `Target::Favorites` / `FavoritesAdd` | ✅ |
-| `guild-entry-context` | Discovery server card (`77dbf0aa7a4e1cdc.js`) | none | ❌ not done |
+| `guild-entry-context` | Student Hub directory entries (Edit entry, Remove, Copy Server ID), see the `guild-entry-context` row further down | none | n/a: Discover server cards have no context menu, and Phoenix has no Student Hub directory |
 | `activity-shelf-item-context` | activity shelf | none | ❌ (activity launcher must not be opened in the client: it writes settings) |
 | `content-inventory-context`, `user-profile-widget-context-menu`, `subscription-context`, `guild-product-context`, `progress-bar-context`, `avatar-edit-context`, `banner-edit-context` | Active Now feed, profile widgets, Nitro subscription, server shop product, quest progress, profile editor | partly (`EditProfile`, `QuestMore`, `avatar-edit-context`, `banner-edit-context`) | ❌ the others not done |
 | `overlay-channel-context`, `2025-11-mana-context-menu`, `2026-09-server-tooltip-notification-context` | in-game overlay, design-system demo, server tooltip experiment | | n/a |
