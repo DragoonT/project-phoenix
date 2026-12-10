@@ -104,6 +104,10 @@ fn coolable(resource: &Resource) -> bool {
     !svg && (s.starts_with("https://cdn.discordapp.com/") || s.starts_with("https://media.discordapp.net/") || s.starts_with("https://images-ext-"))
 }
 
+fn settles(context: u64, current: u64, img: &Arc<RenderImage>, owners: usize) -> bool {
+    context != current && Arc::strong_count(img) <= owners
+}
+
 struct Entry {
     item: Option<ImageCacheItem>,
     still: Option<Arc<RenderImage>>,
@@ -222,14 +226,16 @@ impl LruImageCache {
             }
             keep
         });
+        let current = CONTEXT.get();
         for (k, e) in &mut self.items {
             let idle = !(*k == protected || e.frame >= fresh || e.used.elapsed() < KEEP_FOR);
-            if idle
+            let settle = idle && e.held().is_some_and(|(img, _)| settles(e.context, current, &img, 2));
+            if settle
                 && e.still.is_some()
                 && let Some(Ok(img)) = e.item.take().as_ref().and_then(ImageCacheItem::get)
             {
                 cx.drop_image(img, Some(window));
-            } else if idle
+            } else if settle
                 && e.still.is_none()
                 && let Some(Ok(img)) = e.item.as_ref().and_then(ImageCacheItem::get)
                 && let Some(still) = still_of(&img)
@@ -269,6 +275,7 @@ impl LruImageCache {
     fn cool(&mut self, entries: &mut [Candidate], window: &mut Window, cx: &mut App) {
         entries.sort_unstable_by_key(|c| std::cmp::Reverse((c.frame, c.key)));
         let mut hot = 0u64;
+        let current = CONTEXT.get();
         for c in entries.iter().filter(|c| c.tier != Tier::Fresh) {
             let Some(e) = self.items.get_mut(&c.key) else {
                 continue;
@@ -276,6 +283,9 @@ impl LruImageCache {
             let Some((img, full)) = e.held() else {
                 continue;
             };
+            if !settles(e.context, current, &img, 2) {
+                continue;
+            }
             hot += c.bytes;
             if hot <= self.hot_idle {
                 continue;
@@ -309,7 +319,7 @@ impl LruImageCache {
             return;
         };
         e.cold = Some(cold);
-        if e.frame < fresh && e.used.elapsed() >= KEEP_FOR {
+        if settles(e.context, CONTEXT.get(), img, 2) && e.frame < fresh && e.used.elapsed() >= KEEP_FOR {
             e.release(None, cx);
         }
     }
@@ -510,6 +520,18 @@ mod tests {
         assert!(!coolable(&uri("https://images-ext-1.discordapp.net/external/x/https/example.com/logo.SVG?width=4")));
         assert!(!coolable(&uri("https://example.com/a.png")));
         assert!(!coolable(&Resource::Path(std::path::Path::new("/tmp/a.png").into())));
+    }
+
+    #[test]
+    fn images_still_drawn_or_of_the_open_channel_never_settle() {
+        let img = Arc::new(RenderImage::new(vec![image::Frame::new(image::RgbaImage::new(2, 2))]));
+        let cache_copy = img.clone();
+        assert!(settles(7, 9, &cache_copy, 2));
+        assert!(!settles(9, 9, &cache_copy, 2));
+        let painter = img.clone();
+        assert!(!settles(7, 9, &cache_copy, 2));
+        drop(painter);
+        assert!(settles(7, 9, &cache_copy, 2));
     }
 
     #[test]
