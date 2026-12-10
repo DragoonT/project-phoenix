@@ -2496,6 +2496,17 @@
         "sched-month"
       ],
       "from_warning": true
+    },
+    {
+      "doc": "docs/parity/home.md",
+      "contains": "| Add Friend › Discovery card text width |",
+      "dumps": [
+        "vanilla-friends-addfriend.json"
+      ],
+      "elements": [
+        "add-friend-discovery"
+      ],
+      "from_warning": true
     }
   ]
 }

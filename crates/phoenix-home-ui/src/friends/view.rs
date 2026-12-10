@@ -850,6 +850,13 @@ fn add_friend<H: FriendsHost>(app: &H, window: &Window, cx: &mut Context<H>) -> 
                     ),
                 ),
         );
+    let explore_label: SharedString = phoenix_i18n::t!("friends.explore_discovery").into();
+    let explore_w = {
+        let mut font = window.text_style().font();
+        font.weight = FontWeight::MEDIUM;
+        let run = gpui::TextRun { len: explore_label.len(), font, color: c(tok(idx::TEXT_DEFAULT)), background_color: None, underline: None, strikethrough: None };
+        window.text_system().shape_line(explore_label.clone(), z(16.), &[run], None).width
+    };
     let explore = div()
         .id("add-friend-discovery")
         .group("add-friend-discovery")
@@ -886,12 +893,13 @@ fn add_friend<H: FriendsHost>(app: &H, window: &Window, cx: &mut Context<H>) -> 
         .child(
             div()
                 .flex_initial()
+                .flex_basis(explore_w)
                 .min_w_0()
                 .text_size(z(16.))
                 .line_height(z(20.))
                 .font_weight(FontWeight::MEDIUM)
                 .text_color(c(tok(idx::TEXT_DEFAULT)))
-                .child(phoenix_i18n::t!("friends.explore_discovery")),
+                .child(explore_label),
         )
         .child({
             let w = DISCOVERY_ARROW_W.with(std::cell::Cell::get);
