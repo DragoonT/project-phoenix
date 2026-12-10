@@ -262,7 +262,8 @@ pub fn render_frame(anim: &Anim, frame: f64, px_size: u32, color: Hsla, cx: &App
 
 fn render_frame_with(r: &SvgRenderer, anim: &Anim, frame: f64, px_size: u32, color: Hsla) -> Option<Arc<RenderImage>> {
     let (rgb, alpha) = hex(color);
-    let svg = phoenix_media::lottie::frame_svg_tinted(&anim.root, frame, px_size.max(1), Some((&rgb, alpha)));
+    let root = anim.root()?;
+    let svg = phoenix_media::lottie::frame_svg_tinted(&root, frame, px_size.max(1), Some((&rgb, alpha)));
     let parsed = r.parse_svg(svg.as_bytes()).ok()?;
     let d = DevicePixels(px_size.max(1) as i32);
     r.render_parsed(&parsed, SvgSize::ExactSize(size(d, d))).ok()

@@ -58,6 +58,7 @@ live). Emoji and sticker images go through the same image cache.
 | Keep idle images decoded only for the channel left last | decoded images of older channels when idle; images up to 64 MiB are packed instead of staying decoded |
 | Unload images that left the screen in the open channel too | images of the open channel scrolled out of view, of a closed popout or picker, of a member list scrolled away: each region knows which images its last layout drew, and an image it no longer draws is packed (or reduced to its first frame) five seconds later |
 | Drop nameplate masks that left the screen | baked nameplate masks no longer drawn by any region; the downloaded PNG stays and the mask is baked again, synchronously, when the row comes back |
+| Keep lottie icons as JSON when they are not animating | the parsed JSON trees of the twelve animated icons (5.5 MiB of `serde_json::Value`); the compact JSON stays and is parsed again for the next frame that has to be drawn, ten seconds after the last one |
 
 Rules kept: a channel is unloaded only when it can come back with no
 request and no blank frame (fresh backend page, scroll position inside
