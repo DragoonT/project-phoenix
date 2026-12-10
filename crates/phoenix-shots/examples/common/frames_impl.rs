@@ -478,7 +478,9 @@ pub fn run() -> anyhow::Result<()> {
         20 => p.input(mouse(640., 300.)),
         _ => {}
     });
-    p.measure("scroll_chat_fast", 200, |p, _| p.cx.update(|cx| v.read(cx).lists.message_list.scroll_by(px(600.))));
+    p.cx.update(|cx| v.read(cx).lists.message_list.scroll_to_end());
+    p.frame();
+    p.measure("scroll_chat_fast", 200, |p, i| p.cx.update(|cx| v.read(cx).lists.message_list.scroll_by(px(if i < 100 { -600. } else { 600. }))));
     p.measure("hover_messages", 200, |p, i| p.input(mouse(700., 120. + (i % 40) as f32 * 15.)));
     let guilds: Vec<_> = p.cx.update(|cx| v.read(cx).guilds.iter().map(|g| g.id).collect());
     if !guilds.is_empty() {
