@@ -887,6 +887,8 @@ fn other_active_threads(parent: &Channel) -> Vec<Channel> {
 
 const DEMO_INVITE: &str = "phoenix-demo";
 
+const DEMO_WISHLIST: [(&str, &str, &str); 3] = [("3", "Fall Leaves", "2026-10-02T12:00:00+00:00"), ("5", "Ramen", "2026-11-25T12:00:00+00:00"), ("6", "Koi Pond", "2026-11-27T12:00:00+00:00")];
+
 const DEMO_EMOJIS: [(u64, &str); 3] = [(1572196395941892188, "a_Kanna1"), (1572196427612815391, "a_Kanna2"), (1572196459565158461, "a_Kanna3")];
 
 impl Backend for MockBackend {
@@ -1106,16 +1108,27 @@ impl Backend for MockBackend {
             wishlist: "7".into(),
             added_at: parse_ms(at),
         };
-        let items = if user == Id(2) {
-            vec![
-                it("3", "Fall Leaves", "2026-10-02T12:00:00+00:00"),
-                it("5", "Ramen", "2026-11-25T12:00:00+00:00"),
-                it("6", "Koi Pond", "2026-11-27T12:00:00+00:00"),
-            ]
-        } else {
-            Vec::new()
-        };
+        let items = if user == Id(2) { DEMO_WISHLIST.iter().map(|(sku, name, at)| it(sku, name, at)).collect() } else { Vec::new() };
         Box::pin(async move { Ok(items) })
+    }
+    fn storefront_skus(&self, skus: Vec<u64>) -> BoxFuture<Vec<phoenix_api::rest::collectibles::LookSku>> {
+        let found = DEMO_WISHLIST
+            .iter()
+            .filter_map(|(sku, name, _)| {
+                let id = sku.parse::<u64>().ok().filter(|id| skus.contains(id))?;
+                Some(phoenix_api::rest::collectibles::LookSku {
+                    sku: id,
+                    kind: 1,
+                    name: (*name).to_owned(),
+                    shoppable: true,
+                    item: serde_json::json!({ "staticFrameSrc": NAMES[id as usize % NAMES.len()].avatar_url() }),
+                    summary: "A demo profile effect from the wishlist.".to_owned(),
+                    background: None,
+                    prices: serde_json::Value::Null,
+                })
+            })
+            .collect();
+        Box::pin(async move { Ok(found) })
     }
     fn wishlist_acked(&self, user: Id) -> BoxFuture<Option<i64>> {
         let seen = if parity::load().is_some() { "2026-12-01T00:00:00+00:00" } else { "2026-11-01T00:00:00+00:00" };

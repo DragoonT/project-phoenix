@@ -32,6 +32,7 @@ pub trait DmProfileHost: DmPanelHost + HeaderHost + ToolbarHost + VoiceCardHost 
     fn open_activity_link(&mut self, label: SharedString, url: String, window: &mut gpui::Window, cx: &mut Context<Self>);
     fn popular_commands(&self, user: Id, cx: &mut Context<Self>) -> Vec<(SharedString, SharedString, SharedString)>;
     fn pick_popular_command(&mut self, id: SharedString, window: &mut gpui::Window, cx: &mut Context<Self>);
+    fn open_wishlist_item(&mut self, owner: Id, sku: SharedString, cx: &mut Context<Self>);
 }
 
 const HIDDEN_PREVIEW: &str = "https://discord.com/assets/5682f76b7c3741bd.svg";
@@ -331,10 +332,12 @@ fn wishlist_card<H: DmProfileHost>(app: &H, i: &Info, uid: Id, cx: &mut Context<
             .text_size(z(12.))
             .line_height(z(16.))
             .text_color(c(tok(idx::CONTROL_SECONDARY_TEXT_DEFAULT)))
-            .on_click(open.clone())
+            .on_click(open)
             .child(t!("wishlist.view_all"))
     });
     let tiles = board.wishlist.iter().take(3).enumerate().map(|(n, it)| {
+        let e = cx.entity();
+        let sku = it.sku.clone();
         div()
             .id(("dm-panel-wishlist-item", uid.0.wrapping_mul(4).wrapping_add(n as u64)))
             .size(z(78.))
@@ -343,7 +346,7 @@ fn wishlist_card<H: DmProfileHost>(app: &H, i: &Info, uid: Id, cx: &mut Context<
             .overflow_hidden()
             .cursor_pointer()
             .bg(c(tok(idx::BACKGROUND_MOD_SUBTLE)))
-            .on_click(open.clone())
+            .on_click(move |_, _, cx| e.update(cx, |a, cx| a.open_wishlist_item(uid, sku.clone(), cx)))
             .tooltip(tip(it.name.clone()))
             .children(it.image.clone().map(|u| img(u).size_full().object_fit(gpui::ObjectFit::Contain)))
     });
