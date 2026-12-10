@@ -107,7 +107,11 @@ pub fn render(app: &PhoenixApp, window: &mut Window, cx: &mut Context<PhoenixApp
             if crate::ui::call_view::private_split(app) {
                 d.children(crate::ui::call_view::render_private(app, phoenix_chat_ui::header::header(app, cx, false), window, cx))
             } else {
-                d.child(phoenix_chat_ui::header::header(app, cx, in_voice_panel)).children(crate::ui::dm_call::render(app, cx))
+                let header = match app.regions.as_ref().filter(|_| !in_voice_panel) {
+                    Some(r) => r.header(),
+                    None => phoenix_chat_ui::header::header(app, cx, in_voice_panel).into_any_element(),
+                };
+                d.child(header).children(crate::ui::dm_call::render(app, cx))
             }
         })
         .child(
@@ -150,7 +154,10 @@ pub fn render(app: &PhoenixApp, window: &mut Window, cx: &mut Context<PhoenixApp
                                 .children(panels::new_messages_bar(app, cx))
                                 .children(panels::jump_bar(app, cx)),
                         )
-                        .child(composer::render(app, window, cx))
+                        .child(match app.regions.as_ref().filter(|_| !in_voice_panel) {
+                            Some(r) => r.composer(),
+                            None => composer::render(app, window, cx),
+                        })
                         .children(panels::drop_overlay(app, file_drop::Zone::Chat, app.sel.channel, cx))
                         .children(crate::ui::forum::render(app, cx)),
                 )

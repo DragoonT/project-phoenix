@@ -12,6 +12,8 @@ pub enum Kind {
     Messages,
     Picker,
     Members,
+    Header,
+    Composer,
 }
 
 pub struct Region {
@@ -27,6 +29,8 @@ pub struct Regions {
     messages: Entity<Region>,
     picker: Entity<Region>,
     members: Entity<Region>,
+    header: Entity<Region>,
+    composer: Entity<Region>,
 }
 
 thread_local! {
@@ -51,6 +55,8 @@ impl Regions {
             messages: region(&app, Kind::Messages, cx),
             picker: region(&app, Kind::Picker, cx),
             members: region(&app, Kind::Members, cx),
+            header: region(&app, Kind::Header, cx),
+            composer: region(&app, Kind::Composer, cx),
         }
     }
 
@@ -77,9 +83,23 @@ impl Regions {
         place(&self.members, StyleRefinement::default().w(w).flex_none().h_full())
     }
 
+    pub fn header(&self) -> AnyElement {
+        place(&self.header, StyleRefinement::default().w_full().h(crate::theme::z(crate::theme::m::HEADER_H + 1.)).flex_none())
+    }
+
+    pub fn composer(&self) -> AnyElement {
+        let id = self.composer.entity_id();
+        USED.with_borrow_mut(|u| u.push(id));
+        self.composer.clone().cached_fit(fit_style(StyleRefinement::default())).into_any_element()
+    }
+
     pub fn picker(&self) -> AnyElement {
         place(&self.picker, StyleRefinement::default().absolute().inset_0())
     }
+}
+
+fn fit_style<S: Styled>(s: S) -> S {
+    s.w_full().flex_none().flex().flex_col()
 }
 
 fn place(view: &Entity<Region>, style: StyleRefinement) -> AnyElement {
@@ -97,10 +117,12 @@ pub fn begin_frame() -> bool {
 }
 
 pub fn notify_pane(app: &Entity<PhoenixApp>, cx: &mut App) {
-    let views = app.read(cx).regions.as_ref().map(|r| (r.pane.clone(), r.messages.clone()));
+    let views = app.read(cx).regions.as_ref().map(|r| (r.pane.clone(), r.messages.clone(), r.header.clone(), r.composer.clone()));
     match views {
-        Some((pane, messages)) => {
+        Some((pane, messages, header, composer)) => {
             messages.update(cx, |_, cx| cx.notify());
+            header.update(cx, |_, cx| cx.notify());
+            composer.update(cx, |_, cx| cx.notify());
             pane.update(cx, |_, cx| cx.notify());
         }
         None => app.update(cx, |_, cx| cx.notify()),
@@ -139,8 +161,17 @@ impl Render for Region {
             Kind::Pane => div().size_full().flex().child(crate::ui::home::main_pane(app, window, cx)).into_any_element(),
             Kind::Messages => crate::ui::chat::message_list(app, cx),
             Kind::Members => crate::ui::members::render(app, cx).into_any_element(),
+            Kind::Header => phoenix_chat_ui::header::header(app, cx, false).into_any_element(),
+            Kind::Composer => fit_style(div()).child(crate::ui::chat::composer::render(app, window, cx)).into_any_element(),
             Kind::Picker => div().size_full().children(crate::ui::pickers::cached_picker(app, window, cx)).into_any_element(),
         });
-        crate::media::lru::tracked(kind as usize + 1, crate::media::lru::scope(el)).into_any_element()
+        let el = match kind {
+            Kind::Composer => match crate::media::lru::chat() {
+                Some(cache) => fit_style(gpui::image_cache(cache)).child(el).into_any_element(),
+                None => el,
+            },
+            _ => crate::media::lru::scope(el),
+        };
+        crate::media::lru::tracked(kind as usize + 1, el).into_any_element()
     }
 }

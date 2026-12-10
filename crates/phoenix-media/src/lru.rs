@@ -35,7 +35,7 @@ thread_local! {
     static READY: RefCell<HashSet<u64>> = RefCell::new(HashSet::new());
 }
 
-const REGIONS: usize = 8;
+const REGIONS: usize = 16;
 
 fn laid_out(region: usize) -> u64 {
     LAID_OUT.with_borrow(|l| l.get(region).copied().unwrap_or(0))
