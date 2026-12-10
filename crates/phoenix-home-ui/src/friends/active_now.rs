@@ -274,41 +274,50 @@ fn now_card<H: FriendsHost>(app: &H, card_info: NowCard, cx: &mut Context<H>) ->
         .bg(c(Palette::BG_PRIMARY))
         .cursor_pointer()
         .on_click(cx.listener(move |a, _, _, cx| a.open_dm_with(user, cx)))
+        .tag(move || format!("active-now-card-{}", user.0))
         .child(
             div()
-                .p(z(16.))
-                .flex()
-                .items_center()
-                .gap(z(12.))
+                .h(z(68.))
+                .px(z(16.))
+                .pt(z(16.))
                 .group("active-card-head")
                 .bg(c(Palette::BG_MSG_HOVER))
                 .hover(|s| s.bg(c(Palette::BG_MOD_HOVER)))
-                .child(phoenix_ui_kit::avatar::avatar_with_status_deco(
-                    u,
-                    32.,
-                    app.presence_of(user),
-                    c(Palette::BG_PRIMARY),
-                    |d| d.bg(c(Palette::BG_MSG_HOVER)).group_hover("active-card-head", |s| s.bg(c(Palette::BG_MOD_HOVER))),
-                    H::deco_source(u),
-                ))
+                .tag(move || format!("active-now-head-{}", user.0))
                 .child(
                     div()
-                        .flex_1()
-                        .min_w_0()
+                        .flex()
+                        .items_center()
+                        .gap(z(12.))
+                        .child(phoenix_ui_kit::avatar::avatar_with_status_deco(
+                            u,
+                            32.,
+                            app.presence_of(user),
+                            c(Palette::BG_PRIMARY),
+                            |d| d.bg(c(Palette::BG_MSG_HOVER)).group_hover("active-card-head", |s| s.bg(c(Palette::BG_MOD_HOVER))),
+                            H::deco_source(u),
+                        ))
                         .child(
                             div()
-                                .text_size(z(16.))
-                                .line_height(z(20.))
-                                .font_weight(FontWeight::SEMIBOLD)
-                                .text_color(c(Palette::TEXT_NORMAL))
-                                .text_ellipsis()
-                                .child(title),
+                                .flex_1()
+                                .min_w_0()
+                                .child(
+                                    div()
+                                        .text_size(z(16.))
+                                        .line_height(z(20.))
+                                        .font_weight(FontWeight::SEMIBOLD)
+                                        .text_color(c(Palette::TEXT_NORMAL))
+                                        .text_ellipsis()
+                                        .child(title),
+                                )
+                                .when_some(sub, |d, sub| {
+                                    d.child(
+                                        div().text_size(z(14.)).line_height(z(18.)).text_color(c(Palette::TEXT_MUTED)).text_ellipsis().child(sub),
+                                    )
+                                }),
                         )
-                        .when_some(sub, |d, sub| {
-                            d.child(div().text_size(z(14.)).line_height(z(18.)).text_color(c(Palette::TEXT_MUTED)).text_ellipsis().child(sub))
-                        }),
-                )
-                .children(icon),
+                        .children(icon),
+                ),
         )
         .children(sections.into_iter().enumerate().map(|(i, s)| {
             div().when(i > 0, |d| d.border_t_1().border_color(c(tok(idx::BORDER_SUBTLE)))).child(s).into_any_element()
