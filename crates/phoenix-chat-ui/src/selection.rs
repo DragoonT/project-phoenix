@@ -182,18 +182,49 @@ pub fn note_image(msg: u64, index: usize, alt: SharedString) {
 
 pub fn selectable(msg: u64, block: usize, start: usize, text: SharedString, font: gpui::Font, color: Hsla) -> gpui::AnyElement {
     let len = text.len();
-    let run = TextRun { len, font, color, background_color: None, underline: None, strikethrough: None };
-    let st = gpui::StyledText::new(text).with_runs(highlight(msg, block, start, len, vec![run]));
+    let st = selectable_text(msg, block, start, text, font, color);
     let probe = probe(st.layout().clone(), msg, block, start, len);
     gpui::div().relative().child(st).child(probe).into_any_element()
 }
 
+pub fn selectable_parts(msg: u64, block: usize, start: usize, text: SharedString, font: gpui::Font, color: Hsla) -> [gpui::AnyElement; 2] {
+    let len = text.len();
+    let st = selectable_text(msg, block, start, text, font, color);
+    let probe = probe(st.layout().clone(), msg, block, start, len);
+    [st.into_any_element(), probe.into_any_element()]
+}
+
 pub fn inherited(msg: u64, block: usize, start: usize, text: SharedString) -> gpui::AnyElement {
     let len = text.len();
-    let bg = HighlightStyle { background_color: Some(selection_bg()), ..Default::default() };
-    let st = gpui::StyledText::new(text).with_highlights(range_in(msg, block, start, len).map(|r| (r, bg)));
+    let st = inherited_text(msg, block, start, text);
     let probe = probe(st.layout().clone(), msg, block, start, len);
     gpui::div().relative().child(st).child(probe).into_any_element()
+}
+
+pub fn inherited_text(msg: u64, block: usize, start: usize, text: SharedString) -> gpui::StyledText {
+    let len = text.len();
+    let bg = HighlightStyle { background_color: Some(selection_bg()), ..Default::default() };
+    gpui::StyledText::new(text).with_highlights(range_in(msg, block, start, len).map(|r| (r, bg)))
+}
+
+pub fn selectable_text(msg: u64, block: usize, start: usize, text: SharedString, font: gpui::Font, color: Hsla) -> gpui::StyledText {
+    let len = text.len();
+    let run = TextRun { len, font, color, background_color: None, underline: None, strikethrough: None };
+    gpui::StyledText::new(text).with_runs(highlight(msg, block, start, len, vec![run]))
+}
+
+pub fn probe_with(layout: TextLayout, msg: u64, block: usize, start: usize, len: usize, also: impl Fn(Bounds<Pixels>) + 'static) -> impl IntoElement {
+    canvas(
+        move |b, window, _| {
+            also(b);
+            let bounds = layout.bounds();
+            let view = window.current_view();
+            CELLS.with(|c| c.borrow_mut().push(Cell { msg, block, start, len, bounds, layout: layout.clone(), view }));
+        },
+        |_, _, _, _| {},
+    )
+    .absolute()
+    .inset_0()
 }
 
 pub fn ghost(msg: u64, block: usize, text: SharedString) -> gpui::AnyElement {

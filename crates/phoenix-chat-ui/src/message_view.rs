@@ -384,24 +384,30 @@ pub fn message<H: ChatViewHost>(
                 }
             })
             .on_mouse_down(gpui::MouseButton::Right, H::mv_open_author_menu(entity, msg))
-            .child(crate::message_ext::anchor_probe(id, crate::message_ext::NAME_ANCHOR))
+            .when(author_role_gradient.is_some(), |d| d.child(crate::message_ext::anchor_probe(id, crate::message_ext::NAME_ANCHOR)))
             .children(role_dot.map(|(col, gradient)| {
                 let hovered = H::mv_hovered(H::avatar_hover_key(2, msg.id.0));
                 div().flex_none().mr(z(4.)).child(phoenix_ui_kit::role_dot::role_dot(("msg-role-dot", id.0), col, gradient, hovered, fz(20.)))
             }))
-            .child({
+            .map(|d| {
                 let hovered = H::mv_hovered(H::avatar_hover_key(2, msg.id.0));
                 let motion = if hovered { Motion::Loop } else { Motion::Still };
                 selection::note(id.0, selection::AUTHOR_BLOCK, name.clone(), &[]);
                 selection::note_header(id.0, author.and_then(|u| u.tag.as_ref()).map(|t| t.0.as_ref()), if compact { &r.time_short } else { &r.time_full }, compact);
                 if author_role_gradient.is_none() {
-                    selection::inherited(id.0, selection::AUTHOR_BLOCK, 0, name)
+                    let len = name.len();
+                    let st = selection::inherited_text(id.0, selection::AUTHOR_BLOCK, 0, name);
+                    let probe = selection::probe_with(st.layout().clone(), id.0, selection::AUTHOR_BLOCK, 0, len, move |b| {
+                        crate::message_ext::note_author_anchor(id, crate::message_ext::NAME_ANCHOR, b)
+                    });
+                    d.child(st).child(probe)
                 } else {
-                    div()
-                        .relative()
-                        .child(selection::ghost(id.0, selection::AUTHOR_BLOCK, name.clone()))
-                        .child(H::mv_role_name(name, author, 16., app.selected_guild().is_some(), author_role_gradient, hovered, motion))
-                        .into_any_element()
+                    d.child(
+                        div()
+                            .relative()
+                            .child(selection::ghost(id.0, selection::AUTHOR_BLOCK, name.clone()))
+                            .child(H::mv_role_name(name, author, 16., app.selected_guild().is_some(), author_role_gradient, hovered, motion)),
+                    )
                 }
             })
     });
@@ -494,7 +500,7 @@ pub fn message<H: ChatViewHost>(
                             .text_size(fz(11.))
                             .text_color(tk(idx::TEXT_MUTED))
                             .tooltip(time_tooltip(ts))
-                            .child(selection::selectable(
+                            .children(selection::selectable_parts(
                                 id.0,
                                 selection::COMPACT_TIME_BLOCK,
                                 1,
@@ -602,7 +608,7 @@ pub fn message<H: ChatViewHost>(
                                 .font_weight(FontWeight::MEDIUM)
                                 .text_color(tk(idx::CHAT_TEXT_MUTED))
                                 .tooltip(time_tooltip(ts))
-                                .child(selection::selectable(
+                                .children(selection::selectable_parts(
                                     id.0,
                                     selection::TIME_BLOCK,
                                     selection::TIME_PREFIX,
