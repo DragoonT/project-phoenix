@@ -193,7 +193,14 @@ pub fn message<H: ChatViewHost>(
     let gif_only = msg.embeds.iter().all(|e| show_embed(&e)) && H::mv_hides_simple_embed_content(&msg.content, &msg.embeds);
     let mut text = div().flex().flex_col().min_w_0().tag(move || format!("message-content-{}", id.0));
     let has_text = !gif_only && !r.blocks.is_empty();
-    for (bi, b) in r.blocks.iter().enumerate().filter(|_| !gif_only) {
+    let single_plain = match r.blocks.as_slice() {
+        [RBlock::Text(t)] if !gif_only && !compact && !msg.edited && crate::rich_body::is_plain::<H>(t) => Some(t),
+        _ => None,
+    };
+    if let Some(t) = single_plain {
+        text = text.line_height(gpui::relative(1.375)).children(crate::rich_body::plain_parts::<H>(id, 0, t));
+    }
+    for (bi, b) in r.blocks.iter().enumerate().filter(|_| !gif_only && single_plain.is_none()) {
         let edited_here = (msg.edited && last_text == Some(bi) && bi + 1 == n_blocks).then_some(edited_at);
         match b {
             RBlock::Text(t) if compact && bi == 0 => {
