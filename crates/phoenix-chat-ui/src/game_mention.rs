@@ -280,7 +280,7 @@ mod tests {
         assert!(!go);
         assert_eq!(next, Some(Duration::from_millis(100)));
         assert_eq!(d.fire(ms(300), true), (true, None));
-        assert_eq!(d.call(ms(400)).0, true);
+        assert!(d.call(ms(400)).0);
         for i in 1..=5 {
             assert_eq!(d.call(ms(400 + i * 90)).0, i * 90 >= 500);
         }
