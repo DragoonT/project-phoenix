@@ -188,6 +188,7 @@ impl AudioEngine {
             );
         } else {
             tracing::warn!("no microphone: voice will be receive-only");
+            control.set_input_detected(Some(false));
         }
         if let Some((rate, ch)) = ofmt {
             let control = control.clone();
