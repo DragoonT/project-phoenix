@@ -1,6 +1,6 @@
 use gpui::{Context, FontWeight, IntoElement, ParentElement, SharedString, Styled, div, prelude::*};
 use phoenix_host::AppHost;
-use phoenix_theme::{generated::idx, m, z};
+use phoenix_theme::{generated::idx, m, space, z};
 use phoenix_ui_kit::{a11y, hover, tag::Tag as _};
 
 use crate::channel_list::t;
@@ -58,18 +58,18 @@ pub fn render<H: AppHost>(host: &H, cx: &mut Context<H>) -> impl IntoElement {
         .overflow_hidden()
         .h(z(m::USER_PANEL_H))
         .flex_none()
-        .px(z(14.))
+        .px(z(space::xs() + 4.))
         .flex()
         .items_center()
-        .gap(z(10.))
+        .gap(z(space::xs()))
         .when_some(host.account_nameplate(m::USER_PANEL_H), |d, l| d.child(l))
         .child(
             a11y::named(div().id("me"), gpui::Role::Button, || phoenix_i18n::t!("a11y.manage_profile"))
                 .flex_1()
                 .min_w_0()
-                .ml(z(-6.))
+                .ml(z(4. - space::xs()))
                 .py(z(5.))
-                .px(z(6.))
+                .px(z(space::xs() - 4.))
                 .flex()
                 .items_center()
                 .gap(z(8.))

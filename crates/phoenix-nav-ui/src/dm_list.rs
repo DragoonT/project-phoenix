@@ -1,6 +1,6 @@
 use gpui::{App, Entity, FontWeight, IntoElement, ParentElement, SharedString, Styled, div, prelude::*};
 use phoenix_home_ui::state::HomeView;
-use phoenix_theme::{Palette, c, generated::idx, z};
+use phoenix_theme::{Palette, c, generated::idx, space, z};
 use phoenix_ui_kit::{
     hover,
     icon::{Icon, icon},
@@ -137,8 +137,8 @@ pub fn top<H: RailHost>(entity: &Entity<H>, cx: &App) -> impl IntoElement {
                 .group("dm-header")
                 .h(z(24.))
                 .mr(z(8.))
-                .pl(z(20.))
-                .pr(z(6.))
+                .pl(z(space::md()))
+                .pr(z(space::xs() - 4.))
                 .pb(z(4.))
                 .flex()
                 .justify_between()
@@ -151,7 +151,7 @@ pub fn top<H: RailHost>(entity: &Entity<H>, cx: &App) -> impl IntoElement {
                 .hover(|s| s.text_color(t(idx::INTERACTIVE_TEXT_HOVER)))
                 .child({
                     let h = phoenix_i18n::t!("dm.header");
-                    phoenix_ui_kit::bidi::align(div().flex_1().min_w_0().mr(z(10.)).text_ellipsis(), &h).child(h)
+                    phoenix_ui_kit::bidi::align(div().flex_1().min_w_0().mr(z(space::xs())).text_ellipsis(), &h).child(h)
                 })
                 .child({
                     let btn = |id: &'static str, glyph: gpui::Svg| {

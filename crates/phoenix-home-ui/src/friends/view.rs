@@ -221,7 +221,7 @@ fn header<H: FriendsHost>(app: &H, cx: &mut Context<H>) -> impl IntoElement {
     div()
         .h(px(m::HEADER_H))
         .flex_none()
-        .pl(z(20.))
+        .pl(z(phoenix_theme::space::md()))
         .pr(z(8.))
         .py(z(8.))
         .flex()
