@@ -293,12 +293,13 @@ async fn connect(inner: Arc<Inner>, token: Secret, remember: bool) -> Result<Rea
     cfg.derived_qos = qos_store::load(token.expose());
     let (foregrounded, rtc_connected) = activity();
     cfg.qos = phoenix_api::gateway::QosPayload::new(foregrounded, rtc_connected);
-    let core = if remember || adding { None } else { tokio::task::spawn_blocking(snapshot::take_core).await.ok().flatten() };
-    if let Some(c) = &core {
-        cfg.resume = c.resume.clone();
+    let hint = if remember || adding || !snapshot::may_resume() { None } else { tokio::task::spawn_blocking(snapshot::resume_hint).await.ok().flatten() };
+    let identify = hint.is_some().then(|| cfg.clone());
+    if let Some(h) = &hint {
+        cfg.resume = Some(h.clone());
         phoenix_base::perf::mark("gateway_resume_attempt");
     }
-    let (gateway, mut rx) = Gateway::spawn(cfg);
+    let (mut gateway, mut rx) = Gateway::spawn(cfg);
     if let Err(e) = rest.get_me().await {
         gateway.shutdown();
         return Err(match e {
@@ -310,10 +311,15 @@ async fn connect(inner: Arc<Inner>, token: Secret, remember: bool) -> Result<Rea
         });
     }
     phoenix_base::perf::span("rest_get_me", t0);
-    if let Some(snapshot::Core { cache, ready, adapter, .. }) = core {
-        let data = convert::build_ready(&cache, &ready, &adapter.prefs);
-        phoenix_base::perf::span("resume_session_built", t0);
-        return Ok(start_session(&inner, rest, gateway, cache, &ready, adapter, rx, data));
+    if let (Some(h), Some(identify)) = (hint, identify) {
+        let core = tokio::task::spawn_blocking(move || snapshot::take_core(&h)).await.ok().flatten();
+        if let Some(snapshot::Core { cache, ready, adapter, .. }) = core {
+            let data = convert::build_ready(&cache, &ready, &adapter.prefs);
+            phoenix_base::perf::span("resume_session_built", t0);
+            return Ok(start_session(&inner, rest, gateway, cache, &ready, adapter, rx, data));
+        }
+        gateway.shutdown();
+        (gateway, rx) = Gateway::spawn(identify);
     }
     let cache = Cache::default();
 
@@ -341,6 +347,7 @@ async fn connect(inner: Arc<Inner>, token: Secret, remember: bool) -> Result<Rea
             return Err(e);
         }
     };
+    let _ = tokio::task::spawn_blocking(snapshot::settle).await;
 
     if adding {
         replace_session(&inner).await;

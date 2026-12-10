@@ -2,9 +2,13 @@
 use std::os::unix::fs::{DirBuilderExt, OpenOptionsExt};
 use std::{
     fs,
-    io::{BufRead, BufWriter, Write},
+    io::{BufWriter, Write},
     path::PathBuf,
-    sync::{Arc, Mutex, OnceLock, mpsc},
+    sync::{
+        Arc, Mutex, OnceLock,
+        atomic::{AtomicBool, Ordering},
+        mpsc,
+    },
     time::{Duration, SystemTime},
 };
 
@@ -202,11 +206,58 @@ pub struct Core {
 }
 
 type Ui = (ReadyData, Vec<AppEvent>);
+type Loaded = (Ui, Option<Core>);
+type HintRx = mpsc::Receiver<Option<ResumeState>>;
 
-fn load() -> Option<(Ui, Core)> {
+struct Stored {
+    ready: String,
+    supplemental: Option<String>,
+    journal: Option<Vec<u8>>,
+}
+
+fn read_all() -> Option<Stored> {
+    let ready = fs::read_to_string(file("READY")?).ok()?;
+    let supplemental = file("READY_SUPPLEMENTAL").and_then(|p| fs::read_to_string(p).ok());
+    let journal = journal_path().and_then(|p| fs::read(p).ok());
+    Some(Stored { ready, supplemental, journal })
+}
+
+fn journal_fresh() -> bool {
+    journal_path()
+        .and_then(|p| fs::metadata(p).ok())
+        .and_then(|m| m.modified().ok())
+        .and_then(|t| SystemTime::now().duration_since(t).ok())
+        .is_some_and(|age| age < RESUME_WINDOW)
+}
+
+fn last_seq(journal: &[u8]) -> Option<u64> {
+    journal_records(journal).filter_map(|(seq, _, _)| seq.parse::<u64>().ok().filter(|s| *s > 0)).last()
+}
+
+fn ready_head(raw: &str) -> Option<(String, Option<String>)> {
+    let head: std::collections::HashMap<String, &serde_json::value::RawValue> = serde_json::from_str(raw).ok()?;
+    let session_id = serde_json::from_str(head.get("session_id")?.get()).ok()?;
+    let resume_url = head.get("resume_gateway_url").map_or(Some(None), |v| serde_json::from_str(v.get()).ok())?;
+    Some((session_id, resume_url))
+}
+
+fn hint(fresh: bool, raw: &str, journal: Option<&[u8]>) -> Option<ResumeState> {
+    if !fresh || other_owner() {
+        return None;
+    }
+    let seq = last_seq(journal?)?;
+    let (session_id, resume_url) = ready_head(raw)?;
+    Some(ResumeState { session_id, resume_url, seq })
+}
+
+fn load(fresh: bool, hint_tx: mpsc::Sender<Option<ResumeState>>) -> Option<Loaded> {
     let t0 = std::time::Instant::now();
-    let raw = fs::read_to_string(file("READY")?).ok()?;
+    let Some(Stored { ready: raw, supplemental, journal }) = read_all() else {
+        let _ = hint_tx.send(None);
+        return None;
+    };
     phoenix_base::perf::span("snapshot_read", t0);
+    let _ = hint_tx.send(hint(fresh, &raw, journal.as_deref()));
     let GatewayEvent::Ready(ready) = parse_dispatch("READY", &raw) else { return None };
     phoenix_base::perf::span("snapshot_parsed", t0);
     drop(raw);
@@ -217,7 +268,7 @@ fn load() -> Option<(Ui, Core)> {
     let me = convert::id(ready.user.id);
     let mut adapter = Adapter::new(ready.user.id, convert::Prefs::from_ready(&ready));
     let mut people = Vec::new();
-    if let Some(sup) = file("READY_SUPPLEMENTAL").and_then(|p| fs::read_to_string(p).ok()) {
+    if let Some(sup) = supplemental {
         let ev = parse_dispatch("READY_SUPPLEMENTAL", &sup);
         if matches!(ev, GatewayEvent::ReadySupplemental(_)) {
             cache.apply(&ev);
@@ -225,7 +276,7 @@ fn load() -> Option<(Ui, Core)> {
             people.extend(presence_events(adapter.map(&cache, &ev)));
         }
     }
-    let (last_seq, fresh) = replay(&cache, &mut adapter, &mut people, me);
+    let last_seq = journal.and_then(|j| replay(&j, &cache, &mut adapter, &mut people, me));
     compact_people(&mut people, me);
     phoenix_base::perf::span("snapshot_replayed", t0);
     let data = convert::build_ready(&cache, &ready, &adapter.prefs);
@@ -239,7 +290,8 @@ fn load() -> Option<(Ui, Core)> {
         .then_some(last_seq)
         .flatten()
         .map(|seq| ResumeState { session_id: ready.session_id.clone(), resume_url: ready.resume_gateway_url.clone(), seq });
-    Some(((data, events), Core { cache, ready, adapter, resume }))
+    let core = resume.is_some().then(|| Core { cache, ready, adapter, resume });
+    Some(((data, events), core))
 }
 
 fn presence_events(events: Vec<AppEvent>) -> impl Iterator<Item = AppEvent> {
@@ -268,21 +320,23 @@ fn compact_people(people: &mut Vec<AppEvent>, me: Id) {
     people.shrink_to_fit();
 }
 
-fn replay(cache: &Cache, adapter: &mut Adapter, people: &mut Vec<AppEvent>, me: Id) -> (Option<u64>, bool) {
-    let Some(jp) = journal_path() else { return (None, false) };
-    let Ok(f) = fs::File::open(&jp) else { return (None, false) };
-    let fresh = f
-        .metadata()
-        .and_then(|m| m.modified())
-        .ok()
-        .and_then(|t| SystemTime::now().duration_since(t).ok())
-        .is_some_and(|age| age < RESUME_WINDOW);
+fn journal_lines(journal: &[u8]) -> impl Iterator<Item = Option<&str>> {
+    let body = journal.strip_suffix(b"\n").unwrap_or(journal);
+    let lines = (!journal.is_empty()).then(|| body.split(|b| *b == b'\n')).into_iter().flatten();
+    lines.map(|l| std::str::from_utf8(l.strip_suffix(b"\r").unwrap_or(l)).ok())
+}
+
+fn journal_records(journal: &[u8]) -> impl Iterator<Item = (&str, &str, &str)> {
+    journal_lines(journal).map_while(|line| {
+        let mut parts = line?.splitn(3, '\t');
+        Some((parts.next()?, parts.next()?, parts.next()?))
+    })
+}
+
+fn replay(journal: &[u8], cache: &Cache, adapter: &mut Adapter, people: &mut Vec<AppEvent>, me: Id) -> Option<u64> {
     let mut last = None;
     let mut compact_at = COMPACT_AT;
-    for line in std::io::BufReader::new(f).lines() {
-        let Ok(line) = line else { break };
-        let mut parts = line.splitn(3, '\t');
-        let (Some(seq), Some(name), Some(raw)) = (parts.next(), parts.next(), parts.next()) else { break };
+    for (seq, name, raw) in journal_records(journal) {
         for ev in expand(parse_dispatch(name, raw)) {
             cache.apply(&ev);
             let mapped = adapter.map(cache, &ev);
@@ -301,32 +355,45 @@ fn replay(cache: &Cache, adapter: &mut Adapter, people: &mut Vec<AppEvent>, me: 
             last = Some(s);
         }
     }
-    (last, fresh)
+    last
 }
 
 #[derive(Default)]
 struct Shared {
-    rx: Option<mpsc::Receiver<Option<(Ui, Core)>>>,
+    rx: Option<mpsc::Receiver<Option<Loaded>>>,
     ui: Option<Ui>,
     core: Option<Core>,
 }
 
 static SHARED: Mutex<Option<Shared>> = Mutex::new(None);
+static HINT: Mutex<Option<HintRx>> = Mutex::new(None);
+static FRESH: AtomicBool = AtomicBool::new(false);
 
 pub fn preload() {
+    FRESH.store(false, Ordering::Relaxed);
+    HINT.lock().unwrap_or_else(|e| e.into_inner()).take();
     if !exists() {
         return;
     }
+    let fresh = journal_fresh();
     let (tx, rx) = mpsc::channel();
+    let (hint_tx, hint_rx) = mpsc::channel();
     if std::thread::Builder::new()
         .name("phoenix-snapshot-load".into())
         .spawn(move || {
-            let _ = tx.send(load());
+            let _ = tx.send(load(fresh, hint_tx));
         })
         .is_ok()
     {
         *SHARED.lock().unwrap_or_else(|e| e.into_inner()) = Some(Shared { rx: Some(rx), ..Default::default() });
+        *HINT.lock().unwrap_or_else(|e| e.into_inner()) = Some(hint_rx);
+        FRESH.store(fresh, Ordering::Relaxed);
     }
+}
+
+pub fn resume_hint() -> Option<ResumeState> {
+    let rx = HINT.lock().unwrap_or_else(|e| e.into_inner()).take()?;
+    rx.recv().ok().flatten()
 }
 
 fn with_loaded<T>(f: impl FnOnce(&mut Shared) -> Option<T>) -> Option<T> {
@@ -336,7 +403,7 @@ fn with_loaded<T>(f: impl FnOnce(&mut Shared) -> Option<T>) -> Option<T> {
         && let Ok(Some((ui, core))) = rx.recv()
     {
         sh.ui = Some(ui);
-        sh.core = Some(core);
+        sh.core = core;
     }
     f(sh)
 }
@@ -345,8 +412,19 @@ pub fn take() -> Option<Ui> {
     with_loaded(|s| s.ui.take())
 }
 
-pub fn take_core() -> Option<Core> {
-    with_loaded(|s| s.core.take()).filter(|c| c.resume.is_some())
+pub fn may_resume() -> bool {
+    FRESH.load(Ordering::Relaxed)
+}
+
+pub fn settle() {
+    with_loaded(|s| {
+        s.core = None;
+        Some(())
+    });
+}
+
+pub fn take_core(hint: &ResumeState) -> Option<Core> {
+    with_loaded(|s| s.core.take()).filter(|c| c.resume.as_ref().is_some_and(|r| r.session_id == hint.session_id && r.resume_url == hint.resume_url && r.seq == hint.seq))
 }
 
 #[cfg(test)]
@@ -391,6 +469,56 @@ mod tests {
             })
             .collect();
         assert_eq!(got, ["p1:Idle", "reset", "p1:Online", "n2:None", "p2:Idle"]);
+    }
+
+    #[test]
+    fn journal_lines_match_buffered_line_reading() {
+        use std::io::BufRead;
+        let cases: [&[u8]; 6] = [b"", b"\n", b"1\tA\t{}\n2\tB\t{}\n", b"1\tA\t{}\r\n2\tB\t{\"x\":1}", b"1\tA\t{}\n\n3\tC\t{}\n", b"1\tA\t{}\n2\tB\t\xff\n3\tC\t{}\n"];
+        for bytes in cases {
+            let mut want = Vec::new();
+            for line in std::io::Cursor::new(bytes).lines() {
+                match line {
+                    Ok(l) => want.push(Some(l)),
+                    Err(_) => {
+                        want.push(None);
+                        break;
+                    }
+                }
+            }
+            let mut got = Vec::new();
+            for line in journal_lines(bytes) {
+                got.push(line.map(str::to_owned));
+                if line.is_none() {
+                    break;
+                }
+            }
+            assert_eq!(got, want, "{bytes:?}");
+        }
+    }
+
+    #[test]
+    fn last_seq_stops_where_the_replay_stops() {
+        assert_eq!(last_seq(b""), None);
+        assert_eq!(last_seq(b"0\tREADY_X\t{}\n"), None);
+        assert_eq!(last_seq(b"5\tA\t{}\n7\tB\tnot json\n0\tC\t{}\n"), Some(7));
+        assert_eq!(last_seq(b"5\tA\t{}\nbroken line\n9\tB\t{}\n"), Some(5));
+        assert_eq!(last_seq(b"5\tA\t{}\n8\tB\t\xff\n9\tC\t{}\n"), Some(5));
+        assert_eq!(last_seq(b"5\tA\t{}\n12\tB\t{\"partial"), Some(12));
+        let records: Vec<_> = journal_records(b"1\tA\t{\"a\":\"x\ty\"}\n2\tB\t{}\n").collect();
+        assert_eq!(records, [("1", "A", "{\"a\":\"x\ty\"}"), ("2", "B", "{}")]);
+    }
+
+    #[test]
+    fn ready_head_matches_the_full_ready_parse() {
+        let raw = r#"{"v":9,"user":{"id":"1","username":"a","discriminator":"0"},"guilds":[{"id":"2","name":"x"}],"session_id":"abc","resume_gateway_url":"wss://r.example"}"#;
+        assert_eq!(ready_head(raw), Some(("abc".into(), Some("wss://r.example".into()))));
+        if let GatewayEvent::Ready(r) = parse_dispatch("READY", raw) {
+            assert_eq!(ready_head(raw), Some((r.session_id.clone(), r.resume_gateway_url.clone())));
+        }
+        assert_eq!(ready_head(r#"{"session_id":"abc"}"#), Some(("abc".into(), None)));
+        assert_eq!(ready_head(r#"{"session_id":"abc","resume_gateway_url":null}"#), Some(("abc".into(), None)));
+        assert_eq!(ready_head(r#"{"user":{}}"#), None);
     }
 
     #[test]
