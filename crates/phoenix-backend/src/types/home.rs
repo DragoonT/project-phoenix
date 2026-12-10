@@ -155,6 +155,7 @@ pub enum NavRequest {
     CloseDm(Id),
     MessageRequest { channel: Id, accept: bool },
     RejectMessageRequests(Vec<Id>),
+    MessageRequestPreviews(Vec<Id>),
     AckChannel(Id),
     AckGuilds(Vec<Id>),
     Mute { guild: Option<Id>, channel: Option<Id>, muted: bool, secs: Option<u32> },
@@ -172,4 +173,5 @@ pub enum NavReply {
     Channel(Channel),
     Json(serde_json::Value),
     Relationships { records: Vec<Relationship>, users: Vec<phoenix_model::User> },
+    Previews(Vec<(Id, Option<phoenix_model::Message>)>),
 }

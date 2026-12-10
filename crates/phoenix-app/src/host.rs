@@ -263,6 +263,11 @@ impl AppHost for PhoenixApp {
         PhoenixApp::report_message(self, channel, msg, cx);
     }
 
+    fn report_spam_request(&mut self, channel: Id, msg: Id, cx: &mut Context<Self>) {
+        use crate::discord_backend::convert::sf;
+        self.open_report(phoenix_api::rest::reporting::ReportTarget::FirstDm { channel: sf(channel), message: sf(msg) }, cx);
+    }
+
     fn toggle_channel_pin(&mut self, channel: Id, cx: &mut Context<Self>) {
         PhoenixApp::toggle_channel_pin(self, channel, cx);
     }

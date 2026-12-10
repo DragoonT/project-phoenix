@@ -787,6 +787,10 @@ pub async fn request(rest: RestClient, req: NavRequest) -> Result<NavReply, Back
             }
             NavReply::Done
         }
+        NavRequest::MessageRequestPreviews(ids) => {
+            let v = call(Method::GET, preview_path(&ids), None).await?;
+            NavReply::Previews(previews(&ids, &v))
+        }
         NavRequest::CloseDm(ch) => {
             call(Method::DELETE, format!("/channels/{}?silent=false", sf(ch)), None).await?;
             NavReply::Done
@@ -887,6 +891,29 @@ pub fn rel_request(user: u64, action: &RelAction) -> (Method, String, Option<Val
 pub fn message_request_call(channel: u64, accept: bool) -> (Method, String, Option<Value>) {
     let path = format!("/channels/{channel}/recipients/@me");
     if accept { (Method::PUT, path, Some(json!({ "consent_status": 2 }))) } else { (Method::DELETE, path, None) }
+}
+
+pub fn preview_path(ids: &[Id]) -> String {
+    let q: Vec<String> = ids.iter().map(|i| format!("channel_ids={}", i.0)).collect();
+    format!("/users/@me/message-requests/supplemental-data?{}", q.join("&"))
+}
+
+pub fn previews(ids: &[Id], v: &Value) -> Vec<(Id, Option<phoenix_model::Message>)> {
+    let mut out: Vec<(Id, Option<phoenix_model::Message>)> = ids.iter().map(|i| (*i, None)).collect();
+    for e in v.as_array().into_iter().flatten() {
+        let Some(ch) = e.get("channel_id").and_then(snowflake) else { continue };
+        let msg = e.get("message_preview").filter(|m| m.is_object()).and_then(|m| {
+            let mut m = m.clone();
+            if m.get("channel_id").is_none_or(Value::is_null) {
+                m["channel_id"] = json!(ch.to_string());
+            }
+            serde_json::from_value::<api::Message>(m).ok()
+        });
+        if let Some(slot) = out.iter_mut().find(|(i, _)| i.0 == ch) {
+            slot.1 = msg.map(|m| convert::message(&m));
+        }
+    }
+    out
 }
 
 pub fn reject_batches(ids: &[Id]) -> Vec<(Method, String, Option<Value>)> {
@@ -992,6 +1019,20 @@ mod rel_tests {
         let (m, p, b) = rel_request(0, &RelAction::AddByTag { tag: "wumpus".into(), note: Some("hey".into()) });
         assert_eq!((m, p.as_str()), (Method::POST, "/users/@me/relationships"));
         assert_eq!(b, Some(json!({ "username": "wumpus", "discriminator": null, "note": "hey" })));
+    }
+
+    #[test]
+    fn message_request_previews_follow_the_supplemental_data() {
+        assert_eq!(preview_path(&[Id(5), Id(9)]), "/users/@me/message-requests/supplemental-data?channel_ids=5&channel_ids=9");
+        let v = json!([
+            { "channel_id": "5", "message_preview": { "id": "77", "content": "hello there", "timestamp": "2026-12-10T10:00:00+00:00", "author": { "id": "3", "username": "someone" } } },
+            { "channel_id": "8", "message_preview": null }
+        ]);
+        let p = previews(&[Id(5), Id(9)], &v);
+        assert_eq!(p.len(), 2);
+        let m = p[0].1.as_ref().expect("preview");
+        assert_eq!((p[0].0, m.id, m.channel, m.author, m.content.as_ref()), (Id(5), Id(77), Id(5), Id(3), "hello there"));
+        assert!(p[1].1.is_none());
     }
 
     #[test]
