@@ -1059,9 +1059,57 @@ pub fn build_ready(cache: &Cache, ready: &Ready, prefs: &Prefs) -> ReadyData {
     }
 }
 
+struct ListConv {
+    row: phoenix_backend::types::presence::ListEntry,
+    acts: Option<(Id, Vec<phoenix_backend::types::presence::Activity>)>,
+    member: Option<(phoenix_model::Member, phoenix_model::User)>,
+}
+
+#[derive(Clone)]
+struct ListSlot {
+    item: MemberListItem,
+    conv: std::sync::OnceLock<std::sync::Arc<ListConv>>,
+}
+
+impl ListSlot {
+    fn new(item: &MemberListItem) -> Self {
+        Self { item: item.clone(), conv: std::sync::OnceLock::new() }
+    }
+
+    fn conv(&self, guild: api::GuildId) -> &ListConv {
+        self.conv.get_or_init(|| {
+            let (row, acts) = crate::presence_parse::list_row(Some(&self.item));
+            let member = match &self.item {
+                MemberListItem::Member(m) => m.member.user.as_ref().map(|u| {
+                    let p = m.presence.as_ref();
+                    if let Some(p) = p {
+                        phoenix_backend::mobile_status::note_value(u.id.0, p);
+                    }
+                    let member = phoenix_model::Member {
+                        user: id(u.id),
+                        roles: m.member.roles.iter().copied().map(id).collect(),
+                        presence: presence(p.and_then(|p| p.get("status")).and_then(Value::as_str).unwrap_or("offline")),
+                        activity: p.and_then(|p| p.get("activities")).and_then(Value::as_array).and_then(|a| activity(a)),
+                        nick: m.member.nick.as_deref().filter(|n| !n.is_empty()).map(|n| collapse_ws(n).into()),
+                        avatar: member_avatar_url(guild, u.id, &m.member),
+                        decoration: member_decoration_url(&m.member),
+                        nameplate: member_nameplate(&m.member),
+                        joined_at: joined_unix(&m.member),
+                        rejoined: m.member.flags & 1 != 0,
+                        premium_since: premium_unix(&m.member),
+                    };
+                    (member, user(u))
+                }),
+                MemberListItem::Group { .. } => None,
+            };
+            std::sync::Arc::new(ListConv { row, acts, member })
+        })
+    }
+}
+
 #[derive(Default)]
 struct MemberList {
-    items: Vec<Option<MemberListItem>>,
+    items: Vec<Option<ListSlot>>,
 }
 
 impl MemberList {
@@ -1077,17 +1125,17 @@ impl MemberList {
                     let start = range[0] as usize;
                     self.ensure(start + items.len());
                     for (i, it) in items.iter().enumerate() {
-                        self.items[start + i] = Some(it.clone());
+                        self.items[start + i] = Some(ListSlot::new(it));
                     }
                 }
                 MemberListOp::Insert { index, item } => {
                     let i = (*index as usize).min(self.items.len());
-                    self.items.insert(i, Some(item.clone()));
+                    self.items.insert(i, Some(ListSlot::new(item)));
                 }
                 MemberListOp::Update { index, item } => {
                     let i = *index as usize;
                     self.ensure(i + 1);
-                    self.items[i] = Some(item.clone());
+                    self.items[i] = Some(ListSlot::new(item));
                 }
                 MemberListOp::Delete { index } => {
                     let i = *index as usize;
@@ -1104,36 +1152,33 @@ impl MemberList {
             }
         }
     }
+
+    fn rows(&self, guild: api::GuildId) -> (Vec<phoenix_backend::types::presence::ListEntry>, Vec<(Id, Vec<phoenix_backend::types::presence::Activity>)>) {
+        let (mut rows, mut acts) = (Vec::with_capacity(self.items.len()), Vec::new());
+        for slot in &self.items {
+            match slot {
+                Some(ListSlot { item: item @ MemberListItem::Group { .. }, .. }) => rows.push(crate::presence_parse::list_row(Some(item)).0),
+                Some(slot) => {
+                    let c = slot.conv(guild);
+                    rows.push(c.row.clone());
+                    acts.extend(c.acts.clone());
+                }
+                None => rows.push(phoenix_backend::types::presence::ListEntry::Loading),
+            }
+        }
+        (rows, acts)
+    }
+
     fn members(&self, guild: api::GuildId) -> (Vec<phoenix_model::Member>, Vec<phoenix_model::User>) {
         let mut seen = HashSet::new();
         let (mut ms, mut us) = (Vec::new(), Vec::new());
-        for it in self.items.iter().flatten() {
-            let MemberListItem::Member(m) = it else { continue };
-            let Some(u) = &m.member.user else { continue };
-            if !seen.insert(u.id.0) {
+        for slot in self.items.iter().flatten().filter(|s| matches!(s.item, MemberListItem::Member(_))) {
+            let Some((m, u)) = &slot.conv(guild).member else { continue };
+            if !seen.insert(m.user.0) {
                 continue;
             }
-            us.push(user(u));
-            let p = m.presence.as_ref();
-            if let Some(p) = p {
-                phoenix_backend::mobile_status::note_value(u.id.0, p);
-            }
-            ms.push(phoenix_model::Member {
-                user: id(u.id),
-                roles: m.member.roles.iter().copied().map(id).collect(),
-                presence: presence(p.and_then(|p| p.get("status")).and_then(Value::as_str).unwrap_or("offline")),
-                activity: p
-                    .and_then(|p| p.get("activities"))
-                    .and_then(Value::as_array)
-                    .and_then(|a| activity(a)),
-                nick: m.member.nick.as_deref().filter(|n| !n.is_empty()).map(|n| collapse_ws(n).into()),
-                avatar: member_avatar_url(guild, u.id, &m.member),
-                decoration: member_decoration_url(&m.member),
-                nameplate: member_nameplate(&m.member),
-                joined_at: joined_unix(&m.member),
-                rejoined: m.member.flags & 1 != 0,
-                premium_since: premium_unix(&m.member),
-            });
+            us.push(u.clone());
+            ms.push(m.clone());
         }
         (ms, us)
     }
@@ -1236,7 +1281,7 @@ impl Adapter {
         let list = lists.entry(l.id.clone()).or_default();
         list.apply(&l.ops);
         for it in list.items.iter_mut().flatten() {
-            if let MemberListItem::Group { id: gid, count } = it
+            if let MemberListItem::Group { id: gid, count } = &mut it.item
                 && let Some(g) = l.groups.iter().find(|g| &g.id == gid)
             {
                 *count = g.count;
@@ -1277,7 +1322,7 @@ impl Adapter {
 
     fn emit_list(&self, cache: &Cache, guild: api::GuildId, out: &mut Vec<AppEvent>) {
         let Some(list) = self.shown_list(guild.0) else { return };
-        let (rows, acts) = crate::presence_parse::list_rows(list.items.iter());
+        let (rows, acts) = list.rows(guild);
         self.emit_members(cache, guild, out);
         let me = id(self.me);
         out.extend(acts.into_iter().filter(|(user, _)| *user != me).map(|(user, activities)| AppEvent::Activities { user, activities }));

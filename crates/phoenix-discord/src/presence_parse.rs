@@ -101,38 +101,41 @@ pub fn status_str(p: Presence) -> &'static str {
 pub fn list_rows<'a>(items: impl Iterator<Item = &'a Option<MemberListItem>>) -> (Vec<ListEntry>, Vec<(Id, Vec<Activity>)>) {
     let (mut rows, mut acts) = (Vec::new(), Vec::new());
     for it in items {
-        match it {
-            None => rows.push(ListEntry::Loading),
-            Some(MemberListItem::Group { id, count }) => {
-                rows.push(ListEntry::Group { id: id.clone().into(), count: *count })
-            }
-            Some(MemberListItem::Member(m)) => {
-                let Some(u) = &m.member.user else {
-                    rows.push(ListEntry::Loading);
-                    continue;
-                };
-                let p = m.presence.as_ref();
-                let a = p.and_then(|p| p.get("activities")).and_then(Value::as_array).map(|a| parse_activities(a)).unwrap_or_default();
-                let status = p.and_then(|p| p.get("status")).and_then(Value::as_str).unwrap_or("offline");
-                let uid = Id(u.id.0);
-                rows.push(ListEntry::Member(Member {
-                    user: uid,
-                    roles: m.member.roles.iter().map(|r| Id(r.0)).collect(),
-                    presence: crate::convert::presence(status),
-                    activity: summary(&a),
-                    nick: None,
-                    avatar: None,
-                    decoration: None,
-                    nameplate: crate::convert::member_nameplate(&m.member),
-                    joined_at: m.member.joined_at.as_deref().and_then(iso_to_unix),
-                    rejoined: m.member.flags & 1 != 0,
-                    premium_since: m.member.premium_since.as_deref().and_then(iso_to_unix),
-                }, m.member.nick.clone().filter(|n| !n.is_empty()).map(Into::into)));
-                acts.push((uid, a));
-            }
-        }
+        let (row, act) = list_row(it.as_ref());
+        rows.push(row);
+        acts.extend(act);
     }
     (rows, acts)
+}
+
+pub fn list_row(item: Option<&MemberListItem>) -> (ListEntry, Option<(Id, Vec<Activity>)>) {
+    let m = match item {
+        None => return (ListEntry::Loading, None),
+        Some(MemberListItem::Group { id, count }) => return (ListEntry::Group { id: id.clone().into(), count: *count }, None),
+        Some(MemberListItem::Member(m)) => m,
+    };
+    let Some(u) = &m.member.user else { return (ListEntry::Loading, None) };
+    let p = m.presence.as_ref();
+    let a = p.and_then(|p| p.get("activities")).and_then(Value::as_array).map(|a| parse_activities(a)).unwrap_or_default();
+    let status = p.and_then(|p| p.get("status")).and_then(Value::as_str).unwrap_or("offline");
+    let uid = Id(u.id.0);
+    let row = ListEntry::Member(
+        Member {
+            user: uid,
+            roles: m.member.roles.iter().map(|r| Id(r.0)).collect(),
+            presence: crate::convert::presence(status),
+            activity: summary(&a),
+            nick: None,
+            avatar: None,
+            decoration: None,
+            nameplate: crate::convert::member_nameplate(&m.member),
+            joined_at: m.member.joined_at.as_deref().and_then(iso_to_unix),
+            rejoined: m.member.flags & 1 != 0,
+            premium_since: m.member.premium_since.as_deref().and_then(iso_to_unix),
+        },
+        m.member.nick.clone().filter(|n| !n.is_empty()).map(Into::into),
+    );
+    (row, Some((uid, a)))
 }
 
 pub fn catalog_badge_id(legacy: &str) -> Option<u64> {
