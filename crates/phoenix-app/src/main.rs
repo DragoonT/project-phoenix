@@ -8,12 +8,13 @@ use phoenix_app::{assets::Assets, backend::Backend, discord_backend::DiscordBack
 static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 
 fn main() {
+    phoenix_app::perf::start();
     phoenix_app::logging::init();
     phoenix_app::hwaccel::apply_at_startup();
     let prefs = phoenix_app::ui::settings::LocalPrefs::load();
     phoenix_app::automation::set_allowed(prefs.mcp_automation());
     phoenix_app::actions::guard::set_writes_enabled(prefs.protected_writes());
-    phoenix_app::perf::start();
+    phoenix_app::perf::mark("prefs_loaded");
     phoenix_app::autostart::refresh();
     let mock = std::env::var("PHOENIX_MOCK").is_ok_and(|v| !v.is_empty() && v != "0");
     if phoenix_api::rest::guard::env_agent_session() {
@@ -48,7 +49,9 @@ fn main() {
         let _ = links.unbounded_send(phoenix_app::deeplink::Message { token: None, url: link.url });
     }
     phoenix_desktop::splash::preload();
+    phoenix_app::perf::mark("platform_start");
     let app = gpui_platform::application().with_assets(Assets);
+    phoenix_app::perf::mark("platform_ready");
     app.on_open_urls(move |urls| {
         for url in urls {
             let _ = links.unbounded_send(phoenix_app::deeplink::Message { token: None, url: Some(url) });
@@ -60,6 +63,7 @@ fn main() {
         phoenix_app::ui::boot::enable();
         phoenix_app::sounds::init();
         phoenix_app::notifications::go_live();
+        phoenix_app::perf::mark("services_started");
         let backend: Arc<dyn Backend> = if mock {
             phoenix_app::demo_account::start_offline();
             cx.set_http_client(phoenix_app::demo_media::client());
@@ -69,6 +73,7 @@ fn main() {
             cx.set_http_client(Arc::new(phoenix_app::media::cache::CachingHttpClient::new(b.http_client())));
             Arc::new(b)
         };
+        phoenix_app::perf::mark("backend_created");
         let splash = phoenix_desktop::splash::open(cx);
         phoenix_app::perf::mark("splash_opened");
         cx.spawn(async move |cx| {
