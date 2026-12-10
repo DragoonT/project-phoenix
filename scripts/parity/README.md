@@ -38,3 +38,7 @@ Menu and popout widths follow their labels, so the demo must show the same entri
 ## Labels in `ui_tree`
 
 Buttons (`button-*`), setting rows (`setting-row-<slug>`, its `-title` and `-desc`) and descriptions written with `desc_text` (`setting-desc-<slug>`) carry their displayed text in the `text` field of `ui_tree`, so `by: "text"` rules can pair them. Nothing is recorded when automation is off.
+
+## Rows kept twice (`check_duplicates.py`)
+
+The integrator resolves a conflict in a parity doc with a union merge, which keeps both versions of a table row edited on both sides. `python3 scripts/parity/check_duplicates.py [files…]` (default: every `docs/parity/*.md`) prints each row that repeats an earlier row of the same table and exits 1 when it finds one. Two rows are the same when their first two cells match and their third cell is either identical or longer than 30 characters on both sides; a short third cell is a property column (`width`, `gap / padding`, `shadow`), so rows such as `menu | same | border / radius / bg` and `menu | same | shadow` stay apart. Keep the measured or the most recent version (`git log -L` on each line) and delete the other.
