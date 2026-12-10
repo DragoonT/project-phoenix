@@ -299,6 +299,8 @@ Game shop header against `vanilla-game-shop.json` (2026-12-09, live CSS `1a8010c
 
 ## Captures still needed
 
+Taken 2026-12-10: `vanilla-friends-online-activity.json` (Friends › Online, Active Now column with a voice card and game and app activity cards). Still missing: completed quest bar and checkout.
+
 These open rows have no reference dump yet, so `compare_dumps.py` cannot measure them. Each capture is a DOM dump (`.json` + `.png`, same dumper as the other `vanilla-*` files) taken at 1280×700, dpr 1.5, client zoom 125 %, saved to `/mnt/windata/project-phoenix/dumps`. All are read-only: no click that buys, claims, enrols or saves, no hover or opening of unread items, and no launcher (rocket) button.
 
 Taken 2026-12-09 on the official client (read-only, no purchase, no acknowledgement): `vanilla-quests-home.json`, `vanilla-quests-home-hover.json`, `vanilla-shop-promotion.json` (12 Days of Discord running), `vanilla-shop-narrow.json` (1280 wide, More menu open with Game Shops expanded), `vanilla-game-shop.json` (Marvel Rivals), `vanilla-shop-collection.json` (12 Days collection), `vanilla-shop-orbs.json`, `vanilla-shop-catalog.json` (Browse tab, bonus), `vanilla-nitro-whats-new.json`. Still missing: completed quest bar (no completed unclaimed quest), checkout (not opened, it starts a payment flow), friends online activity card.

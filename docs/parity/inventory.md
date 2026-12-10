@@ -208,6 +208,8 @@ Captures privées dans `/mnt/windata/project-phoenix/compare/inventory/`.
 
 ## Captures still needed (2026-12-09)
 
+Taken 2026-12-10 (read only, no voice call): `vanilla-boost-modal.json` (server name menu › Boost de serveur on a guild without boosts, purchase unavailable on the account) and `vanilla-schedule-modal.json` (opened from a DM composer, calendar open on December 2026). Both are in `dump_map.json` with notes and no pairs yet. `vanilla-announcement-send-menu.json` is still missing (no announcement composer open).
+
 The ⚠ rows of this page have no reference dump that `compare_dumps.py` can pair one-to-one with the Phoenix `ui_tree`. Each capture is a DOM dump (`.json` + `.png`, same dumper as the `vanilla-*` files) at 1280×700, dpr 1.5, client zoom 125 %, saved to `/mnt/windata/project-phoenix/dumps`. Read-only: open, dump, close with Escape, never confirm or save. Captures that need no navigation come first.
 
 Taken 2026-12-09: `vanilla-quests-home.json`, `vanilla-quests-claimed.json`, `vanilla-discovery-home.json`, `vanilla-discovery-category.json` (Gaming), `vanilla-app-directory.json`, `vanilla-app-profile.json`. Opening a game shop sends `POST /partner-sdk/applications/{id}/storefront/skus/{sku}/eligibility` (a check, no account change).

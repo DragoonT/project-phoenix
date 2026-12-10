@@ -546,6 +546,8 @@ Demo renders: `views modal-onboarding`, `modal-onboarding-q`, `modal-onboarding-
 
 ## Captures still needed for the ❌ behaviour rows (2026-12-09)
 
+Taken 2026-12-10: item 6 in part, `vanilla-guild-channel-hover.json` (unmuted read row hovered; the icon keeps oklab(0.5847 …) at opacity 1 as at rest; no muted row was visible on that guild). Not possible on 2026-12-10: 7 (no quest in progress), 8 (no read guild tested offers « Tag du serveur » in its menu), 9 (no boost goal bar on the guild opened), 10 (rail tooltips only show voice rows without stream or activity), 11 (favorites view not open).
+
 None of these states exists in the current dumps, so the rows stay ❌ until a CDP pass takes them. Rules for every capture: `flock /tmp/discord-cdp-driver.lock`, never switch channel in the client (ack), so a capture happens only on the route the user already has open, or in the test channel 〢💬・phoenix (`/channels/1369382919948210248/1576039645127385188`, writes allowed, 30 s between sends) when the state needs messages. Save each dump as `/mnt/windata/project-phoenix/dumps/<name>.json` with the usual dump script (nodes, boxes, computed styles, `svg` strings), viewport 1280×700, page zoom as found, plus a `Page.captureScreenshot` PNG of the same instant. For moving states also save a screencast (about 30 fps) for the frame comparison.
 
 Taken 2026-12-09: item 5, `vanilla-guild-heights-under-panel.json`.

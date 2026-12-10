@@ -580,6 +580,8 @@ Client: account popout from the user panel avatar, status submenu by hovering «
 
 ## Captures still needed
 
+Taken 2026-12-10: `vanilla-profile-popout-decoration.json` (member with an avatar decoration, a nameplate and a profile effect, opened from the member list) and `vanilla-members-nameplate.json` (two nameplated rows with decorations). `vanilla-dm-profile-panel-voice.json` is still missing: it needs an open DM whose peer sits in a guild voice channel.
+
 Rows below have no reference dump that shows the measured state. Each capture is read-only on the official client (no click that writes, no channel change), saved as a DOM dump (`nodes` with `box` and computed `style`) plus a PNG at dpr 1.5, 1280×700, into `/mnt/windata/project-phoenix/dumps`.
 
 | row | dump name | state to capture | nodes the row needs |

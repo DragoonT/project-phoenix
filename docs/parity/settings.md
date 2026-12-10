@@ -512,6 +512,8 @@ Fixes made from the dumps for the rows still ⚠ in this file; the rows are tied
 
 ### Captures still needed
 
+Taken 2026-12-10: fresh `vanilla-settings-05-Nitro.json` and `vanilla-settings-16-3.json` after the seasonal gift offer ended (no gift card above the hero), older copies kept with the `.1012` suffix. The other rows below still need another account, a write or a resize.
+
 Rows that no current dump can close. Each spec gives the client state to dump (same 1280x700 window, dpr 1.5, Midnight theme, French locale, read only) and the Phoenix side to compare.
 
 | row | why the current dumps cannot close it | capture spec |

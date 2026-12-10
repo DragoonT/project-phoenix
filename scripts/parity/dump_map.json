@@ -5093,7 +5093,8 @@
     }
    ],
    "rows": [],
-   "pairs": []
+   "pairs": [],
+   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; retaken after the seasonal gift offer ended (no gift card above the hero), previous copy kept as vanilla-settings-05-Nitro.1012.json"
   },
   "vanilla-settings-05b-Nitro-loaded.json": {
    "scene": "settings",
@@ -5696,7 +5697,8 @@
      "wait": 0.6
     }
    ],
-   "pairs": []
+   "pairs": [],
+   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; retaken after the seasonal gift offer ended, page at scroll 0 with « Utiliser des codes » selected, previous copy kept as vanilla-settings-16-3.1012.json"
   },
   "vanilla-settings-profile-editor-activity.json": {
    "scene": "settings",
@@ -9633,6 +9635,101 @@
     "PHX_MOCK_PARITY_CALL": "1",
     "PHX_MOCK_PARITY_TARGET_SIZE": "1"
    }
+  },
+  "vanilla-friends-online-activity.json": {
+   "scene": "home",
+   "steps": [
+    {
+     "tool": "click",
+     "id": "friends-tab-online",
+     "wait": 0.8
+    }
+   ],
+   "pairs": [
+    {
+     "phoenix": "friends-active-now",
+     "dump": {
+      "cls": "nowPlayingColumn_zrUwGA"
+     }
+    }
+   ],
+   "view": "Friends > Online with the Active Now column (voice card, game and app activities)",
+   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; the column shows a friend in a guild voice channel (voice card with avatars), plus VLC, GTA V and Visual Studio Code activity cards"
+  },
+  "vanilla-members-nameplate.json": {
+   "scene": "guild-chat",
+   "steps": [],
+   "pairs": [
+    {
+     "phoenix": "members",
+     "dump": {
+      "cls": "membersWrap_"
+     }
+    }
+   ],
+   "view": "Member list rows with nameplates and avatar decorations",
+   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; two rows (y 485 and 529) carry both a nameplate (container_AFi54G behind childContainer_J1Adu_ nameplated_J1Adu_) and an avatar decoration (avatarDecoration_2i8Bfm); the demo needs members with a nameplate and a decoration before rows can be paired"
+  },
+  "vanilla-profile-popout-decoration.json": {
+   "scene": "guild-chat",
+   "steps": [
+    {
+     "tool": "click",
+     "id": "members#2",
+     "wait": 0.8,
+     "corner": "l",
+     "dx": 14
+    }
+   ],
+   "pairs": [
+    {
+     "phoenix": "user-popout",
+     "dump": {
+      "role": "dialog"
+     }
+    },
+    {
+     "phoenix": "profile-popout",
+     "dump": {
+      "cls": "outer_P1YEjQ"
+     }
+    },
+    {
+     "phoenix": "profile-banner",
+     "dump": {
+      "cls": "banner_vNEdYY"
+     }
+    },
+    {
+     "phoenix": "profile-avatar",
+     "dump": {
+      "cls": "avatar_WRLIGC"
+     }
+    }
+   ],
+   "view": "User profile popout of a member with an avatar decoration, a nameplate and a profile effect",
+   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; opened from the member list, the popout carries avatarDecoration_ over avatar_WRLIGC, a profileEffects_ZjcCyW layer (300x603) and a light custom theme; the demo member clicked must have the same collectibles for the decoration rows to compare"
+  },
+  "vanilla-guild-channel-hover.json": {
+   "scene": "guild-chat",
+   "steps": [],
+   "pairs": [],
+   "view": "Guild channel list with the pointer resting on an unselected, unmuted, read text channel",
+   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; hovered row is the unmuted text channel at y 544 (name box 116,544); computed icon colour oklab(0.584697 0.0022063 -0.0119632) at opacity 1, name oklab(0.895351 0.00118113 -0.00387758): the icon keeps its rest colour on hover; no muted channel was visible on this guild, so the muted half of the row is still open"
+  },
+  "vanilla-schedule-modal.json": {
+   "scene": "dm",
+   "steps": [],
+   "pairs": [],
+   "view": "Schedule message modal (Date / Heure) with the calendar open on the current month",
+   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; opened from the composer « + » › Programmer un message › Personnalisé... in a DM, then the Date field clicked; modal container_dvN-MP size-md (480x245 at 400,228), calendar calendarPicker_7yAVe6 (321x366 at 425,334) with react-datepicker__month 280x240; Phoenix steps need the composer menu ids before pairs can be added"
+  },
+  "vanilla-boost-modal.json": {
+   "scene": "guild-chat",
+   "steps": [],
+   "pairs": [],
+   "view": "Server Boost page opened from the server name menu",
+   "note": "reference dump taken 2026-12-10 on the official client, read only, 1280x700 at dpr 1.5, no voice call; server name menu › Boost de serveur (guild-header-popout-premium-subscribe) on a guild with no boost, page at scroll 0 with the pointer on the title bar; full window layer_Fd0FEH, close button closeButton_0jpYct 40x40 at 1216,24, boost count guildBoostCount_mQ3T6n; purchase is unavailable on the account (« Achat de boosts actuellement indisponible » pill)"
   }
  },
  "scenes": {
