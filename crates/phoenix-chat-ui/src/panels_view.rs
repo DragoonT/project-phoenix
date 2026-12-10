@@ -213,7 +213,8 @@ pub fn new_messages_bar<H: ChatPanelsHost>(app: &H, cx: &mut Context<H>) -> Opti
 
 pub fn jump_bar<H: ChatPanelsHost>(app: &H, cx: &mut Context<H>) -> Option<AnyElement> {
     let scrolled_up = app.chat().more_after || crate::detached::is_detached(app);
-    crate::bars::jump_bar(scrolled_up, app.chat().reply_return.filter(|(ch, _)| Some(*ch) == app.sel().channel), cx)
+    let loading = app.sel().channel.and_then(|c| app.history(c)).filter(|e| e.detached && e.loading).and_then(|e| e.jumping_present);
+    crate::bars::jump_bar(scrolled_up, app.chat().reply_return.filter(|(ch, _)| Some(*ch) == app.sel().channel), loading, cx)
 }
 
 pub fn track_drop<H: ChatPanelsHost>(el: gpui::Stateful<Div>, zone: Zone) -> gpui::Stateful<Div> {

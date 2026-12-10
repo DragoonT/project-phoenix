@@ -30,6 +30,7 @@ pub struct ChannelMessages {
     pub loaded_once: bool,
     pub reached_start: bool,
     pub detached: bool,
+    pub jumping_present: Option<std::time::Instant>,
     pub last_used: u64,
 }
 
