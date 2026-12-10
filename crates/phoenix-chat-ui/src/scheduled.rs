@@ -362,7 +362,7 @@ pub fn calendar_view<H: 'static>(
     .to_uppercase();
     let names = div()
         .flex()
-        .mb(z(10.))
+        .mb(z(18.))
         .children(day_names(sunday).into_iter().map(|n| {
             div()
                 .w(z(40.))
@@ -435,9 +435,6 @@ pub fn calendar_view<H: 'static>(
     let cal = div()
         .id("sched-calendar")
         .occlude()
-        .absolute()
-        .top(z(8.))
-        .left_0()
         .p(z(20.))
         .rounded(z(4.8))
         .border_1()
@@ -464,7 +461,14 @@ pub fn calendar_view<H: 'static>(
         .child(nav_button("sched-next", true, 1, month, pick, cx))
         .child(names)
         .child(grid.tag(|| "sched-month".into()));
-    gpui::deferred(cal).with_priority(30).into_any_element()
+    gpui::deferred(
+        gpui::anchored()
+            .snap_to_window()
+            .offset(gpui::point(gpui::px(0.), z(8.)))
+            .child(div().pb(z(2.333)).child(cal)),
+    )
+    .with_priority(30)
+    .into_any_element()
 }
 
 pub fn edit_content_call(id: Id, content: String, flags: u64) -> AdminCall {
