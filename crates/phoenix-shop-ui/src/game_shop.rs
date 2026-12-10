@@ -15,6 +15,7 @@ use phoenix_ui_kit::tag::Tag as _;
 
 pub const CONTENT_MAX_W: f32 = 1056.;
 pub const CONTENT_PAD: f32 = 24.;
+const GUTTER: f32 = 8.;
 pub const GRID_GAP: f32 = 24.;
 pub const CARD_MIN_W: f32 = 246.;
 pub const MEDIUM_MAX_W: f32 = 516.;
@@ -309,11 +310,11 @@ fn glyph(name: &str, size: f32, color: gpui::Hsla) -> gpui::Svg {
 fn icon_button(id: &'static str, icon: &'static str) -> gpui::Stateful<gpui::Div> {
     div()
         .id(id)
-        .node("button", move || id.into())
         .flex_none()
         .size(z(32.))
         .rounded(z(8.))
         .border_1()
+        .node("button", move || id.into())
         .border_color(tk(idx::CONTROL_SECONDARY_BORDER_DEFAULT))
         .bg(tk(idx::CONTROL_SECONDARY_BACKGROUND_DEFAULT))
         .hover(|s| s.bg(tk(idx::CONTROL_SECONDARY_BACKGROUND_HOVER)))
@@ -434,11 +435,11 @@ fn header<H: ShopHost>(front: &Storefront, page: usize, window_w: f32, shops: &[
         .child(
             div()
                 .ml_auto()
-                .pl(z(10.))
+                .pl(z(8.))
                 .flex()
                 .flex_none()
                 .items_center()
-                .gap(z(10.))
+                .gap(z(8.))
                 .child(icon_button("game-shop-wishlist", "heart").on_click(cx.listener(|a, _, _, cx| {
                     let me = a.me().id;
                     a.open_profile_modal_at(me, PROFILE_WISHLIST_TAB, cx);
@@ -507,7 +508,6 @@ fn card(front: &Storefront, sku: u64, variant: Variant, w: f32, n: usize) -> Opt
         div()
             .id(group.clone())
             .group(group.clone())
-            .node("card", tag(""))
             .w(z(w))
             .h(z(h))
             .flex_none()
@@ -515,6 +515,7 @@ fn card(front: &Storefront, sku: u64, variant: Variant, w: f32, n: usize) -> Opt
             .overflow_hidden()
             .rounded(z(8.))
             .border_2()
+            .node("card", tag(""))
             .border_color(tk(idx::BORDER_SUBTLE))
             .bg(tk(if dark { idx::BACKGROUND_SURFACE_HIGH } else { idx::BACKGROUND_BASE_LOW }))
             .when(dark, |d| d.hover(|s| s.shadow(vec![gpui::BoxShadow { color: tk(idx::PRIMARY_700), offset: gpui::point(z(0.), z(0.)), blur_radius: z(15.), spread_radius: z(1.), inset: false }])))
@@ -556,10 +557,10 @@ fn card(front: &Storefront, sku: u64, variant: Variant, w: f32, n: usize) -> Opt
                     .child(
                         div()
                             .id(SharedString::from(format!("game-shop-wish-{n}-{sku}")))
-                            .node("button", tag("-wishlist"))
                             .size(z(40.))
                             .rounded(z(8.))
                             .border(z(hair))
+                            .node("button", tag("-wishlist"))
                             .border_color(tk(idx::BORDER_MUTED))
                             .bg(tk(idx::CONTROL_OVERLAY_SECONDARY_BACKGROUND_DEFAULT))
                             .hover(|s| s.bg(tk(idx::CONTROL_OVERLAY_SECONDARY_BACKGROUND_HOVER)))
@@ -689,7 +690,9 @@ pub fn render<H: ShopHost>(app: &mut H, shops: &[GameShop], orbs: Option<u64>, w
     let (id, page) = open()?;
     let zoom = phoenix_theme::zoom();
     let window_w = f32::from(window.viewport_size().width) / zoom;
-    let width = window_w - H::sidebar_width() - 72.;
+    let handle = phoenix_ui_kit::scrollbar::handle("game-shop-scroll");
+    let measured = f32::from(handle.bounds().size.width) / zoom;
+    let width = if measured > 0. { measured - GUTTER } else { window_w - H::sidebar_width() - 88. };
     let Some(front) = ensure(app, id, cx) else {
         return Some(
             div()
@@ -707,7 +710,7 @@ pub fn render<H: ShopHost>(app: &mut H, shops: &[GameShop], orbs: Option<u64>, w
     let Some(p) = front.pages.get(page) else {
         return Some(div().size_full().flex().flex_col().bg(tk(idx::BACKGROUND_BASE_LOWEST)).child(head).into_any_element());
     };
-    let content_w = (width - 16.).min(CONTENT_MAX_W);
+    let content_w = width.min(CONTENT_MAX_W);
     let inner = content_w - 2. * CONTENT_PAD;
     let wide = WIDE.with(Cell::get).unwrap_or(false) && p.skus.len() == 1;
     let mut body = div().relative().mx_auto().w(z(content_w)).p(z(CONTENT_PAD)).flex().flex_col();
@@ -736,7 +739,7 @@ pub fn render<H: ShopHost>(app: &mut H, shops: &[GameShop], orbs: Option<u64>, w
             .absolute()
             .top_0()
             .left_0()
-            .right_0()
+            .right(z(GUTTER))
             .h(z(HERO_H))
             .node("image", || "game-shop-background".into())
             .child(img(store_asset(front.app, a, 2048)).absolute().inset_0().size_full().object_fit(gpui::ObjectFit::Cover))
@@ -749,13 +752,12 @@ pub fn render<H: ShopHost>(app: &mut H, shops: &[GameShop], orbs: Option<u64>, w
             .absolute()
             .top_0()
             .left_0()
-            .right_0()
+            .right(z(GUTTER))
             .h(z(BG_MAX_H))
             .child(img(store_asset(front.app, a, 2048)).absolute().inset_0().size_full().object_fit(gpui::ObjectFit::Cover).opacity(0.5))
             .child(div().absolute().top_0().left_0().right_0().h(z(BG_FADE)).bg(gpui::linear_gradient(180., gpui::linear_color_stop(bg_color.opacity(0.), 0.), gpui::linear_color_stop(bg_color, 1.))))
             .child(div().absolute().top(z(BG_FADE)).left_0().right_0().bottom_0().bg(bg_color))
     }));
-    let handle = phoenix_ui_kit::scrollbar::handle("game-shop-scroll");
     Some(
         div()
             .size_full()
@@ -778,7 +780,7 @@ pub fn render<H: ShopHost>(app: &mut H, shops: &[GameShop], orbs: Option<u64>, w
                             .min_w_0()
                             .overflow_y_scroll()
                             .track_scroll(&handle)
-                            .child(div().relative().w_full().min_h_full().children(background).child(body)),
+                            .child(div().relative().w_full().min_h_full().pr(z(GUTTER)).children(background).child(body)),
                     )
                     .children(phoenix_ui_kit::scrollbar::bar_for("game-shop-scroll", phoenix_ui_kit::scrollbar::Bar::Thin)),
             )
