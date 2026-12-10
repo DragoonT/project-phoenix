@@ -50,7 +50,7 @@ fn segment_highlights(spans: &[PreviewSpan], a: usize, b: usize) -> Vec<(Range<u
 pub fn preview_text(d: gpui::Stateful<gpui::Div>, text: SharedString, mentions: &[PreviewSpan]) -> gpui::Stateful<gpui::Div> {
     let seg = |a: usize, b: usize| -> AnyElement {
         let hl: Vec<_> = segment_highlights(mentions, a, b).into_iter().map(|(r, k)| (r, span_highlight(k))).collect();
-        let t = SharedString::from(text[a..b].to_string());
+        let t = if a == 0 && b == text.len() { text.clone() } else { SharedString::from(text[a..b].to_string()) };
         if hl.is_empty() { t.into_any_element() } else { gpui::StyledText::new(t).with_highlights(hl).into_any_element() }
     };
     let parts = preview_parts(&text, mentions);
