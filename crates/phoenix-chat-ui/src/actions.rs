@@ -430,6 +430,7 @@ pub trait ChatActionsHost: ChatStateHost {
         input.update(cx, |s, cx| s.focus(window, cx));
         self.drop_thread_panel();
         self.chat_mut().thread = Some(ThreadPanel { thread, input, uploads: Vec::new(), _sub: sub });
+        crate::panels_view::thread_opened(id);
         let loaded = self.messages().get(&id).is_some_and(|e| e.loaded_once);
         if !loaded {
             self.messages_mut().entry(id).or_default().loading = true;
@@ -472,6 +473,7 @@ pub trait ChatActionsHost: ChatStateHost {
             t.input.update(cx, |s, cx| s.set_value("", window, cx));
             let files = self.chat_mut().thread.as_mut().map(|t| std::mem::take(&mut t.uploads)).unwrap_or_default().into_iter().inspect(|f| f.release(cx)).map(to_upload).collect();
             self.send_uploads(id, text, None, files, cx);
+            crate::panels_view::thread_sent(id);
             cx.notify();
             return;
         }
@@ -483,7 +485,10 @@ pub trait ChatActionsHost: ChatStateHost {
         cx.spawn(async move |this, cx| {
             let res = fut.await;
             let _ = this.update(cx, |this, cx| match res {
-                Ok(m) => this.ca_append_message(m, cx),
+                Ok(m) => {
+                    crate::panels_view::thread_sent(id);
+                    this.ca_append_message(m, cx)
+                }
                 Err(e) => {
                     this.chat_mut().error = Some(e.0.into());
                     cx.notify();

@@ -129,8 +129,9 @@ fn with_state(f: impl FnOnce(&mut State)) {
 }
 
 fn row(id: impl Into<gpui::ElementId>, title: SharedString, desc: Option<SharedString>, on: bool) -> gpui::Stateful<gpui::Div> {
+    let id: gpui::ElementId = id.into();
     div()
-        .id(id.into())
+        .id(id.clone())
         .flex()
         .items_start()
         .gap(z(24.))
@@ -146,7 +147,7 @@ fn row(id: impl Into<gpui::ElementId>, title: SharedString, desc: Option<SharedS
                 .children(desc.map(|d| div().text_size(z(14.)).line_height(z(18.)).text_color(c(tok(idx::TEXT_MUTED))).child(d))),
         )
         .group(SWITCH_ROW)
-        .child(div().flex_none().child(switch("notify-switch", on)))
+        .child(div().flex_none().child(switch(id, on)))
 }
 
 fn label(s: SharedString) -> gpui::Div {

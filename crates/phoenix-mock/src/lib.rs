@@ -5,6 +5,7 @@ pub mod profile_mock;
 pub mod register_mock;
 pub mod demo_account;
 pub mod demo_media;
+pub mod forum_mock;
 pub mod parity;
 pub mod server_mock;
 pub mod showcase;
@@ -78,6 +79,7 @@ struct Inner {
     members: HashMap<Id, Vec<Member>>,
     roles: Vec<(Id, Vec<Role>)>,
     sent_uploads: Vec<Vec<Upload>>,
+    posts: HashMap<Id, Vec<phoenix_backend::types::commands::ForumPost>>,
     acked_channels: Vec<Id>,
     captcha_replays: Vec<Vec<(&'static str, String)>>,
     mfa: Option<phoenix_backend::types::auth::MfaOptions>,
@@ -284,6 +286,10 @@ impl MockBackend {
             if gi == 0
                 && let Some(parent) = channels.iter().find(|c| c.guild == Some(gid) && c.name.as_ref() == "Text Channels").map(|c| c.id)
             {
+                let at = channels.iter().find(|c| c.guild == Some(gid) && c.name.as_ref() == "memes").map(|c| c.position).unwrap_or(pos);
+                for c in channels.iter_mut().filter(|c| c.guild == Some(gid) && c.position > at) {
+                    c.position += 1;
+                }
                 channels.push(Channel {
                     id: MEDIA_CHANNEL,
                     guild: Some(gid),
@@ -291,7 +297,7 @@ impl MockBackend {
                     name: "gallery".into(),
                     topic: Some("Share your screenshots and art".into()),
                     kind: ChannelKind::Forum,
-                    position: pos,
+                    position: at + 1,
                     unread: false,
                     muted: false,
                     mentions: 0,
@@ -371,6 +377,7 @@ impl MockBackend {
                 members,
                 roles,
                 sent_uploads: Vec::new(),
+                posts: HashMap::new(),
                 acked_channels: Vec::new(),
                 captcha_replays: Vec::new(),
                 mfa: None,
@@ -463,7 +470,10 @@ impl MockBackend {
             let media = media_posts(&users).into_iter().find(|p| p.thread == channel).and_then(|p| p.first_message);
             let mut h = match media {
                 Some(first) => vec![first],
-                None => Self::generate_history(inner, channel),
+                None => match forum_mock::thread_history(&users, channel) {
+                    Some(h) => h,
+                    None => Self::generate_history(inner, channel),
+                },
             };
             if inner.channels.iter().any(|c| c.id == channel && c.guild == Some(Id(101)) && c.name.as_ref() == "off-topic")
                 && let Some(m) = h.last_mut()
@@ -748,7 +758,8 @@ fn media_posts(users: &[Id]) -> Vec<phoenix_backend::types::commands::ForumPost>
         .iter()
         .enumerate()
         .map(|(k, (title, imgs, tags, count))| {
-            let thread = Id(9_160_200 + k as u64);
+            let at = forum_mock::epoch() - 3_600 * (k as i64 * 7 + 2);
+            let thread = Id(forum_mock::snowflake(at) + 2 + k as u64);
             let author = users.get(k % users.len().max(1) + 1).copied().unwrap_or(ME);
             phoenix_backend::types::commands::ForumPost {
                 thread,
@@ -759,7 +770,7 @@ fn media_posts(users: &[Id]) -> Vec<phoenix_backend::types::commands::ForumPost>
                     id: thread,
                     channel: thread,
                     author,
-                    timestamp: now() - 3_600 * (k as i64 * 7 + 2),
+                    timestamp: at,
                     attachments: imgs.iter().map(|i| image(*i)).collect(),
                     ..Default::default()
                 }),
@@ -861,7 +872,8 @@ impl Backend for MockBackend {
 
     fn forum_tags(&self, forum: Id) -> Vec<phoenix_backend::types::commands::ForumTag> {
         if forum != MEDIA_CHANNEL {
-            return Vec::new();
+            let forum_kind = self.inner.lock().is_ok_and(|i| i.channels.iter().any(|c| c.id == forum && c.kind == ChannelKind::Forum));
+            return if forum_kind { forum_mock::help_tags() } else { Vec::new() };
         }
         MEDIA_TAGS.iter().map(|(id, name)| phoenix_backend::types::commands::ForumTag { id: Id(*id), name: (*name).into(), emoji: None, moderated: false }).collect()
     }
@@ -1824,13 +1836,7 @@ impl Backend for MockBackend {
         let inner = self.inner.clone();
         self.delayed(move || {
             let Ok(i) = inner.lock() else { return Default::default() };
-            let q = req.content.unwrap_or_default().to_lowercase();
-            let mut hits: Vec<Message> =
-                i.history.values().flatten().filter(|m| q.is_empty() || m.content.to_lowercase().contains(&q)).cloned().collect();
-            hits.sort_by_key(|m| std::cmp::Reverse(m.id.0));
-            let total = hits.len() as u32;
-            hits.truncate(25);
-            phoenix_backend::types::search::SearchPage { total, messages: hits, indexing: None, threads: Vec::new() }
+            forum_mock::search(&i.history, |c| i.channels.iter().find(|x| x.id == c).and_then(|x| x.guild), &req)
         })
     }
 
@@ -1877,6 +1883,47 @@ impl Backend for MockBackend {
                     }
                     ParityReply::ForumPosts { posts, has_more: false }
                 })
+            }
+            ParityRequest::ForumPosts { forum, tags, offset, by_creation, archived: false, match_all } => {
+                let inner = self.inner.clone();
+                self.delayed(move || {
+                    let Ok(i) = inner.lock() else { return ParityReply::ForumPosts { posts: vec![], has_more: false } };
+                    let users: Vec<Id> = i.users.iter().map(|u| u.id).collect();
+                    let mut all = forum_mock::help_posts(&users);
+                    all.extend(i.posts.get(&forum).cloned().unwrap_or_default());
+                    ParityReply::ForumPosts { posts: forum_mock::list_posts(all, &tags, match_all, by_creation, offset), has_more: false }
+                })
+            }
+            ParityRequest::ForumPosts { .. } => Box::pin(async { Ok(ParityReply::ForumPosts { posts: vec![], has_more: false }) }),
+            ParityRequest::CreatePost { forum, title, content, tags, .. } => {
+                let inner = self.inner.clone();
+                self.delayed(move || {
+                    let (post, first) = forum_mock::new_post(&title, &content, tags);
+                    let thread = post.thread;
+                    if let Ok(mut i) = inner.lock() {
+                        i.history.insert(thread, vec![first]);
+                        i.posts.entry(forum).or_default().push(post);
+                    }
+                    ParityReply::Channel(thread)
+                })
+            }
+            ParityRequest::Mentions { before, guild, everyone, .. } => {
+                let inner = self.inner.clone();
+                self.delayed(move || {
+                    let Ok(i) = inner.lock() else { return ParityReply::Messages(vec![]) };
+                    ParityReply::Messages(forum_mock::mentions(&i.history, |c| i.channels.iter().find(|x| x.id == c).and_then(|x| x.guild), before, guild, everyone))
+                })
+            }
+            ParityRequest::SavedMessages | ParityRequest::ScheduledMessages => Box::pin(async { Ok(ParityReply::Messages(vec![])) }),
+            ParityRequest::CreateGroupDm(picked) => {
+                let Ok(mut i) = self.inner.lock() else { return Box::pin(async { Err(BackendError("poisoned".into())) }) };
+                let (ch, extra) = forum_mock::group_dm(&i.users, &picked);
+                let id = ch.id;
+                i.history.insert(id, Vec::new());
+                drop(i);
+                self.emit_later(Duration::from_millis(20), move || AppEvent::Nav(phoenix_backend::types::home::NavEvent::Extras(vec![(id, extra)])));
+                self.emit_later(Duration::from_millis(40), move || AppEvent::DmUpsert(ch));
+                Box::pin(async move { Ok(ParityReply::Channel(id)) })
             }
             ParityRequest::ScheduledEvents { .. } => Box::pin(async {
                 let now = now();

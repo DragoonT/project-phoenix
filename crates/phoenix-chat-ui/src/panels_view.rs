@@ -113,6 +113,15 @@ fn pin_modal<H: ChatPanelsHost>(app: &H, ch: Id, msg: &Message, cx: &mut Context
 
 thread_local! {
     static THREAD_SCROLL: gpui::ScrollHandle = gpui::ScrollHandle::new();
+    static THREAD_PENDING: std::cell::Cell<Option<(Id, bool)>> = const { std::cell::Cell::new(None) };
+}
+
+pub fn thread_opened(thread: Id) {
+    THREAD_PENDING.with(|p| p.set(Some((thread, false))));
+}
+
+pub fn thread_sent(thread: Id) {
+    THREAD_PENDING.with(|p| p.set(Some((thread, true))));
 }
 
 fn forum_of<H: ChatPanelsHost>(app: &H, thread: Id) -> Option<&phoenix_model::Channel> {
@@ -178,6 +187,16 @@ pub fn thread_panel<H: ChatPanelsHost>(app: &H, width: gpui::Pixels, cx: &mut Co
     let tname = t.thread.name.clone();
     match app.mv_messages(id) {
         Some(entry) if entry.loaded_once => {
+            if let Some((pending, to_end)) = THREAD_PENDING.with(|p| p.get())
+                && pending == id
+            {
+                THREAD_PENDING.with(|p| p.set(None));
+                if to_end || forum_of(app, id).is_none() {
+                    scroll.scroll_to_bottom();
+                } else {
+                    scroll.set_offset(gpui::Point::default());
+                }
+            }
             if entry.reached_start && forum_post_bar_absent(app, id) {
                 body = body.child(thread_intro(app, id, tname, entry));
             }
