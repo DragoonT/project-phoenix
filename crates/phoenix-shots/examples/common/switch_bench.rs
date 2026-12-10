@@ -48,6 +48,13 @@ fn hover(cx: &mut HeadlessAppContext, win: AnyWindowHandle, v: &Entity<PhoenixAp
     }
 }
 
+fn rss_kib() -> u64 {
+    std::fs::read_to_string("/proc/self/status")
+        .ok()
+        .and_then(|s| s.lines().find(|l| l.starts_with("VmRSS:")).and_then(|l| l.split_whitespace().nth(1)?.parse().ok()))
+        .unwrap_or(0)
+}
+
 fn switch(cx: &mut HeadlessAppContext, win: AnyWindowHandle, v: &Entity<PhoenixApp>, t: Target) -> Sample {
     let t0 = Instant::now();
     act(v, cx, |a, cx| match t {
@@ -88,18 +95,20 @@ pub fn run(cx: &mut HeadlessAppContext, win: AnyWindowHandle, v: &Entity<Phoenix
     let hover_ms: u64 = std::env::var("PHX_SWITCH_HOVER").ok().and_then(|x| x.parse().ok()).unwrap_or(0);
     let (guilds, channels, dms) = cx.update(|cx| {
         let a = v.read(cx);
-        let guilds: Vec<Id> = a.guilds.iter().map(|g| g.id).filter(|g| Some(*g) != a.sel.guild && a.guild_channels.contains_key(g)).take(n).collect();
+        let read = |c: &Id| a.channels.get(c).is_some_and(|ch| !ch.unread && ch.mentions == 0) && !a.is_trap_channel(*c);
+        let all_read = |g: &Id| a.guild_channels.get(g).is_some_and(|l| l.iter().all(read));
+        let guilds: Vec<Id> = a.guilds.iter().map(|g| g.id).filter(|g| Some(*g) != a.sel.guild && all_read(g)).take(n).collect();
         let home = guilds.first().copied();
         let channels: Vec<Id> = home
             .and_then(|g| a.guild_channels.get(&g))
             .into_iter()
             .flatten()
             .copied()
-            .filter(|c| !a.is_trap_channel(*c) && a.channels.get(c).is_some_and(|ch| matches!(ch.kind, ChannelKind::Text | ChannelKind::Announcement)))
+            .filter(|c| read(c) && a.channels.get(c).is_some_and(|ch| matches!(ch.kind, ChannelKind::Text | ChannelKind::Announcement)))
             .skip(1)
             .take(n)
             .collect();
-        let dms: Vec<Id> = a.dms.iter().copied().filter(|d| a.channels.contains_key(d)).take(n).collect();
+        let dms: Vec<Id> = a.dms.iter().copied().filter(read).take(n).collect();
         (guilds, channels, dms)
     });
     let mut plan: Vec<(&str, Target)> = guilds.iter().map(|g| ("guild", Target::Guild(*g))).collect();
@@ -107,12 +116,13 @@ pub fn run(cx: &mut HeadlessAppContext, win: AnyWindowHandle, v: &Entity<Phoenix
     plan.extend(dms.iter().map(|d| ("dm", Target::Channel(*d))));
     for pass in ["first", "again"] {
         let mut by: Vec<(&str, Vec<Sample>)> = vec![("guild", Vec::new()), ("channel", Vec::new()), ("dm", Vec::new())];
+        let mut rest = 0;
         for (kind, t) in &plan {
+            let sent = phoenix_api::rest::requests_sent();
             if pass == "first" && hover_ms > 0 {
                 hover(cx, win, v, *t, hover_ms);
             }
             let s = switch(cx, win, v, *t);
-            println!("switch {pass} {kind} first_frame_ms={:.1} to_messages_ms={:.1} frames={}", s.first_us as f64 / 1000., s.total_us as f64 / 1000., s.frames);
             if let Some((_, l)) = by.iter_mut().find(|(k, _)| *k == *kind) {
                 l.push(s);
             }
@@ -121,9 +131,22 @@ pub fn run(cx: &mut HeadlessAppContext, win: AnyWindowHandle, v: &Entity<Phoenix
                 std::thread::sleep(Duration::from_millis(16));
                 draw(cx, win);
             }
+            if let Ok(dir) = std::env::var("PHX_SWITCH_SHOTS")
+                && let Ok(img) = cx.capture_screenshot(win)
+            {
+                let id = match t {
+                    Target::Guild(g) => g.0,
+                    Target::Channel(c) => c.0,
+                };
+                let _ = img.save(format!("{dir}/{pass}-{kind}-{id}.png"));
+            }
+            let n = phoenix_api::rest::requests_sent() - sent;
+            rest += n;
+            println!("switch {pass} {kind} first_frame_ms={:.1} to_messages_ms={:.1} frames={} rest={n}", s.first_us as f64 / 1000., s.total_us as f64 / 1000., s.frames);
         }
         for (kind, l) in &by {
             report(&format!("{pass}_{kind}_hover{hover_ms}"), l);
         }
+        println!("switch_bench {pass} rest_total={rest} navigations={} rss_kib={}", plan.len(), rss_kib());
     }
 }

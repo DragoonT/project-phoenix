@@ -216,6 +216,21 @@ impl LruImageCache {
         self.items.is_empty()
     }
 
+    pub fn footprint(&self) -> (u64, u64, u64) {
+        let current = CONTEXT.get();
+        let (mut shown, mut left, mut packed) = (0, 0, 0);
+        for e in self.items.values() {
+            let decoded = e.held().map_or(0, |(img, _)| bytes_of(&img));
+            if e.context == current {
+                shown += decoded;
+            } else {
+                left += decoded;
+            }
+            packed += e.cold.as_ref().map_or(0, |c| c.data.len() as u64);
+        }
+        (shown, left, packed)
+    }
+
     fn evict(&mut self, protected: u64, window: &mut Window, cx: &mut App) {
         let mut entries: Vec<Candidate> = Vec::with_capacity(self.items.len());
         let fresh = frame().saturating_sub(KEEP_FRAMES);

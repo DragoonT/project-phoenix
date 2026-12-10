@@ -370,6 +370,12 @@ impl CaptchaSolution {
     }
 }
 
+static SENT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
+
+pub fn requests_sent() -> u64 {
+    SENT.load(std::sync::atomic::Ordering::Relaxed)
+}
+
 #[derive(Clone)]
 pub struct RestClient {
     inner: Arc<Inner>,
@@ -697,6 +703,7 @@ impl RestClient {
             if let Some(p) = payload {
                 req = req.body(p);
             }
+            SENT.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
             let resp = match req.send().await {
                 Ok(r) => r,
                 Err(e) => {
