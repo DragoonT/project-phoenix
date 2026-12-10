@@ -66,7 +66,7 @@ impl Regions {
     }
 
     pub fn members(&self) -> AnyElement {
-        let w = crate::theme::z(crate::theme::m::member_list_w()) + gpui::px(1.);
+        let w = crate::theme::z(crate::theme::m::member_list_w() + phoenix_ui_kit::viewport::hairline_css());
         place(&self.members, StyleRefinement::default().w(w).flex_none().h_full())
     }
 
