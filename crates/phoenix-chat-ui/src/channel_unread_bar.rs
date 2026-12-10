@@ -47,6 +47,10 @@ const LEGACY_IN_DELAY: Duration = Duration::from_millis(100);
 const LEGACY_GONE_AFTER: Duration = Duration::from_millis(200);
 const LEGACY_DEBOUNCE: Duration = Duration::from_millis(200);
 const STORE_THROTTLE: Duration = Duration::from_millis(200);
+
+fn panel_clearance() -> f32 {
+    phoenix_theme::m::PANELS_OVERLAP + phoenix_theme::space::xs()
+}
 const SCROLL_THROTTLE: Duration = Duration::from_millis(100);
 const JUMP_PAD: f32 = 32.;
 const JUMP_PAD_NEAR: f32 = 8.;
@@ -633,7 +637,7 @@ fn store_el<H: UnreadBarHost>(app: &H, s: Shown, view: gpui::EntityId) -> gpui::
         .flex()
         .justify_center()
         .when(s.top, |d| d.top(z(8.)).pb(z(36.)))
-        .when(!s.top, |d| d.bottom(z(-6.)).pt(z(16.)))
+        .when(!s.top, |d| d.bottom(z(panel_clearance() - 6.)).pt(z(16.)))
         .child(pill.present_transition(
             if s.top { "channels-unread-top-slide" } else { "channels-unread-bottom-slide" },
             transition,
@@ -694,7 +698,7 @@ fn legacy_el<H: UnreadBarHost>(app: &H, s: Shown, view: gpui::EntityId) -> gpui:
         .overflow_hidden()
         .p(z(8.))
         .when(s.top, |d| d.top_0())
-        .when(!s.top, |d| d.bottom(z(-2.)))
+        .when(!s.top, |d| d.bottom(z(panel_clearance() - 2.)))
         .child(pill.present_transition(
             if s.top { "channels-new-top-slide" } else { "channels-new-bottom-slide" },
             transition,

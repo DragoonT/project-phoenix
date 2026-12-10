@@ -393,7 +393,7 @@ fn frame_bg(fallback: u32) -> gpui::Hsla {
     surface(Level::AppFrame, Some(Level::AppFrame), fallback)
 }
 
-pub const PANELS_OVERLAP: f32 = 16.;
+pub const PANELS_OVERLAP: f32 = m::PANELS_OVERLAP;
 
 pub fn panels_spacing() -> f32 {
     phoenix_theme::space::xs()
