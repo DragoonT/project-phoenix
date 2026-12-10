@@ -90,7 +90,7 @@ pub fn render(app: &PhoenixApp, window: &gpui::Window, cx: &mut Context<PhoenixA
                 .flex()
                 .justify_center()
                 .gap(z(2.))
-                .child(nav_arrow("title-back", "title/back", true, true))
+                .child(phoenix_ui_kit::focus_ring::ring(nav_arrow("title-back", "title/back", true, true).relative(), phoenix_ui_kit::focus_ring::BACK_KEY, 6.))
                 .child(nav_arrow("title-forward", "title/forward", false, false)),
         )
         .child(

@@ -107,6 +107,7 @@ We have not checked how the client itself enters message focus (CDP can't send r
 | Ctrl+Shift+H, F1 | Get help (opens support site) | ✅ |
 | Ctrl+F, Ctrl+Shift+F | Search | ✅ |
 | F11 | Toggle full screen | ✅ |
+| F6 / Shift+F6 | Jump to the next / previous section | ✅ order of the client's `data-jump-section` walk: back button, server rail (selected server, else Home), channel list (selected channel), account button, messages (last message), member list (first member), wrapping both ways and starting at the back button when focus is outside them; `shortcuts::jump_section` with `focus_ring::focus_key`/`focused_key`, rings on the back and account buttons |
 | Ctrl+ / Ctrl- / Ctrl+0 | Zoom in / out / reset (50–200 %) | ✅ |
 | Shift+F10 | Open context menu (focused message) | ✅ |
 | Ctrl+/ (also Ctrl+Shift+/) | Keyboard combos modal (Esc closes it) | ✅ measured 2026-12-02: reference dump shortcuts-modal-default.json (ref-cache, 2026-11-24) vs Phoenix demo 1280×700: Ctrl+/ opens the modal, card 950 wide, keybind cards 180×81 with a 24 px gap, Esc closes it. Rebuilt from the live modal (ref-cache `shortcuts-modal-default.json`). Card measures 950x672 in both at 1536x840, keybind cards are 180x81 with a 24px gap, and caps are 23px high. Missing: the Discord Revolution arrows decoration (Discord's SVG assets, not copied), real SVG arrow caps (we use ↑↓←→ glyphs), Grid columns follow `repeat(auto-fill, minmax(180px, max-content))`, with free space shared out when a row is too wide |

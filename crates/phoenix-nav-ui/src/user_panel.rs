@@ -88,6 +88,8 @@ pub fn render<H: AppHost>(host: &H, cx: &mut Context<H>) -> impl IntoElement {
                     }
                 }))
                 .overflow_hidden()
+                .relative()
+                .map(|d| phoenix_ui_kit::focus_ring::ring_inset(d, phoenix_ui_kit::focus_ring::ACCOUNT_KEY, 4., 4., 4.))
                 .child(host.self_avatar(32., deco))
                 .child(
                     div()

@@ -54,6 +54,8 @@ actions!(
         JumpToPresent,
         ToggleAllCategories,
         JumpToVoiceGuild,
+        NextSection,
+        PrevSection,
         Quit,
     ]
 );
@@ -96,6 +98,8 @@ pub fn bind_keys(cx: &mut App, context: &'static str) {
         KeyBinding::new("shift-pageup", JumpOldestUnread, COMPOSER),
         KeyBinding::new("shift-pagedown", JumpToPresent, COMPOSER),
         KeyBinding::new("pageup", PageUp, ctx),
+        KeyBinding::new("f6", NextSection, ctx),
+        KeyBinding::new("shift-f6", PrevSection, ctx),
         KeyBinding::new("pagedown", PageDown, ctx),
         KeyBinding::new(platform_keys("ctrl-home"), ChatTop, ctx),
         KeyBinding::new(platform_keys("ctrl-end"), ChatBottom, ctx),
