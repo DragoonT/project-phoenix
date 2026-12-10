@@ -145,6 +145,8 @@ struct Session {
     science: Arc<science::ScienceSession>,
 }
 
+type SavedToken = tokio::task::JoinHandle<Result<Option<Secret>, String>>;
+
 struct Inner {
     rt: tokio::runtime::Handle,
     sink: Mutex<Option<EventSink>>,
@@ -157,6 +159,7 @@ struct Inner {
     pre_rest: Mutex<Option<RestClient>>,
     pre_session_pages: Mutex<Vec<Vec<api::Message>>>,
     store: Arc<dyn TokenStore>,
+    saved_token: Mutex<Option<SavedToken>>,
     props: ClientProperties,
 }
 
@@ -203,6 +206,10 @@ impl DiscordBackend {
             phoenix_api::BuildInfo::refresh_cache();
         });
         snapshot::preload_once();
+        let saved_token = {
+            let store = store.clone();
+            rt.spawn_blocking(move || store.load())
+        };
         Self {
             inner: Arc::new(Inner {
                 rt,
@@ -216,6 +223,7 @@ impl DiscordBackend {
                 pre_rest: Mutex::new(None),
                 pre_session_pages: Mutex::new(Vec::new()),
                 store,
+                saved_token: Mutex::new(Some(saved_token)),
                 props: ClientProperties::current(),
             }),
         }
@@ -355,6 +363,9 @@ async fn connect(inner: Arc<Inner>, token: Secret, remember: bool) -> Result<Rea
         avatar: ready.user.avatar.clone(),
     };
     let account_token = token.clone();
+    if remember {
+        inner.saved_token.lock().take();
+    }
     if remember && let Err(e) = store_op(&inner.store, move |s| s.save(&token)).await {
         tracing_warn(&format!("could not save token to the keyring: {e}"));
     }
@@ -759,7 +770,12 @@ impl Backend for DiscordBackend {
 
     fn restore_session(&self) -> Option<BoxFuture<ReadyData>> {
         Some(self.spawn(move |inner| async move {
-            let tok = store_op(&inner.store, |s| s.load()).await.map_err(|e| {
+            let saved = inner.saved_token.lock().take();
+            let tok = match saved {
+                Some(h) => h.await.map_err(|e| e.to_string()).flatten(),
+                None => store_op(&inner.store, |s| s.load()).await,
+            };
+            let tok = tok.map_err(|e| {
                 tracing_warn(&format!("keyring unavailable: {e}"));
                 err("")
             })?;
@@ -1168,6 +1184,7 @@ impl Backend for DiscordBackend {
 
     fn logout(&self) -> BoxFuture<()> {
         self.spawn(move |inner| async move {
+            inner.saved_token.lock().take();
             inner.mfa_ticket.lock().take();
             inner.mfa_instance.lock().take();
             inner.suspended_token.lock().take();
