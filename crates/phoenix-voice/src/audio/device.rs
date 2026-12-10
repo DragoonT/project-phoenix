@@ -20,6 +20,7 @@ use crate::{Error, FRAME_SAMPLES, Result};
 const RATE: u32 = 48_000;
 const MAX_OUT_MS: usize = 120;
 const OUT_TARGET_MS: usize = 60;
+const REOPEN_DELAY: Duration = Duration::from_millis(500);
 
 pub fn host() -> cpal::Host {
     #[cfg(target_os = "linux")]
@@ -285,7 +286,16 @@ pub(crate) fn open_input(name: Option<&str>, tx: std_mpsc::Sender<Vec<f32>>) -> 
         return None;
     }
     let dev = find_device(true, name)?;
-    let sc = pick_config(&dev, true)?;
+    if let Some(s) = build_input(&dev, tx.clone()) {
+        return Some(s);
+    }
+    std::thread::sleep(REOPEN_DELAY);
+    tracing::info!("retrying the microphone on the default input");
+    build_input(&host().default_input_device()?, tx)
+}
+
+fn build_input(dev: &Device, tx: std_mpsc::Sender<Vec<f32>>) -> Option<(InputStream, (u32, usize))> {
+    let sc = pick_config(dev, true)?;
     let fmt = sc.sample_format();
     let cfg: StreamConfig = sc.into();
     let ch = cfg.channels as usize;
@@ -316,7 +326,16 @@ pub(crate) fn open_input(name: Option<&str>, tx: std_mpsc::Sender<Vec<f32>>) -> 
 
 fn open_output(name: Option<&str>, q: Arc<Mutex<VecDeque<f32>>>) -> Option<(Stream, (u32, usize))> {
     let dev = find_device(false, name)?;
-    let sc = pick_config(&dev, false)?;
+    if let Some(s) = build_output(&dev, q.clone()) {
+        return Some(s);
+    }
+    std::thread::sleep(REOPEN_DELAY);
+    tracing::info!("retrying the speakers on the default output");
+    build_output(&host().default_output_device()?, q)
+}
+
+fn build_output(dev: &Device, q: Arc<Mutex<VecDeque<f32>>>) -> Option<(Stream, (u32, usize))> {
+    let sc = pick_config(dev, false)?;
     let fmt = sc.sample_format();
     let cfg: StreamConfig = sc.into();
     let ch = cfg.channels as usize;
