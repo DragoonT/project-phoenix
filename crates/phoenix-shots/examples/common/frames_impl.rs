@@ -125,6 +125,7 @@ impl Probe<'_> {
     fn measure_cached(&mut self, name: &str, frames: usize, mut step: impl FnMut(&mut Self, usize)) {
         let (a0, b0) = counts();
         let mut times = Vec::with_capacity(frames);
+        let (mut last, mut drawn, mut peak) = (a0, 0, 0);
         for i in 0..frames {
             let t = Instant::now();
             step(self, i);
@@ -132,10 +133,14 @@ impl Probe<'_> {
             self.cx.run_until_parked();
             times.push(t.elapsed().as_micros() as u64);
             self.cx.advance_clock(Duration::from_millis(16));
+            let (a, _) = counts();
+            drawn += usize::from(a - last > 200);
+            peak = peak.max(a - last);
+            last = a;
         }
         let (a1, b1) = counts();
         let stats = stats(&mut times);
-        println!("{name} {stats} allocs={} bytes={}", (a1 - a0) / frames as u64, (b1 - b0) / frames as u64);
+        println!("{name} {stats} allocs={} bytes={} busy_frames={drawn}/{frames} peak_allocs={peak}", (a1 - a0) / frames as u64, (b1 - b0) / frames as u64);
     }
 }
 
@@ -286,6 +291,29 @@ impl Probe<'_> {
     }
 }
 
+fn key(p: &mut Probe, k: &str, ch: Option<&str>) {
+    let ks = gpui::Keystroke { modifiers: Modifiers::default(), key: k.into(), key_char: ch.map(Into::into) };
+    p.cx.update_window(p.win, |_, window, cx| window.dispatch_keystroke(ks, cx)).ok();
+}
+
+fn rest(p: &mut Probe, v: &Entity<PhoenixApp>) {
+    p.input(mouse(1270., 790.));
+    p.frame();
+    p.measure_cached("rest_idle", 60, |_, _| {});
+    p.cx.update_window(p.win, |_, window, cx| {
+        window.activate_window();
+        v.update(cx, |app, cx| app.composer.update(cx, |s, cx| s.focus(window, cx)))
+    })
+    .ok();
+    p.frame();
+    p.measure_cached("rest_caret", 40, |p, _| p.cx.advance_clock(Duration::from_millis(484)));
+    p.measure_cached("type_composer", 60, |p, _| key(p, "a", Some("a")));
+    p.measure_cached("type_backspace", 60, |p, _| key(p, "backspace", None));
+    p.measure_cached("hover_message", 60, |p, i| p.input(mouse(700., if i % 2 == 0 { 300. } else { 520. })));
+    p.input(mouse(1270., 790.));
+    p.frame();
+}
+
 fn notch(x: f32, y: f32, lines: f32) -> PlatformInput {
     PlatformInput::Scroll(ScrollEvent {
         position: point(px(x), px(y)),
@@ -374,6 +402,7 @@ pub fn run() -> anyhow::Result<()> {
     println!("messages={} rss_kib={}", count(&mut p), rss_kib());
 
     p.measure("idle", 60, |_, _| {});
+    rest(&mut p, &v);
     p.measure("scroll_chat_wheel", 300, |p, _| p.input(wheel(700., 400., -120.)));
     p.measure_cached("scroll_chat_wheel_cached", 300, |p, i| p.input(wheel(700., 400., if i < 150 { 120. } else { -120. })));
     if let (Some(every), Some((start, stop))) = (std::env::var("PHX_ALLOC_SITES").ok().and_then(|v| v.parse::<u64>().ok()), SAMPLER.get()) {
