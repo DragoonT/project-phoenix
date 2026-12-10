@@ -7562,6 +7562,7 @@ dependencies = [
  "tauri-winrt-notification",
  "tokio",
  "tracing",
+ "tungstenite",
  "wayland-client",
  "wayland-protocols",
  "windows 0.62.2",

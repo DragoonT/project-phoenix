@@ -40,6 +40,9 @@ fn main() {
     let (links, incoming) = phoenix_app::deeplink::channel();
     if single {
         phoenix_app::deeplink::ipc::listen(links.clone());
+        if let Some(port) = phoenix_app::deeplink::rpc::listen(links.clone()) {
+            tracing::info!("rpc server listening on {port}");
+        }
     }
     if link.url.is_some() {
         let _ = links.unbounded_send(phoenix_app::deeplink::Message { token: None, url: link.url });
