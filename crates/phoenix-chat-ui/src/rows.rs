@@ -36,6 +36,10 @@ thread_local! {
     static TOP_ROW: Cell<Option<Bounds<Pixels>>> = const { Cell::new(None) };
     static TOP_ROW_SHOWN: Cell<Option<Bounds<Pixels>>> = const { Cell::new(None) };
     static SETTLED: Cell<bool> = const { Cell::new(true) };
+    static SETTLED_ON: Cell<Option<(u64, u32, u32, u64)>> = const { Cell::new(None) };
+    static SETTLED_KEYS: RefCell<Vec<Option<u64>>> = const { RefCell::new(Vec::new()) };
+    static SPARE_KEYS: RefCell<Vec<Option<u64>>> = const { RefCell::new(Vec::new()) };
+    static CLEARS: Cell<u64> = const { Cell::new(0) };
 }
 
 pub fn is_settled() -> bool {
@@ -111,6 +115,7 @@ fn remember(key: Option<u64>, width: u32, generation: u32, height: f32) {
     HEIGHTS.with_borrow_mut(|h| {
         if h.len() >= HEIGHTS_CAP {
             h.clear();
+            CLEARS.set(CLEARS.get() + 1);
         }
         h.insert((key, width, generation), height);
     });
@@ -135,11 +140,13 @@ pub fn measure_ahead<H: RowsHost>(entity: Entity<H>, render: RenderRow<H>) -> An
             let generation = phoenix_theme::style_generation();
             let count = list.item_count();
             let top = list.logical_scroll_top();
-            let keys: Vec<Option<u64>> = {
+            let mut keys = SPARE_KEYS.take();
+            keys.clear();
+            {
                 let app = entity.read(cx);
                 let msgs = app.history(channel).map_or(&[][..], |e| &e.msgs[..]);
-                (0..count).map(|ix| if ix == 0 { Some(!channel.0) } else { msgs.get(ix - 1).map(|m| m.id.0) }).collect()
-            };
+                keys.extend((0..count).map(|ix| if ix == 0 { Some(!channel.0) } else { msgs.get(ix - 1).map(|m| m.id.0) }));
+            }
             for (ix, key) in keys.iter().enumerate().skip(top.item_ix) {
                 if let Some(b) = list.bounds_for_item(ix) {
                     remember(*key, width, generation, f32::from(b.size.height));
@@ -163,12 +170,20 @@ pub fn measure_ahead<H: RowsHost>(entity: Entity<H>, render: RenderRow<H>) -> An
                 set_hints(&list, &hints);
                 let _ = list.clone().with_uniform_item_height(px(ESTIMATE));
             }
+            let stamp = (channel.0, width, generation, CLEARS.get());
+            if SETTLED.get() && SETTLED_ON.get() == Some(stamp) && SETTLED_KEYS.with_borrow(|k| *k == keys) {
+                SPARE_KEYS.set(keys);
+                return;
+            }
             let mut order: Vec<usize> = (0..count).filter(|ix| keys[*ix].is_some() && cached(keys[*ix], width, generation).is_none()).collect();
             if order.is_empty() {
                 SETTLED.set(true);
+                SETTLED_ON.set(Some(stamp));
+                SPARE_KEYS.set(SETTLED_KEYS.replace(keys));
                 return;
             }
             SETTLED.set(false);
+            SETTLED_ON.set(None);
             order.sort_by_key(|ix| ix.abs_diff(top.item_ix));
             let space = size(AvailableSpace::Definite(view.size.width), AvailableSpace::MinContent);
             let started = Instant::now();
@@ -184,6 +199,7 @@ pub fn measure_ahead<H: RowsHost>(entity: Entity<H>, render: RenderRow<H>) -> An
                 }
             }
             set_hints(&list, &hints);
+            SPARE_KEYS.set(keys);
             window.request_animation_frame();
         },
         |_, _, _, _| {},
