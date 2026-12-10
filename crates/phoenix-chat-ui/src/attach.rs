@@ -67,7 +67,7 @@ pub fn file_card_tagged<H: ChatHost>(a: &Attachment, node_id: Option<String>) ->
                         .child(div().text_size(z(12.)).line_height(z(16.)).text_color(tk(idx::TEXT_MUTED)).child(human_size(a.size))),
                 ),
         )
-        .when(remote, |d| d.children(H::media_bar(a, group.clone(), 432., false)))
+        .when(remote, |d| d.children(H::media_bar(a, group.clone(), 432., false, false)))
         .into_any_element()
 }
 

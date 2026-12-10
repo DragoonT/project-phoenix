@@ -86,7 +86,7 @@ fn attachment_inner<H: ChatHost>(a: &Attachment, node_id: Option<String>, cx: &A
                     .group(hover.clone())
                     .node_opt("video", node_id)
                     .child(crate::attach::video_card::<H>(a, size, cx))
-                    .children(H::media_bar(a, hover, size.0, true))
+                    .children(H::media_bar(a, hover, size.0, true, true))
                     .children(alt.map(|t| H::alt_video_badge(a.url.clone(), t, crate::attach::video_group(&a.url))))
                     .into_any_element();
             }
@@ -114,7 +114,7 @@ fn attachment_inner<H: ChatHost>(a: &Attachment, node_id: Option<String>, cx: &A
                 })
                 .children(alt.map(|t| H::alt_badge(a.url.clone(), t)))
                 .when_some(fav, |d, g| d.child(H::gif_favorite(fav_id, g, hover.clone(), cx)))
-                .children(H::media_bar(a, hover, size.0, true))
+                .children(H::media_bar(a, hover, size.0, true, true))
                 .into_any_element();
         }
         AttachmentKind::Audio => {
@@ -130,7 +130,7 @@ fn attachment_inner<H: ChatHost>(a: &Attachment, node_id: Option<String>, cx: &A
                 .group(hover.clone())
                 .node_opt("audio", node_id)
                 .child(crate::attach::audio_card(a, cx))
-                .children(H::media_bar(a, hover, 432., false))
+                .children(H::media_bar(a, hover, 432., false, false))
                 .into_any_element();
         }
         AttachmentKind::File if a.url.starts_with("https://") && inline && H::text_previewable(&a.filename) => {

@@ -271,6 +271,8 @@ pub fn message(m: &api::Message) -> phoenix_model::Message {
                             duration_secs: a.duration_secs.unwrap_or(0.),
                             waveform: a.waveform.clone().unwrap_or_default().into(),
                         }),
+                    clip: kind == phoenix_model::AttachmentKind::Video && a.flags & 1 != 0,
+                    thumbnail: a.flags & 2 != 0,
                 }
             })
             .chain(m.sticker_items.iter().map(|st| {

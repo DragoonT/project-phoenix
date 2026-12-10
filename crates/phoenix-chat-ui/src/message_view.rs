@@ -224,14 +224,15 @@ pub fn message<H: ChatViewHost>(
     if !msg.attachments.is_empty() {
         phoenix_base::prefs::set_harm_context(app.mv_harm_context(msg));
         H::mv_set_media_owner((msg.author == app.me().id).then_some(msg));
-        let visual: Vec<&Attachment> = msg.attachments.iter().filter(|a| H::mv_is_visual(a)).collect();
+        let shown = || msg.attachments.iter().enumerate().filter(|(_, a)| !a.thumbnail);
+        let visual: Vec<&Attachment> = shown().map(|(_, a)| a).filter(|a| H::mv_is_visual(a)).collect();
         if visual.len() >= 2 && phoenix_base::prefs::inline_attachments() {
             content = content.child(H::mv_mosaic(&visual, cx));
-            for (i, a) in msg.attachments.iter().enumerate().filter(|(_, a)| !H::mv_is_visual(a)) {
+            for (i, a) in shown().filter(|(_, a)| !H::mv_is_visual(a)) {
                 content = content.child(div().mt(z(4.)).child(crate::embed::message_attachment(a, entity, msg.id, i, cx)));
             }
         } else {
-            for (i, a) in msg.attachments.iter().enumerate() {
+            for (i, a) in shown() {
                 content = content.child(crate::embed::message_attachment(a, entity, msg.id, i, cx));
             }
         }

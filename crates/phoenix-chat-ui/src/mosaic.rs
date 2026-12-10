@@ -12,7 +12,7 @@ pub trait MosaicHost: 'static {
     fn alt_badge(key: SharedString, text: SharedString) -> AnyElement;
     fn alt_video_badge(key: SharedString, text: SharedString, controls_group: SharedString) -> AnyElement;
     fn favorite_in_media(id: SharedString, gif: NewFavoriteGif, group: SharedString, cx: &App) -> AnyElement;
-    fn media_bar(a: &Attachment, group: SharedString, width: f32, visual: bool) -> Option<AnyElement>;
+    fn media_bar(a: &Attachment, group: SharedString, width: f32, visual: bool, single: bool) -> Option<AnyElement>;
 }
 
 const MAX_W: f32 = 550.;
@@ -46,7 +46,7 @@ fn request_size(a: &Attachment, (bw, bh): (f32, f32)) -> (u32, u32) {
     (((w * s).round() as u32).max(1), ((h * s).round() as u32).max(1))
 }
 
-fn cell<H: MosaicHost>(a: &Attachment, frame: (f32, f32), k: Corners, cx: &App) -> gpui::Div {
+fn cell<H: MosaicHost>(a: &Attachment, frame: (f32, f32), k: Corners, single: bool, cx: &App) -> gpui::Div {
     let key = a.url.clone();
     let spoiler = a.obscured() && !media::is_revealed(&key, cx);
     let harm = Obscure::of(a.harm_obscured(), a.scan_pending());
@@ -86,7 +86,7 @@ fn cell<H: MosaicHost>(a: &Attachment, frame: (f32, f32), k: Corners, cx: &App) 
     } else {
         format!("mhover-{}", a.url).into()
     };
-    let actions = H::media_bar(a, hover.clone(), frame.0, true);
+    let actions = H::media_bar(a, hover.clone(), frame.0, true, single);
     div()
         .relative()
         .group(hover)
@@ -286,7 +286,7 @@ pub fn grid<H: MosaicHost>(items: &[&Attachment], max_w: f32, cx: &App) -> gpui:
         let el: AnyElement = match r {
             Row::One => {
                 let k = Corners { tl: top, tr: top, bl: bottom, br: bottom };
-                ratio_box(max_w / g.content, g.cap).child(cell::<H>(its[0], (max_w, g.content.min(g.cap)), k, cx).absolute().inset_0()).into_any_element()
+                ratio_box(max_w / g.content, g.cap).child(cell::<H>(its[0], (max_w, g.content.min(g.cap)), k, true, cx).absolute().inset_0()).into_any_element()
             }
             Row::Two => {
                 ratio_box(max_w / g.content, g.cap)
@@ -297,14 +297,14 @@ pub fn grid<H: MosaicHost>(items: &[&Attachment], max_w: f32, cx: &App) -> gpui:
                             .flex()
                             .flex_row()
                             .gap(z(GAP))
-                            .child(cell::<H>(its[0], (half(max_w), g.content.min(g.cap)), Corners { tl: top, bl: bottom, ..Default::default() }, cx).flex_1().min_w_0().h_full())
-                            .child(cell::<H>(its[1], (half(max_w), g.content.min(g.cap)), Corners { tr: top, br: bottom, ..Default::default() }, cx).flex_1().min_w_0().h_full()),
+                            .child(cell::<H>(its[0], (half(max_w), g.content.min(g.cap)), Corners { tl: top, bl: bottom, ..Default::default() }, false, cx).flex_1().min_w_0().h_full())
+                            .child(cell::<H>(its[1], (half(max_w), g.content.min(g.cap)), Corners { tr: top, br: bottom, ..Default::default() }, false, cx).flex_1().min_w_0().h_full()),
                     )
                     .into_any_element()
             }
             Row::Three => ratio_box(max_w / g.content, g.cap)
                 .child(div().absolute().inset_0().flex().flex_row().gap(z(GAP)).child({
-                    let mut solo = cell::<H>(its[0], (two_thirds(max_w), g.content.min(g.cap)), Corners { tl: true, bl: true, ..Default::default() }, cx).flex_basis(gpui::relative(0.)).min_w_0().h_full();
+                    let mut solo = cell::<H>(its[0], (two_thirds(max_w), g.content.min(g.cap)), Corners { tl: true, bl: true, ..Default::default() }, false, cx).flex_basis(gpui::relative(0.)).min_w_0().h_full();
                     solo.style().flex_grow = Some(2.);
                     solo
                 })
@@ -316,8 +316,8 @@ pub fn grid<H: MosaicHost>(items: &[&Attachment], max_w: f32, cx: &App) -> gpui:
                         .flex()
                         .flex_col()
                         .gap(z(GAP))
-                        .child(cell::<H>(its[1], (two_thirds(max_w) / 2., (g.content.min(g.cap) - GAP) / 2.), Corners { tr: true, ..Default::default() }, cx).w_full().flex_1().min_h_0())
-                        .child(cell::<H>(its[2], (two_thirds(max_w) / 2., (g.content.min(g.cap) - GAP) / 2.), Corners { br: true, ..Default::default() }, cx).w_full().flex_1().min_h_0()),
+                        .child(cell::<H>(its[1], (two_thirds(max_w) / 2., (g.content.min(g.cap) - GAP) / 2.), Corners { tr: true, ..Default::default() }, false, cx).w_full().flex_1().min_h_0())
+                        .child(cell::<H>(its[2], (two_thirds(max_w) / 2., (g.content.min(g.cap) - GAP) / 2.), Corners { br: true, ..Default::default() }, false, cx).w_full().flex_1().min_h_0()),
                 ))
                 .into_any_element(),
             Row::Four => div()
@@ -327,7 +327,7 @@ pub fn grid<H: MosaicHost>(items: &[&Attachment], max_w: f32, cx: &App) -> gpui:
                 .gap(z(GAP))
                 .children(its.iter().enumerate().map(|(i, a)| {
                     let k = Corners { tl: i == 0, tr: i == 1, bl: i == 2, br: i == 3 };
-                    cell::<H>(a, (half(max_w), g.content.min(g.cap)), k, cx).w_full().aspect_ratio(half(max_w) / g.content).max_h(z(g.cap))
+                    cell::<H>(a, (half(max_w), g.content.min(g.cap)), k, false, cx).w_full().aspect_ratio(half(max_w) / g.content).max_h(z(g.cap))
                 }))
                 .into_any_element(),
             Row::Grid(n) => {
@@ -345,7 +345,7 @@ pub fn grid<H: MosaicHost>(items: &[&Attachment], max_w: f32, cx: &App) -> gpui:
                             bl: bottom && r + 1 == rows_n && cc == 0,
                             br: bottom && r + 1 == rows_n && cc == 2,
                         };
-                        cell::<H>(a, (third(max_w), third(max_w)), k, cx).w_full().aspect_ratio(1.)
+                        cell::<H>(a, (third(max_w), third(max_w)), k, false, cx).w_full().aspect_ratio(1.)
                     }))
                     .into_any_element()
             }

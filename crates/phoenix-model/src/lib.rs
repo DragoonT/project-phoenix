@@ -214,6 +214,8 @@ pub struct Attachment {
     pub unscanned: u8,
     pub description: Option<SharedString>,
     pub voice: Option<VoiceMeta>,
+    pub clip: bool,
+    pub thumbnail: bool,
 }
 
 #[derive(Clone, Debug, Default, PartialEq)]
