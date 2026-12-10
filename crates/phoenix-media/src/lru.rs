@@ -13,7 +13,7 @@ use gpui::{AnyElement, App, AppContext, Entity, Global, ImageCache, ImageCacheEr
 pub const BUDGET_BYTES: u64 = 80 * 1024 * 1024;
 pub const RECENT_EXTRA_BYTES: u64 = 120 * 1024 * 1024;
 const HOT_IDLE_BYTES: u64 = 32 * 1024 * 1024;
-const COLD_MAX_IMAGE_BYTES: u64 = 8 * 1024 * 1024;
+const COLD_MAX_IMAGE_BYTES: u64 = 64 * 1024 * 1024;
 const COLD_LEVEL: i32 = 1;
 const RECENT_CONTEXTS: usize = 14;
 const KEEP_FRAMES: u64 = 2;
@@ -41,6 +41,19 @@ pub fn next_frame(context: u64, advance: bool) {
             }
         });
     }
+}
+
+fn previous_context() -> Option<u64> {
+    let current = CONTEXT.get();
+    RECENT.with_borrow(|r| r.iter().rev().copied().find(|c| *c != current && *c != 0))
+}
+
+fn stays_hot(context: u64, previous: Option<u64>, hot: &mut u64, bytes: u64, budget: u64) -> bool {
+    if previous != Some(context) {
+        return false;
+    }
+    *hot += bytes;
+    *hot <= budget
 }
 
 fn recent_rank(context: u64) -> Option<u64> {
@@ -291,6 +304,7 @@ impl LruImageCache {
         entries.sort_unstable_by_key(|c| std::cmp::Reverse((c.frame, c.key)));
         let mut hot = 0u64;
         let current = CONTEXT.get();
+        let previous = previous_context();
         for c in entries.iter().filter(|c| c.tier != Tier::Fresh) {
             let Some(e) = self.items.get_mut(&c.key) else {
                 continue;
@@ -301,8 +315,7 @@ impl LruImageCache {
             if !settles(e.context, current, &img, 2) {
                 continue;
             }
-            hot += c.bytes;
-            if hot <= self.hot_idle {
+            if stays_hot(e.context, previous, &mut hot, c.bytes, self.hot_idle) {
                 continue;
             }
             if e.cold.is_some() {
@@ -473,6 +486,18 @@ mod tests {
 
     fn c(tier: Tier, frame: u64, key: u64, bytes: u64) -> Candidate {
         Candidate { tier, frame, key, bytes }
+    }
+
+    #[test]
+    fn only_the_previous_channel_keeps_decoded_images_when_idle() {
+        let mut hot = 0;
+        assert!(stays_hot(7, Some(7), &mut hot, 10, 25));
+        assert!(stays_hot(7, Some(7), &mut hot, 10, 25));
+        assert!(!stays_hot(7, Some(7), &mut hot, 10, 25));
+        let mut hot = 0;
+        assert!(!stays_hot(8, Some(7), &mut hot, 1, 25));
+        assert!(!stays_hot(8, None, &mut hot, 1, 25));
+        assert_eq!(hot, 0);
     }
 
     #[test]
