@@ -130,6 +130,6 @@ impl Render for Region {
             Kind::Members => crate::ui::members::render(app, cx).into_any_element(),
             Kind::Picker => div().size_full().children(crate::ui::pickers::cached_picker(app, window, cx)).into_any_element(),
         });
-        crate::media::lru::scope(el)
+        crate::media::lru::tracked(kind as usize + 1, crate::media::lru::scope(el)).into_any_element()
     }
 }

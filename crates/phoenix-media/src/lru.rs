@@ -8,7 +8,10 @@ use std::{
     time::{Duration, Instant},
 };
 
-use gpui::{AnyElement, App, AppContext, Entity, Global, ImageCache, ImageCacheError, ImageCacheItem, IntoElement, ParentElement, RenderImage, Resource, Styled, WeakEntity, Window, hash};
+use gpui::{
+    AnyElement, App, AppContext, Bounds, Element, ElementId, Entity, Global, GlobalElementId, ImageCache, ImageCacheError, ImageCacheItem, InspectorElementId, IntoElement, LayoutId,
+    ParentElement, Pixels, RenderImage, Resource, Styled, WeakEntity, Window, hash,
+};
 
 pub const BUDGET_BYTES: u64 = 80 * 1024 * 1024;
 pub const RECENT_EXTRA_BYTES: u64 = 120 * 1024 * 1024;
@@ -26,9 +29,93 @@ static FRAME: AtomicU64 = AtomicU64::new(1);
 thread_local! {
     static CONTEXT: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
     static RECENT: RefCell<VecDeque<u64>> = const { RefCell::new(VecDeque::new()) };
+    static DRAW: std::cell::Cell<u64> = const { std::cell::Cell::new(1) };
+    static REGION: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+    static LAID_OUT: RefCell<[u64; REGIONS]> = const { RefCell::new([0; REGIONS]) };
+}
+
+const REGIONS: usize = 8;
+
+fn laid_out(region: usize) -> u64 {
+    LAID_OUT.with_borrow(|l| l.get(region).copied().unwrap_or(0))
+}
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+struct Seen {
+    region: usize,
+    layout: u64,
+    untracked: u64,
+}
+
+impl Seen {
+    fn load(self, region: usize, layout: u64, draw: u64) -> Self {
+        if region == 0 {
+            Seen { region: 0, layout: 0, untracked: draw }
+        } else if self.untracked == draw {
+            self
+        } else {
+            Seen { region, layout, untracked: self.untracked }
+        }
+    }
+
+    fn off_screen(self, laid_out: impl Fn(usize) -> u64) -> bool {
+        self.region != 0 && laid_out(self.region) > self.layout
+    }
+}
+
+pub struct Tracked {
+    region: usize,
+    child: AnyElement,
+}
+
+pub fn tracked(region: usize, child: impl IntoElement) -> Tracked {
+    Tracked { region: region.min(REGIONS - 1), child: child.into_any_element() }
+}
+
+fn within<R>(region: usize, f: impl FnOnce() -> R) -> R {
+    let outer = REGION.replace(region);
+    let out = f();
+    REGION.set(outer);
+    out
+}
+
+impl IntoElement for Tracked {
+    type Element = Self;
+
+    fn into_element(self) -> Self {
+        self
+    }
+}
+
+impl Element for Tracked {
+    type RequestLayoutState = ();
+    type PrepaintState = ();
+
+    fn id(&self) -> Option<ElementId> {
+        None
+    }
+
+    fn source_location(&self) -> Option<&'static core::panic::Location<'static>> {
+        None
+    }
+
+    fn request_layout(&mut self, _: Option<&GlobalElementId>, _: Option<&InspectorElementId>, window: &mut Window, cx: &mut App) -> (LayoutId, ()) {
+        let region = self.region;
+        LAID_OUT.with_borrow_mut(|l| l[region] += 1);
+        (within(region, || self.child.request_layout(window, cx)), ())
+    }
+
+    fn prepaint(&mut self, _: Option<&GlobalElementId>, _: Option<&InspectorElementId>, _: Bounds<Pixels>, _: &mut (), window: &mut Window, cx: &mut App) {
+        within(self.region, || self.child.prepaint(window, cx));
+    }
+
+    fn paint(&mut self, _: Option<&GlobalElementId>, _: Option<&InspectorElementId>, _: Bounds<Pixels>, _: &mut (), _: &mut (), window: &mut Window, cx: &mut App) {
+        within(self.region, || self.child.paint(window, cx));
+    }
 }
 
 pub fn next_frame(context: u64, advance: bool) {
+    DRAW.set(DRAW.get() + 1);
     if advance {
         FRAME.fetch_add(1, Ordering::Relaxed);
     }
@@ -117,8 +204,8 @@ fn coolable(resource: &Resource) -> bool {
     !svg && (s.starts_with("https://cdn.discordapp.com/") || s.starts_with("https://media.discordapp.net/") || s.starts_with("https://images-ext-"))
 }
 
-fn settles(context: u64, current: u64, img: &Arc<RenderImage>, owners: usize) -> bool {
-    context != current && Arc::strong_count(img) <= owners
+fn settles(context: u64, current: u64, off_screen: bool, img: &Arc<RenderImage>, owners: usize) -> bool {
+    (context != current || off_screen) && Arc::strong_count(img) <= owners
 }
 
 struct Entry {
@@ -132,9 +219,14 @@ struct Entry {
     used: Instant,
     context: u64,
     bytes: Option<u64>,
+    seen: Seen,
 }
 
 impl Entry {
+    fn off_screen(&self) -> bool {
+        self.seen.off_screen(laid_out)
+    }
+
     fn held(&self) -> Option<(Arc<RenderImage>, bool)> {
         if let Some(w) = &self.warm {
             return Some((w.clone(), true));
@@ -256,8 +348,9 @@ impl LruImageCache {
         });
         let current = CONTEXT.get();
         for (k, e) in &mut self.items {
-            let idle = !(*k == protected || e.frame >= fresh || e.used.elapsed() < KEEP_FOR);
-            let settle = idle && e.held().is_some_and(|(img, _)| settles(e.context, current, &img, 2));
+            let off = e.off_screen();
+            let idle = *k != protected && e.used.elapsed() >= KEEP_FOR && (off || e.frame < fresh);
+            let settle = idle && e.held().is_some_and(|(img, _)| settles(e.context, current, off, &img, 2));
             if settle
                 && e.still.is_some()
                 && let Some(Ok(img)) = e.item.take().as_ref().and_then(ImageCacheItem::get)
@@ -312,7 +405,7 @@ impl LruImageCache {
             let Some((img, full)) = e.held() else {
                 continue;
             };
-            if !settles(e.context, current, &img, 2) {
+            if !settles(e.context, current, e.off_screen(), &img, 2) {
                 continue;
             }
             if stays_hot(e.context, previous, &mut hot, c.bytes, self.hot_idle) {
@@ -347,7 +440,8 @@ impl LruImageCache {
             return;
         };
         e.cold = Some(cold);
-        if settles(e.context, CONTEXT.get(), img, 2) && e.frame < fresh && e.used.elapsed() >= KEEP_FOR {
+        let off = e.off_screen();
+        if settles(e.context, CONTEXT.get(), off, img, 2) && (off || e.frame < fresh) && e.used.elapsed() >= KEEP_FOR {
             e.release(None, cx);
         }
     }
@@ -395,7 +489,10 @@ impl ImageCache for LruImageCache {
             used: Instant::now(),
             context,
             bytes: None,
+            seen: Seen::default(),
         });
+        let region = REGION.get();
+        entry.seen = entry.seen.load(region, laid_out(region), DRAW.get());
         entry.frame = now;
         entry.used = Instant::now();
         entry.context = context;
@@ -566,12 +663,33 @@ mod tests {
     fn images_still_drawn_or_of_the_open_channel_never_settle() {
         let img = Arc::new(RenderImage::new(vec![image::Frame::new(image::RgbaImage::new(2, 2))]));
         let cache_copy = img.clone();
-        assert!(settles(7, 9, &cache_copy, 2));
-        assert!(!settles(9, 9, &cache_copy, 2));
+        assert!(settles(7, 9, false, &cache_copy, 2));
+        assert!(!settles(9, 9, false, &cache_copy, 2));
+        assert!(settles(9, 9, true, &cache_copy, 2));
         let painter = img.clone();
-        assert!(!settles(7, 9, &cache_copy, 2));
+        assert!(!settles(7, 9, false, &cache_copy, 2));
+        assert!(!settles(9, 9, true, &cache_copy, 2));
         drop(painter);
-        assert!(settles(7, 9, &cache_copy, 2));
+        assert!(settles(7, 9, false, &cache_copy, 2));
+    }
+
+    #[test]
+    fn an_image_leaves_the_screen_once_its_region_lays_out_without_it() {
+        let laid = |n: u64| move |_: usize| n;
+        let s = Seen::default().load(2, 5, 10);
+        assert!(!s.off_screen(laid(5)));
+        assert!(s.off_screen(laid(6)));
+        assert!(!s.load(2, 6, 11).off_screen(laid(6)));
+    }
+
+    #[test]
+    fn an_image_also_drawn_outside_a_region_never_leaves_the_screen_by_layout() {
+        let laid = |_: usize| 99;
+        let root = Seen::default().load(0, 0, 10);
+        assert!(!root.off_screen(laid));
+        assert!(!root.load(3, 4, 10).off_screen(laid));
+        assert!(!Seen::default().load(3, 4, 10).load(0, 0, 10).off_screen(laid));
+        assert!(root.load(3, 4, 11).off_screen(laid));
     }
 
     #[test]

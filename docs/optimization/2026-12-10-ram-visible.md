@@ -56,6 +56,7 @@ live). Emoji and sticker images go through the same image cache.
 | Unload the messages of channels left behind | history and layouts of every channel except the current one, its open thread and the channel left last |
 | Stop laying out eight recent channels at startup | eight histories laid out after READY and never shown |
 | Keep idle images decoded only for the channel left last | decoded images of older channels when idle; images up to 64 MiB are packed instead of staying decoded |
+| Unload images that left the screen in the open channel too | images of the open channel scrolled out of view, of a closed popout or picker, of a member list scrolled away: each region knows which images its last layout drew, and an image it no longer draws is packed (or reduced to its first frame) five seconds later |
 
 Rules kept: a channel is unloaded only when it can come back with no
 request and no blank frame (fresh backend page, scroll position inside
