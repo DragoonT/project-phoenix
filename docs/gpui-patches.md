@@ -988,3 +988,13 @@ Rev: `9ce2dc54` on main (the bidi caret fixes of `2830d711` plus patch 29; the f
 - **Glyph raster bounds (`src/text_system.rs`).** `TextSystem::raster_bounds` kept every glyph, size and subpixel variant ever drawn. It now keeps two generations of at most 16 384 entries: a hit in the older one moves the entry back to the current one, and the older generation is dropped when the current one is full. The bounds are deterministic, so a miss only asks the platform again.
 
 Rev: `21ce35663` (`gpui-perf-scroll` branch of origin), on top of `9e8c5e3c6` and the right-to-left run colours of `93cd401fa`.
+
+## 31. Content-sized cached views (`src/view.rs` `AnyView::cached_fit`, 2026-12-10 night)
+
+- **`cached_fit(style)`.** `cached(style)` gives the view a fixed outer style and lays its content out as a separate root, so a view whose height comes from its content (the composer grows with its text, its reply bar and its attachments) could not be a cached region. A `cached_fit` view is laid out inline, in the parent tree, whenever it renders: when it is dirty, when the window refreshes, or when it has no state from the frame just before. When it is clean it is a stub with the cached style and the height it had when it was last laid out, and its prepaint and paint ranges are replayed. The stored height is only used when the view was drawn in the frame just before, like the replay itself.
+- **Height change through a stale key.** When a clean view renders again because its cache key changed (bounds, content mask or text style), it is laid out as a root in the stub's bounds. If the content then wants another height, the view notifies itself on the next frame and is laid out inline again.
+- **Header and composer regions (app side, `crates/phoenix-app/src/ui/region.rs`).** The channel header is a cached region with its fixed height, the composer a `cached_fit` region. Both are notified with the pane. Scrolling the chat or the member list no longer rebuilds them.
+- **Channel list scroll (`crates/phoenix-nav-ui/src/sidebar_list.rs`).** The scroll handler of the channel list notified the whole app entity while the server banner was in view, so each frame of a scroll near the top rendered every region again. The list already notifies its own view, the sidebar region, which holds the banner.
+- **Region slots (`crates/phoenix-media/src/lru.rs`).** The per-region image cache slots go from 8 to 16: with eight region kinds the composer index clamped onto the header's slot.
+
+Rev: `e3a3b9087` (`gpui-perf-scroll-2` branch of origin), on top of `21ce35663`.
