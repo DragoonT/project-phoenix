@@ -16,7 +16,8 @@ pub fn banner() -> String {
 
 pub fn profile(user: Id, users: &[User]) -> Profile {
     let parity = crate::parity::load().filter(|_| user != crate::ME);
-    let mutual_friends: Vec<User> = MUTUAL.iter().filter(|id| **id != user.0).filter_map(|id| users.iter().find(|u| u.id.0 == *id).cloned()).collect();
+    let bot = users.iter().any(|u| u.id == user && u.bot);
+    let mutual_friends: Vec<User> = if bot { Vec::new() } else { MUTUAL.iter().filter(|id| **id != user.0).filter_map(|id| users.iter().find(|u| u.id.0 == *id).cloned()).collect() };
     Profile {
         user,
         banner: Some(banner().into()),
@@ -37,6 +38,7 @@ pub fn profile(user: Id, users: &[User]) -> Profile {
         theme: parity.is_none().then_some((0x2b1a5e, 0x8a3ffc)),
         badges: crate::parity::badges(user),
         decoration: users.iter().find(|u| u.id == user).and_then(|u| u.decoration.clone()),
+        popular_commands: if bot { crate::demo_commands::POPULAR.iter().map(|id| Id(*id)).collect() } else { Vec::new() },
         ..Default::default()
     }
 }

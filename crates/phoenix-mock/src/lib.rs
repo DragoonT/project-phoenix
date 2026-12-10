@@ -4,6 +4,7 @@ pub mod captcha_mock;
 pub mod profile_mock;
 pub mod register_mock;
 pub mod demo_account;
+pub mod demo_commands;
 pub mod demo_media;
 pub mod forum_mock;
 pub mod parity;
@@ -1653,13 +1654,16 @@ impl Backend for MockBackend {
                         image: None,
                         start: Some((now() - 86_400 * (2 - k as i64).max(1)) * 1000),
                         application_id: LOUNGE.contains(&user).then(|| format!("{}", 1_400_000_000_000_000_000u64 + k as u64).into()),
-                        party: (k == 0).then(|| "demo-party".into()),
+                        party: Some("demo-party".into()),
                         platform: None,
                         flags: 0,
-                        state: (k == 0).then(|| "In a campaign".into()),
-                        party_size: (k == 0).then_some((2, 4)),
-                        buttons: if k == 0 { vec!["Join the campaign".into(), "Mod list".into()] } else { Vec::new() },
-                        session_id: (k == 0).then(|| "demo-session".into()),
+                        state: match k {
+                            0 => Some("In a campaign".into()),
+                            _ => Some("Competitive".into()),
+                        },
+                        party_size: Some(if k == 0 { (2, 4) } else { (3, 5) }),
+                        buttons: if k == 0 { vec!["Join the campaign".into(), "Mod list".into()] } else { vec!["Watch the match".into()] },
+                        session_id: Some("demo-session".into()),
                         ..Default::default()
                     }];
                     self.emit_later(Duration::from_millis(80), move || AppEvent::Activities { user, activities });
@@ -2017,6 +2021,11 @@ impl Backend for MockBackend {
                     let users: Vec<Id> = inner.lock().map(|i| i.users.iter().map(|u| u.id).collect()).unwrap_or_default();
                     ParityReply::ForumPosts { posts: media_posts(&users), has_more: false }
                 })
+            }
+            ParityRequest::Commands { guild: None, channel } => {
+                let bot = self.inner.lock().ok().and_then(|i| channel.0.checked_sub(900).and_then(|n| i.users.get(n as usize + 1)).filter(|u| u.bot).map(|u| u.id));
+                let list = bot.map(demo_commands::list).unwrap_or_default();
+                Box::pin(async move { Ok(ParityReply::Commands(list)) })
             }
             ParityRequest::ContentInventory if parity::load().is_some() => {
                 let entries = parity::feed(now());
