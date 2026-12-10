@@ -417,7 +417,7 @@ pub fn add_layout(channels: &mut Vec<Channel>) {
         voice_users: vec![],
     };
     channels.push(row(1901, None, "🔑┆moderation", cat_pos - 1));
-    channels.push(row(1902, Some(info), "🖍️┆auto-rôles", last));
+    channels.push(row(1902, Some(info), "🖍️┆auto-rôles", last - 1));
 }
 
 pub fn above() -> Option<Id> {
