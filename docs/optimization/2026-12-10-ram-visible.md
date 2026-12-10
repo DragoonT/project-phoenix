@@ -1,0 +1,84 @@
+# Keep in memory only what is on screen (2026-12-10)
+
+User decision of 2026-12-10 10:45: the lowest possible RAM, with only what is
+displayed kept loaded. Anything that leaves the screen (channel left, server
+left, popout or modal closed, image out of the viewport) is unloaded. Loading
+starts on mouse down, never on hover (rate limits). No blank flash and no
+scroll jump on the way back, and not one more REST request per navigation
+than before.
+
+Scope of this file: the application side (`crates/`). GPUI itself (`vendor/`)
+belongs to the GPUI work, see `2026-12-10-gpui.md`.
+
+## Inventory of what stayed loaded off screen
+
+Baseline: dev `real_shots` at `ddfc50b7e` (`int-bin`), jemalloc heap profile
+of the live heap one minute after the 30th channel switch (309 MiB sampled,
+`prof:true,lg_prof_sample:17`, corrected for sampling). RSS 633 MB, live heap
+262 MB at that point (mimalloc counter of `real_shots`: 635 MB / 263 MB at
+step 30, 529 MB / 154 MB at step 0).
+
+| item | where | kept before | live heap |
+|---|---|---|---|
+| decoded images (chat media, avatars, emojis, viewer) | `phoenix-media::lru` + GPUI asset cache | 80 + 120 MiB budget, the 32 most recently seen MiB of idle images decoded, the rest packed when under 8 MiB | 131.2 MiB decoded, 5.9 MiB packed |
+| nameplate masks | `phoenix-ui-kit::nameplate` | 128 masks | 15.4 MiB |
+| raw API messages | `phoenix-api::Cache::messages` | 96 channels x 200 messages, every MESSAGE_CREATE of every channel | 3.9 MiB from pages + about 1 MiB from gateway creates |
+| first page of recent channels, raw API messages | `phoenix-discord::msg_cache` | 64 channels x 50 messages | 3.9 MiB |
+| message history and layouts of channels left | `PhoenixApp::messages` (`ChannelMessages`) | up to 32 channels (566 messages here) | about 1 MiB (0.2 messages, 0.6 layouts) |
+| eight recent channels laid out at startup | app `history::warm_recent` | 8 histories with layouts, never shown | part of the line above |
+| member lists | backend adapter + `PhoenixApp::members` | every guild visited | 3.4 MiB |
+| guild, channel, role tables | `phoenix-api::Cache` | everything from READY | about 5 MiB |
+
+Not Phoenix-side or not about what is on screen: NVIDIA driver 30.8 MiB,
+taffy 24.2 MiB and GPUI arena 15.3 MiB (GPUI work), fonts 16.2 MiB,
+`backtrace` 12 MiB (`real_shots` only), serde_json values 17.8 MiB (raw
+fields kept in API models).
+
+Message data is small: the histories, pages and API copies together come to
+about 10 MiB after 30 channels. Images are the item that matters.
+
+Popouts and modals: their state is a handful of ids (profile popout user,
+viewer url); what they leave behind is the decoded image, which is the image
+line above (the viewer image is larger than 8 MiB at 2048 px and was never
+packed before). Profiles already fetched stay, because reopening one would
+otherwise cost a REST request.
+
+Snapshots: the startup snapshot is read once and dropped after replay (0.2 MiB
+live). Emoji and sticker images go through the same image cache.
+
+## Changes
+
+| commit | what stops staying in memory or being fetched |
+|---|---|
+| Count REST requests and report them in the channel switch bench | measurement only: REST counter, per switch requests, RSS, screenshots, image cache footprint in the soak |
+| Start loading a channel on mouse down, never on hover | no first page fetched for a server or channel that is only hovered; the fetch starts on mouse down |
+| Keep cached message pages fresh through reactions and edits | backend first pages stay usable after edits and reactions, so a channel can be rebuilt without REST |
+| Unload the messages of channels left behind | history and layouts of every channel except the current one, its open thread and the channel left last |
+| Stop laying out eight recent channels at startup | eight histories laid out after READY and never shown |
+| Keep idle images decoded only for the channel left last | decoded images of older channels when idle; images up to 64 MiB are packed instead of staying decoded |
+
+Rules kept: a channel is unloaded only when it can come back with no
+request and no blank frame (fresh backend page, scroll position inside
+that page, nothing pending or local only). The channel left last stays
+whole, so going back and forth between two channels costs nothing.
+
+## Not done here
+
+- Nameplate masks (15 MiB): cached GPUI regions replay their paint without
+  calling the loader again, so a mask dropped off screen would only come
+  back after a network fetch or a visible flash.
+- Raw API messages of channels never opened (`phoenix-api::Cache`, fed by
+  every MESSAGE_CREATE): needed for unread counts, mentions and replies.
+- Decoded pixels freed after the atlas upload: GPUI work (`b1d73becd`),
+  which has to stay compatible with `Cold::pack` in `phoenix-media::lru`.
+- Taffy, GPUI arena, NVIDIA driver: GPUI work.
+
+## Method
+
+- Release (bench profile) binaries built with `phoenix-bench-build` into
+  `/mnt/windata/phoenix-bench-bin/<rev>/`.
+- Counts that do not depend on load (REST requests, frames until the
+  messages show) also come from dev builds through `phoenix-check`.
+- Real account, read-only: `real_shots` with `PHX_AGENT=1`, isolated `HOME`
+  with a copy of the client caches, only channels already read, never a
+  hover on an unread item.
