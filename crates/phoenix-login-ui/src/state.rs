@@ -157,6 +157,7 @@ pub struct SuspendedView {
     pub detail: Option<u64>,
     pub appeal: Option<Appeal>,
     pub generation: u64,
+    pub signed_in: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

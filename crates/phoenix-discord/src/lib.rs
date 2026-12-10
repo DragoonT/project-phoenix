@@ -849,6 +849,14 @@ impl Backend for DiscordBackend {
         self.request_suspended_review_impl(violation, signal, note)
     }
 
+    fn safety_hub(&self) -> BoxFuture<phoenix_backend::backend::SuspendedHub> {
+        self.safety_hub_impl()
+    }
+
+    fn request_review(&self, violation: u64, signal: Option<u8>, note: String) -> BoxFuture<()> {
+        self.request_review_impl(violation, signal, note)
+    }
+
     fn shutdown(&self) {
         if let Some(s) = self.inner.session.lock().as_ref() {
             s.gateway.shutdown();

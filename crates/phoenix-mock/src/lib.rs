@@ -594,6 +594,9 @@ impl MockBackend {
                 phoenix_discord::message_store::record(&m);
             }
         }
+        if channel == SAFETY_DM {
+            out.extend(safety_samples(channel, &mut inner.next_id, ts));
+        }
         if channel == Id(900) {
             for a in crate::demo_media::viewer_samples() {
                 ts += 60;
@@ -666,6 +669,59 @@ impl MockBackend {
                 sink(ev());
             }
         });
+    }
+}
+
+pub const SAFETY_DM: Id = Id(906);
+pub const SAFETY_CLASSIFICATION: u64 = 1_446_012_345_678_901_248;
+
+fn safety_samples(channel: Id, next_id: &mut u64, ts: i64) -> Vec<Message> {
+    let embed = |kind: &str, fields: &[(&str, String)]| Embed {
+        kind: Some(kind.to_owned().into()),
+        fields: fields.iter().map(|(n, v)| phoenix_model::EmbedField { name: (*n).into(), value: v.clone().into(), inline: false }).collect(),
+        ..Default::default()
+    };
+    let secs = (ts - 3 * 86_400) as f64;
+    let cards = [
+        embed(
+            "safety_system_notification",
+            &[
+                ("icon_type", "danger".into()),
+                ("header", "We took action on your account".into()),
+                ("body", "One of your messages broke the Community Guidelines.".into()),
+                ("timestamp", format!("{secs}")),
+                ("theme", "danger".into()),
+                ("ctas", "policy_violation_detail,learn_more_link".into()),
+                ("learn_more_link", "https://support.discord.com/hc/articles/18210965981847".into()),
+                ("classification_id", SAFETY_CLASSIFICATION.to_string()),
+            ],
+        ),
+        embed("safety_policy_notice", &[("classification_id", SAFETY_CLASSIFICATION.to_string()), ("incident_time", format!("{secs}"))]),
+    ];
+    cards
+        .into_iter()
+        .enumerate()
+        .map(|(i, e)| {
+            *next_id += 1;
+            Message { id: Id(*next_id), channel, author: Id(8), timestamp: ts + 60 * (i as i64 + 1), embeds: vec![e], ..Default::default() }
+        })
+        .collect()
+}
+
+pub fn mock_safety_hub(now: chrono::DateTime<chrono::Utc>) -> phoenix_backend::backend::SuspendedHub {
+    phoenix_backend::backend::SuspendedHub {
+        state: 200,
+        violations: vec![phoenix_backend::backend::Violation {
+            id: SAFETY_CLASSIFICATION,
+            description: "Spam".into(),
+            expires: Some(now + chrono::Duration::days(87)),
+            explainer_link: Some("https://discord.com/safety/platform-manipulation-policy-explainer".to_owned()),
+            flagged: Some(phoenix_backend::backend::FlaggedMessage { content: "Free Nitro for everyone, claim it here before it runs out!".into(), attachments: Vec::new() }),
+            ..Default::default()
+        }],
+        appeal_eligible: true,
+        username: "phoenix".into(),
+        ..Default::default()
     }
 }
 
@@ -1236,6 +1292,18 @@ impl Backend for MockBackend {
         if let Ok(mut i) = self.inner.lock() {
             i.suspended = None;
         }
+    }
+
+    fn safety_hub(&self) -> BoxFuture<phoenix_backend::backend::SuspendedHub> {
+        self.delayed(|| mock_safety_hub(chrono::Utc::now()))
+    }
+
+    fn request_review(&self, violation: u64, _signal: Option<u8>, _note: String) -> BoxFuture<()> {
+        let wait = self.delayed(|| ());
+        Box::pin(async move {
+            wait.await?;
+            if violation == SAFETY_CLASSIFICATION { Ok(()) } else { Err(BackendError(phoenix_i18n::t!("login.appeal.error").to_string())) }
+        })
     }
 
     fn request_suspended_review(&self, _violation: u64, _signal: Option<u8>, _note: String) -> BoxFuture<()> {

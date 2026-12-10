@@ -64,6 +64,20 @@ fn flagged(f: phoenix_api::rest::auth::SafetyFlaggedContent) -> Option<phoenix_b
     Some(phoenix_backend::backend::FlaggedMessage { content: f.content, attachments })
 }
 
+fn suspended_hub(hub: phoenix_api::rest::auth::SafetyHub) -> phoenix_backend::backend::SuspendedHub {
+    let violations = hub.classifications.into_iter().chain(hub.guild_classifications.unwrap_or_default()).filter_map(violation).collect();
+    let eligibility = hub.appeal_eligibility.unwrap_or_default();
+    phoenix_backend::backend::SuspendedHub {
+        state: hub.account_standing.state,
+        violations,
+        appeal_eligible: hub.is_appeal_eligible,
+        dsa_eligible: hub.is_dsa_eligible.unwrap_or(false),
+        age_verify: eligibility.iter().any(|e| matches!(e, 3 | 4)),
+        underage_decided: hub.manual_review_decided_underage.unwrap_or(false),
+        username: hub.username.unwrap_or_default(),
+    }
+}
+
 fn review_err(e: ApiError) -> BackendError {
     match &e {
         ApiError::Api { body, .. } if body.code == phoenix_backend::backend::DSA_APPEAL_REQUEST_DEFLECTION => err(phoenix_i18n::t!("login.appeal.not_eligible").to_string()),
@@ -134,16 +148,20 @@ impl DiscordBackend {
             let token = inner.suspended_token.lock().clone().ok_or_else(|| err(phoenix_backend::backend::SUSPENDED_EXPIRED))?;
             let rest = RestClient::unauthenticated(inner.props.clone());
             let hub = rest.suspended_safety_hub(token.expose()).await.map_err(hub_err)?;
-            let violations = hub.classifications.into_iter().chain(hub.guild_classifications.unwrap_or_default()).filter_map(violation).collect();
-            let eligibility = hub.appeal_eligibility.unwrap_or_default();
-            Ok(phoenix_backend::backend::SuspendedHub {
-                state: hub.account_standing.state,
-                violations,
-                appeal_eligible: hub.is_appeal_eligible,
-                dsa_eligible: hub.is_dsa_eligible.unwrap_or(false),
-                age_verify: eligibility.iter().any(|e| matches!(e, 3 | 4)),
-                underage_decided: hub.manual_review_decided_underage.unwrap_or(false),
-                username: hub.username.unwrap_or_default(),
+            Ok(suspended_hub(hub))
+        })
+    }
+
+    pub(super) fn safety_hub_impl(&self) -> BoxFuture<phoenix_backend::backend::SuspendedHub> {
+        self.with_session(move |_, s| async move { s.rest.safety_hub().await.map(suspended_hub).map_err(hub_err) })
+    }
+
+    pub(super) fn request_review_impl(&self, violation: u64, signal: Option<u8>, note: String) -> BoxFuture<()> {
+        self.with_session(move |_, s| async move {
+            let w = phoenix_backend::guard::GuardedWrite::safety_request_review(violation, signal, &note);
+            s.rest.guarded_write(&w).await.map(drop).map_err(|e| match e {
+                ApiError::WriteBlocked { .. } => crate::api_err(e),
+                e => review_err(e),
             })
         })
     }

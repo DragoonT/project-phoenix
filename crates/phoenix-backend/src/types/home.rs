@@ -48,6 +48,7 @@ pub struct ChannelExtra {
     pub can_manage_threads: bool,
     pub connect_denied: bool,
     pub media: bool,
+    pub only_system: bool,
 }
 
 #[derive(Clone, Debug, Default)]

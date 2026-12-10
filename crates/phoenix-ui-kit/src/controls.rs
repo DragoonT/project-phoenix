@@ -480,6 +480,7 @@ pub enum BtnKind {
     Warning,
     Expressive,
     OverlayPrimary,
+    OverlaySecondary,
 }
 
 const MANA_HOVER_MS: u64 = 150;
@@ -558,6 +559,17 @@ fn button_with_bg(id: impl Into<ElementId>, label: impl Into<SharedString>, kind
             CONTROL_OVERLAY_PRIMARY_BACKGROUND_ACTIVE,
             CONTROL_OVERLAY_PRIMARY_TEXT_ACTIVE,
             CONTROL_OVERLAY_PRIMARY_BORDER_ACTIVE,
+        ],
+        BtnKind::OverlaySecondary => [
+            CONTROL_OVERLAY_SECONDARY_BACKGROUND_DEFAULT,
+            CONTROL_OVERLAY_SECONDARY_TEXT_DEFAULT,
+            CONTROL_OVERLAY_SECONDARY_BORDER_DEFAULT,
+            CONTROL_OVERLAY_SECONDARY_BACKGROUND_HOVER,
+            CONTROL_OVERLAY_SECONDARY_TEXT_HOVER,
+            CONTROL_OVERLAY_SECONDARY_BORDER_HOVER,
+            CONTROL_OVERLAY_SECONDARY_BACKGROUND_ACTIVE,
+            CONTROL_OVERLAY_SECONDARY_TEXT_ACTIVE,
+            CONTROL_OVERLAY_SECONDARY_BORDER_ACTIVE,
         ],
         BtnKind::CriticalSecondary => [
             CONTROL_CRITICAL_SECONDARY_BACKGROUND_DEFAULT,
@@ -684,6 +696,7 @@ fn button_icon_sized(id: impl Into<ElementId>, icon: &'static str, icon_px: f32,
         BtnKind::Warning => idx::CONTROL_PRIMARY_TEXT_DEFAULT,
         BtnKind::Expressive => idx::CONTROL_EXPRESSIVE_TEXT_DEFAULT,
         BtnKind::OverlayPrimary => idx::CONTROL_OVERLAY_PRIMARY_TEXT_DEFAULT,
+        BtnKind::OverlaySecondary => idx::CONTROL_OVERLAY_SECONDARY_TEXT_DEFAULT,
     };
     let label: SharedString = label.into();
     let id: ElementId = id.into();

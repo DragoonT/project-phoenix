@@ -59,7 +59,7 @@ impl phoenix_nav_ui::channel_row_parts::ChannelRowHost for PhoenixApp {
     }
 
     fn wave_button(&self, entity: &Entity<Self>, id: Id) -> Option<AnyElement> {
-        crate::ui::wave::row_visible(self, id).map(|name| crate::ui::wave::row_button(entity, id, name).into_any_element())
+        crate::ui::wave::row_visible(self, id).map(|(name, plated)| crate::ui::wave::row_button(entity, id, name, plated).into_any_element())
     }
 
     fn close_dm(&mut self, id: Id, cx: &mut Context<Self>) {

@@ -252,6 +252,8 @@ pub fn is_everyone_denied(
     everyone_ow.is_some_and(|o| o.deny.contains(api::Permissions::VIEW_CHANNEL))
 }
 
+const HAS_ONLY_SYSTEM_MESSAGES: u64 = 1 << 23;
+
 fn extra(cache: &Cache, c: &api::Channel) -> ChannelExtra {
     let everyone_denied = |ch: &api::Channel| {
         ch.guild_id.is_some_and(|g| {
@@ -279,6 +281,7 @@ fn extra(cache: &Cache, c: &api::Channel) -> ChannelExtra {
         can_manage_threads: perms.contains(api::Permissions::MANAGE_THREADS),
         connect_denied: c.kind.is_voice() && !perms.is_empty() && !perms.contains(api::Permissions::CONNECT),
         media: c.kind == api::ChannelType::GuildMedia,
+        only_system: c.flags & HAS_ONLY_SYSTEM_MESSAGES != 0,
         nsfw: c.nsfw,
         locked: everyone_denied(c),
         group_icon: c

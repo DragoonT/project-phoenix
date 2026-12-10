@@ -32,6 +32,9 @@ impl ChatHost for PhoenixApp {
     fn mention_click(entity: &Entity<Self>, m: &Mention, window: &mut Window, cx: &mut App) {
         mention::click(entity, m, window, cx)
     }
+    fn open_classification(entity: &Entity<Self>, id: u64, cx: &mut App) {
+        entity.update(cx, |a, cx| crate::ui::safety_detail::open(a, id, cx));
+    }
     fn rich_context_menu(entity: &Entity<Self>, msg: Id, bi: usize, pos: Point<Pixels>, window: &mut Window, cx: &mut App) {
         if let Some(u) = mention::hovered_user(msg, bi, 0) {
             cx.stop_propagation();

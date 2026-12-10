@@ -26,6 +26,7 @@ const REJECTED: &str = "\u{1}rejected\u{1}";
 const FIELDS: &str = "\u{2}fields\u{2}";
 const ACCOUNT: &str = "\u{3}account\u{3}";
 const OFFLINE: &str = "\u{4}offline\u{4}";
+const RATE_LIMITED: &str = "\u{5}rate-limited\u{5}";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum AccountStatus {
@@ -133,6 +134,12 @@ impl BackendError {
     }
     pub fn is_rejected(&self) -> bool {
         self.0.starts_with(REJECTED)
+    }
+    pub fn rate_limited(msg: impl std::fmt::Display) -> Self {
+        Self(format!("{RATE_LIMITED}{msg}"))
+    }
+    pub fn is_rate_limited(&self) -> bool {
+        self.0.starts_with(RATE_LIMITED)
     }
     pub fn offline(msg: impl std::fmt::Display) -> Self {
         Self(format!("{OFFLINE}{msg}"))
@@ -423,6 +430,12 @@ pub trait Backend: Send + Sync + 'static {
         Box::pin(async { Err(BackendError(SUSPENDED_EXPIRED.into())) })
     }
     fn close_suspended(&self) {}
+    fn safety_hub(&self) -> BoxFuture<SuspendedHub> {
+        Box::pin(async { Err(BackendError(String::new())) })
+    }
+    fn request_review(&self, _violation: u64, _signal: Option<u8>, _note: String) -> BoxFuture<()> {
+        Box::pin(async { Err(BackendError(String::new())) })
+    }
     fn request_suspended_review(&self, _violation: u64, _signal: Option<u8>, _note: String) -> BoxFuture<()> {
         Box::pin(async { Err(BackendError(String::new())) })
     }

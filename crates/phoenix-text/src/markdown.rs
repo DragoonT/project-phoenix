@@ -36,7 +36,10 @@ pub enum Mention {
     Everyone,
     Here,
     Link(Box<ChannelLink>),
+    Game(u64),
 }
+
+pub use phoenix_model::game_names::{get as game_name, remember as remember_game};
 
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Span {
@@ -470,6 +473,11 @@ impl Ctx<'_> {
                 }
                 let parsed = if vs && inner.starts_with('@') {
                     None
+                } else if let Some(id) = inner.strip_prefix("@$") {
+                    id.parse().ok().filter(|_| id.bytes().all(|b| b.is_ascii_digit())).map(|id| {
+                        let n = game_name(id).unwrap_or_else(|| phoenix_i18n::t!("chat.unknown_game").to_string());
+                        (Mention::Game(id), n)
+                    })
                 } else if let Some(id) = inner.strip_prefix("@&") {
                     id.parse().ok().map(|id| {
                         let n = self.r.role(id).unwrap_or_else(|| "unknown-role".into());

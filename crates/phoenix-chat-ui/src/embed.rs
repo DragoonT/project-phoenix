@@ -380,7 +380,7 @@ pub fn embed<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, cx: &App) -> A
 }
 
 pub fn embed_for_msg<H: ChatHost>(app: &H, entity: &Entity<H>, e: &Embed, sel: Option<(u64, usize)>, spoiler: Option<SharedString>, cx: &App) -> AnyElement {
-    if let Some(card) = safety_notice::render(e, sel.map_or(0, |(m, i)| m.wrapping_mul(16).wrapping_add(i as u64))) {
+    if let Some(card) = safety_notice::render(e, sel.map_or(0, |(m, i)| m.wrapping_mul(16).wrapping_add(i as u64)), entity) {
         return card;
     }
     let embed_id = sel.and_then(|(m, b)| {

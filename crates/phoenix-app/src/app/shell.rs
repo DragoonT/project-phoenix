@@ -74,6 +74,7 @@ impl PhoenixApp {
         push(&mut v, ui::voice_panel::overlays(self, window, cx));
         push(&mut v, ui::pip::render(self, window, cx));
         push(&mut v, crate::actions::overlays(self, window, cx));
+        push(&mut v, ui::safety_detail::layers(self, cx));
         push(&mut v, ui::pickers::render_status_picker(self, window, cx));
         push(&mut v, crate::shortcuts::render_help(self, window, cx));
         v.extend(boot);

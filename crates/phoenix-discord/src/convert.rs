@@ -170,6 +170,9 @@ pub fn message(m: &api::Message) -> phoenix_model::Message {
         return out;
     }
     crate::message_store::record(m);
+    for g in &m.mention_games {
+        phoenix_model::game_names::remember(g.id.0, &g.name);
+    }
     let reply_to = m
         .message_reference
         .as_ref()

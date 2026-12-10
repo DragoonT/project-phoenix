@@ -154,7 +154,10 @@ pub(super) async fn greet(s: Arc<Session>, channel: Id, guild: Option<Id>, msg: 
 }
 
 pub(super) async fn greet_wave(s: Arc<Session>, channel: Id, sticker: Id) -> Result<(), BackendError> {
-    s.rest.greet_wave(sf(channel), sf(sticker)).await.map_err(api_err)?;
+    s.rest.greet_wave(sf(channel), sf(sticker)).await.map_err(|e| match e {
+        phoenix_api::Error::RateLimited { .. } => BackendError::rate_limited(e),
+        e => api_err(e),
+    })?;
     Ok(())
 }
 
