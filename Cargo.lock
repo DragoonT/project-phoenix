@@ -7423,11 +7423,8 @@ dependencies = [
  "phoenix-voice-ui",
  "png 0.18.1",
  "raw-window-handle",
- "reqwest",
  "serde_json",
- "tokio",
  "tracing",
- "tracing-subscriber",
  "wayland-client",
  "wayland-protocols",
  "zbus 5.19.0",
@@ -7818,7 +7815,6 @@ dependencies = [
  "phoenix-ui-kit",
  "reqwest",
  "serde_json",
- "tokio",
 ]
 
 [[package]]
