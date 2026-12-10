@@ -538,15 +538,18 @@ pub fn prepare() -> Option<Prepared> {
     }
     let reads = std::cell::RefCell::new(Vec::new());
     let (chain, blobs, have_web) = build(&reads);
+    let mut mapped = None;
     if let Some(d) = dir {
         let key = super::built::Key::current(stamp, reads.into_inner());
         let items: Vec<(Option<String>, &[u8])> = blobs.iter().map(|(src, b)| (src.clone(), b.as_slice())).collect();
-        if let Err(e) = super::built::save(&d, key, &chain, have_web, &items) {
-            tracing::warn!("font fallback cache not written: {e}");
+        match super::built::save(&d, key, &chain, have_web, &items) {
+            Ok(()) => mapped = super::built::load(&d, stamp).filter(|l| l.chain == chain && l.blobs.len() == blobs.len()).map(|l| l.blobs),
+            Err(e) => tracing::warn!("font fallback cache not written: {e}"),
         }
     }
     phoenix_base::perf::span("font_fallback_built", t0);
-    Some(Prepared { chain, blobs: blobs.into_iter().map(|(_, b)| b.into()).collect() })
+    let blobs = mapped.unwrap_or_else(|| blobs.into_iter().map(|(_, b)| b.into()).collect());
+    Some(Prepared { chain, blobs })
 }
 
 fn built_dir() -> Option<PathBuf> {
