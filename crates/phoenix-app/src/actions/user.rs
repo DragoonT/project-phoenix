@@ -133,6 +133,8 @@ pub fn voice_items(app: &PhoenixApp, user: Id, guild: Option<Id>, e: &Ent) -> Vo
             let key = crate::voice::stream::key(vc.1.map(|g| g.0), vc.0.0, user.0);
             crate::ui::voice_row::watch_from_sidebar(a, key, cx);
         }));
+    } else if !me {
+        out.watch = super::stream_request::item(app, vc.0, user, e);
     }
     let Some(g) = g else { return out };
     out.moves = move_items(app, vc.0, g, user, e);

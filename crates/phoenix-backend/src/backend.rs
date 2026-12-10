@@ -436,6 +436,9 @@ pub trait Backend: Send + Sync + 'static {
     fn request_review(&self, _violation: u64, _signal: Option<u8>, _note: String) -> BoxFuture<()> {
         Box::pin(async { Err(BackendError(String::new())) })
     }
+    fn request_stream(&self, _channel: Id, _target: Id, _application_id: Option<String>, _party: Option<String>, _session: Option<String>) -> BoxFuture<()> {
+        Box::pin(async { Err(BackendError(String::new())) })
+    }
     fn request_suspended_review(&self, _violation: u64, _signal: Option<u8>, _note: String) -> BoxFuture<()> {
         Box::pin(async { Err(BackendError(String::new())) })
     }

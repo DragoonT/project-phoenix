@@ -440,7 +440,7 @@ Source: `web.b63d846b329d6470.js` modules 806911 (`PictureInPictureVideo` conten
 - ✅ "Focus this participant" only from call tiles, never from the sidebar.
 - ✅ Self menu: Profile, Mention, separator, Mute, Deafen, Edit server profile, Apps, separator, Roles, separator, Moderator view, Server mute, Server deafen, separator, Copy ID.
 - ✅ Mic button right-click: Input device (subtext), Input profile (subtext), separator, Input volume, Input level, separator, Voice settings. Headset: Output device, separator, Output volume, separator, Voice settings. Soundboard: Soundboard input volume, Server settings.
-- ❌ "Ask to stream <activity>" (sent to a member who is not streaming): protocol not captured, not implemented.
+- ✅ "Ask to stream <game>" (`request-to-stream`, module 235052 / hook 729829): shown for a member who is not streaming, plays a PC game with an application (`2026-10-request-to-stream-non-games` is off by default), may stream in the channel, and when I may send messages there and it is not a stage; disabled with `mVFTUg` during the 30 s cooldown (module 820672) and with `qRXats` when I am not in that voice channel. Sends `POST /channels/{voice}/messages` with content `<@id>`, `application_id` and `activity {type: 6, session_id, target_user_id, party_id}` like `sendActivityInvite` (`actions/stream_request.rs`, tests). ➖ the receiver reminder panel is behind `2026-09-request-to-stream-new-entry-point`, off by default.
 
 ## State mismatches in the 2026-12-08 dump measurement (vanilla-call-view, vanilla-voice-channel-chat)
 

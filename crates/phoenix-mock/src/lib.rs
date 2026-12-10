@@ -262,7 +262,7 @@ impl MockBackend {
                 for (cn, kind) in chans.iter() {
                     cid += 1;
                     let voice_users = if *cn == "Lounge" && gi == 0 {
-                        vec![Id(3), Id(4), Id(7)]
+                        LOUNGE.to_vec()
                     } else if *cn == "Pair Programming" && gi == 0 {
                         vec![Id(6)]
                     } else if *cn == "Stage" && gi == 0 && crate::stage::enabled() {
@@ -724,6 +724,8 @@ pub fn mock_safety_hub(now: chrono::DateTime<chrono::Utc>) -> phoenix_backend::b
         ..Default::default()
     }
 }
+
+pub const LOUNGE: [Id; 3] = [Id(3), Id(4), Id(7)];
 
 pub fn mock_suspended_hub(who: &str, now: chrono::DateTime<chrono::Utc>) -> Option<phoenix_backend::backend::SuspendedHub> {
     let snowflake = |at: chrono::DateTime<chrono::Utc>| ((at.timestamp_millis() - 1_420_070_400_000).max(0) as u64) << 22;
@@ -1313,6 +1315,10 @@ impl Backend for MockBackend {
         })
     }
 
+    fn request_stream(&self, _channel: Id, _target: Id, _application_id: Option<String>, _party: Option<String>, _session: Option<String>) -> BoxFuture<()> {
+        self.delayed(|| ())
+    }
+
     fn request_suspended_review(&self, _violation: u64, _signal: Option<u8>, _note: String) -> BoxFuture<()> {
         let who = self.inner.lock().ok().and_then(|i| i.suspended.clone());
         let wait = self.delayed(|| ());
@@ -1615,7 +1621,7 @@ impl Backend for MockBackend {
                         display_type: None,
                         image: None,
                         start: Some((now() - 86_400 * (2 - k as i64).max(1)) * 1000),
-                        application_id: None,
+                        application_id: LOUNGE.contains(&user).then(|| format!("{}", 1_400_000_000_000_000_000u64 + k as u64).into()),
                         party: (k == 0).then(|| "demo-party".into()),
                         platform: None,
                         flags: 0,

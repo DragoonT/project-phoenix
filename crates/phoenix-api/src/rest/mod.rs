@@ -131,6 +131,7 @@ pub struct CreateMessage {
 }
 
 pub const MOBILE_NETWORK_TYPE: &str = "unknown";
+pub const ACTIVITY_STREAM_REQUEST: u8 = 6;
 
 #[derive(Serialize)]
 struct WireMessage<'a> {
@@ -857,6 +858,26 @@ impl RestClient {
 
     pub async fn get_pinned_messages(&self, channel: ChannelId) -> Result<Vec<Message>> {
         self.call(Method::GET, &format!("/channels/{channel}/pins"), Body::None).await
+    }
+
+    pub async fn request_stream(&self, channel: ChannelId, target: Snowflake, application_id: Option<&str>, party_id: Option<&str>, session_id: &str) -> Result<Message> {
+        let mut activity = serde_json::json!({ "type": ACTIVITY_STREAM_REQUEST, "session_id": session_id, "target_user_id": target.to_string() });
+        if let Some(p) = party_id {
+            activity["party_id"] = p.into();
+        }
+        let mut body = serde_json::json!({
+            "mobile_network_type": MOBILE_NETWORK_TYPE,
+            "content": format!("<@{target}>"),
+            "nonce": Snowflake::next_nonce().to_string(),
+            "tts": false,
+            "flags": 0,
+            "activity": activity,
+        });
+        if let Some(a) = application_id {
+            body["application_id"] = a.into();
+        }
+        let _queue = self.inner.send_queue.lock().await;
+        self.call(Method::POST, &format!("/channels/{channel}/messages"), Body::Json(body)).await
     }
 
     pub async fn send_message(&self, channel: ChannelId, msg: CreateMessage) -> Result<Message> {

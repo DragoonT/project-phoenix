@@ -846,6 +846,13 @@ impl Backend for DiscordBackend {
         self.inner.suspended_token.lock().take();
     }
 
+    fn request_stream(&self, channel: Id, target: Id, application_id: Option<String>, party: Option<String>, session: Option<String>) -> BoxFuture<()> {
+        self.with_session(move |_, s| async move {
+            let session = session.unwrap_or_else(phoenix_backend::session::session_id);
+            s.rest.request_stream(sf(channel), sf(target), application_id.as_deref(), party.as_deref(), &session).await.map(drop).map_err(api_err)
+        })
+    }
+
     fn request_suspended_review(&self, violation: u64, signal: Option<u8>, note: String) -> BoxFuture<()> {
         self.request_suspended_review_impl(violation, signal, note)
     }
