@@ -86,6 +86,7 @@ shows the quick switcher, not this modal.
 | nav | __navigation--previous / --next | box | 18x18 at 20,20, 1px --primary-800, radius 2; no "next" on the current month (future days disabled) | calendar | ✅ (chevron glyph instead of the 6x12 background arrow) |
 | day names | __day-name | text | 13px medium uppercase, --primary-100 60%, 40 wide, 10px under; Monday first (Sunday first in English) | calendar | ✅ |
 | day cells | __day | box | 40x40, 1px --border-subtle left/top, last column/row closed in --primary-800, corner radius 3 | calendar | ✅ |
+| schedule calendar weeks | react-datepicker `fixedHeight` | rows | always six weeks, the trailing days of the next month as `__day--outside-month` (`vanilla-schedule-modal.json` of 2026-12-10: December 2026 from Monday 30 November to Sunday 10 January, `__month` 280×240) | scheduled.rs `month_grid` | ⚠ not measured yet |
 | day states | __day--outside-month / --disabled / --today / --selected / :hover | colour | 500 at 30%; disabled on --primary-630; today bold; selected 3px --brand-500 bar; hover --brand-500 + white | calendar | ✅ |
 | Escape | — | behaviour | closes the calendar / type list before the modal | search.rs on_key | ✅ |
 

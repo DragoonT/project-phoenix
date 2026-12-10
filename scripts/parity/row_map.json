@@ -2485,6 +2485,17 @@
         "avatar-2",
         "deco-avatar-2"
       ]
+    },
+    {
+      "doc": "docs/parity/pickers.md",
+      "contains": "| schedule calendar weeks |",
+      "dumps": [
+        "vanilla-schedule-modal.json"
+      ],
+      "elements": [
+        "sched-month"
+      ],
+      "from_warning": true
     }
   ]
 }

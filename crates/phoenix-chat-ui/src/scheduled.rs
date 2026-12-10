@@ -180,14 +180,8 @@ pub fn month_grid(month: NaiveDate, sunday: bool) -> Vec<Vec<NaiveDate>> {
     } else {
         first.weekday().num_days_from_monday()
     };
-    let mut day = first - Duration::days(back as i64);
-    let next = shift_month(first, 1);
-    let mut weeks = Vec::new();
-    while day < next {
-        weeks.push((0..7).map(|i| day + Duration::days(i)).collect());
-        day += Duration::days(7);
-    }
-    weeks
+    let start = first - Duration::days(back as i64);
+    (0..6).map(|w| (0..7).map(|i| start + Duration::days(w * 7 + i)).collect()).collect()
 }
 
 pub fn day_names(sunday: bool) -> Vec<SharedString> {
@@ -573,7 +567,11 @@ mod tests {
         assert_eq!(g[5][6], NaiveDate::from_ymd_opt(2026, 12, 6).unwrap());
         let g = month_grid(nov, true);
         assert_eq!(g[0][0], NaiveDate::from_ymd_opt(2026, 11, 1).unwrap());
-        assert_eq!(g.len(), 5);
+        assert_eq!(g.len(), 6);
+        assert_eq!(g[5][6], NaiveDate::from_ymd_opt(2026, 12, 12).unwrap());
+        let g = month_grid(NaiveDate::from_ymd_opt(2026, 12, 10).unwrap(), false);
+        assert_eq!(g[0][0], NaiveDate::from_ymd_opt(2026, 11, 30).unwrap());
+        assert_eq!(g[5][6], NaiveDate::from_ymd_opt(2027, 1, 10).unwrap());
         assert_eq!(
             shift_month(nov, 2),
             NaiveDate::from_ymd_opt(2027, 1, 1).unwrap()
