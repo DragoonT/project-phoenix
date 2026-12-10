@@ -48,14 +48,21 @@ pub fn channel_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyEleme
     let ChannelRowParts { kind, guild, mentions, voice_users, selected, is_dm, unread, guild_dim, dm_dim, fg, lead, .. } = p;
     let e = entity.clone();
     let group = SharedString::from(format!("chrow{}", id.0));
-    let action = |i: Icon, path: Option<&'static str>| {
+    let action = move |i: Icon, path: Option<&'static str>| {
         let col = t(if selected { idx::ICON_STRONG } else { idx::INTERACTIVE_TEXT_DEFAULT });
         let hov = move |s: gpui::StyleRefinement| s.text_color(t(if selected { idx::ICON_STRONG } else { idx::INTERACTIVE_TEXT_HOVER }));
         let act = |s: gpui::StyleRefinement| s.text_color(t(idx::INTERACTIVE_TEXT_ACTIVE)).mt(z(0.5));
-        div().id(gpui::ElementId::Name(format!("ch-act-{}", path.unwrap_or("gear")).into())).size(z(24.)).p(z(4.)).flex_none().group("ch-action").child(match path {
-            Some(p) => gpui::svg().path(phoenix_theme::icons::path(p)).size(z(16.)).text_color(col).group_hover("ch-action", hov).id("g").group_active("ch-action", act).into_any_element(),
-            None => icon(i, 16., col).group_hover("ch-action", hov).id("g").group_active("ch-action", act).into_any_element(),
-        })
+        div()
+            .id(gpui::ElementId::Name(format!("ch-act-{}", path.unwrap_or("gear")).into()))
+            .size(z(24.))
+            .p(z(4.))
+            .flex_none()
+            .group("ch-action")
+            .tag(move || format!("channel-action-{}-{}", path.unwrap_or("gear"), id.0))
+            .child(match path {
+                Some(p) => gpui::svg().path(phoenix_theme::icons::path(p)).size(z(16.)).text_color(col).group_hover("ch-action", hov).id("g").group_active("ch-action", act).into_any_element(),
+                None => icon(i, 16., col).group_hover("ch-action", hov).id("g").group_active("ch-action", act).into_any_element(),
+            })
     };
     let can_set_status = p.can_set_status;
     let status_line = p.has_status || can_set_status;
@@ -139,7 +146,7 @@ pub fn channel_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyEleme
     div()
         .id(("ch", id.0))
         .relative()
-        .pl(z(if is_dm { 8. } else { 10. }))
+        .pl(z(if is_dm { 8. } else { space::xs() }))
         .pr(z(8.))
         .py(z(1.))
         .child(
@@ -157,12 +164,12 @@ pub fn channel_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyEleme
                 .when(a11y::on(), |d| d.aria_selected(selected))
                 .group(group)
                 .h(z(if is_dm { dm_row_h() } else if status_line { space::channels_name_lh() + 24. } else { space::channels_name_lh() + 8. }))
-                .pl(z(10.))
-                .pr(z(if is_dm { 0. } else { 10. }))
+                .pl(z(if is_dm { 10. } else { space::xs() }))
+                .pr(z(if is_dm { 0. } else { space::xs() }))
                 .rounded(z(ROW_RADIUS))
                 .flex()
                 .items_center()
-                .gap(z(if is_dm { 12. } else { 10. }))
+                .gap(z(if is_dm { 12. } else { space::xs() }))
                 .cursor_pointer()
                 .text_size(z(16.))
                 .font_weight(FontWeight::MEDIUM)

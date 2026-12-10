@@ -1,7 +1,7 @@
 use gpui::{AnyElement, App, Context, Entity, FontWeight, IntoElement, ParentElement, Pixels, Point, SharedString, Styled, Window, div, prelude::*, px};
 use phoenix_backend::{backend::Backend, perms::has_perm};
 use phoenix_model::Id;
-use phoenix_theme::{Palette, c, generated::idx, m, z};
+use phoenix_theme::{Palette, c, generated::idx, m, space, z};
 use phoenix_ui_kit::{
     a11y, bidi,
     tag::Tag as _,
@@ -289,26 +289,27 @@ pub fn guild_top<H: SidebarHost>(app: &H, entity: Entity<H>, cx: &App) -> impl I
         && (has("COMMUNITY") || has("ENABLED_MODERATION_EXPERIENCE_FOR_NON_COMMUNITY") || has("MEMBER_VERIFICATION_MANUAL_APPROVAL"));
     let (guide_on, page_on) = (app.guide_open(cx), app.community_open(cx));
     let item = |id: &'static str, glyph: &'static str, label: SharedString, on: bool| {
-        div().pl(z(10.)).pr(z(8.)).py(z(1.)).child(
+        div().pl(z(space::xs())).pr(z(8.)).py(z(1.)).child(
             div()
                 .id(id)
-                .h(z(36.))
-                .px(z(10.))
+                .h(z(space::channels_name_lh() + 8.))
+                .px(z(space::xs()))
                 .rounded(z(ROW_RADIUS))
                 .flex()
                 .items_center()
-                .gap(z(10.))
+                .gap(z(space::xs()))
                 .cursor_pointer()
                 .text_color(t(if on { idx::INTERACTIVE_TEXT_ACTIVE } else { idx::CHANNELS_DEFAULT }))
                 .when(on, |d| d.bg(t(idx::INTERACTIVE_BACKGROUND_SELECTED)))
                 .when(!on, |d| d.hover(|s| s.bg(t(idx::INTERACTIVE_BACKGROUND_HOVER)).text_color(t(idx::INTERACTIVE_TEXT_HOVER))))
+                .tag(move || id.into())
                 .child(gpui::svg().path(phoenix_theme::icons::path(glyph)).size(z(20.)).flex_none().text_color(t(if on { idx::INTERACTIVE_TEXT_ACTIVE } else { idx::CHANNEL_ICON })))
                 .child(
                     bidi::align(div(), &label)
                         .flex_1()
                         .min_w_0()
                         .text_size(z(16.))
-                        .line_height(z(28.))
+                        .line_height(z(space::channels_name_lh()))
                         .font_weight(FontWeight::MEDIUM)
                         .text_ellipsis()
                         .child(label),
@@ -383,7 +384,7 @@ pub fn guild_top<H: SidebarHost>(app: &H, entity: Entity<H>, cx: &App) -> impl I
                 })
                 .child(item("g-boosts", "boost", phoenix_i18n::t!("guild.top.boosts"), false)),
         )
-        .child(div().mt(z(15.)).ml(z(20.)).mr(z(20.)).h(z(1.)).bg(t(idx::BORDER_SUBTLE)))
+        .child(div().mt(z(space::sm() - 1.)).ml(z(space::md())).mr(z(space::md() - 9.)).h(z(1.)).bg(t(idx::BORDER_SUBTLE)).tag(|| "guild-top-divider".into()))
         .child(div().h(z(12.)))
 }
 
