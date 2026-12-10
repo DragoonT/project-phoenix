@@ -582,8 +582,7 @@ fn cell_image(face: u32, colored: bool, tint: Hsla) -> Option<Arc<RenderImage>> 
     if let Some(i) = CELLS.with(|c| c.borrow().get(&key).cloned()) {
         return Some(i);
     }
-    let sprite = phoenix_theme::icons::emoji_sprite::get()?;
-    let mut cell = phoenix_theme::icons::emoji_sprite::cell(if colored { &sprite.colored } else { &sprite.mask }, face);
+    let mut cell = phoenix_theme::icons::emoji_sprite::get()?.face(colored, face)?;
     let t: gpui::Rgba = tint.into();
     let b = |x: f32| (x * 255.).round().clamp(0., 255.) as u8;
     for p in cell.pixels_mut() {
