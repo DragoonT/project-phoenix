@@ -156,14 +156,15 @@ pub fn inbox_popout<H: InboxViewHost>(app: &H, cx: &mut Context<H>) -> Option<An
 
     let inbox_scroll = INBOX_SCROLL.with(|h| h.clone());
     let mut list = div().id("inbox-list").flex_1().min_h_0().overflow_y_scroll().track_scroll(&inbox_scroll).flex().flex_col().node("list", || "inbox-list".into());
-    let scroller = |l: gpui::Stateful<gpui::Div>| l.pt(z(16.)).pl(z(16.)).pr(z(24.));
+    let scroller = |l: gpui::Stateful<gpui::Div>| l.pt(z(16. - STUCK_GAP)).pl(z(16.)).pr(z(24.));
+    let mut padded = false;
     match i.tab {
         InboxTab::Mentions => {
             let shown: Vec<&Message> = i.mentions.iter().filter(|m| !app.inbox_hides(m.channel)).collect();
             if shown.is_empty() && !i.loading {
                 list = list.child(caught_up(None));
             } else {
-                list = scroller(list);
+                (list, padded) = (scroller(list), true);
             }
             for (ix, m) in shown.into_iter().enumerate() {
                 let id = m.id;
@@ -189,7 +190,7 @@ pub fn inbox_popout<H: InboxViewHost>(app: &H, cx: &mut Context<H>) -> Option<An
                     wumpus_demo(false, phoenix_i18n::stamps::format_time_full(chrono::Local::now().timestamp())),
                 ));
             } else {
-                list = scroller(list);
+                (list, padded) = (scroller(list), true);
             }
             for (ix, m) in i.saved.iter().enumerate() {
                 let (ch, id) = (m.channel, m.id);
@@ -197,7 +198,7 @@ pub fn inbox_popout<H: InboxViewHost>(app: &H, cx: &mut Context<H>) -> Option<An
             }
         }
         InboxTab::Reminders if !phoenix_actions::reminders::list().is_empty() => {
-            list = scroller(list);
+            (list, padded) = (scroller(list), true);
             for (ix, m) in phoenix_actions::reminders::list().into_iter().enumerate() {
                 let (ch, id) = (m.channel, m.id);
                 list = list.child(message_entry(app, &m, ix, cx, "check", move |a, cx| a.inbox_clear_reminder(ch, id, cx)));
@@ -212,7 +213,7 @@ pub fn inbox_popout<H: InboxViewHost>(app: &H, cx: &mut Context<H>) -> Option<An
             ));
         }
         InboxTab::Scheduled if !i.scheduled.is_empty() => {
-            list = scroller(list);
+            (list, padded) = (scroller(list), true);
             for (ix, m) in i.scheduled.iter().enumerate() {
                 let (id, at) = (m.id, m.timestamp);
                 let tip = phoenix_ui_kit::tooltip::tip;
@@ -270,7 +271,7 @@ pub fn inbox_popout<H: InboxViewHost>(app: &H, cx: &mut Context<H>) -> Option<An
             if shown.is_empty() {
                 list = list.child(caught_up(Some(phoenix_i18n::t!("inbox.unreads_tip"))));
             } else {
-                list = scroller(list);
+                (list, padded) = (scroller(list), true);
             }
             let mut prev_sort = None;
             let mut ix = 0;
@@ -329,14 +330,16 @@ pub fn inbox_popout<H: InboxViewHost>(app: &H, cx: &mut Context<H>) -> Option<An
                 .flex_col()
                 .child(header)
                 .child(
-                    div()
-                        .relative()
-                        .flex_1()
-                        .min_h_0()
-                        .flex()
-                        .flex_col()
-                        .child(list)
-                        .children(phoenix_ui_kit::scrollbar::thin_scrollbar_div(&inbox_scroll)),
+                    div().flex_1().min_h_0().flex().flex_col().when(padded, |d| d.pt(z(STUCK_GAP))).child(
+                        div()
+                            .relative()
+                            .flex_1()
+                            .min_h_0()
+                            .flex()
+                            .flex_col()
+                            .child(list)
+                            .children(phoenix_ui_kit::scrollbar::thin_scrollbar_div(&inbox_scroll)),
+                    ),
                 )
                 .children(filter),
         )

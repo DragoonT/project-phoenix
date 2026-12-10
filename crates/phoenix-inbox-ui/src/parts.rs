@@ -295,6 +295,8 @@ pub fn scheduled_demo() -> AnyElement {
         .into_any_element()
 }
 
+pub const STUCK_GAP: f32 = 8.;
+
 #[derive(Clone, Copy, Default)]
 pub struct Stick {
     pub shift: gpui::Pixels,
