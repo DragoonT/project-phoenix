@@ -115,7 +115,7 @@ impl PhoenixApp {
             AppEvent::ChannelUnread { channel, unread, mentions } => {
                 ev::channel_unread(&mut self.channels, channel, unread, mentions);
                 if self.sidebar_may_show(channel) {
-                    self.rebuild_sidebar();
+                    ui::sidebar::refresh_rows(self);
                 }
             }
             AppEvent::VoiceFlags { user, flags } => crate::ui::voice_panel::set_flags(user, flags),

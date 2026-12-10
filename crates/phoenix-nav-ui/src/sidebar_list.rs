@@ -51,12 +51,20 @@ pub fn thread_unread<H: SidebarListHost>(app: &H, id: Id) -> (bool, u32) {
 }
 
 pub fn build_rows<H: SidebarListHost>(app: &mut H) {
+    rebuild_rows(app, false);
+}
+
+pub fn refresh_rows<H: SidebarListHost>(app: &mut H) {
+    rebuild_rows(app, true);
+}
+
+fn rebuild_rows<H: SidebarListHost>(app: &mut H, keep_same: bool) {
     let anchor = app.sidebar_lists().sidebar_list.logical_scroll_top();
     let anchor_row = anchor.item_ix.checked_sub(1).and_then(|i| app.sidebar_lists().sidebar_rows.get(i).copied());
     let old_guild = app.sidebar_lists().sidebar_rows_guild;
     let favorites = app.favorites_view();
     app.sidebar_lists_mut().sidebar_rows_guild = if favorites { Some(H::favorites_guild()) } else { app.selected_guild() };
-    app.sidebar_lists_mut().sidebar_rows.clear();
+    let old = std::mem::take(&mut app.sidebar_lists_mut().sidebar_rows);
     let rows = match app.selected_guild() {
         _ if favorites => app.favorites_rows(),
         None => {
@@ -76,6 +84,10 @@ pub fn build_rows<H: SidebarListHost>(app: &mut H) {
         Some(g) => guild_rows(app, g),
     };
     let lists = app.sidebar_lists_mut();
+    if keep_same && old_guild == lists.sidebar_rows_guild && rows == old {
+        lists.sidebar_rows = rows;
+        return;
+    }
     lists.sidebar_rows = rows;
     lists.sidebar_list.reset(lists.sidebar_rows.len() + 1);
     if old_guild == lists.sidebar_rows_guild {
