@@ -162,11 +162,11 @@ pub fn item_full(title: SharedString, desc: Option<AnyElement>, trailing: Option
     let Some(below) = below else {
         return row
             .node_opt("setting-row", nid)
-            .py(z(10.))
+            .py(z(phoenix_theme::space::xs()))
             .min_h(z(48.))
             .rounded(z(16.));
     };
-    div().node_opt("setting-row", nid).flex().flex_col().gap(z(8.)).py(z(10.)).rounded(z(16.)).child(row).child(below)
+    div().node_opt("setting-row", nid).flex().flex_col().gap(z(8.)).py(z(phoenix_theme::space::xs())).rounded(z(16.)).child(row).child(below)
 }
 
 pub fn select_width(opts: &[SharedString], cx: &gpui::App) -> f32 {
@@ -418,7 +418,7 @@ pub fn related<H: SettingsHost>(app: &H, icon: &'static str, title: &'static str
 
 pub fn render_block<H: SettingsHost>(app: &H, b: &'static B<H>, out: &mut Vec<AnyElement>, cx: &mut Context<H>) {
     match b {
-        B::Title(t) => out.push(controls::section_heading(tr(t), None).mb(z(-9.)).into_any_element()),
+        B::Title(t) => out.push(title_block(tr(t), None)),
         B::Lead(t) => out.push(div().mt(z(-21.)).pb(z(15.)).child(desc_text(tr(t))).into_any_element()),
         B::Legend(t) => out.push(
             div()
@@ -608,13 +608,18 @@ pub fn render<H: SettingsHost>(app: &H, blocks: &'static [B<H>], cx: &mut Contex
     while let Some(b) = it.next() {
         if let (B::Title(t), Some(B::Lead(l))) = (b, it.peek()) {
             let lead = desc_text(tr(l)).into_any_element();
-            out.push(controls::section_heading(tr(t), Some(lead)).mb(z(-9.)).into_any_element());
+            out.push(title_block(tr(t), Some(lead)));
             it.next();
             continue;
         }
         render_block(app, b, &mut out, cx);
     }
-    div().flex().flex_col().gap(z(10.)).children(out)
+    div().flex().flex_col().gap(z(phoenix_theme::space::xs())).children(out)
+}
+
+fn title_block(t: SharedString, lead: Option<AnyElement>) -> AnyElement {
+    let xs = phoenix_theme::space::xs();
+    controls::section_heading(t, lead).pb(z(phoenix_theme::space::lg())).mb(z(1. - xs)).into_any_element()
 }
 
 pub fn block_matches<H: SettingsHost>(b: &'static B<H>, q: &str) -> bool {

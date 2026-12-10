@@ -198,7 +198,7 @@ fn content_filters<H: SettingsHost>(app: &H, cx: &mut Context<H>) -> AnyElement 
         .child(div().flex().flex_col().children(rows))
         .child(div().text_size(z(14.)).line_height(z(18.)).text_color(c(tok(idx::TEXT_MUTED))).child(tr(TABS[tab].1)));
     div()
-        .py(z(10.))
+        .py(z(phoenix_theme::space::xs()))
         .flex()
         .flex_col()
         .gap(z(16.))
