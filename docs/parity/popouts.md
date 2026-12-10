@@ -563,11 +563,11 @@ Client: account popout from the user panel avatar, status submenu by hovering «
 
 | element | client | Phoenix | status |
 |---|---|---|---|
-| status submenu | `menu_M3qk4j statusPickerModalMenu` at (296, 462) 300x226; rows 283 wide, 14/500, chevrons on Inactif, Ne pas déranger and Invisible | left edge at x 310; chevrons missing on Idle, Do Not Disturb and Invisible | ⚠ measured 2026-12-02: live CDP status menu, +14 px (follows the popout offset) and 3 missing submenu chevrons |
+| status submenu | `menu_M3qk4j statusPickerModalMenu` at (296, 462) 300x226; rows 283 wide, 14/500, chevrons on Inactif, Ne pas déranger and Invisible | `status-submenu` at (300, 462) 300x226; rows 282.7 wide; `status-caret-1..3` 20x20 at x 563.3 on Idle, Do Not Disturb and Invisible | ✅ measured 2026-12-10: measured against reference dump vanilla-account-status-sub.json (3 elements within 1 px, same colour and font, 1 dumps); was ⚠ measured 2026-12-02: live CDP status menu, +14 px (follows the popout offset) and 3 missing submenu chevrons |
 | profile modal card | `banner_vNEdYY` at (207.7, 80) 400x140, avatar 120 at (239.7, 160) | banner 208 to 606.7 at y 80.7 | ✅ measured 2026-12-02: live CDP full profile modal, card within 1 px |
 | profile modal buttons | Envoyer un message sm primary at y 380 | at y 380.7 | ✅ measured 2026-12-02: live CDP full profile modal |
 | profile modal close | `button_F7qvhY sm secondary` 31.3 at (1081.7, 40), icon at (1092.7, 51.3) | icon at (1090, 50) | ✅ measured 2026-12-09: measured against reference dump vanilla-profile-modal-tab1.json (1 elements within 1 px, same colour and font, 1 dumps); was ⚠ measured 2026-12-02: live CDP full profile modal, 2.7 px left, 1.3 px up; 2026-12-09 vanilla-profile-modal-tab1.json: profile-modal-close off by -1.3 0 0.3 0.3 px (x y w h) |
-| profile modal username row | `usernameAndPronounsRow_C2XpHA` text at y 336.7 | y 339.3 | ⚠ measured 2026-12-02: live CDP full profile modal, 2.6 px lower |
+| profile modal username row | `usernameAndPronounsRow_C2XpHA` text at y 336.7, `userTagUsername_C2XpHA` at (240, 335) 103x18 | `profile-username` at (239.3, 334.7) 102.7x18 | ✅ measured 2026-12-10: measured against reference dump vanilla-profile-modal-tab1.json (x, y, h of 1 elements, 1 dumps); was ⚠ measured 2026-12-02: live CDP full profile modal, 2.6 px lower |
 | profile modal section heading | « Membre depuis » body-xs/medium rgb(150,151,158) | rgb(129,130,138) | ✅ measured 2026-12-09: measured against reference dump vanilla-profile-modal-tab1.json (style of 1 elements, 1 dumps); was ⚠ measured 2026-12-02: live CDP full profile modal, heading colour darker |
 
 ### Header popout heights (02/12)
