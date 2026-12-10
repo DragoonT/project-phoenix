@@ -188,7 +188,7 @@ pub fn stack<H: AppHost>(cards: Vec<AnyElement>, uid: Id, e: Entity<H>) -> Optio
     let back = hover::eased_fade(hkey, ms, hover::EASE_IN_OUT, back, |d, t| d.h(z(PEEK + 2. * LIFT * t)).bottom(z(-PEEK - LIFT * t)));
     let front = div().relative().rounded(z(8.)).shadow(crate::toolbar::shadow_low()).child(first);
     let front = hover::eased_fade(hkey, ms, hover::EASE_IN_OUT, front, |d, t| d.top(z(-LIFT * t)));
-    Some(div().relative().pb(z(PEEK)).child(hover::track(div().id(("dm-panel-activity-stack", uid.0)).relative(), hkey).child(back).child(front)))
+    Some(div().relative().pb(z(PEEK)).child(hover::track(div().id(("dm-panel-activity-stack", uid.0)).relative(), hkey).child(back).child(div().id("dm-panel-activity-front").child(front))))
 }
 
 pub fn game_request_text(name: &str, game: &str) -> (SharedString, Vec<std::ops::Range<usize>>) {
