@@ -120,7 +120,8 @@
       ]
      }
     }
-   ]
+   ],
+   "note": "retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; /store at scroll 0, same capture as vanilla-nitro-home"
   },
   "search-add-date.json": {
    "scene": "dm",
@@ -1374,7 +1375,8 @@
      }
     }
    ],
-   "view": "Friends: add friend"
+   "view": "Friends: add friend",
+   "note": "retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; Friends › Add Friend, field empty"
   },
   "vanilla-friends-all.json": {
    "scene": "home",
@@ -1701,7 +1703,8 @@
      "name": "friend-more-first"
     }
    ],
-   "view": "Friends: all"
+   "view": "Friends: all",
+   "note": "retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; Friends › All"
   },
   "vanilla-friends-online.json": {
    "scene": "home",
@@ -2028,7 +2031,8 @@
      "name": "friend-more-first"
     }
    ],
-   "view": "Friends: online"
+   "view": "Friends: online",
+   "note": "retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; Friends › Online"
   },
   "vanilla-friends-pending.json": {
    "scene": "home",
@@ -2146,7 +2150,8 @@
      }
     }
    ],
-   "view": "Friends: pending"
+   "view": "Friends: pending",
+   "note": "retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; Friends › Pending"
   },
   "vanilla-group-dm.json": {
    "scene": "dm",
@@ -3499,7 +3504,8 @@
      }
     }
    ],
-   "view": "DM context menu"
+   "view": "DM context menu",
+   "note": "retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; context menu of the first DM row (the open DM)"
   },
   "vanilla-menu-emoji.json": {
    "scene": "dm",
@@ -3588,7 +3594,7 @@
     }
    ],
    "view": "Group DM context menu",
-   "note": "PHX_MOCK_GROUP_DM=own adds group DM 950 owned by the demo account (Invites shows like in the dump), scrolled into view; right click at x 246 like the dump; its row is not at the dump's height, so the menu y follows the pointer and is not compared",
+   "note": "PHX_MOCK_GROUP_DM=own adds group DM 950 owned by the demo account (Invites shows like in the dump), scrolled into view; right click at x 246 like the dump; its row is not at the dump's height, so the menu y follows the pointer and is not compared; retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; context menu of a four-member group DM row",
    "env": {
     "PHX_MOCK_GROUP_DM": "own"
    }
@@ -4167,7 +4173,7 @@
      }
     }
    ],
-   "note": "Each Nitro card is compared twice: nitro-card-N is the 12 px transparent wrapper card_KD8RnX, nitro-card-inner-N the 16 px surface card_ualTdV inside it."
+   "note": "Each Nitro card is compared twice: nitro-card-N is the 12 px transparent wrapper card_KD8RnX, nitro-card-inner-N the 16 px surface card_ualTdV inside it.; retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; /store at scroll 0"
   },
   "vanilla-picker-emoji.json": {
    "scene": "guild-chat",
@@ -6268,7 +6274,8 @@
       "cls": "col2_XBXDcd"
      }
     }
-   ]
+   ],
+   "note": "retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; /shop at scroll 0, pointer on the title bar"
   },
   "vanilla-status-popout.json": {
    "scene": "dm",
@@ -6287,7 +6294,8 @@
      }
     }
    ],
-   "view": "Status popout"
+   "view": "Status popout",
+   "note": "retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; account popout open from the user panel avatar over a DM (the 23 Nov copy had no popout open, only the button wrapper)"
   },
   "vanilla-thread-channel.json": {
    "scene": "guild-chat",
@@ -6354,7 +6362,7 @@
    ],
    "pairs": [],
    "view": "Guild tooltip",
-   "note": "tooltips not exposed by ui_tree"
+   "note": "tooltips not exposed by ui_tree; retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; pointer on the first guild of the rail (a read guild in a folder)"
   },
   "vanilla-tooltip-header.json": {
    "scene": "guild-chat",
