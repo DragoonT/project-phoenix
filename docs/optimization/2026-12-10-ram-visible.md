@@ -57,6 +57,7 @@ live). Emoji and sticker images go through the same image cache.
 | Stop laying out eight recent channels at startup | eight histories laid out after READY and never shown |
 | Keep idle images decoded only for the channel left last | decoded images of older channels when idle; images up to 64 MiB are packed instead of staying decoded |
 | Unload images that left the screen in the open channel too | images of the open channel scrolled out of view, of a closed popout or picker, of a member list scrolled away: each region knows which images its last layout drew, and an image it no longer draws is packed (or reduced to its first frame) five seconds later |
+| Drop nameplate masks that left the screen | baked nameplate masks no longer drawn by any region; the downloaded PNG stays and the mask is baked again, synchronously, when the row comes back |
 
 Rules kept: a channel is unloaded only when it can come back with no
 request and no blank frame (fresh backend page, scroll position inside
@@ -65,9 +66,6 @@ whole, so going back and forth between two channels costs nothing.
 
 ## Not done here
 
-- Nameplate masks (15 MiB): cached GPUI regions replay their paint without
-  calling the loader again, so a mask dropped off screen would only come
-  back after a network fetch or a visible flash.
 - Raw API messages of channels never opened (`phoenix-api::Cache`, fed by
   every MESSAGE_CREATE): needed for unread counts, mentions and replies.
 - Decoded pixels freed after the atlas upload: GPUI work (`b1d73becd`),

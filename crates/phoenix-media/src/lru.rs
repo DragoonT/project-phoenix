@@ -41,13 +41,22 @@ fn laid_out(region: usize) -> u64 {
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-struct Seen {
+pub struct Seen {
     region: usize,
     layout: u64,
     untracked: u64,
 }
 
 impl Seen {
+    pub fn mark(&mut self) {
+        let region = REGION.get();
+        *self = self.load(region, laid_out(region), DRAW.get());
+    }
+
+    pub fn left_screen(self) -> bool {
+        self.off_screen(laid_out)
+    }
+
     fn load(self, region: usize, layout: u64, draw: u64) -> Self {
         if region == 0 {
             Seen { region: 0, layout: 0, untracked: draw }
@@ -224,7 +233,7 @@ struct Entry {
 
 impl Entry {
     fn off_screen(&self) -> bool {
-        self.seen.off_screen(laid_out)
+        self.seen.left_screen()
     }
 
     fn held(&self) -> Option<(Arc<RenderImage>, bool)> {
@@ -491,8 +500,7 @@ impl ImageCache for LruImageCache {
             bytes: None,
             seen: Seen::default(),
         });
-        let region = REGION.get();
-        entry.seen = entry.seen.load(region, laid_out(region), DRAW.get());
+        entry.seen.mark();
         entry.frame = now;
         entry.used = Instant::now();
         entry.context = context;
