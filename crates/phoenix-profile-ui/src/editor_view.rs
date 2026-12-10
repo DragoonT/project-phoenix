@@ -430,10 +430,11 @@ pub fn switcher<H: EditorHost>(app: &H, e: &EditorState, cx: &mut Context<H>) ->
 pub fn card<H: EditorHost>(app: &H, e: &EditorState, bio_focused: bool, cx: &mut Context<H>) -> Div {
     let me = app.me();
     let banner_col = e.theme.map(|t| t.0).or(e.profile.as_ref().and_then(|p| p.accent)).unwrap_or(0x5865F2);
+    let banner_box = div().w_full().h(z(140.)).flex_none().overflow_hidden().bg(hex(banner_col));
     let banner: AnyElement = match (&e.banner, crate::edit_menus::shown_banner(e)) {
-        (Some(p), _) => img(p.clone()).w_full().h(z(140.)).into_any_element(),
-        (None, Some(url)) => img(url).w_full().h(z(140.)).into_any_element(),
-        _ => div().w_full().h(z(140.)).bg(hex(banner_col)).into_any_element(),
+        (Some(p), _) => banner_box.child(img(p.clone()).size_full().object_fit(gpui::ObjectFit::Cover)).into_any_element(),
+        (None, Some(url)) => banner_box.child(img(url).size_full().object_fit(gpui::ObjectFit::Cover)).into_any_element(),
+        _ => banner_box.into_any_element(),
     };
     let ring = match e.theme {
         Some(t) => hex(mix(t.0, 0, 0.6)),
@@ -604,7 +605,7 @@ pub fn card<H: EditorHost>(app: &H, e: &EditorState, bio_focused: bool, cx: &mut
                 .relative()
                 .h(z(220.))
                 .flex_none()
-                .child(div().id("pe-banner").group("pe-banner").relative().child(banner).child(
+                .child(div().id("pe-banner").group("pe-banner").relative().w_full().h(z(140.)).overflow_hidden().child(banner).child(
                     div().absolute().top(z(8.)).right(z(8.)).opacity(0.).group_hover("pe-banner", |s| s.opacity(1.)).child(overlay_button("banner", "pen").on_click(cx.listener(|a, ev: &gpui::ClickEvent, w, cx| {
                         cx.stop_propagation();
                         a.open_editor_menu(true, ev.position(), w);

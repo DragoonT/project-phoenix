@@ -73,6 +73,10 @@ impl AutomationHost for PhoenixApp {
         self.sel.channel.is_some_and(|c| c.0 == SANDBOX || c.0 == VOICE)
     }
 
+    fn enter_is_read_only(_this: &Entity<Self>, window: &Window, cx: &App) -> bool {
+        crate::ui::search::is_focused(window, cx)
+    }
+
     fn attach_paths(&mut self, paths: Vec<std::path::PathBuf>, cx: &mut Context<Self>) {
         self.add_paths(paths, cx);
     }

@@ -61,6 +61,9 @@ pub trait AutomationHost: Sized + 'static {
     }
     fn settings_bounds(&self) -> Option<Bounds<Pixels>>;
     fn channel_allows_writes(&self) -> bool;
+    fn enter_is_read_only(_this: &Entity<Self>, _window: &Window, _cx: &App) -> bool {
+        false
+    }
     fn attach_paths(&mut self, paths: Vec<std::path::PathBuf>, cx: &mut Context<Self>);
     fn go_home(&mut self, cx: &mut Context<Self>);
     fn open_settings(&mut self, cx: &mut Context<Self>);

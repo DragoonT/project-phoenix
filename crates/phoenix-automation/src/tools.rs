@@ -240,6 +240,11 @@ pub fn qa_asset(path: &str) -> Result<std::path::PathBuf, String> {
     Ok(p)
 }
 
+fn enter_is_read_only<H: AutomationHost>(cx: &Ctx<H>, app: &mut App) -> bool {
+    let entity = cx.app.clone();
+    app.update_window(cx.win, |_, window, cx| H::enter_is_read_only(&entity, window, cx)).unwrap_or(false)
+}
+
 fn sends(ks: &Keystroke) -> bool {
     ks.key == "enter" && !ks.modifiers.shift
 }
@@ -323,10 +328,11 @@ pub fn plan<H: AutomationHost>(cx: &Ctx<H>, tool: &str, a: &Value, app: &mut App
                 Some(Value::String(s)) => s.split_whitespace().collect(),
                 _ => return Err("give keys, for example \"ctrl-k\" or [\"escape\"]".into()),
             };
+            let lone = keys.len() == 1;
             let mut steps = Vec::new();
             for k in keys {
                 let ks = Keystroke::parse_with_os(k, gpui::OperatingSystem::Linux).map_err(|e| format!("bad keystroke {k}: {e:?}"))?;
-                if sends(&ks) && !channel_allows_writes(cx, app) {
+                if sends(&ks) && !channel_allows_writes(cx, app) && !(lone && enter_is_read_only(cx, app)) {
                     return Err("refused: Enter could send a message outside the test channel".into());
                 }
                 steps.push(Step::Key(ks));
@@ -335,7 +341,7 @@ pub fn plan<H: AutomationHost>(cx: &Ctx<H>, tool: &str, a: &Value, app: &mut App
         }
         "type_text" => {
             let text = arg_str(a, "text").ok_or("give text")?.to_owned();
-            if text.contains('\n') && !channel_allows_writes(cx, app) {
+            if text.contains('\n') && !channel_allows_writes(cx, app) && !enter_is_read_only(cx, app) {
                 return Err("refused: a newline could send a message outside the test channel".into());
             }
             Outcome::Steps(vec![Step::Text(text)], json!({}))
