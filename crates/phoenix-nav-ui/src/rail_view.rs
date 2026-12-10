@@ -225,6 +225,7 @@ pub fn guild_tooltip_name<H: RailHost>(app: &H, g: &Guild) -> AnyElement {
     let kind = crate::guild_badge::kind(&features);
     let badge = match kind {
         crate::guild_badge::Kind::Staff => None,
+        crate::guild_badge::Kind::Discoverable => Some(crate::guild_badge::discovery(18.)),
         _ => crate::guild_badge::element(kind, crate::guild_badge::premium(g.boosts, g.boost_tier), 18.),
     };
     div()
