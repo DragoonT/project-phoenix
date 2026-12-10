@@ -63,13 +63,14 @@ pub struct ReactionPill {
     label: SharedString,
     probe: gpui::AnyElement,
     tip: Option<gpui::AnyElement>,
+    read_only: bool,
     on_hover: HoverCallback,
     on_click: Callback,
 }
 
 impl ReactionPill {
     pub fn new(ix: usize, reaction: Reaction, fade_key: u64, label: SharedString, probe: gpui::AnyElement) -> Self {
-        Self { ix, node_id: None, reaction, fade_key, label, probe, tip: None, on_hover: Box::new(|_, _, _| {}), on_click: Box::new(|_, _| {}) }
+        Self { ix, node_id: None, reaction, fade_key, label, probe, tip: None, read_only: false, on_hover: Box::new(|_, _, _| {}), on_click: Box::new(|_, _| {}) }
     }
 
     pub fn node_id(mut self, id: Option<String>) -> Self {
@@ -79,6 +80,11 @@ impl ReactionPill {
 
     pub fn tip(mut self, tip: Option<gpui::AnyElement>) -> Self {
         self.tip = tip;
+        self
+    }
+
+    pub fn read_only(mut self, on: bool) -> Self {
+        self.read_only = on;
         self
     }
 
@@ -133,7 +139,7 @@ impl RenderOnce for ReactionPill {
             })
             .active(|s| s.bg(tk(idx::REACTION_BACKGROUND_ACTIVE)).border_color(tk(idx::REACTION_BORDER_ACTIVE)))
             .node_opt("reaction", self.node_id)
-            .cursor_pointer()
+            .map(|d| if self.read_only { d.cursor_not_allowed() } else { d.cursor_pointer() })
             .group("reaction")
             .child(self.probe)
             .child(div().my(z(2.)).child(phoenix_media::emoji::emoji_element(&r.emoji, 20.)))
@@ -169,11 +175,12 @@ pub struct BurstPillProps {
     pub label: SharedString,
     pub probe: gpui::AnyElement,
     pub tip: Option<gpui::AnyElement>,
+    pub read_only: bool,
 }
 
 pub fn burst_pill(p: BurstPillProps, on_hover: impl Fn(bool, bool, &mut Window, &mut App) + 'static, on_click: impl Fn(&mut Window, &mut App) + 'static) -> AnyElement {
     use crate::burst;
-    let BurstPillProps { channel: ch, msg: id, ix, reaction, fade_key, label, probe, tip } = p;
+    let BurstPillProps { channel: ch, msg: id, ix, reaction, fade_key, label, probe, tip, read_only } = p;
     let r = &reaction;
     let hc = high_contrast();
     let pal = burst::palette(&r.burst_colors, !is_light());
@@ -221,7 +228,7 @@ pub fn burst_pill(p: BurstPillProps, on_hover: impl Fn(bool, bool, &mut Window, 
         .items_center()
         .gap(z(6.))
         .border_1()
-        .cursor_pointer()
+        .map(|d| if read_only { d.cursor_not_allowed() } else { d.cursor_pointer() })
         .child(probe)
         .children(pal.map(|p| burst::glow(p.accent_rgba(0.35))))
         .map(|d| match shake {

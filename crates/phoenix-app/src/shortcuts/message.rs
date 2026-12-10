@@ -62,7 +62,7 @@ impl PhoenixApp {
                 self.start_reply(id, window, cx);
             }
             "p" if !m.control && !m.alt && !m.platform => self.request_pin(ch, id, m.shift, cx),
-            "+" | "=" if !m.control && !m.alt => self.open_emoji_picker(EmojiTarget::Reaction { channel: ch, msg: id }, cx),
+            "+" | "=" if !m.control && !m.alt && !phoenix_chat_ui::message_ext::gate_for(self, ch).creates_off => self.open_emoji_picker(EmojiTarget::Reaction { channel: ch, msg: id }, cx),
             "f" if plain => self.open_forward(ch, id, cx),
             "s" if plain => {
                 let text = self.messages.get(&ch).and_then(|l| l.msgs.iter().find(|x| x.id == id)).map(|x| x.content.to_string());

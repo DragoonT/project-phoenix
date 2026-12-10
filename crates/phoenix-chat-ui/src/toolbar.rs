@@ -86,6 +86,7 @@ pub struct ToolbarCaps {
     pub can_configure_join: bool,
     pub can_reply: bool,
     pub can_forward: bool,
+    pub no_reactions: bool,
 }
 
 pub fn toolbar_layout(k: ToolbarCaps) -> Vec<ToolbarButton> {
@@ -109,10 +110,12 @@ pub fn toolbar_layout(k: ToolbarCaps) -> Vec<ToolbarButton> {
         if k.own && k.can_reply {
             v.push(ReplySelf);
         }
-    } else {
+    } else if !k.no_reactions {
         v.push(Quick);
     }
-    v.push(AddReaction);
+    if !k.no_reactions {
+        v.push(AddReaction);
+    }
     if !k.own && k.can_reply {
         v.push(Reply);
     }
@@ -303,6 +306,7 @@ mod tests {
         assert!(!toolbar_layout(ToolbarCaps { can_configure_join: true, ..other }).contains(&Configure));
         let welcome = ToolbarCaps { can_reply: true, ..Default::default() };
         assert_eq!(toolbar_layout(welcome), [Quick, AddReaction, Reply, More]);
+        assert_eq!(toolbar_layout(ToolbarCaps { no_reactions: true, ..other }), [Reply, Forward, More]);
         assert_eq!(toolbar_layout(ToolbarCaps::default()), [Quick, AddReaction, More]);
     }
 }

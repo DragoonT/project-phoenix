@@ -47,7 +47,7 @@ GIF après (démo, rendu hors écran à ~18 i/s) au changelog du dashboard le 29
 | Membre `clickable_J1Adu_` | `pointer` au survol | `pointer` | ✅ |
 | Barre d'actions, bouton désactivé `disabled_Z0MHyc` | `default`, opacité .5 | — | ❌ non vérifié |
 | Bouton du compositeur désactivé `disabled_hfM7yP` | `not-allowed`, opacité .5 | — | ❌ non vérifié |
-| Réaction en lecture seule `reactionReadOnly_MmKct8` | `not-allowed` | — | ❌ non vérifié |
+| Réaction en lecture seule `reactionReadOnly_MmKct8` | `not-allowed` | `message_ext::reaction_gate` (rules of module 707985: lurking, timeout, system DM, locked thread, media post, no `ADD_REACTIONS`), pill click and tooltip off, add buttons hidden | ✅ |
 | Élément de menu non interactif / désactivé `nonInteractive_M3qk4j`, `disabled_M3qk4j` | `default` (désactivé : opacité .5, sans pointer-events) | `MenuItem::Disabled` sans `cursor_pointer` | ✅ |
 | Onglet de la boîte de réception sélectionné `selected_6zZYhF` | `default` (désactivé en haut : `not-allowed`) | `default` quand l'onglet est actif (`inbox::tab_bar`) | ✅ corrigé |
 | Case à cocher désactivée `checkboxOption_vTUVyc[data-disabled]` | `not-allowed`, opacité .5 | — | ❌ non vérifié |

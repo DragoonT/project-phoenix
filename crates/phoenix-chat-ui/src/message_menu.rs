@@ -174,6 +174,7 @@ pub fn message_menu<H: crate::favorites::ReactionPickerHost>(app: &H, m: MenuSta
     let has_reactions = msg.is_some_and(|x| !x.reactions.is_empty());
     let guild = app.channel(ch).and_then(|c| c.guild);
     let in_guild = guild.is_some();
+    let reactions_off = crate::message_ext::gate_for(app, ch).creates_off;
     let mut items = Vec::new();
     if let Some(sel) = selection::selected_text() {
         items.push(
@@ -186,16 +187,18 @@ pub fn message_menu<H: crate::favorites::ReactionPickerHost>(app: &H, m: MenuSta
         let url = selection::google_url(&sel);
         items.push(MenuItem::action(t!("msg.search_google"), Some(phoenix_theme::icons::path("search")), move |_, _, cx| cx.open_url(&url)));
         items.push(MenuItem::Separator);
-    } else {
+    } else if !reactions_off {
         let quick = app.menu_quick_reactions(guild);
         items.push(MenuItem::Custom(quick_strip(&e, ch, id, quick)));
     }
-    let mut frequent = crate::favorites::reaction_items(app, ch, id, cx);
-    if !frequent.is_empty() {
-        frequent.push(MenuItem::Separator);
+    if !reactions_off {
+        let mut frequent = crate::favorites::reaction_items(app, ch, id, cx);
+        if !frequent.is_empty() {
+            frequent.push(MenuItem::Separator);
+        }
+        frequent.push(item(t!("msg.view_more"), ic(ChatIcon::AddReaction), act(&e, move |a, cx| a.menu_reaction_picker(ch, id, cx))));
+        items.push(MenuItem::Submenu { label: t!("msg.add_reaction"), items: frequent, icon: ic(ChatIcon::AddReaction), subtext: None, danger: false, on_click: None });
     }
-    frequent.push(item(t!("msg.view_more"), ic(ChatIcon::AddReaction), act(&e, move |a, cx| a.menu_reaction_picker(ch, id, cx))));
-    items.push(MenuItem::Submenu { label: t!("msg.add_reaction"), items: frequent, icon: ic(ChatIcon::AddReaction), subtext: None, danger: false, on_click: None });
     if has_reactions {
         items.push(item(t!("msg.view_reactions"), Some(phoenix_theme::icons::path("menu/view-reactions")), closing(&e, move |a, cx| a.menu_view_reactions(ch, id, cx))));
     }

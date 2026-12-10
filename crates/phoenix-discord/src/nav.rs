@@ -276,6 +276,7 @@ fn extra(cache: &Cache, c: &api::Channel) -> ChannelExtra {
             && !perms.is_empty()
             && (!perms.contains(send_bit) || (locked_thread && !perms.contains(api::Permissions::MANAGE_THREADS))),
         attach_blocked: c.guild_id.is_some() && !perms.is_empty() && !perms.contains(api::Permissions::ATTACH_FILES),
+        react_blocked: c.guild_id.is_some() && !perms.is_empty() && !perms.contains(api::Permissions::ADD_REACTIONS),
         thread_archived: c.thread_metadata.as_ref().is_some_and(|m| m.archived),
         thread_locked: locked_thread,
         can_manage_threads: perms.contains(api::Permissions::MANAGE_THREADS),
