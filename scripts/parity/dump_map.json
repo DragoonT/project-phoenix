@@ -9041,10 +9041,161 @@
        196
       ]
      }
+    },
+    {
+     "phoenix": "game-shop-background",
+     "dump": {
+      "cls": "backgroundImageHero_TgTH47"
+     }
+    },
+    {
+     "phoenix": "game-shop-card-0",
+     "dump": {
+      "cls": "cardFullWidth_RGwqSL"
+     }
+    },
+    {
+     "phoenix": "game-shop-card-0-details",
+     "dump": {
+      "cls": "details_RGwqSL",
+      "within": [
+       440,
+       445
+      ]
+     }
+    },
+    {
+     "phoenix": "game-shop-card-0-label",
+     "dump": {
+      "cls": "container_5H91PZ",
+      "within": [
+       434,
+       438
+      ]
+     }
+    },
+    {
+     "phoenix": "game-shop-card-0-name",
+     "dump": {
+      "cls": "itemName_RGwqSL"
+     }
+    },
+    {
+     "phoenix": "game-shop-card-0-wishlist",
+     "dump": {
+      "cls": "wishlistButton_M2FQyv",
+      "within": [
+       114,
+       118
+      ]
+     }
+    },
+    {
+     "phoenix": "game-shop-card-0-buttons",
+     "dump": {
+      "cls": "stack_TWWX0S",
+      "within": [
+       520,
+       525
+      ]
+     },
+     "ignore": [
+      "w"
+     ]
+    },
+    {
+     "phoenix": "game-shop-card-1",
+     "dump": {
+      "cls": "cardSmall_RGwqSL",
+      "within": [
+       540,
+       548
+      ],
+      "x_within": [
+       395,
+       405
+      ]
+     }
+    },
+    {
+     "phoenix": "game-shop-card-1-details",
+     "dump": {
+      "cls": "details_RGwqSL",
+      "within": [
+       710,
+       715
+      ],
+      "x_within": [
+       395,
+       405
+      ]
+     }
+    },
+    {
+     "phoenix": "game-shop-card-1-label",
+     "dump": {
+      "cls": "container_5H91PZ",
+      "within": [
+       704,
+       708
+      ],
+      "x_within": [
+       410,
+       420
+      ]
+     }
+    },
+    {
+     "phoenix": "game-shop-card-1-wishlist",
+     "dump": {
+      "cls": "wishlistButton_M2FQyv",
+      "within": [
+       552,
+       556
+      ],
+      "x_within": [
+       610,
+       620
+      ]
+     }
+    },
+    {
+     "phoenix": "game-shop-card-1-buttons",
+     "dump": {
+      "cls": "stack_TWWX0S",
+      "within": [
+       790,
+       795
+      ],
+      "x_within": [
+       410,
+       420
+      ]
+     }
+    },
+    {
+     "phoenix": "game-shop-wishlist",
+     "dump": {
+      "cls": "iconButton_yKeh5i",
+      "x_within": [
+       1090,
+       1096
+      ]
+     }
+    },
+    {
+     "phoenix": "game-shop-info",
+     "dump": {
+      "cls": "iconButton_yKeh5i",
+      "x_within": [
+       1233,
+       1239
+      ]
+     }
     }
    ],
    "view": "Game shop (Marvel Rivals) opened from the More menu",
-   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero); the demo has other content than the account, so cards and texts are not compared. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump. The account has the 2026-09-a11y-chassis-target-size experiment (bucket 1, enlarged voice panel: padding-top 6, gap 10, label 24); PHX_MOCK_PARITY_TARGET_SIZE gives the demo the same bucket.",
+   "note": "reference dump taken 2026-12-09 on the official client; Pairs added 2026-12-09: page structure only (header, tabs, toolbar, hero). 2026-12-10: the demo storefront is the account's storefront read on 02/12 (same SKUs, older prices), so the full-width card, the first small card, their details, labels, wishlist and hover buttons are compared too (button widths follow the price text and are not compared on the full-width card); the account is in bucket 1 of 2026-10-slayer-storefront-single-sku-wide-header (full-width card and hero background in the dump), which mock_names.py writes into the demo experiments. The account was in a group DM call when these dumps were taken (Voice Connected panel, 101 px); PHX_MOCK_PARITY_CALL connects the demo to an unnamed three-recipient group DM (950) so the user panel and the voice panel are compared like in the dump. The account has the 2026-09-a11y-chassis-target-size experiment (bucket 1, enlarged voice panel: padding-top 6, gap 10, label 24); PHX_MOCK_PARITY_TARGET_SIZE gives the demo the same bucket.",
    "env": {
     "PHX_MOCK_PARITY_CALL": "1",
     "PHX_MOCK_PARITY_TARGET_SIZE": "1",
