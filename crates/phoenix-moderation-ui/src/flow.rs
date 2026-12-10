@@ -28,6 +28,7 @@ pub trait JoinHost: ModalsHost {
     fn join_channel_nsfw(&self, channel: Id) -> bool;
     fn join_leave_nsfw(&mut self, cx: &mut Context<Self>);
     fn join_checkbox(on: bool) -> Div;
+    fn join_splash_tint(url: &str, cx: &mut gpui::App) -> Option<[u8; 3]>;
 }
 
 const DROPDOWN_REOPEN_GUARD: std::time::Duration = std::time::Duration::from_millis(250);
@@ -361,8 +362,16 @@ fn splash_of<H: JoinHost>(app: &H, guild: Id) -> Option<SharedString> {
     Some(splash_url(guild, &hash, 1920., 1.5))
 }
 
-fn page(id: &'static str, splash: Option<SharedString>, content: impl IntoElement, footer: Option<SharedString>) -> AnyElement {
+pub fn splash_tint_stops(rgb: [u8; 3]) -> (gpui::Hsla, gpui::Hsla) {
+    let [r, g, b] = rgb.map(|v| f32::from(v) / 255.);
+    let top = gpui::Rgba { r, g, b, a: 0.16 }.into();
+    let bottom = gpui::Rgba { r, g, b, a: 1. }.into();
+    (top, bottom)
+}
+
+fn page<H: JoinHost>(id: &'static str, splash: Option<SharedString>, content: impl IntoElement, footer: Option<SharedString>, cx: &mut gpui::App) -> AnyElement {
     let shade = c(tok(idx::PRIMARY_800));
+    let tint = splash.as_ref().and_then(|url| H::join_splash_tint(url, cx));
     div()
         .id(id)
         .absolute()
@@ -370,7 +379,11 @@ fn page(id: &'static str, splash: Option<SharedString>, content: impl IntoElemen
         .overflow_hidden()
         .when(splash.is_none(), |d| d.bg(c(tok(idx::BG_ANIMATED_GRADIENT_BACKGROUND_NOT_BLACK))).rounded(z(16.)))
         .when_some(splash, |d, url| {
-            d.child(gpui::img(url).absolute().top_0().left_0().size_full().object_fit(gpui::ObjectFit::Cover)).child(
+            d.child(gpui::img(url).absolute().top_0().left_0().size_full().object_fit(gpui::ObjectFit::Cover))
+                .when_some(tint.map(splash_tint_stops), |d, (top, bottom)| {
+                    d.child(div().absolute().top_0().left_0().size_full().bg(gpui::linear_gradient(180., gpui::linear_color_stop(top, 0.), gpui::linear_color_stop(bottom, 1.))))
+                })
+                .child(
                 div().absolute().top_0().left_0().size_full().bg(gpui::linear_gradient(
                     180.,
                     gpui::linear_color_stop(shade.opacity(0.5), 0.),
@@ -888,7 +901,7 @@ fn render_connections<H: JoinHost>(app: &H, guild: Id, d: &OnboardingData, last:
                 .child(div())
                 .child(div().flex().gap(z(12.)).child(next_btn)),
         );
-    page("onboarding-page", splash_of(app, guild), body, None)
+    page::<H>("onboarding-page", splash_of(app, guild), body, None, cx)
 }
 
 fn render_onboarding<H: JoinHost>(app: &H, guild: Id, cx: &mut Context<H>) -> AnyElement {
@@ -905,7 +918,7 @@ fn render_onboarding<H: JoinHost>(app: &H, guild: Id, cx: &mut Context<H>) -> An
     });
     let privacy = Some(t!("join_flow.privacy"));
     let Some(d) = data else {
-        return page("onboarding-page", splash_of(app, guild), cover(app, guild), privacy);
+        return page::<H>("onboarding-page", splash_of(app, guild), cover(app, guild), privacy, cx);
     };
     let total = d.prompts.len();
     let has_rules = verification.as_ref().is_some_and(|v| !v.rules.is_empty());
@@ -926,7 +939,7 @@ fn render_onboarding<H: JoinHost>(app: &H, guild: Id, cx: &mut Context<H>) -> An
                     .detach();
                 }
             }
-            page("onboarding-page", splash_of(app, guild), cover(app, guild), privacy)
+            page::<H>("onboarding-page", splash_of(app, guild), cover(app, guild), privacy, cx)
         }
         Step::Connections => {
             let next = next_step(Step::Connections, total, has_rules, conns);
@@ -1012,7 +1025,7 @@ fn render_onboarding<H: JoinHost>(app: &H, guild: Id, cx: &mut Context<H>) -> An
                     d.child(nav_button("onb-back", t!("join_flow.back"), BtnKind::Secondary, Some(("nav/back", true)), false).on_click(cx.listener(move |a, _, _, cx| go(prev_step(Step::Prompt(i), total, conns), a, guild, cx))))
                 }))
                 .child(div().flex().items_center().gap(z(16.)).when(!help.is_empty(), |d| d.child(help_line(&help))).child(next_btn));
-            page("onboarding-page", splash_of(app, guild), panel("onb-prompt", scroller, nav, false), None)
+            page::<H>("onboarding-page", splash_of(app, guild), panel("onb-prompt", scroller, nav, false), None, cx)
         }
         _ => render_rules_step(verification, total, conns, err, busy, guild, splash_of(app, guild), cx),
     }
@@ -1021,7 +1034,7 @@ fn render_onboarding<H: JoinHost>(app: &H, guild: Id, cx: &mut Context<H>) -> An
 #[allow(clippy::too_many_arguments)]
 fn render_rules_step<H: JoinHost>(v: Option<MemberVerification>, prompts: usize, conns: bool, err: Option<SharedString>, busy: bool, guild: Id, splash: Option<SharedString>, cx: &mut Context<H>) -> AnyElement {
     let Some(v) = v else {
-        return page("rules-page", splash.clone(), div().child(txt(t!("join_flow.loading"), 16., 20., FontWeight::NORMAL, idx::TEXT_MUTED)), None);
+        return page::<H>("rules-page", splash.clone(), div().child(txt(t!("join_flow.loading"), 16., 20., FontWeight::NORMAL, idx::TEXT_MUTED)), None, cx);
     };
     let (off, max) = RULES_SCROLL.with(|h| (f32::from(h.offset().y), f32::from(h.max_offset().y)));
     let read = STATE.with(|s| {
@@ -1069,7 +1082,7 @@ fn render_rules_step<H: JoinHost>(v: Option<MemberVerification>, prompts: usize,
                     }
                 }))),
         );
-    page("rules-page", splash, panel("rules-prompt", scroller, nav, true), None)
+    page::<H>("rules-page", splash, panel("rules-prompt", scroller, nav, true), None, cx)
 }
 
 fn render_rules<H: JoinHost>(app: &H, guild: Id, cx: &mut Context<H>) -> AnyElement {

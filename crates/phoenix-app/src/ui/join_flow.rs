@@ -14,6 +14,10 @@ pub use phoenix_moderation_ui::join::*;
 impl JoinHost for PhoenixApp {
     const NOTICE_H: f32 = crate::streamer::NOTICE_H;
 
+    fn join_splash_tint(url: &str, cx: &mut gpui::App) -> Option<[u8; 3]> {
+        phoenix_chat_ui::avatar_color::tint(url, cx)
+    }
+
     fn join_nav(&mut self, req: NavRequest, cx: &mut Context<Self>, done: impl FnOnce(&mut Self, Result<NavReply, BackendError>, &mut Context<Self>) + 'static) {
         self.nav_request(req, cx, done);
     }
