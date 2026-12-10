@@ -60,6 +60,8 @@ live). Emoji and sticker images go through the same image cache.
 | Drop nameplate masks that left the screen | baked nameplate masks no longer drawn by any region; the downloaded PNG stays and the mask is baked again, synchronously, when the row comes back |
 | Keep lottie icons as JSON when they are not animating | the parsed JSON trees of the twelve animated icons (5.5 MiB of `serde_json::Value`); the compact JSON stays and is parsed again for the next frame that has to be drawn, ten seconds after the last one |
 | Share cached message pages with the API cache | the second copy of every message held by the backend first pages (3.6 MiB); a page now points at the same message as the API cache whenever both hold the same content |
+| Decode the emoji button sprite only while it is used | the two decoded 960x192 face sprites (1.5 MiB); the PNG files stay and are decoded again for a face not cached yet |
+| Forget member lists of guilds unsubscribed when idle | raw member list rows (API members with their presence JSON, 6.5 MiB after 30 switches) of the guilds the idle cleanup unsubscribes; the app keeps its compact rows and Discord sends a full sync on the next subscription |
 
 Rules kept: a channel is unloaded only when it can come back with no
 request and no blank frame (fresh backend page, scroll position inside
@@ -68,6 +70,9 @@ whole, so going back and forth between two channels costs nothing.
 
 ## Not done here
 
+- Member lists of guilds left while active: they stay subscribed until the
+  idle cleanup, and Discord only sends a full sync for a new subscription,
+  so dropping them earlier would freeze the list on return.
 - Raw API messages of channels never opened (`phoenix-api::Cache`, fed by
   every MESSAGE_CREATE): needed for unread counts, mentions and replies.
 - Decoded pixels freed after the atlas upload: GPUI work (`b1d73becd`),

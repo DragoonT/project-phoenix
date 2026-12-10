@@ -658,7 +658,8 @@ fn idle_unsubscribe(s: &Session) {
     let mut keep: Vec<api::Snowflake> = s.cache.guilds().iter().map(|g| g.id).filter(|g| s.cache.voice_states(Some(*g)).iter().any(|v| v.user_id == me)).collect();
     let selected = *s.selected_channel.lock();
     keep.extend(selected.and_then(|c| s.cache.channel(c)).and_then(|c| c.guild_id));
-    s.subs.idle(&s.gateway, &keep);
+    let cleared = s.subs.idle(&s.gateway, &keep);
+    s.adapter.lock().forget_lists(&cleared);
 }
 
 fn activity() -> (bool, bool) {

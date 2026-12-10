@@ -1198,6 +1198,13 @@ impl Adapter {
         Self { me, prefs, lists: HashMap::new(), shown: HashMap::new(), chunked: HashMap::new(), statuses: HashMap::new() }
     }
 
+    pub fn forget_lists(&mut self, guilds: &[api::GuildId]) {
+        for g in guilds {
+            self.lists.remove(&g.0);
+            self.shown.remove(&g.0);
+        }
+    }
+
     pub fn mentions_me(&self, cache: &Cache, m: &api::Message) -> bool {
         if m.author.id == self.me || self.prefs.blocked.contains(&m.author.id.0) {
             return false;

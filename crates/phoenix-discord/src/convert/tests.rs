@@ -159,6 +159,30 @@ fn late_sync_of_the_previous_channel_is_not_shown() {
 }
 
 #[test]
+fn member_lists_of_unsubscribed_guilds_are_dropped_until_the_next_sync() {
+    let (cache, r) = ready_cache();
+    let mut a = Adapter::new(r.user.id, Prefs::from_ready(&r));
+    let g = "300000000000000001";
+    let raw = format!(r#"{{"id":"700000000000000081","type":0,"guild_id":"{g}","name":"c","position":0,"permission_overwrites":[]}}"#);
+    cache.apply(&parse_dispatch("CHANNEL_CREATE", &raw));
+    let sync = |user: &str| {
+        let raw = format!(
+            r#"{{"guild_id":"{g}","id":"everyone","groups":[{{"id":"online","count":1}}],"ops":[{{"op":"SYNC","range":[0,99],"items":[
+            {{"group":{{"id":"online"}}}},
+            {{"member":{{"user":{{"id":"{user}","username":"u","discriminator":"0"}},"roles":[],"presence":{{"status":"online"}}}}}}]}}]}}"#
+        );
+        parse_dispatch("GUILD_MEMBER_LIST_UPDATE", &raw)
+    };
+    let has_rows = |out: &[AppEvent]| out.iter().any(|x| matches!(x, AppEvent::MemberListRows { .. }));
+    a.show_list(&cache, api::Snowflake(700000000000000081));
+    assert!(has_rows(&a.map(&cache, &sync("200000000000000011"))));
+    a.forget_lists(&[api::Snowflake(300000000000000001)]);
+    assert!(a.lists.is_empty());
+    assert!(!has_rows(&a.show_list(&cache, api::Snowflake(700000000000000081))));
+    assert!(has_rows(&a.map(&cache, &sync("200000000000000012"))));
+}
+
+#[test]
 fn attachment_spoilers_from_flag_or_prefix() {
     let m: phoenix_api::models::Message = serde_json::from_value(serde_json::json!({
         "id": "5", "channel_id": "7", "content": "", "timestamp": "2026-11-24T15:00:00+00:00",
