@@ -852,7 +852,7 @@ fn add_friend<H: FriendsHost>(app: &H, window: &Window, cx: &mut Context<H>) -> 
         );
     let explore_label: SharedString = phoenix_i18n::t!("friends.explore_discovery");
     let explore_w = {
-        let mut font = window.text_style().font();
+        let mut font = phoenix_text::richtext::ui_font();
         font.weight = FontWeight::MEDIUM;
         let run = gpui::TextRun { len: explore_label.len(), font, color: c(tok(idx::TEXT_DEFAULT)), background_color: None, underline: None, strikethrough: None };
         window.text_system().shape_line(explore_label.clone(), z(16.), &[run], None).width
