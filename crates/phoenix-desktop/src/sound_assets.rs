@@ -233,22 +233,11 @@ fn cached_assets() -> HashMap<String, PathBuf> {
 fn cached_with(ext: &str) -> HashMap<String, PathBuf> {
     let mut out = HashMap::new();
     for cache in phoenix_theme::icons::discord_caches() {
-        for e in std::fs::read_dir(&cache).into_iter().flatten().flatten() {
-            let p = e.path();
-            let mut head = [0u8; 512];
-            let Ok(mut f) = std::fs::File::open(&p) else { continue };
-            let n = f.read(&mut head).unwrap_or(0);
-            let h = &head[..n];
-            if h.len() < 24 || h[..8] != MAGIC {
-                continue;
-            }
-            let kl = u32::from_le_bytes([h[12], h[13], h[14], h[15]]) as usize;
-            let Some(key) = h.get(24..24 + kl).and_then(|k| std::str::from_utf8(k).ok()) else { continue };
-            let Some(name) = key.rsplit_once("/assets/").map(|(_, n)| n.split('?').next().unwrap_or(n)) else { continue };
+        for (name, p) in phoenix_theme::icons::cache::asset_files(&cache) {
             if name.ends_with(ext) {
                 let is_sparse = p.to_string_lossy().ends_with("_s");
-                if is_sparse || !out.contains_key(name) {
-                    out.insert(name.to_owned(), p);
+                if is_sparse || !out.contains_key(&name) {
+                    out.insert(name, p);
                 }
             }
         }
