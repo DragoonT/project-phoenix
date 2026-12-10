@@ -504,7 +504,7 @@ Limites : l'opacité d'un groupe est appliquée à chaque primitive, alors que C
 - "Add Game" (`GTCx0p`) opens a 400 css px popout beside the tile: focused search field 38 px high with the brand border, 40 px rows of game names, max height 353 px, surface #0A0A0C with a 1 px #262629 border (dpr 1.5 screenshots). ✅
 - The widget list is only written on Save: `PUT /users/@me/widgets` with new widgets first, then the existing ones in API order (guarded write). ✅
 - "Récentes" and "Promoted" with rounded app icons belong to the composer App Launcher (strings `/eVltv` "Promoted", "Application Launcher", "Search Apps & Commands"), already in `ui/chat/app_launcher.rs`; it is not part of the profile editor. Opening it in the client sends PATCH settings-proto/1, so it was not reopened.
-- ❌ Search in the picker filters the suggested games locally; the client's remote game search endpoint was not captured.
+- Search in the picker (bundle modules 518805 and b7662fb53d79fdd6.js, read 10/12): a non-empty query goes to `GET /games/autocomplete?q=<normalized>&filter_group=default`, debounced by min(200, 500 - time since the last commit) ms, and the list then shows only the remote hits minus the 77 ids of module 926675; an empty query shows the suggested games. Phoenix shares the `@game` autocomplete cache and fetches the cover with `/games` once a remote hit is added. ✅ code from the bundle, no request capture
 
 ## Profile bio, note button and role list (30/11)
 
