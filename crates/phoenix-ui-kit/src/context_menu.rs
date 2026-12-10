@@ -387,8 +387,8 @@ pub fn mana() -> bool {
     MANA.load(std::sync::atomic::Ordering::Relaxed)
 }
 
-fn min_w() -> f32 {
-    if mana() { MANA_MIN_W } else { MENU_MIN_W }
+fn min_w(depth: u8) -> f32 {
+    if depth == 0 && mana() { MANA_MIN_W } else { MENU_MIN_W }
 }
 
 fn max_h_pad() -> f32 {
@@ -425,7 +425,7 @@ struct Placed {
 }
 
 fn sub_flips(p: Placed) -> bool {
-    let w = if p.sub[2] > p.sub[0] { p.sub[2] - p.sub[0] } else { min_w() };
+    let w = if p.sub[2] > p.sub[0] { p.sub[2] - p.sub[0] } else { min_w(1) };
     let right = p.view_w - FLIP_PAD - (p.root[2] - sub_overlap());
     let left = p.root[0] + sub_overlap() - FLIP_PAD;
     p.view_w > 0. && w > right && left > right
@@ -839,7 +839,7 @@ fn panel_at(id: &'static str, root_id: &'static str, depth: u8, items: Vec<MenuI
     div()
         .id(id)
         .relative()
-        .min_w(z(min_w()))
+        .min_w(z(min_w(depth)))
         .max_w(z(MENU_MAX_W))
         .rounded(z(8.))
         .p(gpui::px(HAIRLINE.with(|h| h.get())))
@@ -943,10 +943,10 @@ mod tests {
     fn the_mana_menu_experiment_switches_the_menu_metrics() {
         set_mana(true);
         assert!(mana());
-        assert_eq!((min_w(), max_h_pad(), sub_overlap()), (144., 48., 5.));
+        assert_eq!((min_w(0), min_w(1), max_h_pad(), sub_overlap()), (144., 188., 48., 5.));
         set_mana(false);
         assert!(!mana());
-        assert_eq!((min_w(), max_h_pad(), sub_overlap()), (188., 16., -3.));
+        assert_eq!((min_w(0), min_w(1), max_h_pad(), sub_overlap()), (188., 188., 16., -3.));
     }
 
     struct TestMenu;

@@ -3605,7 +3605,8 @@
     {
      "tool": "right_click",
      "id": "guildsnav___101",
-     "wait": 0.6
+     "wait": 0.6,
+     "dx": 4
     }
    ],
    "pairs": [
@@ -3617,7 +3618,7 @@
     }
    ],
    "view": "Other guild context menu",
-   "note": "captured 2026-12-09 on a group DM route, so only the menu is compared; the 23/11 capture had the old Copy Server ID row",
+   "note": "captured 2026-12-09 on a group DM route, so only the menu is compared; the 23/11 capture had the old Copy Server ID row; right click at x 40, the left edge of the dump menu (guildsnav center 36 + 4)",
    "drop": [
     "user-panel",
     "sidebar",
@@ -3638,7 +3639,8 @@
     {
      "tool": "right_click",
      "id": "guildsnav___100",
-     "wait": 0.6
+     "wait": 0.6,
+     "dx": 4
     }
    ],
    "pairs": [
@@ -3650,7 +3652,7 @@
     }
    ],
    "view": "Guild context menu",
-   "note": "captured 2026-12-09 on a group DM route, so only the menu is compared; the 23/11 capture had the old Copy Server ID row",
+   "note": "captured 2026-12-09 on a group DM route, so only the menu is compared; the 23/11 capture had the old Copy Server ID row; right click at x 40, the left edge of the dump menu (guildsnav center 36 + 4)",
    "drop": [
     "user-panel",
     "sidebar",
@@ -3901,6 +3903,10 @@
     }
    ],
    "view": "Message menu > add reaction submenu",
+   "note": "PHX_MOCK_PARITY_REACTIONS gives the demo the frequent reactions of the dump (12 names read by mock_names.py, the custom ones added to demo guild 100), so the submenu width follows the same labels",
+   "env": {
+    "PHX_MOCK_PARITY_REACTIONS": "1"
+   },
    "detail": [
     {
      "glob": "menu-item-*-d1",

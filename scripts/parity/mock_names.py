@@ -13,6 +13,7 @@ MANA_MENU = "2025-11-mana-context-menu"
 TWELVE_DAYS = "2026-10-shop-twelve-days-promo"
 COLLECTIBLES_APP = "1096190356233670716"
 DAY = 86400
+EMOJI_DATA = Path(__file__).resolve().parents[2] / "crates/phoenix-text/src/emoji_data.rs"
 
 
 def nodes(name):
@@ -92,6 +93,22 @@ def experiments():
     return out
 
 
+def unicode_shortcodes():
+    names = set()
+    for m in re.finditer(r'^\("[^"]*","([^"]*)","([^"]*)"', EMOJI_DATA.read_text(), re.M):
+        names.add(m.group(1))
+        names.update(a for a in m.group(2).split(" ") if a)
+    return names
+
+
+def reactions():
+    names = [m.group(1) for t in under(nodes("vanilla-menu-message-addreaction.json"), "submenu_M3qk4j") if (m := re.match(r"^:(.+):$", t))]
+    if not names:
+        return []
+    unicode = unicode_shortcodes()
+    return [{"name": n} if n in unicode else {"name": n, "custom": True} for n in unique(names)]
+
+
 def remaining_secs(text):
     units = {"jour": DAY, "heure": 3600, "minute": 60, "seconde": 1}
     return sum(int(v) * units[u] for v, u in re.findall(r"(\d+)\s(jour|heure|minute|seconde)", text.replace("\xa0", " ")))
@@ -127,7 +144,7 @@ def shop_promotion():
     if not hero:
         return
     cat = hero["category_sku_id"]
-    catalog = {p["name"]: p for c in store.get("categories", []) + home.get("categories", []) for p in c.get("products", [])}
+    catalog = {p["name"]: p for c in store.get("categories", []) + home.get("categories", []) if c.get("sku_id") == cat for p in c.get("products", [])}
     entry = next((c for c in home.get("categories", []) if c.get("sku_id") == cat), None)
     if entry is None or not entry.get("products"):
         return
@@ -230,6 +247,9 @@ def main():
     call = next(iter(under(nodes("vanilla-quests-home.json"), "channel_9U6LUN")), None)
     if call:
         data["call"] = {"recipients": call.split(", ", 2)}
+    reacts = reactions()
+    if reacts:
+        data["reactions"] = reacts
     exps = experiments()
     if exps:
         data["experiments"] = exps

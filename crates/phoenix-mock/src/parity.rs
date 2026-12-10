@@ -9,6 +9,10 @@ pub const ABOVE_ENV: &str = "PHX_MOCK_PARITY_ABOVE";
 pub const CALL_ENV: &str = "PHX_MOCK_PARITY_CALL";
 pub const TARGET_SIZE_ENV: &str = "PHX_MOCK_PARITY_TARGET_SIZE";
 pub const SHOP_PROMO_ENV: &str = "PHX_MOCK_PARITY_SHOP_PROMO";
+pub const MANA_ENV: &str = "PHX_MOCK_PARITY_MANA";
+pub const REACTIONS_ENV: &str = "PHX_MOCK_PARITY_REACTIONS";
+const MANA_MENU: &str = "2025-11-mana-context-menu";
+const REACTION_EMOJI_BASE: u64 = 19_200_000;
 pub const STREAMER: Id = Id(19_000_100);
 pub const TARGET: Id = Id(2);
 const DISCORD_EPOCH_MS: i64 = 1_420_070_400_000;
@@ -197,7 +201,50 @@ pub fn experiments() -> Vec<(u32, i64)> {
     let bucket = std::env::var(TARGET_SIZE_ENV).ok().and_then(|v| v.trim().parse::<i64>().ok());
     let mut list = target_size_assignment(bucket);
     list.extend(account_assignments(load()));
+    let mana = std::env::var(MANA_ENV).ok().and_then(|v| v.trim().parse::<i64>().ok());
+    dump_assignment(&mut list, MANA_MENU, mana);
     list
+}
+
+fn dump_assignment(list: &mut Vec<(u32, i64)>, name: &str, bucket: Option<i64>) {
+    let Some(bucket) = bucket else { return };
+    let hash = phoenix_api::rest::experiments::murmur3(name);
+    list.retain(|(h, _)| *h != hash);
+    if bucket > 0 {
+        list.push((hash, bucket));
+    }
+}
+
+fn reactions_from(data: &Value) -> Vec<(String, bool)> {
+    let Some(list) = data.get("reactions").and_then(Value::as_array) else { return Vec::new() };
+    list.iter().filter_map(|r| Some((r.get("name")?.as_str()?.to_owned(), r.get("custom").and_then(Value::as_bool).unwrap_or(false)))).collect()
+}
+
+fn reactions() -> Vec<(String, bool)> {
+    if std::env::var_os(REACTIONS_ENV).is_none() {
+        return Vec::new();
+    }
+    load().map(reactions_from).unwrap_or_default()
+}
+
+fn reaction_keys_from(list: &[(String, bool)]) -> Vec<String> {
+    list.iter().enumerate().map(|(k, (name, custom))| if *custom { (REACTION_EMOJI_BASE + k as u64).to_string() } else { name.clone() }).collect()
+}
+
+fn reaction_emojis_from(list: &[(String, bool)], guild: Id) -> Vec<phoenix_backend::types::pickers::GuildEmoji> {
+    list.iter()
+        .enumerate()
+        .filter(|(_, (_, custom))| *custom)
+        .map(|(k, (name, _))| phoenix_backend::types::pickers::GuildEmoji { id: Id(REACTION_EMOJI_BASE + k as u64), name: name.clone().into(), animated: false, guild, available: true })
+        .collect()
+}
+
+pub fn reaction_keys() -> Vec<String> {
+    reaction_keys_from(&reactions())
+}
+
+pub fn reaction_emojis(guild: Id) -> Vec<phoenix_backend::types::pickers::GuildEmoji> {
+    reaction_emojis_from(&reactions(), guild)
 }
 
 fn account_assignments(data: Option<&Value>) -> Vec<(u32, i64)> {
@@ -412,6 +459,32 @@ mod tests {
         assert_eq!(v["promotions"][0]["ends_at"], "2027-01-15T08:01:00+00:00");
         assert_eq!(v["promotions"][0]["starts_at"], "2027-01-15T07:59:30+00:00");
         assert!(v["promotions"][0].get("ends_in_secs").is_none());
+    }
+
+    #[test]
+    fn a_dump_experiment_state_replaces_the_account_one() {
+        use phoenix_api::rest::experiments::bucket;
+        let data = serde_json::json!({"experiments": {"2025-11-mana-context-menu": 1}});
+        let mut list = super::account_assignments(Some(&data));
+        super::dump_assignment(&mut list, super::MANA_MENU, None);
+        assert_eq!(bucket(&list, super::MANA_MENU), 1);
+        super::dump_assignment(&mut list, super::MANA_MENU, Some(0));
+        assert_eq!(bucket(&list, super::MANA_MENU), 0);
+        super::dump_assignment(&mut list, super::MANA_MENU, Some(1));
+        assert_eq!(bucket(&list, super::MANA_MENU), 1);
+        assert_eq!(list.len(), 1);
+    }
+
+    #[test]
+    fn dump_reactions_become_frecency_keys_and_guild_emojis() {
+        let data = serde_json::json!({"reactions": [{"name": "heart"}, {"name": "Keo_Wow", "custom": true}, {"name": "thumbsup"}]});
+        let list = super::reactions_from(&data);
+        assert_eq!(super::reaction_keys_from(&list), ["heart", "19200001", "thumbsup"]);
+        let emojis = super::reaction_emojis_from(&list, Id(100));
+        assert_eq!(emojis.len(), 1);
+        assert_eq!((emojis[0].id, emojis[0].guild), (Id(19_200_001), Id(100)));
+        assert_eq!(emojis[0].name.to_string(), "Keo_Wow");
+        assert!(super::reactions_from(&serde_json::json!({})).is_empty());
     }
 
     #[test]
