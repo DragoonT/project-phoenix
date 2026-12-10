@@ -60,6 +60,18 @@ fn remeasure_changed_rows(app: &mut PhoenixApp, guild: Id, old: Option<&[crate::
     true
 }
 
+pub fn remeasure_top(app: &mut PhoenixApp) -> bool {
+    let Some(len) = app.sel.guild.and_then(|g| app.list_entries(g)).map(|l| l.len() + 1) else {
+        return false;
+    };
+    if app.lists.member_list.item_count() != len {
+        return false;
+    }
+    app.lists.member_rows.clear();
+    app.lists.member_list.remeasure_items(0..1);
+    true
+}
+
 pub fn sync_server_list(app: &mut PhoenixApp) -> bool {
     let Some(len) = app.sel.guild.and_then(|g| app.list_entries(g)).map(|l| l.len() + 1) else {
         return false;

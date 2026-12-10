@@ -3,6 +3,8 @@ use phoenix_backend::reducers::events as ev;
 
 thread_local! {
     static NOTIFIED_AT: std::cell::Cell<Option<u64>> = const { std::cell::Cell::new(None) };
+    static USERS_GEN: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+    static MEMBERS_BUILT: std::cell::Cell<Option<(Id, u64)>> = const { std::cell::Cell::new(None) };
 }
 
 impl PhoenixApp {
@@ -92,14 +94,22 @@ impl PhoenixApp {
                 if !changed {
                     return;
                 }
-                self.rebuild_members();
+                if !ui::members::remeasure_top(self) {
+                    self.rebuild_members();
+                }
             }
             AppEvent::GuildMembers { guild, members } => {
-                self.members.insert(guild, members);
-                crate::member_index::invalidate(guild);
-                if self.sel.guild == Some(guild) {
-                    self.rebuild_members();
-                    self.rebuild_sidebar();
+                let built = MEMBERS_BUILT.get() == Some((guild, USERS_GEN.get())) && self.sel.guild == Some(guild);
+                if !built || self.members.get(&guild) != Some(&members) {
+                    self.members.insert(guild, members);
+                    crate::member_index::invalidate(guild);
+                    if self.sel.guild == Some(guild) {
+                        if !ui::members::remeasure_top(self) {
+                            self.rebuild_members();
+                        }
+                        self.rebuild_sidebar();
+                        MEMBERS_BUILT.set(Some((guild, USERS_GEN.get())));
+                    }
                 }
             }
             AppEvent::ChannelUnread { channel, unread, mentions } => {
@@ -157,6 +167,9 @@ impl PhoenixApp {
                 }
             }
             AppEvent::Users(users) => {
+                if users.iter().any(|u| self.users.get(&u.id) != Some(u)) {
+                    USERS_GEN.set(USERS_GEN.get() + 1);
+                }
                 let fresh = ev::merge_users(&mut self.users, users);
                 self.rerender_mentions_of(&fresh);
             }
