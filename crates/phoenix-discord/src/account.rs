@@ -384,7 +384,7 @@ pub(super) fn on_gateway(s: &Session, ev: &GatewayEvent) {
     let me = s.adapter.lock().me;
     phoenix_backend::hooks::on_gateway(&s.notify.lock(), &s.cache, me, ev);
     match ev {
-        GatewayEvent::Unknown { name, data } if name == "USER_GUILD_SETTINGS_UPDATE" => s.notify.lock().update(data),
+        GatewayEvent::Unknown { name, data } if name == "USER_GUILD_SETTINGS_UPDATE" => std::sync::Arc::make_mut(&mut s.notify.lock()).update(data),
         GatewayEvent::Ready(_) => {
             for g in s.cache.guilds() {
                 phoenix_model::guild_live::load(g.id.0, &g.stage_instances, &g.guild_scheduled_events, &g.activity_instances);
@@ -401,7 +401,7 @@ pub(super) fn on_gateway(s: &Session, ev: &GatewayEvent) {
                 phoenix_model::guild_live::load(g.id.0, &g.stage_instances, &g.guild_scheduled_events, &g.activity_instances);
             }
             if let Some(d) = g.properties.default_message_notifications {
-                s.notify.lock().set_default(g.id.0, phoenix_backend::types::notify_prefs::Level::from_default(Some(d)));
+                std::sync::Arc::make_mut(&mut s.notify.lock()).set_default(g.id.0, phoenix_backend::types::notify_prefs::Level::from_default(Some(d)));
             }
         }
         _ => {}

@@ -139,7 +139,7 @@ struct Session {
     pending_acks: Mutex<HashSet<u64>>,
     subs: subscriptions::Subscriptions,
     last_typing: Mutex<Option<(u64, Instant)>>,
-    notify: Mutex<phoenix_backend::types::notify_prefs::NotifyPrefs>,
+    notify: Mutex<Arc<phoenix_backend::types::notify_prefs::NotifyPrefs>>,
     new_notifications: bool,
     presence: Mutex<self_presence::Local>,
     science: Arc<science::ScienceSession>,
@@ -425,10 +425,10 @@ fn start_session(
         pending_acks: Mutex::new(HashSet::new()),
         subs: Default::default(),
         last_typing: Mutex::new(None),
-        notify: Mutex::new(phoenix_backend::types::notify_prefs::NotifyPrefs::from_ready_with_defaults(
+        notify: Mutex::new(Arc::new(phoenix_backend::types::notify_prefs::NotifyPrefs::from_ready_with_defaults(
             ready.user_guild_settings.as_ref(),
             ready.guilds.iter().map(|g| (g.id.0, phoenix_backend::types::notify_prefs::Level::from_default(g.properties.default_message_notifications))).collect(),
-        )),
+        ))),
         new_notifications: inbox::new_notifications(ready.notification_settings.as_ref()),
         presence: Mutex::new(self_presence::Local::from_base64(ready.user_settings_proto.as_deref())),
         science,
@@ -738,7 +738,7 @@ fn schedule_ack(s: &Arc<Session>, channel: api::Snowflake, msg: api::Snowflake) 
 }
 
 impl Backend for DiscordBackend {
-    fn notify_prefs(&self) -> Option<phoenix_backend::types::notify_prefs::NotifyPrefs> {
+    fn notify_prefs(&self) -> Option<Arc<phoenix_backend::types::notify_prefs::NotifyPrefs>> {
         Some(self.inner.session.lock().as_ref()?.notify.lock().clone())
     }
 

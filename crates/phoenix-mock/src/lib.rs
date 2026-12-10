@@ -1016,21 +1016,24 @@ impl Backend for MockBackend {
         ]);
         Box::pin(async move { Ok(v) })
     }
-    fn notify_prefs(&self) -> Option<phoenix_backend::types::notify_prefs::NotifyPrefs> {
-        let mut p = phoenix_backend::types::notify_prefs::NotifyPrefs::default();
-        p.update(&serde_json::json!({
-            "guild_id": "100",
-            "message_notifications": 1,
-            "channel_overrides": [
-                {"channel_id": "1003", "message_notifications": 0, "muted": false},
-                {"channel_id": "1006", "message_notifications": 1, "muted": false},
-                {"channel_id": "1010", "message_notifications": 2, "muted": true},
-            ],
-        }));
-        if let Ok(g) = std::env::var("PHX_MOCK_OPT_IN") {
-            p.update(&serde_json::json!({"guild_id": g, "flags": phoenix_backend::types::notify_prefs::OPT_IN_CHANNELS_ON, "channel_overrides": []}));
-        }
-        Some(p)
+    fn notify_prefs(&self) -> Option<Arc<phoenix_backend::types::notify_prefs::NotifyPrefs>> {
+        static PREFS: std::sync::OnceLock<Arc<phoenix_backend::types::notify_prefs::NotifyPrefs>> = std::sync::OnceLock::new();
+        Some(PREFS.get_or_init(|| {
+            let mut p = phoenix_backend::types::notify_prefs::NotifyPrefs::default();
+            p.update(&serde_json::json!({
+                "guild_id": "100",
+                "message_notifications": 1,
+                "channel_overrides": [
+                    {"channel_id": "1003", "message_notifications": 0, "muted": false},
+                    {"channel_id": "1006", "message_notifications": 1, "muted": false},
+                    {"channel_id": "1010", "message_notifications": 2, "muted": true},
+                ],
+            }));
+            if let Ok(g) = std::env::var("PHX_MOCK_OPT_IN") {
+                p.update(&serde_json::json!({"guild_id": g, "flags": phoenix_backend::types::notify_prefs::OPT_IN_CHANNELS_ON, "channel_overrides": []}));
+            }
+            Arc::new(p)
+        }).clone())
     }
     fn games(&self, ids: Vec<u64>) -> BoxFuture<Vec<phoenix_backend::types::profile_games::Game>> {
         let games = ids.into_iter().filter(|i| *i == 50).map(|id| phoenix_backend::types::profile_games::Game { id, name: "Ferris Quest".into(), cover: None, icon: Some(NAMES[5].avatar_url().into()) }).collect();

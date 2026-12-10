@@ -440,7 +440,7 @@ pub trait Backend: Send + Sync + 'static {
         Box::pin(async { Err(BackendError(String::new())) })
     }
     fn shutdown(&self) {}
-    fn notify_prefs(&self) -> Option<crate::types::notify_prefs::NotifyPrefs> {
+    fn notify_prefs(&self) -> Option<std::sync::Arc<crate::types::notify_prefs::NotifyPrefs>> {
         None
     }
     fn is_media_channel(&self, _channel: Id) -> bool {
