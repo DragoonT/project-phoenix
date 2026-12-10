@@ -1,6 +1,10 @@
 use crate::ui::chat::state::ChatActionsHost;
 use super::*;
 
+thread_local! {
+    static COUNTED: std::cell::RefCell<std::collections::VecDeque<crate::model::Id>> = const { std::cell::RefCell::new(std::collections::VecDeque::new()) };
+}
+
 impl PhoenixApp {
     pub(crate) fn render_msg(&self, m: &Message, prev: Option<&Message>) -> RenderedMessage {
         let revealed = |i: usize| self.view.revealed.contains(&(m.id, i));
@@ -74,6 +78,7 @@ impl PhoenixApp {
 
     pub fn append_message(&mut self, m: Message, cx: &mut Context<Self>) {
         crate::tts::on_message(self, &m);
+        self.count_thread_message(&m, cx);
         if self.take_echo(&m, cx) {
             return;
         }
@@ -158,6 +163,45 @@ impl PhoenixApp {
             return;
         };
         self.replace_message(m, cx);
+    }
+
+    pub(crate) fn count_thread_message(&mut self, m: &crate::model::Message, cx: &mut Context<Self>) {
+        let thread = m.channel;
+        if m.id == thread {
+            return;
+        }
+        let parent = match self.channels.get(&thread) {
+            Some(c) => c.parent,
+            None => self.messages.iter().find(|(_, e)| e.index_of(thread).is_some()).map(|(ch, _)| *ch),
+        };
+        let Some(entry) = parent.and_then(|p| self.messages.get_mut(&p)) else { return };
+        let Some(starter) = entry.msgs.iter_mut().find(|s| s.thread.as_ref().is_some_and(|t| t.id == thread)) else { return };
+        let fresh = COUNTED.with_borrow_mut(|seen| {
+            if seen.contains(&m.id) {
+                return false;
+            }
+            if seen.len() >= 256 {
+                seen.pop_front();
+            }
+            seen.push_back(m.id);
+            true
+        });
+        if !fresh {
+            return;
+        }
+        if let Some(t) = starter.thread.as_mut() {
+            t.message_count += 1;
+        }
+        let starter = starter.clone();
+        let user = self.users.get(&m.author);
+        let name = m
+            .author_nick
+            .clone()
+            .or_else(|| user.map(|u| if u.display_name.is_empty() { u.name.clone() } else { u.display_name.clone() }))
+            .unwrap_or_default();
+        let avatar = user.map(|u| u.avatar.clone()).unwrap_or(crate::model::ImageRef::Default(0));
+        crate::thread_recent::set(thread, crate::thread_recent::Recent { author: m.author, name, avatar, content: m.content.clone(), ts: m.timestamp });
+        self.replace_message(starter, cx);
     }
 
     pub(crate) fn rerender_mentions_of(&mut self, users: &[u64]) {
