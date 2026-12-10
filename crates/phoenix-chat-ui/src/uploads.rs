@@ -38,6 +38,19 @@ pub fn clipboard_image_ext(format: ImageFormat) -> &'static str {
     }
 }
 
+pub fn clipboard_files(item: &ClipboardItem) -> (Vec<&gpui::Image>, Vec<PathBuf>) {
+    let (mut images, mut paths) = (Vec::new(), Vec::new());
+    for e in item.entries() {
+        match e {
+            ClipboardEntry::Image(img) => images.push(img),
+            ClipboardEntry::ExternalPaths(p) => paths.extend(p.paths().iter().cloned()),
+            ClipboardEntry::String(t) => paths.extend(file_uris(t.text()).unwrap_or_default()),
+        }
+    }
+    paths.dedup();
+    (images, paths)
+}
+
 pub trait ChatStateHost: AppHost<Chat = ChatState> + crate::composer_view::ChatSlices {
     fn cs_discard_local(&mut self, channel: Id, id: Id, cx: &mut Context<Self>);
 
@@ -130,23 +143,13 @@ pub trait ChatStateHost: AppHost<Chat = ChatState> + crate::composer_view::ChatS
         if self.selected_channel().is_none() {
             return false;
         }
-        let mut took = false;
-        for e in item.entries() {
-            match e {
-                ClipboardEntry::Image(img) => {
-                    self.push_upload(format!("image.{}", clipboard_image_ext(img.format)), img.bytes.clone());
-                    took = true;
-                }
-                ClipboardEntry::ExternalPaths(p) => {
-                    self.add_paths(p.paths().to_vec(), cx);
-                    took = true;
-                }
-                ClipboardEntry::String(t) => {
-                    if let Some(paths) = file_uris(t.text()) {
-                        self.add_paths(paths, cx);
-                        took = true;
-                    }
-                }
+        let (images, paths) = clipboard_files(item);
+        let took = !images.is_empty() || !paths.is_empty();
+        if !paths.is_empty() {
+            self.add_paths(paths, cx);
+        } else {
+            for img in images {
+                self.push_upload(format!("image.{}", clipboard_image_ext(img.format)), img.bytes.clone());
             }
         }
         if took {
@@ -290,5 +293,14 @@ mod tests {
         assert_eq!(clipboard_image_ext(ImageFormat::Jpeg), "jpg");
         assert_eq!(clipboard_image_ext(ImageFormat::Png), "png");
         assert_eq!(clipboard_image_ext(ImageFormat::Tiff), "png");
+    }
+
+    #[test]
+    fn a_screenshot_saved_to_disk_is_pasted_once() {
+        let img = gpui::Image::from_bytes(ImageFormat::Png, vec![1, 2, 3]);
+        let item = ClipboardItem { entries: vec![ClipboardEntry::Image(img), ClipboardEntry::String(gpui::ClipboardString::new("file:///tmp/shot.png".into()))] };
+        let (images, paths) = clipboard_files(&item);
+        assert_eq!(images.len(), 1);
+        assert_eq!(paths, vec![PathBuf::from("/tmp/shot.png")]);
     }
 }
