@@ -29,6 +29,8 @@ impl DesktopHost for PhoenixApp {
                 mute: app.vc.mic_muted,
                 channel,
                 stage: ch.is_some_and(|c| c.kind == ChannelKind::Stage),
+                invited: ch.is_some_and(|c| c.kind == ChannelKind::Stage)
+                    && phoenix_backend::stage::rts(crate::ui::voice_panel::flags(app.me.id)) == phoenix_backend::stage::Rts::Awaiting,
                 afk: ch.and_then(|c| c.guild).and_then(|g| app.guilds.iter().find(|x| x.id == g)).is_some_and(|g| g.afk_channel == channel),
                 connected: channel.is_some() && app.voice.status == VoiceStatus::Connected,
                 reconnecting: channel.is_some() && app.voice.status == VoiceStatus::Reconnecting,

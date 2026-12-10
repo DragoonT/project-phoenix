@@ -14,6 +14,7 @@ pub struct Snap {
     pub mute: bool,
     pub channel: Option<Id>,
     pub stage: bool,
+    pub invited: bool,
     pub afk: bool,
     pub connected: bool,
     pub reconnecting: bool,
@@ -52,6 +53,9 @@ fn voice_cues(a: &Snap, b: &Snap, moved: bool) -> Vec<&'static str> {
         }
     } else if a.connected && !b.connected && !b.reconnecting && !a.stage {
         out.push("disconnect");
+    }
+    if b.invited && !a.invited && b.channel.is_some() {
+        out.push("reconnect");
     }
     if moved && a.channel.is_some() && b.channel.is_some() && a.channel != b.channel {
         out.push("user_moved");
@@ -207,5 +211,9 @@ mod tests {
         let reconn = Snap { connected: false, reconnecting: true, ..a.clone() };
         assert!(cues(&a, &reconn, false).is_empty(), "entering reconnect does not play disconnect");
         assert_eq!(cues(&reconn, &a, false), ["reconnect"]);
+        let stage = Snap { stage: true, ..a.clone() };
+        let invited = Snap { invited: true, ..stage.clone() };
+        assert_eq!(cues(&stage, &invited, false), ["reconnect"], "an invite to speak plays the client cue");
+        assert!(cues(&invited, &invited, false).is_empty());
     }
 }
