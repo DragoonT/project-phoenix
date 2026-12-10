@@ -501,10 +501,21 @@ fn finish_first_page<H: HistoryHost>(a: &mut H, id: Id, loaded: bool, msgs: Vec<
     }
 }
 
+pub fn fill_from_page<H: HistoryHost>(app: &mut H, id: Id, cx: &mut Context<H>) {
+    let Some(msgs) = app.history_backend().fresh_page(id) else { return };
+    let (resolver, me, off, revealed) = layout_inputs(app, &msgs);
+    let rendered = render_page(&msgs, &resolver, me, off, &revealed);
+    app.observe_history(id, &msgs);
+    insert_first_page(app, id, msgs, rendered, cx);
+}
+
 pub fn load_first_page<H: HistoryHost>(app: &H, id: Id, cx: &mut Context<H>) {
     let fut = app.history_backend().load_messages(id, None, 50);
     cx.spawn(async move |this, cx| {
         let res = fut.await;
+        if this.update(cx, |a, _| a.history(id).is_some_and(|e| e.loaded_once)).unwrap_or(false) {
+            return;
+        }
         let loaded = res.is_ok();
         let on_screen = this.update(cx, |a, _| a.selected_channel() == Some(id)).unwrap_or(false);
         let msgs = match res {
@@ -528,7 +539,11 @@ pub fn load_first_page<H: HistoryHost>(app: &H, id: Id, cx: &mut Context<H>) {
             return;
         }
         let Some((msgs, rendered)) = layout(&this, cx, msgs).await else { return };
-        let _ = this.update(cx, |a, cx| finish_first_page(a, id, loaded, msgs, rendered, cx));
+        let _ = this.update(cx, |a, cx| {
+            if !a.history(id).is_some_and(|e| e.loaded_once) {
+                finish_first_page(a, id, loaded, msgs, rendered, cx);
+            }
+        });
     })
     .detach();
 }

@@ -66,6 +66,13 @@ pub fn has_fresh(channel: u64) -> bool {
     STATE.lock().pages.get(&channel).is_some_and(|p| p.fresh && !urls_expired(&p.msgs))
 }
 
+pub fn fresh_page(channel: u64) -> Option<Vec<api::Message>> {
+    let mut st = STATE.lock();
+    let p = st.pages.get_mut(&channel).filter(|p| p.fresh && !urls_expired(&p.msgs))?;
+    p.tick = TICK.fetch_add(1, Ordering::Relaxed);
+    Some(p.msgs.clone())
+}
+
 fn urls_expired(msgs: &[api::Message]) -> bool {
     let now = chrono::Utc::now().timestamp();
     let exp = |u: &str| phoenix_media::signed_url_expired(u, now);

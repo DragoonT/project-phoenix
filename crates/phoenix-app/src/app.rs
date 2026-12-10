@@ -361,6 +361,18 @@ impl PhoenixApp {
         cx.notify();
     }
 
+    fn unload_left_channels(&mut self, current: Id) {
+        let shown = [Some(current), self.chat.thread.as_ref().map(|t| t.thread.id)];
+        let shown: Vec<Id> = shown.into_iter().flatten().collect();
+        let (backend, positions) = (&self.backend, &self.nav.scroll_positions);
+        phoenix_chat_ui::history_cache::unload_left(&mut self.messages, &shown, |k, e| {
+            let near_end = |p: &phoenix_home_ui::state::ScrollPosition| {
+                e.index_of(p.message).is_some_and(|i| i + phoenix_chat_ui::history_cache::PAGE_LEN >= e.msgs.len())
+            };
+            positions.get(&k).is_none_or(near_end) && backend.page_is_fresh(k)
+        });
+    }
+
     pub fn open_channel_chat(&mut self, id: Id, cx: &mut Context<Self>) {
         self.refuse_trap_in_agent_session(id);
         self.remember_chat_position();
@@ -402,9 +414,13 @@ impl PhoenixApp {
         let entry = self.messages.entry(id).or_default();
         entry.last_used = tick;
         self.lists.message_list.reset(entry.msgs.len() + 1);
+        self.unload_left_channels(id);
         phoenix_chat_ui::history_cache::trim(&mut self.messages, id);
-        let entry = self.messages.entry(id).or_default();
         crate::perf::channel_opened(id.0);
+        if !self.messages.get(&id).is_some_and(|e| e.loaded_once) {
+            phoenix_chat_ui::history::fill_from_page(self, id, cx);
+        }
+        let entry = self.messages.entry(id).or_default();
         let cached = entry.loaded_once;
         let now = chrono::Utc::now().timestamp();
         let exp = |u: &SharedString| crate::media::signed_url_expired(u, now);

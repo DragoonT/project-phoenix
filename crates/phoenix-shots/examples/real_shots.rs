@@ -220,6 +220,12 @@ impl Backend for ReadOnly {
     fn prefetch_messages(&self, channel: Id) {
         self.0.prefetch_messages(channel)
     }
+    fn fresh_page(&self, channel: Id) -> Option<Vec<Message>> {
+        self.0.fresh_page(channel)
+    }
+    fn page_is_fresh(&self, channel: Id) -> bool {
+        self.0.page_is_fresh(channel)
+    }
     fn recent_cached_channels(&self, n: usize) -> Vec<Id> {
         self.0.recent_cached_channels(n)
     }

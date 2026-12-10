@@ -1332,6 +1332,14 @@ impl Backend for DiscordBackend {
         self.prefetch_impl(channel)
     }
 
+    fn page_is_fresh(&self, channel: Id) -> bool {
+        msg_cache::has_fresh(channel.0)
+    }
+
+    fn fresh_page(&self, channel: Id) -> Option<Vec<Message>> {
+        msg_cache::fresh_page(channel.0).map(|msgs| msgs.iter().map(convert::message).collect())
+    }
+
     fn recent_cached_channels(&self, n: usize) -> Vec<Id> {
         msg_cache::recent_on_disk(n).into_iter().map(Id).collect()
     }
