@@ -186,9 +186,6 @@ pub fn channel_row<H: RailHost>(app: &H, entity: &Entity<H>, id: Id) -> AnyEleme
                 .on_hover({
                     let e = e.clone();
                     move |hovered: &bool, _, cx| {
-                        if *hovered {
-                            e.update(cx, |a, cx| a.hover_channel(id, cx));
-                        }
                         if is_dm && H::set_row_avatar_hover(id, *hovered, cx) {
                             e.update(cx, |_, cx| cx.notify());
                         }

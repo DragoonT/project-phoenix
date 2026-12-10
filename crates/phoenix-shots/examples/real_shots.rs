@@ -220,9 +220,6 @@ impl Backend for ReadOnly {
     fn prefetch_messages(&self, channel: Id) {
         self.0.prefetch_messages(channel)
     }
-    fn has_cached_messages(&self, channel: Id) -> bool {
-        self.0.has_cached_messages(channel)
-    }
     fn recent_cached_channels(&self, n: usize) -> Vec<Id> {
         self.0.recent_cached_channels(n)
     }

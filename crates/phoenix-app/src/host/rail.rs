@@ -50,8 +50,8 @@ impl phoenix_nav_ui::rail_host::RailHost for PhoenixApp {
         ui::favorites::open(self, cx)
     }
 
-    fn hover_guild(&mut self, guild: Id, cx: &mut Context<Self>) {
-        crate::history_ui::hover_guild(self, guild, cx)
+    fn press_rail_row(&mut self, key: Id, cx: &mut Context<Self>) {
+        crate::history_ui::press_target(self, key, cx)
     }
 
     fn toggle_folder(&mut self, id: u64, cx: &mut Context<Self>) {
@@ -122,10 +122,6 @@ impl phoenix_nav_ui::rail_host::RailHost for PhoenixApp {
 
     fn set_row_avatar_hover(id: Id, hovered: bool, cx: &mut gpui::App) -> bool {
         ui::avatar_deco::set_hover(ui::avatar_deco::hover_key(4, id.0), hovered, cx)
-    }
-
-    fn hover_channel(&mut self, id: Id, cx: &mut Context<Self>) {
-        crate::history_ui::hover_channel(self, id, cx)
     }
 
     fn preload_channel(&mut self, id: Id, cx: &mut Context<Self>) {

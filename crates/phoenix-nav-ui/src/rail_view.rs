@@ -137,12 +137,7 @@ pub fn track_hover<H: RailHost>(el: gpui::Stateful<gpui::Div>, key: u64, entity:
             changed
         });
         if changed {
-            e.update(cx, |a, cx| {
-                if *over {
-                    a.hover_guild(Id(key), cx);
-                }
-                cx.notify()
-            });
+            e.update(cx, |_, cx| cx.notify());
         }
     })
 }
@@ -277,8 +272,18 @@ pub fn guild_tooltip_name<H: RailHost>(app: &H, g: &Guild) -> AnyElement {
 }
 
 pub fn row<H: RailHost>(id: impl Into<ElementId>, key: u64, entity: &Entity<H>) -> gpui::Stateful<gpui::Div> {
+    let e = entity.clone();
     let row = track_hover(
-        div().id(id).w_full().h(z(ICON)).flex_none().flex().justify_center().relative().cursor_pointer(),
+        div()
+            .id(id)
+            .w_full()
+            .h(z(ICON))
+            .flex_none()
+            .flex()
+            .justify_center()
+            .relative()
+            .cursor_pointer()
+            .on_mouse_down(gpui::MouseButton::Left, move |_, _, cx| e.update(cx, |a, cx| a.press_rail_row(Id(key), cx))),
         key,
         entity,
     );

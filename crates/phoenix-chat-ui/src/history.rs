@@ -165,27 +165,13 @@ pub fn preload<H: HistoryHost>(app: &mut H, id: Id, cx: &mut Context<H>) {
     }
 }
 
-pub fn hover_channel<H: HistoryHost>(app: &mut H, id: Id, cx: &mut Context<H>) {
-    if preload_off() {
-        app.history_backend().prefetch_messages(id);
-        return;
-    }
-    if !preloadable(app, id) {
-        return;
-    }
-    if app.history_backend().has_cached_messages(id) {
+pub fn press_target<H: HistoryHost>(app: &mut H, key: Id, cx: &mut Context<H>) {
+    if app.channel_kind(key).is_some() {
+        preload(app, key, cx);
+    } else if app.selected_guild() != Some(key)
+        && let Some(id) = app.guild_target(Some(key))
+    {
         preload(app, id, cx);
-    } else {
-        app.history_backend().prefetch_messages(id);
-    }
-}
-
-pub fn hover_guild<H: HistoryHost>(app: &mut H, guild: Id, cx: &mut Context<H>) {
-    if preload_off() || app.selected_guild() == Some(guild) {
-        return;
-    }
-    if let Some(id) = app.guild_target(Some(guild)) {
-        hover_channel(app, id, cx);
     }
 }
 

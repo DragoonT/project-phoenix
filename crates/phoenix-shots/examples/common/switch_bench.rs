@@ -31,18 +31,13 @@ fn act(v: &Entity<PhoenixApp>, cx: &mut HeadlessAppContext, f: impl FnOnce(&mut 
     cx.update(|cx| v.update(cx, f));
 }
 
-fn hover(cx: &mut HeadlessAppContext, win: AnyWindowHandle, v: &Entity<PhoenixApp>, t: Target, ms: u64) {
+fn press(cx: &mut HeadlessAppContext, win: AnyWindowHandle, v: &Entity<PhoenixApp>, t: Target, ms: u64) {
     act(v, cx, |a, cx| match t {
-        Target::Guild(g) => phoenix_app::history_ui::hover_guild(a, g, cx),
-        Target::Channel(c) => phoenix_app::history_ui::hover_channel(a, c, cx),
+        Target::Guild(g) => phoenix_app::history_ui::press_target(a, g, cx),
+        Target::Channel(c) => phoenix_app::history_ui::press_target(a, c, cx),
     });
     let end = Instant::now() + Duration::from_millis(ms);
     while Instant::now() < end {
-        std::thread::sleep(Duration::from_millis(16));
-        draw(cx, win);
-    }
-    if let Target::Channel(c) = t {
-        act(v, cx, |a, cx| phoenix_app::history_ui::preload(a, c, cx));
         std::thread::sleep(Duration::from_millis(16));
         draw(cx, win);
     }
@@ -92,7 +87,7 @@ fn report(name: &str, s: &[Sample]) {
 }
 
 pub fn run(cx: &mut HeadlessAppContext, win: AnyWindowHandle, v: &Entity<PhoenixApp>, n: usize) {
-    let hover_ms: u64 = std::env::var("PHX_SWITCH_HOVER").ok().and_then(|x| x.parse().ok()).unwrap_or(0);
+    let press_ms: u64 = std::env::var("PHX_SWITCH_PRESS").ok().and_then(|x| x.parse().ok()).unwrap_or(0);
     let (guilds, channels, dms) = cx.update(|cx| {
         let a = v.read(cx);
         let read = |c: &Id| a.channels.get(c).is_some_and(|ch| !ch.unread && ch.mentions == 0) && !a.is_trap_channel(*c);
@@ -119,8 +114,8 @@ pub fn run(cx: &mut HeadlessAppContext, win: AnyWindowHandle, v: &Entity<Phoenix
         let mut rest = 0;
         for (kind, t) in &plan {
             let sent = phoenix_api::rest::requests_sent();
-            if pass == "first" && hover_ms > 0 {
-                hover(cx, win, v, *t, hover_ms);
+            if press_ms > 0 {
+                press(cx, win, v, *t, press_ms);
             }
             let s = switch(cx, win, v, *t);
             if let Some((_, l)) = by.iter_mut().find(|(k, _)| *k == *kind) {
@@ -145,7 +140,7 @@ pub fn run(cx: &mut HeadlessAppContext, win: AnyWindowHandle, v: &Entity<Phoenix
             println!("switch {pass} {kind} first_frame_ms={:.1} to_messages_ms={:.1} frames={} rest={n}", s.first_us as f64 / 1000., s.total_us as f64 / 1000., s.frames);
         }
         for (kind, l) in &by {
-            report(&format!("{pass}_{kind}_hover{hover_ms}"), l);
+            report(&format!("{pass}_{kind}_press{press_ms}"), l);
         }
         println!("switch_bench {pass} rest_total={rest} navigations={} rss_kib={}", plan.len(), rss_kib());
     }
