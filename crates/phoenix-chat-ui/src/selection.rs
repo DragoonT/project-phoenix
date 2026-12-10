@@ -128,14 +128,6 @@ pub fn note(msg: u64, block: usize, text: SharedString, emoji: &[(Range<usize>, 
     TEXTS.with(|t| t.borrow_mut().insert((msg, block), Block { text, swaps, inline: false, glue_next: false }));
 }
 
-pub fn tag_copy_text(tag: &str) -> SharedString {
-    format!(" [{tag}], ").into()
-}
-
-pub fn time_copy_text(time: &str) -> SharedString {
-    format!(" — {time}").into()
-}
-
 fn put(t: &mut BTreeMap<(u64, usize), Block>, msg: u64, block: usize, text: Option<SharedString>, inline: bool, glue_next: bool) {
     match text {
         Some(text) => t.insert((msg, block), Block { text, swaps: Vec::new(), inline, glue_next }),
@@ -143,24 +135,41 @@ fn put(t: &mut BTreeMap<(u64, usize), Block>, msg: u64, block: usize, text: Opti
     };
 }
 
+fn put_framed(t: &mut BTreeMap<(u64, usize), Block>, msg: u64, block: usize, framed: Option<(&str, &str, &str)>, inline: bool, glue_next: bool) {
+    let Some((pre, mid, post)) = framed else {
+        t.remove(&(msg, block));
+        return;
+    };
+    let same = t.get(&(msg, block)).is_some_and(|b| {
+        b.inline == inline
+            && b.glue_next == glue_next
+            && b.swaps.is_empty()
+            && b.text.strip_prefix(pre).and_then(|r| r.strip_suffix(post)).is_some_and(|m| m == mid)
+    });
+    if !same {
+        put(t, msg, block, Some(format!("{pre}{mid}{post}").into()), inline, glue_next);
+    }
+}
+
 pub fn note_header(msg: u64, tag: Option<&str>, time: &SharedString, compact: bool) {
+    let time: &str = time;
     TEXTS.with(|t| {
         let t = &mut *t.borrow_mut();
-        put(t, msg, TAG_BLOCK, tag.map(tag_copy_text), true, false);
+        put_framed(t, msg, TAG_BLOCK, tag.map(|tag| (" [", tag, "], ")), true, false);
         if compact {
-            put(t, msg, COMPACT_TIME_BLOCK, Some(format!("[{time}] ").into()), false, true);
+            put_framed(t, msg, COMPACT_TIME_BLOCK, Some(("[", time, "] ")), false, true);
             put(t, msg, TIME_BLOCK, None, true, false);
             put(t, msg, COLON_BLOCK, Some(": ".into()), true, true);
         } else {
             put(t, msg, COMPACT_TIME_BLOCK, None, false, false);
-            put(t, msg, TIME_BLOCK, Some(time_copy_text(time)), true, false);
+            put_framed(t, msg, TIME_BLOCK, Some((" — ", time, "")), true, false);
             put(t, msg, COLON_BLOCK, None, true, false);
         }
     });
 }
 
 pub fn note_reply(msg: u64, tag: Option<&str>) {
-    TEXTS.with(|t| put(&mut t.borrow_mut(), msg, REPLY_BLOCK, tag.map(tag_copy_text), false, false));
+    TEXTS.with(|t| put_framed(&mut t.borrow_mut(), msg, REPLY_BLOCK, tag.map(|tag| (" [", tag, "], ")), false, false));
 }
 
 pub fn note_inline(msg: u64, block: usize, text: SharedString) {
