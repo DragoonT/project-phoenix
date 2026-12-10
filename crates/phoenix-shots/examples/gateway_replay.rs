@@ -166,6 +166,10 @@ fn per(v: u64, n: u64) -> String {
     format!("{:.1}", v as f64 / n.max(1) as f64)
 }
 
+fn ui_only(ev: &GatewayEvent) -> bool {
+    matches!(ev, GatewayEvent::PresenceUpdate(_) | GatewayEvent::GuildMemberListUpdate(_) | GatewayEvent::TypingStart(_) | GatewayEvent::HeartbeatAck { .. })
+}
+
 fn backend_events(cache: &Cache, adapter: &mut convert::Adapter, ev: &GatewayEvent) -> Vec<AppEvent> {
     let mut out = nav::on_gateway(cache, ev);
     out.extend(adapter.map(cache, ev));
@@ -261,13 +265,16 @@ fn main() -> anyhow::Result<()> {
     boot_events.extend(nav::snapshot(&cache, &ready));
     boot_events.extend(boot);
     let mut per_line: Vec<Vec<AppEvent>> = Vec::with_capacity(lines.len());
+    let mut bumps: Vec<bool> = Vec::with_capacity(lines.len());
     let mut by_kind: BTreeMap<&'static str, u64> = BTreeMap::new();
     for l in &lines {
         let mut out = Vec::new();
+        let mut bump = false;
         for ev in expand(parse_dispatch(&l.name, &l.raw)) {
-            cache.apply(&ev);
+            bump |= cache.apply(&ev) || !ui_only(&ev);
             out.extend(backend_events(&cache, &mut adapter, &ev));
         }
+        bumps.push(bump);
         for e in &out {
             *by_kind.entry(app_label(e)).or_default() += 1;
         }
@@ -335,7 +342,10 @@ fn main() -> anyhow::Result<()> {
     let ui_cpu0 = thread_cpu_ns();
     let mut total_notifies = 0;
     let mut drawn_allocs = 0u64;
-    for (l, evs) in lines.iter().zip(per_line) {
+    for ((l, evs), bump) in lines.iter().zip(per_line).zip(bumps) {
+        if bump {
+            phoenix_api::live_revision::bump();
+        }
         let before = notified.get();
         let (_, c_ui) = measure(|| {
             cx.update(|cx| {
@@ -364,15 +374,15 @@ fn main() -> anyhow::Result<()> {
         drawn_allocs
     );
     println!();
-    println!("| event | n | inflate us | envelope us | parse us | apply us | adapt us | backend allocs/ev | backend KB/ev | app events/ev | ui us/ev | ui allocs/ev | notify/ev | frame allocs/ev |");
-    println!("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
+    println!("| event | n | inflate us | envelope us | parse us | apply us | adapt us | backend allocs/ev | backend KB/ev | app events/ev | ui us/ev | ui allocs/ev | notify/ev | frame us/ev | frame allocs/ev |");
+    println!("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");
     let mut sum = Row::default();
     for (name, r) in &rows {
         let n = r.n;
         let ba = r.inflate.allocs + r.envelope.allocs + r.parse.allocs + r.apply.allocs + r.adapt.allocs;
         let bb = r.inflate.bytes + r.envelope.bytes + r.parse.bytes + r.apply.bytes + r.adapt.bytes;
         println!(
-            "| {name} | {n} | {} | {} | {} | {} | {} | {} | {:.1} | {} | {} | {} | {} | {} |",
+            "| {name} | {n} | {} | {} | {} | {} | {} | {} | {:.1} | {} | {} | {} | {} | {} | {} |",
             us(r.inflate, n),
             us(r.envelope, n),
             us(r.parse, n),
@@ -384,6 +394,7 @@ fn main() -> anyhow::Result<()> {
             us(r.ui, n),
             per(r.ui.allocs, n),
             per(r.notifies, n),
+            us(r.frame, n),
             per(r.frame.allocs, n),
         );
         sum.n += n;
@@ -401,7 +412,7 @@ fn main() -> anyhow::Result<()> {
     let ba = sum.inflate.allocs + sum.envelope.allocs + sum.parse.allocs + sum.apply.allocs + sum.adapt.allocs;
     let bb = sum.inflate.bytes + sum.envelope.bytes + sum.parse.bytes + sum.apply.bytes + sum.adapt.bytes;
     println!(
-        "| **all** | {n} | {} | {} | {} | {} | {} | {} | {:.1} | {} | {} | {} | {} | {} |",
+        "| **all** | {n} | {} | {} | {} | {} | {} | {} | {:.1} | {} | {} | {} | {} | {} | {} |",
         us(sum.inflate, n),
         us(sum.envelope, n),
         us(sum.parse, n),
@@ -413,6 +424,7 @@ fn main() -> anyhow::Result<()> {
         us(sum.ui, n),
         per(sum.ui.allocs, n),
         per(sum.notifies, n),
+        us(sum.frame, n),
         per(sum.frame.allocs, n),
     );
     println!();
