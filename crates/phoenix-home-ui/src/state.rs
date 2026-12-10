@@ -68,6 +68,7 @@ pub struct NavState {
     pub request_previews: HashMap<Id, Option<phoenix_model::Message>>,
     pub request_previews_loading: HashSet<Id>,
     pub request_previews_failed: HashSet<Id>,
+    pub request_panel: Option<Id>,
     pub home: HomeView,
     pub friends_tab: FriendsTab,
     pub guild_menu: bool,

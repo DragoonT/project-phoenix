@@ -14,6 +14,7 @@ pub fn render<H: FriendsHost>(app: &mut H, cx: &mut Context<H>) -> AnyElement {
     let present: Vec<Id> = source.into_iter().filter(|c| app.channel(*c).is_some()).collect();
     let ids = sorted(&present, |c| app.backend().channel_last_message(c));
     load_previews(app, &ids, cx);
+    let panel = side_panel(app, &ids, cx);
     for ch in &ids {
         if let Some(u) = app.channel(*ch).and_then(|c| c.voice_users.first().copied()) {
             app.ensure_dm_profile(u, cx);
@@ -46,16 +47,33 @@ pub fn render<H: FriendsHost>(app: &mut H, cx: &mut Context<H>) -> AnyElement {
         }
         list.into_any_element()
     };
-    div()
-        .flex_1()
-        .min_w_0()
-        .h_full()
-        .flex()
-        .flex_col()
-        .bg(c(Palette::BG_PRIMARY))
-        .child(header(app, spam, cx))
-        .child(body)
-        .into_any_element()
+    let page = div().flex_1().min_w_0().h_full().flex().flex_col().bg(c(Palette::BG_PRIMARY)).child(header(app, spam, cx)).child(body);
+    match panel {
+        Some(p) => div().flex_1().min_w_0().h_full().flex().flex_row().child(page).child(p).into_any_element(),
+        None => page.into_any_element(),
+    }
+}
+
+fn side_panel<H: FriendsHost>(app: &mut H, ids: &[Id], cx: &mut Context<H>) -> Option<AnyElement> {
+    let ch = app.nav().request_panel?;
+    if app.side_panel_channel() != Some(ch) {
+        app.nav_mut().request_panel = None;
+        return None;
+    }
+    if !ids.contains(&ch) {
+        app.nav_mut().request_panel = None;
+        app.close_side_panel(cx);
+        return None;
+    }
+    app.request_side_panel(cx)
+}
+
+fn open_request<H: FriendsHost>(app: &mut H, ch: Id, window: &mut gpui::Window, cx: &mut Context<H>) {
+    let uid = app.channel(ch).and_then(|c| c.voice_users.first().copied());
+    let nick = uid.and_then(|id| app.nav().relationship(id)).and_then(|r| r.nickname.clone());
+    let name = nick.or_else(|| uid.and_then(|id| app.known_user(id)).map(|u| u.display_name.clone())).unwrap_or_default();
+    app.nav_mut().request_panel = Some(ch);
+    app.open_thread(phoenix_model::ThreadRef { id: ch, name, message_count: 0 }, window, cx);
 }
 
 fn header<H: FriendsHost>(app: &H, spam: bool, cx: &mut Context<H>) -> impl IntoElement {
@@ -209,7 +227,8 @@ fn row<H: FriendsHost>(app: &H, ch: Id, first: bool, spam: bool, cx: &mut Contex
         .cursor_pointer()
         .when(!first, |d| d.border_t_1().border_color(c(tok(idx::BORDER_SUBTLE))))
         .hover(|s| s.bg(c(tok(idx::INTERACTIVE_BACKGROUND_HOVER))).rounded(z(8.)).border_color(gpui::transparent_black()))
-        .on_click(cx.listener(move |a, _, _, cx| a.select_channel(ch, cx)))
+        .when(app.nav().request_panel == Some(ch), |d| d.bg(c(tok(idx::INTERACTIVE_BACKGROUND_SELECTED))).rounded(z(8.)).border_color(gpui::transparent_black()))
+        .on_click(cx.listener(move |a, _, window, cx| open_request(a, ch, window, cx)))
         .child(
             div()
                 .relative()
@@ -340,6 +359,10 @@ pub fn answer_message_request<H: FriendsHost>(app: &mut H, ch: Id, accept: bool,
         if let Ok(NavReply::Done) = res {
             a.nav_mut().message_requests.retain(|c| *c != ch);
             a.nav_mut().spam_requests.retain(|c| *c != ch);
+            if a.nav().request_panel == Some(ch) {
+                a.nav_mut().request_panel = None;
+                a.close_side_panel(cx);
+            }
             if accept && single {
                 a.select_channel(ch, cx);
             }

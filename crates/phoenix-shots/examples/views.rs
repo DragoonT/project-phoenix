@@ -178,6 +178,12 @@ fn main() -> anyhow::Result<()> {
                     "gif" => pickers::open(app, pickers::Tab::Gif, pickers::EmojiTarget::Composer, window, cx),
                     "sticker" => pickers::open(app, pickers::Tab::Sticker, pickers::EmojiTarget::Composer, window, cx),
                     "friends" => app.select_guild(None, cx),
+                    "requests" | "requests-spam" => {
+                        app.select_guild(None, cx);
+                        app.nav.home = phoenix_app::ui::home::data::HomeView::MessageRequests;
+                        app.nav.requests_spam_tab = scene.as_str() == "requests-spam";
+                        app.sel.channel = None;
+                    }
                     "friends-all" | "friends-pending" | "friends-add" => {
                         app.select_guild(None, cx);
                         app.nav.friends_tab = match scene.as_str() {

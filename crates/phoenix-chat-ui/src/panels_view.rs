@@ -185,6 +185,7 @@ pub fn thread_panel<H: ChatPanelsHost>(app: &H, width: gpui::Pixels, cx: &mut Co
         body = body.child(bar);
     }
     let tname = t.thread.name.clone();
+    let dm = app.channel(id).is_some_and(|c| c.guild.is_none());
     match app.mv_messages(id) {
         Some(entry) if entry.loaded_once => {
             if let Some((pending, to_end)) = THREAD_PENDING.with(|p| p.get())
@@ -197,7 +198,7 @@ pub fn thread_panel<H: ChatPanelsHost>(app: &H, width: gpui::Pixels, cx: &mut Co
                     scroll.set_offset(gpui::Point::default());
                 }
             }
-            if entry.reached_start && forum_post_bar_absent(app, id) {
+            if entry.reached_start && !dm && forum_post_bar_absent(app, id) {
                 body = body.child(thread_intro(app, id, tname, entry));
             }
             for (m, r) in entry.msgs.iter().zip(entry.rendered.iter()) {
@@ -212,6 +213,7 @@ pub fn thread_panel<H: ChatPanelsHost>(app: &H, width: gpui::Pixels, cx: &mut Co
         thread: id,
         name: t.thread.name.clone(),
         is_post: forum_of(app, id).is_some(),
+        dm,
         width,
         input: t.input.clone(),
         empty: t.input.read(cx).value().is_empty(),

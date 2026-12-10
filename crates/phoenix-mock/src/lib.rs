@@ -100,6 +100,13 @@ impl Default for MockBackend {
     }
 }
 
+pub const REQUEST_DM: Id = Id(960);
+pub const SPAM_DM: Id = Id(961);
+
+fn mock_requests() -> bool {
+    std::env::var_os("PHX_MOCK_REQUESTS").is_some()
+}
+
 fn mock_unreads() -> bool {
     std::env::var_os("PHX_MOCK_UNREADS").is_some() || std::env::var_os("PHX_AUTOMATION").is_some()
 }
@@ -863,6 +870,13 @@ impl Backend for MockBackend {
                     }))
                 })
             }
+            NavRequest::MessageRequestPreviews(ids) => {
+                let inner = self.inner.clone();
+                self.delayed(move || {
+                    let Ok(mut i) = inner.lock() else { return NavReply::Previews(Vec::new()) };
+                    NavReply::Previews(ids.iter().map(|c| (*c, Self::history(&mut i, *c).last().cloned())).collect())
+                })
+            }
             _ => Box::pin(async { Err(BackendError(phoenix_i18n::t!("backend.offline").to_string())) }),
         }
     }
@@ -1367,8 +1381,8 @@ impl Backend for MockBackend {
                     folders,
                     threads: thread.into_iter().collect(),
                     extras: group_dm_extra().into_iter().collect(),
-                    message_requests: vec![],
-                    spam_requests: vec![],
+                    message_requests: if mock_requests() { vec![REQUEST_DM] } else { vec![] },
+                    spam_requests: if mock_requests() { vec![SPAM_DM] } else { vec![] },
                 })
             });
         }
@@ -1427,6 +1441,24 @@ impl Backend for MockBackend {
                 .collect();
             if parity::group_call() {
                 dm_channels.sort_by_key(|c| c.id != GROUP_DM);
+            }
+            if mock_requests() {
+                for (id, u) in [(REQUEST_DM, i.users.get(12)), (SPAM_DM, i.users.get(13))] {
+                    let Some(u) = u else { continue };
+                    dm_channels.push(Channel {
+                        id,
+                        guild: None,
+                        parent: None,
+                        name: u.display_name.clone(),
+                        topic: None,
+                        kind: ChannelKind::Text,
+                        position: dm_channels.len() as i32,
+                        unread: false,
+                        muted: false,
+                        mentions: 0,
+                        voice_users: vec![u.id],
+                    });
+                }
             }
             Ok(ReadyData {
                 me: i.users[0].clone(),
