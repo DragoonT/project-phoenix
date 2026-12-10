@@ -877,7 +877,14 @@ pub fn roles(g: &api::Guild) -> Vec<phoenix_model::Role> {
 pub fn guild_with_threads(cache: &Cache, g: &api::Guild, channels: &[phoenix_model::Channel], rc: &ReadCtx) -> phoenix_model::Guild {
     let muted = rc.mutes.guilds.contains(&g.id.0);
     let mut out = guild(g, channels, muted);
-    out.unread |= !muted && rc.events.unread(g).is_some();
+    let (unread, mentions) = event_and_thread_unread(cache, g, rc, muted);
+    out.unread |= unread;
+    out.mentions += mentions;
+    out
+}
+
+fn event_and_thread_unread(cache: &Cache, g: &api::Guild, rc: &ReadCtx, muted: bool) -> (bool, u32) {
+    let mut out = (!muted && rc.events.unread(g).is_some(), 0);
     for t in cache.guild_channels(g.id) {
         let Some(m) = t.member.as_ref() else { continue };
         if !t.kind.is_thread() || t.thread_metadata.as_ref().is_some_and(|m| m.archived) {
@@ -885,10 +892,43 @@ pub fn guild_with_threads(cache: &Cache, g: &api::Guild, channels: &[phoenix_mod
         }
         let (unread, mentions) = rc.unread(&t);
         let thread_muted = m.get("muted").and_then(Value::as_bool).unwrap_or(false);
-        out.unread |= unread && !muted && !thread_muted;
-        out.mentions += mentions;
+        out.0 |= unread && !muted && !thread_muted;
+        out.1 += mentions;
     }
     out
+}
+
+pub fn guild_unread(cache: &Cache, g: &api::Guild, rc: &ReadCtx) -> (bool, u32) {
+    let muted = rc.mutes.guilds.contains(&g.id.0);
+    let perms_known = cache.current_user().is_some_and(|me| cache.member(g.id, me.id).is_some());
+    let listed: Vec<_> = cache
+        .guild_channels(g.id)
+        .into_iter()
+        .filter(|c| !c.is_obfuscated() && !c.kind.is_thread() && channel_kind(c.kind).is_some())
+        .filter(|c| !c.is_guild_resource() || !rc.mutes.opt_in.contains(&g.id.0))
+        .collect();
+    let muted_cat = |p: api::Snowflake| {
+        rc.mutes.channels.contains(&p.0) && listed.iter().any(|c| c.id == p && c.kind == api::ChannelType::GuildCategory)
+    };
+    let (mut unread, mut mentions) = (false, 0);
+    for c in listed.iter().filter(|c| c.kind != api::ChannelType::GuildCategory) {
+        let (u, m) = rc.unread(c);
+        if !u && m == 0 {
+            continue;
+        }
+        if perms_known && !cache.permissions_in(c.id).contains(api::Permissions::VIEW_CHANNEL) {
+            continue;
+        }
+        mentions += m;
+        unread |= u && !rc.mutes.channels.contains(&c.id.0) && !c.parent_id.is_some_and(muted_cat);
+    }
+    let (eu, em) = event_and_thread_unread(cache, g, rc, muted);
+    ((!muted && unread) || eu, mentions + em)
+}
+
+fn guild_unread_event(cache: &Cache, g: &api::Guild, rc: &ReadCtx) -> AppEvent {
+    let (unread, mentions) = guild_unread(cache, g, rc);
+    AppEvent::GuildUnread { guild: id(g.id), unread, mentions }
 }
 
 pub fn guild_age_restricted(p: &api::GuildProperties) -> bool {
@@ -1136,9 +1176,7 @@ impl Adapter {
         e.mentions = n;
         let g = cache.channel(api::Snowflake(channel))?.guild_id?;
         let gg = cache.guild(g)?;
-        let chs = guild_channels(cache, g, &self.prefs.ctx());
-        let mg = guild_with_threads(cache, &gg, &chs, &self.prefs.ctx());
-        Some(AppEvent::GuildUnread { guild: mg.id, unread: mg.unread, mentions: mg.mentions })
+        Some(guild_unread_event(cache, &gg, &self.prefs.ctx()))
     }
 
     pub fn mark_read(&mut self, channel: u64, msg: u64) {
@@ -1165,9 +1203,7 @@ impl Adapter {
         if let Some(g) = guild
             && let Some(gg) = cache.guild(g)
         {
-            let chs = guild_channels(cache, g, &self.prefs.ctx());
-            let mg = guild_with_threads(cache, &gg, &chs, &self.prefs.ctx());
-            out.push(AppEvent::GuildUnread { guild: mg.id, unread: mg.unread, mentions: mg.mentions });
+            out.push(guild_unread_event(cache, &gg, &self.prefs.ctx()));
         } else if is_dm
             && let Some(dm) = dm_channel(&c, &self.prefs.ctx())
         {
@@ -1332,9 +1368,7 @@ impl Adapter {
                 if let Some(g) = guild
                     && let Some(gg) = cache.guild(g)
                 {
-                    let chs = guild_channels(cache, g, &self.prefs.ctx());
-                    let mg = guild_with_threads(cache, &gg, &chs, &self.prefs.ctx());
-                    out.push(AppEvent::GuildUnread { guild: mg.id, unread: mg.unread, mentions: mg.mentions });
+                    out.push(guild_unread_event(cache, &gg, &self.prefs.ctx()));
                 } else if is_dm
                     && let Some(dm) = channel.as_deref().and_then(|c| dm_channel(c, &self.prefs.ctx()))
                 {
@@ -1348,9 +1382,7 @@ impl Adapter {
                     out.push(AppEvent::ChannelUnread { channel: id(c.id), unread, mentions });
                 }
                 if let Some(gg) = cache.guild(*guild_id) {
-                    let chs = guild_channels(cache, *guild_id, &ctx);
-                    let mg = guild_with_threads(cache, &gg, &chs, &ctx);
-                    out.push(AppEvent::GuildUnread { guild: mg.id, unread: mg.unread, mentions: mg.mentions });
+                    out.push(guild_unread_event(cache, &gg, &ctx));
                 }
             }
             GatewayEvent::MessageUpdate(v) => {
@@ -1405,9 +1437,7 @@ impl Adapter {
                     && let Some(g) = c.guild_id
                     && let Some(gg) = cache.guild(g)
                 {
-                    let chs = guild_channels(cache, g, &self.prefs.ctx());
-                    let mg = guild_with_threads(cache, &gg, &chs, &self.prefs.ctx());
-                    out.push(AppEvent::GuildUnread { guild: mg.id, unread: mg.unread, mentions: mg.mentions });
+                    out.push(guild_unread_event(cache, &gg, &self.prefs.ctx()));
                 }
             }
             GatewayEvent::TypingStart(t) => {

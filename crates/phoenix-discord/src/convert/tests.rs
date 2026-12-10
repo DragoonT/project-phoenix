@@ -344,3 +344,51 @@ fn guild_feature_ack_from_another_client_clears_the_event_dot() {
     assert_eq!(a.prefs.events.acked.get(&1369382919948210248), Some(&1446201930290413588));
     assert!(out.iter().any(|e| matches!(e, AppEvent::GuildChannels { .. })));
 }
+
+#[test]
+fn guild_unread_matches_the_full_guild_build() {
+    let (cache, r) = ready_cache();
+    let g0 = cache.guilds()[0].id;
+    let add = |v: serde_json::Value| {
+        let c: api::Channel = serde_json::from_value(v).unwrap();
+        cache.apply(&GatewayEvent::ChannelCreate(Box::new(c)));
+    };
+    add(serde_json::json!({"id": "400000000000000100", "type": 4, "guild_id": g0.0.to_string(), "position": 9}));
+    add(serde_json::json!({"id": "400000000000000101", "type": 0, "guild_id": g0.0.to_string(), "parent_id": "400000000000000100", "last_message_id": "400000000000009000"}));
+    add(serde_json::json!({"id": "400000000000000102", "type": 2, "guild_id": g0.0.to_string(), "parent_id": "400000000000000100"}));
+    add(serde_json::json!({"id": "400000000000000103", "type": 0, "guild_id": g0.0.to_string(), "last_message_id": "400000000000009001",
+        "permission_overwrites": [{"id": g0.0.to_string(), "type": 0, "allow": "0", "deny": "1024"}]}));
+    add(serde_json::json!({"id": "400000000000000104", "type": 0, "guild_id": g0.0.to_string(), "parent_id": "400000000000099999", "last_message_id": "400000000000009002"}));
+    let mut prefs = Prefs::from_ready(&r);
+    let check = |prefs: &Prefs| {
+        for g in cache.guilds() {
+            let rc = prefs.ctx();
+            let chs = guild_channels(&cache, g.id, &rc);
+            let full = guild_with_threads(&cache, &g, &chs, &rc);
+            assert_eq!(guild_unread(&cache, &g, &rc), (full.unread, full.mentions), "guild {}", g.id.0);
+        }
+    };
+    check(&prefs);
+    let ids: Vec<(u64, bool)> = cache
+        .guilds()
+        .iter()
+        .flat_map(|g| cache.guild_channels(g.id))
+        .map(|c| (c.id.0, c.kind == api::ChannelType::GuildCategory))
+        .collect();
+    for (i, (c, _)) in ids.iter().enumerate() {
+        prefs.reads.insert(*c, ReadMark { last_read: 0, mentions: (i % 3) as u32 });
+    }
+    check(&prefs);
+    prefs.mutes.channels.insert(400000000000000100);
+    check(&prefs);
+    for (i, (c, _)) in ids.iter().enumerate() {
+        if i % 4 == 1 {
+            prefs.mutes.channels.insert(*c);
+        }
+    }
+    check(&prefs);
+    prefs.mutes.opt_in.insert(g0.0);
+    check(&prefs);
+    prefs.mutes.guilds.insert(g0.0);
+    check(&prefs);
+}
