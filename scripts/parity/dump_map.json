@@ -3493,7 +3493,8 @@
     {
      "tool": "right_click",
      "id": "private-channels___900",
-     "wait": 0.6
+     "wait": 0.6,
+     "dx": -16
     }
    ],
    "pairs": [
@@ -3505,7 +3506,7 @@
     }
    ],
    "view": "DM context menu",
-   "note": "retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; context menu of the first DM row (the open DM)"
+   "note": "retaken 2026-12-10 on the official client (read only, no voice call, 1280x700 at dpr 1.5), previous copy kept with the .1012 suffix; context menu of the first DM row (the open DM); right click 16 px left of the row centre, at the dump pointer (its menu opens at x 232 where the centre click gave 248 on 2026-12-10)"
   },
   "vanilla-menu-emoji.json": {
    "scene": "dm",
