@@ -639,10 +639,13 @@ pub fn message<H: ChatViewHost>(
     .when(show_toolbar, |d| d.child(app.mv_toolbar(entity, msg, app.chat().shift_held)));
     let new_marker = app.chat().unread_marker.is_some_and(|(_, m)| m == id);
     let gap = if !r.group_start { 0. } else if compact { 4. } else { 17. * phoenix_theme::font_scale() };
+    if gap == 0. && !new_marker && r.day_divider.is_none() {
+        return body.w_full().into_any_element();
+    }
     row_wrapper()
         .when_some(r.day_divider.clone(), |d, label| d.child(dated_divider(label, new_marker)))
         .when(new_marker && r.day_divider.is_none(), |d| d.child(H::mv_new_divider(r.group_start)))
-        .child(div().pt(z(gap)).child(body))
+        .child(body.mt(z(gap)))
         .into_any_element()
 }
 
