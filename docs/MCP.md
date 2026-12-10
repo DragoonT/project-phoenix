@@ -25,7 +25,7 @@ Note that on the on-screen client, `screenshot` returns an error: the window sur
 
 ## Connecting a client
 
-The bridge picks the socket in this order: `PHX_MCP_TARGET` (a socket path, or a name in the automation directory), `PHX_AUTOMATION_SOCKET` (full path), `PHX_AUTOMATION_NAME` (`$XDG_RUNTIME_DIR/discord-phoenix-automation/<name>.sock`), the shared `demo` instance, then the newest socket. `PHX_MCP_SESSION` gives the client a stable session name for the lease.
+The bridge picks the socket in this order: `PHX_MCP_TARGET` (a socket path, or a name in the automation directory), `PHX_AUTOMATION_SOCKET` (full path), `PHX_AUTOMATION_NAME` (`$XDG_RUNTIME_DIR/discord-phoenix-automation/<name>.sock`), the shared `demo` instance, then the newest socket. When the shared instance is installed it is the only candidate: the bridge waits up to 30 s while it restarts instead of falling back to another socket. `PHX_MCP_SESSION` gives the client a stable session name for the lease.
 
 Claude Code:
 

@@ -54,7 +54,7 @@ Scenarios live in `scripts/qa/` (see `scripts/qa/README.md`). Each step asserts 
 claude mcp add phoenix -- ~/discord-phoenix/int-bin/phoenix-mcp
 ```
 
-The bridge picks the socket from `PHX_AUTOMATION_SOCKET` (full path), else `PHX_AUTOMATION_NAME`, else the shared `demo` instance, else the newest socket that accepts a connection. To give a session a stable name across calls:
+The bridge picks the socket from `PHX_AUTOMATION_SOCKET` (full path), else `PHX_AUTOMATION_NAME`, else the shared `demo` instance. When the shared instance exists, the bridge only ever talks to it and waits up to 30 s while it restarts (the integrator restarts it after every merge), so a restart never sends an agent's clicks to another Phoenix, such as the user's own window. Only when there is no shared instance does it fall back to the newest socket that accepts a connection. To give a session a stable name across calls:
 
 ```sh
 claude mcp add phoenix -e PHX_MCP_SESSION=qa-menus -- ~/discord-phoenix/int-bin/phoenix-mcp
