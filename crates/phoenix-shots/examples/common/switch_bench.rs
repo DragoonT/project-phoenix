@@ -9,6 +9,7 @@ enum Target {
     Channel(Id),
 }
 
+#[derive(Clone, Copy)]
 struct Sample {
     first_us: u128,
     total_us: u128,
