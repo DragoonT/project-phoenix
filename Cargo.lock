@@ -8063,6 +8063,7 @@ dependencies = [
  "phoenix-profile-ui",
  "phoenix-voice",
  "reqwest",
+ "serde",
  "serde_json",
  "tokio",
  "tracing-subscriber",
