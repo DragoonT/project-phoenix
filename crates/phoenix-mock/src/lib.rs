@@ -673,7 +673,10 @@ impl MockBackend {
 }
 
 pub const SAFETY_DM: Id = Id(906);
-pub const SAFETY_CLASSIFICATION: u64 = 1_446_012_345_678_901_248;
+pub fn safety_classification() -> u64 {
+    static ID: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
+    *ID.get_or_init(|| (((now() - 3 * 86_400) * 1000 - 1_420_070_400_000).max(0) as u64) << 22)
+}
 
 fn safety_samples(channel: Id, next_id: &mut u64, ts: i64) -> Vec<Message> {
     let embed = |kind: &str, fields: &[(&str, String)]| Embed {
@@ -693,10 +696,10 @@ fn safety_samples(channel: Id, next_id: &mut u64, ts: i64) -> Vec<Message> {
                 ("theme", "danger".into()),
                 ("ctas", "policy_violation_detail,learn_more_link".into()),
                 ("learn_more_link", "https://support.discord.com/hc/articles/18210965981847".into()),
-                ("classification_id", SAFETY_CLASSIFICATION.to_string()),
+                ("classification_id", safety_classification().to_string()),
             ],
         ),
-        embed("safety_policy_notice", &[("classification_id", SAFETY_CLASSIFICATION.to_string()), ("incident_time", format!("{secs}"))]),
+        embed("safety_policy_notice", &[("classification_id", safety_classification().to_string()), ("incident_time", format!("{secs}"))]),
     ];
     cards
         .into_iter()
@@ -712,7 +715,7 @@ pub fn mock_safety_hub(now: chrono::DateTime<chrono::Utc>) -> phoenix_backend::b
     phoenix_backend::backend::SuspendedHub {
         state: 200,
         violations: vec![phoenix_backend::backend::Violation {
-            id: SAFETY_CLASSIFICATION,
+            id: safety_classification(),
             description: "Spam".into(),
             expires: Some(now + chrono::Duration::days(87)),
             explainer_link: Some("https://discord.com/safety/platform-manipulation-policy-explainer".to_owned()),
@@ -1311,7 +1314,7 @@ impl Backend for MockBackend {
         let wait = self.delayed(|| ());
         Box::pin(async move {
             wait.await?;
-            if violation == SAFETY_CLASSIFICATION { Ok(()) } else { Err(BackendError(phoenix_i18n::t!("login.appeal.error").to_string())) }
+            if violation == safety_classification() { Ok(()) } else { Err(BackendError(phoenix_i18n::t!("login.appeal.error").to_string())) }
         })
     }
 
