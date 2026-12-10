@@ -12,6 +12,9 @@ use gpui::{AnyElement, App, AppContext, Entity, Global, ImageCache, ImageCacheEr
 
 pub const BUDGET_BYTES: u64 = 80 * 1024 * 1024;
 pub const RECENT_EXTRA_BYTES: u64 = 120 * 1024 * 1024;
+const HOT_IDLE_BYTES: u64 = 32 * 1024 * 1024;
+const COLD_MAX_IMAGE_BYTES: u64 = 8 * 1024 * 1024;
+const COLD_LEVEL: i32 = 1;
 const RECENT_CONTEXTS: usize = 14;
 const KEEP_FRAMES: u64 = 2;
 const KEEP_FOR: Duration = Duration::from_secs(5);
@@ -55,21 +58,99 @@ fn frame() -> u64 {
     FRAME.load(Ordering::Relaxed)
 }
 
+struct Cold {
+    data: Box<[u8]>,
+    width: u32,
+    height: u32,
+    full: bool,
+}
+
+impl Cold {
+    fn pack(img: &RenderImage, full: bool) -> Option<Self> {
+        if img.frame_count() != 1 {
+            return None;
+        }
+        let s = img.size(0);
+        let (width, height) = (u32::try_from(s.width.0).ok()?, u32::try_from(s.height.0).ok()?);
+        let raw = img.as_bytes(0)?;
+        let mut out = Vec::with_capacity(zstd_safe::compress_bound(raw.len()));
+        zstd_safe::compress(&mut out, raw, COLD_LEVEL).ok()?;
+        Some(Self { data: out.into_boxed_slice(), width, height, full })
+    }
+
+    fn raw_len(&self) -> u64 {
+        u64::from(self.width) * u64::from(self.height) * 4
+    }
+
+    fn restore(&self) -> Option<Arc<RenderImage>> {
+        let len = usize::try_from(self.raw_len()).ok()?;
+        let mut out = Vec::with_capacity(len);
+        let n = zstd_safe::decompress(&mut out, &self.data).ok()?;
+        if n != len {
+            return None;
+        }
+        let buf = image::RgbaImage::from_raw(self.width, self.height, out)?;
+        Some(Arc::new(RenderImage::new(vec![image::Frame::new(buf)])))
+    }
+}
+
+fn coolable(resource: &Resource) -> bool {
+    let Resource::Uri(uri) = resource else {
+        return false;
+    };
+    let s: &str = uri;
+    let path = s.split(['?', '#']).next().unwrap_or(s);
+    let svg = path.get(path.len().saturating_sub(4)..).is_some_and(|e| e.eq_ignore_ascii_case(".svg"));
+    !svg && (s.starts_with("https://cdn.discordapp.com/") || s.starts_with("https://media.discordapp.net/") || s.starts_with("https://images-ext-"))
+}
+
 struct Entry {
     item: Option<ImageCacheItem>,
     still: Option<Arc<RenderImage>>,
+    warm: Option<Arc<RenderImage>>,
+    cold: Option<Cold>,
+    packing: bool,
+    coolable: bool,
     frame: u64,
     used: Instant,
     context: u64,
     bytes: Option<u64>,
 }
 
+impl Entry {
+    fn held(&self) -> Option<(Arc<RenderImage>, bool)> {
+        if let Some(w) = &self.warm {
+            return Some((w.clone(), true));
+        }
+        if let Some(s) = &self.still {
+            return Some((s.clone(), false));
+        }
+        match self.item.as_ref().and_then(ImageCacheItem::get) {
+            Some(Ok(img)) => Some((img, true)),
+            _ => None,
+        }
+    }
+
+    fn release(&mut self, mut window: Option<&mut Window>, cx: &mut App) {
+        let loaded = match self.item.take().as_ref().and_then(ImageCacheItem::get) {
+            Some(Ok(img)) => Some(img),
+            _ => None,
+        };
+        for img in [self.warm.take(), self.still.take(), loaded].into_iter().flatten() {
+            cx.drop_image(img, window.as_deref_mut());
+        }
+        self.bytes = None;
+    }
+}
+
 pub struct LruImageCache {
+    this: WeakEntity<LruImageCache>,
     items: HashMap<u64, Entry>,
     retired: Vec<(Arc<RenderImage>, u64)>,
     loads: u64,
     budget: u64,
     recent_extra: u64,
+    hot_idle: u64,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -109,15 +190,11 @@ impl LruImageCache {
     pub fn new(budget: u64, cx: &mut App) -> Entity<Self> {
         let budget = env_mb("PHX_IMAGE_BUDGET_MB", budget);
         let recent_extra = env_mb("PHX_IMAGE_RECENT_MB", RECENT_EXTRA_BYTES);
-        let e = cx.new(|_| Self { items: HashMap::new(), retired: Vec::new(), loads: 0, budget, recent_extra });
+        let hot_idle = env_mb("PHX_IMAGE_HOT_MB", HOT_IDLE_BYTES);
+        let e = cx.new(|cx| Self { this: cx.weak_entity(), items: HashMap::new(), retired: Vec::new(), loads: 0, budget, recent_extra, hot_idle });
         cx.observe_release(&e, |c, cx| {
-            for (_, e) in c.items.drain() {
-                if let Some(Ok(img)) = e.item.as_ref().and_then(ImageCacheItem::get) {
-                    cx.drop_image(img, None);
-                }
-                if let Some(img) = e.still {
-                    cx.drop_image(img, None);
-                }
+            for (_, mut e) in c.items.drain() {
+                e.release(None, cx);
             }
             for (img, _) in c.retired.drain(..) {
                 cx.drop_image(img, None);
@@ -162,10 +239,8 @@ impl LruImageCache {
                 e.bytes = Some(bytes_of(&still));
                 e.still = Some(still);
             }
-            if e.bytes.is_none()
-                && let Some(Ok(img)) = e.item.as_ref().and_then(ImageCacheItem::get)
-            {
-                e.bytes = Some(bytes_of(&img));
+            if e.bytes.is_none() {
+                e.bytes = e.held().map(|(img, _)| bytes_of(&img)).or_else(|| e.cold.as_ref().map(Cold::raw_len));
             }
             if let Some(bytes) = e.bytes {
                 let tier = if idle { recent_rank(e.context).map_or(Tier::Old, Tier::Recent) } else { Tier::Fresh };
@@ -174,17 +249,68 @@ impl LruImageCache {
         }
         let victims = select_evictions(&mut entries, self.budget, self.recent_extra);
         for k in victims {
-            if let Some(e) = self.items.remove(&k) {
-                if let Some(Ok(img)) = e.item.as_ref().and_then(ImageCacheItem::get) {
-                    cx.drop_image(img, Some(window));
-                }
-                if let Some(img) = e.still {
-                    cx.drop_image(img, Some(window));
-                }
+            if let Some(mut e) = self.items.remove(&k) {
+                e.release(Some(&mut *window), cx);
             }
         }
+        self.cool(&mut entries, window, cx);
         if self.items.len() > MAX_FAILED_ITEMS {
-            self.items.retain(|k, e| *k == protected || e.frame >= fresh || e.still.is_some() || !matches!(e.item.as_ref().and_then(ImageCacheItem::get), Some(Err(_))));
+            self.items.retain(|k, e| {
+                *k == protected
+                    || e.frame >= fresh
+                    || e.still.is_some()
+                    || e.warm.is_some()
+                    || e.cold.is_some()
+                    || !matches!(e.item.as_ref().and_then(ImageCacheItem::get), Some(Err(_)))
+            });
+        }
+    }
+
+    fn cool(&mut self, entries: &mut [Candidate], window: &mut Window, cx: &mut App) {
+        entries.sort_unstable_by_key(|c| std::cmp::Reverse((c.frame, c.key)));
+        let mut hot = 0u64;
+        for c in entries.iter().filter(|c| c.tier != Tier::Fresh) {
+            let Some(e) = self.items.get_mut(&c.key) else {
+                continue;
+            };
+            let Some((img, full)) = e.held() else {
+                continue;
+            };
+            hot += c.bytes;
+            if hot <= self.hot_idle {
+                continue;
+            }
+            if e.cold.is_some() {
+                e.release(Some(&mut *window), cx);
+            } else if e.coolable && !e.packing && img.frame_count() == 1 && c.bytes <= COLD_MAX_IMAGE_BYTES {
+                e.packing = true;
+                let (this, key) = (self.this.clone(), c.key);
+                cx.spawn(async move |cx| {
+                    let src = img.clone();
+                    let cold = cx.background_spawn(async move { Cold::pack(&src, full) }).await;
+                    this.update(cx, |c, cx| c.packed(key, &img, cold, cx)).ok();
+                })
+                .detach();
+            }
+        }
+    }
+
+    fn packed(&mut self, key: u64, img: &Arc<RenderImage>, cold: Option<Cold>, cx: &mut App) {
+        let fresh = frame().saturating_sub(KEEP_FRAMES);
+        let Some(e) = self.items.get_mut(&key) else {
+            return;
+        };
+        e.packing = false;
+        if !e.held().is_some_and(|(h, _)| Arc::ptr_eq(&h, img)) {
+            return;
+        }
+        let Some(cold) = cold else {
+            e.coolable = false;
+            return;
+        };
+        e.cold = Some(cold);
+        if e.frame < fresh && e.used.elapsed() >= KEEP_FOR {
+            e.release(None, cx);
         }
     }
 }
@@ -220,20 +346,49 @@ impl ImageCache for LruImageCache {
         let key = hash(resource);
         let inserted = !self.items.contains_key(&key);
         let context = CONTEXT.get();
-        let entry = self.items.entry(key).or_insert_with(|| Entry { item: None, still: None, frame: now, used: Instant::now(), context, bytes: None });
+        let entry = self.items.entry(key).or_insert_with(|| Entry {
+            item: None,
+            still: None,
+            warm: None,
+            cold: None,
+            packing: false,
+            coolable: coolable(resource),
+            frame: now,
+            used: Instant::now(),
+            context,
+            bytes: None,
+        });
         entry.frame = now;
         entry.used = Instant::now();
         entry.context = context;
-        let item = entry.item.get_or_insert_with(|| ImageCacheItem::new(resource, cx));
-        let out = match (item.use_image(window), entry.still.clone()) {
-            (out, None) => out,
-            (Some(Ok(full)), Some(still)) => {
-                entry.still = None;
-                entry.bytes = None;
-                self.retired.push((still, now));
-                Some(Ok(full))
+        if entry.item.is_none()
+            && entry.still.is_none()
+            && entry.warm.is_none()
+            && let Some(c) = entry.cold.take()
+            && let Some(img) = c.restore()
+        {
+            if c.full {
+                entry.warm = Some(img);
+            } else {
+                entry.still = Some(img);
             }
-            (_, Some(still)) => Some(Ok(still)),
+            entry.cold = Some(c);
+            entry.bytes = None;
+        }
+        let out = if let Some(warm) = entry.warm.clone() {
+            Some(Ok(warm))
+        } else {
+            let item = entry.item.get_or_insert_with(|| ImageCacheItem::new(resource, cx));
+            match (item.use_image(window), entry.still.clone()) {
+                (out, None) => out,
+                (Some(Ok(full)), Some(still)) => {
+                    entry.still = None;
+                    entry.bytes = None;
+                    self.retired.push((still, now));
+                    Some(Ok(full))
+                }
+                (_, Some(still)) => Some(Ok(still)),
+            }
         };
         if inserted || self.loads.is_multiple_of(SWEEP_EVERY) {
             self.evict(key, window, cx);
@@ -327,6 +482,34 @@ mod tests {
         assert_eq!(still.as_bytes(0), anim.as_bytes(0));
         assert_eq!(bytes_of(&still) * 3, bytes_of(&anim));
         assert!(still_of(&still).is_none());
+    }
+
+    #[test]
+    fn a_cold_image_comes_back_with_the_same_pixels() {
+        let mut buf = image::RgbaImage::new(37, 11);
+        for (x, y, p) in buf.enumerate_pixels_mut() {
+            *p = image::Rgba([x as u8, y as u8, (x * y) as u8, 200]);
+        }
+        let img = RenderImage::new(vec![image::Frame::new(buf)]);
+        let cold = Cold::pack(&img, true).expect("packed");
+        assert_eq!(cold.raw_len(), bytes_of(&img));
+        let back = cold.restore().expect("restored");
+        assert_eq!(back.frame_count(), 1);
+        assert_eq!(back.size(0), img.size(0));
+        assert_eq!(back.as_bytes(0), img.as_bytes(0));
+        let frame = |v: u8| image::Frame::new(image::RgbaImage::from_pixel(2, 2, image::Rgba([v, v, v, 255])));
+        assert!(Cold::pack(&RenderImage::new(vec![frame(1), frame(2)]), true).is_none());
+    }
+
+    #[test]
+    fn only_raster_discord_media_goes_cold() {
+        let uri = |s: &'static str| Resource::Uri(gpui::SharedUri::from(s));
+        assert!(coolable(&uri("https://media.discordapp.net/attachments/1/2/a.png?width=550&height=275")));
+        assert!(coolable(&uri("https://cdn.discordapp.com/avatars/1/abc.webp?size=128")));
+        assert!(coolable(&uri("https://images-ext-1.discordapp.net/external/x/https/example.com/a.jpg")));
+        assert!(!coolable(&uri("https://images-ext-1.discordapp.net/external/x/https/example.com/logo.SVG?width=4")));
+        assert!(!coolable(&uri("https://example.com/a.png")));
+        assert!(!coolable(&Resource::Path(std::path::Path::new("/tmp/a.png").into())));
     }
 
     #[test]
