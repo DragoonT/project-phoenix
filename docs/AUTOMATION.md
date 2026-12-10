@@ -99,7 +99,7 @@ Coordinates are window pixels (logical, after page zoom). Elements are addressed
 | `click`, `right_click`, `double_click`, `hover` | `id` (+ `corner`: `c`, `tl`, `tr`, `bl`, `br`, `t`, `b`, `l`, `r`) or `x`, `y`; `dx`, `dy`; `modifiers` | The point used. Events go through the window's normal dispatch, with a frame between each. |
 | `scroll` | same target, `delta_x`, `delta_y` | Ten wheel events over the target. |
 | `drag` | `from_id`/`from_x`/`from_y`, `to_id`/`to_x`/`to_y` | Press, twelve moves, release. |
-| `key` | `keys`: `"escape"`, `"ctrl-k"` or a list | GPUI keystroke syntax. |
+| `key` | `keys`: `"escape"`, `"ctrl-k"` or a list | GPUI keystroke syntax. Unknown key names such as `page_up` are refused instead of being typed as text; use `pageup`, `pagedown`, `f5`. |
 | `type_text` | `text` | Typed into the focused field, character by character. |
 | `navigate` | `route`: `home`, `settings`, `/channels/<guild>/<channel>`, `/channels/@me/<dm>`, or a `discord://` / `https://discord.com` channel link | Invites and templates are refused. |
 | `state` | | Route, screen, guild and channel, message count, open modal and menus (`message`, `nav`, `user`, `popout`, `profile`), focus (composer, app root), composer text, version, fps and frame time over the last 2 s, RSS. |

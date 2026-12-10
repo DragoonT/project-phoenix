@@ -245,6 +245,16 @@ fn enter_is_read_only<H: AutomationHost>(cx: &Ctx<H>, app: &mut App) -> bool {
     app.update_window(cx.win, |_, window, cx| H::enter_is_read_only(&entity, window, cx)).unwrap_or(false)
 }
 
+fn known_key(k: &str) -> bool {
+    k.chars().count() == 1
+        || matches!(
+            k,
+            "backspace" | "delete" | "insert" | "left" | "right" | "up" | "down" | "pageup" | "pagedown" | "home" | "end" | "escape" | "enter"
+                | "tab" | "space" | "menu" | "back" | "forward"
+        )
+        || k.strip_prefix('f').and_then(|n| n.parse::<u8>().ok()).is_some_and(|n| (1..=35).contains(&n))
+}
+
 fn sends(ks: &Keystroke) -> bool {
     ks.key == "enter" && !ks.modifiers.shift
 }
@@ -332,6 +342,9 @@ pub fn plan<H: AutomationHost>(cx: &Ctx<H>, tool: &str, a: &Value, app: &mut App
             let mut steps = Vec::new();
             for k in keys {
                 let ks = Keystroke::parse_with_os(k, gpui::OperatingSystem::Linux).map_err(|e| format!("bad keystroke {k}: {e:?}"))?;
+                if !known_key(&ks.key) {
+                    return Err(format!("unknown key {} in {k}, use names like pageup, pagedown, escape, enter or f5", ks.key));
+                }
                 if sends(&ks) && !channel_allows_writes(cx, app) && !(lone && enter_is_read_only(cx, app)) {
                     return Err("refused: Enter could send a message outside the test channel".into());
                 }

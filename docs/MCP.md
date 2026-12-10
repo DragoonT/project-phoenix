@@ -80,7 +80,7 @@ Coordinates are logical window pixels after page zoom. Elements are addressed by
 | `hover` | target | `{"id":"chat#-1"}` |
 | `scroll` | target, `delta_x`, `delta_y` (positive goes up, towards older messages) | `{"id":"chat","delta_y":600}` |
 | `drag` | `from_id` or `from_x`/`from_y`, `to_id` or `to_x`/`to_y`, with `from_`/`to_` corners and offsets | `{"from_id":"guildsnav___101","to_id":"guildsnav___103"}` |
-| `key` | `keys`: a string or a list, GPUI syntax | `{"keys":["ctrl-k","escape"]}` |
+| `key` | `keys`: a string or a list, GPUI syntax, unknown key names are refused | `{"keys":["ctrl-k","escape"]}` |
 | `type_text` | `text` | `{"text":"[Test Phoenix] hello"}` |
 | `navigate` | `route`: `home`, `settings`, `/channels/<guild>/<channel>`, `/channels/@me/<dm>`, a channel link, `/channels/<guild>/customize-community`, `/channels/<guild>/channel-browser`, `/store` (Nitro home), `/shop` | `{"route":"/channels/100/1006"}` |
 | `wait_for` | `id`, `text`, `state` (dotted keys), `timeout_ms` (default 5000, max 120000) | `{"state":{"menus.message":true},"timeout_ms":2000}` |
