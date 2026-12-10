@@ -3,7 +3,7 @@ use std::time::Duration;
 
 use futures::channel::mpsc::UnboundedSender;
 use serde_json::{Value, json};
-use tungstenite::handshake::server::{ErrorResponse, Request, Response};
+use tungstenite::handshake::server::{Callback, ErrorResponse, Request, Response};
 use tungstenite::protocol::CloseFrame;
 use tungstenite::protocol::frame::coding::CloseCode;
 
@@ -154,16 +154,21 @@ fn send(ws: &mut tungstenite::WebSocket<TcpStream>, v: &Value) -> bool {
     ws.send(tungstenite::Message::text(v.to_string())).is_ok()
 }
 
+struct Capture<'a>(&'a mut Handshake);
+
+impl Callback for Capture<'_> {
+    fn on_request(self, req: &Request, res: Response) -> Result<Response, ErrorResponse> {
+        let origin = req.headers().get("origin").and_then(|v| v.to_str().ok()).unwrap_or_default();
+        *self.0 = parse_handshake(req.uri().query().unwrap_or_default(), origin);
+        Ok(res)
+    }
+}
+
 fn serve_socket(stream: TcpStream, tx: UnboundedSender<Message>) {
     let _ = stream.set_read_timeout(Some(READ_TIMEOUT));
     let mut hs = Handshake::default();
-    let callback = |req: &Request, res: Response| -> Result<Response, ErrorResponse> {
-        let origin = req.headers().get("origin").and_then(|v| v.to_str().ok()).unwrap_or_default();
-        hs = parse_handshake(req.uri().query().unwrap_or_default(), origin);
-        Ok(res)
-    };
     let config = tungstenite::protocol::WebSocketConfig::default().max_message_size(Some(MAX_MESSAGE)).max_frame_size(Some(MAX_MESSAGE));
-    let Ok(mut ws) = tungstenite::accept_hdr_with_config(stream, callback, Some(config)) else { return };
+    let Ok(mut ws) = tungstenite::accept_hdr_with_config(stream, Capture(&mut hs), Some(config)) else { return };
     if let Some((code, reason)) = reject(&hs) {
         return close(&mut ws, code, reason);
     }
