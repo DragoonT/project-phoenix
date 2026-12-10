@@ -475,6 +475,10 @@ fn measure(id: &'static str, depth: u8) -> impl IntoElement {
     .inset_0()
 }
 
+pub fn root_bounds() -> Option<[f32; 4]> {
+    is_open().then(|| PLACED.with(|m| m.borrow().get("context-menu").map(|p| p.root))).flatten()
+}
+
 #[doc(hidden)]
 pub fn debug_panels() -> ([f32; 4], [f32; 4], f32) {
     let p = PLACED.with(|m| {

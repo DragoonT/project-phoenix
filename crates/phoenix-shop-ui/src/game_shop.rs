@@ -76,6 +76,56 @@ thread_local! {
     static MENU: Cell<bool> = const { Cell::new(false) };
     static TRIGGER: Cell<Option<gpui::Bounds<gpui::Pixels>>> = const { Cell::new(None) };
     static WIDE: Cell<Option<bool>> = const { Cell::new(None) };
+    static HOVER_TICKET: Cell<u64> = const { Cell::new(0) };
+    static CLOSING: Cell<bool> = const { Cell::new(false) };
+}
+
+pub const HOVER_DELAY_MS: u64 = 100;
+pub const HELP_ARTICLE: &str = "40102783004311";
+const PROFILE_WISHLIST_TAB: u8 = 4;
+
+fn bump() -> u64 {
+    HOVER_TICKET.with(|t| {
+        t.set(t.get() + 1);
+        t.get()
+    })
+}
+
+fn set_menu(open: bool) {
+    MENU.with(|m| m.set(open));
+    CLOSING.with(|c| c.set(false));
+}
+
+fn watch_leave(window: &mut Window) {
+    window.on_mouse_event(move |e: &gpui::MouseMoveEvent, phase, w, cx| {
+        if phase != gpui::DispatchPhase::Bubble || !MENU.with(Cell::get) {
+            return;
+        }
+        let k = f32::from(z(1.)).max(0.01);
+        let (x, y) = (f32::from(e.position.x) / k, f32::from(e.position.y) / k);
+        let on_trigger = TRIGGER.with(Cell::get).is_some_and(|b| b.contains(&e.position));
+        let on_menu = phoenix_ui_kit::context_menu::root_bounds().is_some_and(|r| x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]);
+        if on_trigger || on_menu {
+            if CLOSING.with(|c| c.replace(false)) {
+                bump();
+            }
+            return;
+        }
+        if CLOSING.with(|c| c.replace(true)) {
+            return;
+        }
+        let ticket = bump();
+        w.spawn(cx, async move |cx| {
+            cx.background_executor().timer(std::time::Duration::from_millis(HOVER_DELAY_MS)).await;
+            let _ = cx.update(|w, _| {
+                if HOVER_TICKET.with(Cell::get) == ticket {
+                    set_menu(false);
+                    w.refresh();
+                }
+            });
+        })
+        .detach();
+    });
 }
 
 fn id_of(v: &Value) -> Option<u64> {
@@ -215,12 +265,12 @@ pub fn medium_columns(inner: f32, n: usize) -> (usize, f32) {
 
 pub fn open_game_shop(app: u64) {
     OPEN.with(|o| o.set(Some((app, 0))));
-    MENU.with(|m| m.set(false));
+    set_menu(false);
 }
 
 pub fn close_game_shop() {
     OPEN.with(|o| o.set(None));
-    MENU.with(|m| m.set(false));
+    set_menu(false);
 }
 
 pub fn open() -> Option<(u64, usize)> {
@@ -284,10 +334,25 @@ fn header<H: ShopHost>(front: &Storefront, page: usize, window_w: f32, shops: &[
         .when(window_w > 948., |d| d.children(front.icon.clone().map(|u| img(u).size(z(24.)).min_w(z(24.)).rounded(z(4.)).flex_none())))
         .child(div().text_size(z(16.)).line_height(z(20.)).font_weight(FontWeight::MEDIUM).text_color(tk(idx::TEXT_DEFAULT)).whitespace_nowrap().child(front.name.clone()))
         .child(glyph(if open_menu { "chevron-up" } else { "chevron" }, 16., tk(idx::TEXT_DEFAULT)))
-        .child(gpui::canvas(|b, _, _| TRIGGER.with(|t| t.set(Some(b))), |_, _, _, _| {}).absolute().size_full())
+        .child(gpui::canvas(|b, _, _| TRIGGER.with(|t| t.set(Some(b))), move |_, _, w, _| if open_menu { watch_leave(w) }).absolute().size_full())
         .relative()
+        .on_hover(cx.listener(|_, hovered: &bool, _, cx| {
+            let ticket = bump();
+            if !*hovered || MENU.with(Cell::get) {
+                return;
+            }
+            cx.spawn(async move |this, cx| {
+                cx.background_executor().timer(std::time::Duration::from_millis(HOVER_DELAY_MS)).await;
+                if HOVER_TICKET.with(Cell::get) == ticket {
+                    set_menu(true);
+                    let _ = this.update(cx, |_, cx| cx.notify());
+                }
+            })
+            .detach();
+        }))
         .on_click(cx.listener(|_, _, _, cx| {
-            MENU.with(|m| m.set(!m.get()));
+            bump();
+            set_menu(!MENU.with(Cell::get));
             cx.notify();
         }));
     let titles = (front.pages.len() > 1).then(|| {
@@ -324,7 +389,8 @@ fn header<H: ShopHost>(front: &Storefront, page: usize, window_w: f32, shops: &[
             })
             .collect();
         let dismiss: Dismiss = Rc::new(|w: &mut Window, _: &mut gpui::App| {
-            MENU.with(|m| m.set(false));
+            bump();
+            set_menu(false);
             w.refresh();
         });
         phoenix_ui_kit::context_menu::render_anchored(gpui::point(b.left(), b.bottom()), gpui::Anchor::TopLeft, items, dismiss)
@@ -366,7 +432,10 @@ fn header<H: ShopHost>(front: &Storefront, page: usize, window_w: f32, shops: &[
                 .flex_none()
                 .items_center()
                 .gap(z(10.))
-                .child(icon_button("game-shop-wishlist", "heart"))
+                .child(icon_button("game-shop-wishlist", "heart").on_click(cx.listener(|a, _, _, cx| {
+                    let me = a.me().id;
+                    a.open_profile_modal_at(me, PROFILE_WISHLIST_TAB, cx);
+                })))
                 .child(
                     div()
                         .flex_none()
@@ -380,7 +449,9 @@ fn header<H: ShopHost>(front: &Storefront, page: usize, window_w: f32, shops: &[
                         .child(glyph("orbs", 20., tk(idx::INTERACTIVE_TEXT_DEFAULT)))
                         .children(orbs.map(|b| div().text_size(z(16.)).line_height(z(20.)).font_weight(FontWeight::SEMIBOLD).text_color(tk(idx::TEXT_STRONG)).child(b.to_string()))),
                 )
-                .child(icon_button("game-shop-info", "info")),
+                .child(icon_button("game-shop-info", "info").on_click(|_, _, cx| {
+                    cx.open_url(&format!("https://support.discord.com/hc/{}/articles/{HELP_ARTICLE}", phoenix_i18n::locale().to_lowercase()))
+                })),
         )
         .children(menu)
         .into_any_element()
