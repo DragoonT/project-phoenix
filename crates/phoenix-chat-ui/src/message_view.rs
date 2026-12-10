@@ -162,7 +162,7 @@ pub fn message<H: ChatViewHost>(
     let ts = msg.timestamp;
     let edited_at = if msg.edited_at > 0 { msg.edited_at } else { ts };
 
-    let mut content = div().flex().flex_col().min_w_0().text_size(fz(16.)).text_color(c(Palette::TEXT_NORMAL));
+    let mut content = Content::new();
     let last_text = r.blocks.iter().rposition(|b| matches!(b, RBlock::Text(_)));
     let n_blocks = r.blocks.len();
     let compact_avatars = compact && app.synced().flag("avatars");
@@ -182,7 +182,7 @@ pub fn message<H: ChatViewHost>(
         0.
     };
     if compact && !matches!(r.blocks.first(), Some(RBlock::Text(_))) {
-        content = content.child(div().flex_none().h(fz(22.)));
+        content = content.push(div().flex_none().h(fz(22.)));
     }
     let show_embed = |e: &&phoenix_model::Embed| {
         let sy = app.synced();
@@ -210,11 +210,11 @@ pub fn message<H: ChatViewHost>(
         }
     }
     if has_text {
-        content = content.child(text);
+        content = content.text(text);
     }
     let edited_after_embeds = msg.edited && last_text.is_none();
     if msg.edited && !edited_after_embeds && !last_text.is_some_and(|l| l + 1 == n_blocks) {
-        content = content.child(edited_marker(edited_at));
+        content = content.push(edited_marker(edited_at));
     }
     let has_media = !msg.attachments.is_empty() || !msg.embeds.is_empty();
     if has_media {
@@ -225,7 +225,7 @@ pub fn message<H: ChatViewHost>(
             time: r.time_full.clone(),
         }));
     }
-    content = content.children(crate::invite_embed::render(app, entity, msg.author, &msg.content, cx));
+    content = content.extend(crate::invite_embed::render(app, entity, msg.author, &msg.content, cx));
     let before_accessories = content;
     let mut content = div().flex().flex_col().min_w_0().tag(move || format!("message-accessories-{}", id.0));
     if !msg.attachments.is_empty() {
@@ -257,35 +257,35 @@ pub fn message<H: ChatViewHost>(
         content = content.child(crate::embed::embed_for_msg(app, entity, e, Some((id.0, selection::EMBED_BASE + ei * selection::EMBED_STRIDE)), spoiler, cx));
     }
     let has_accessories = !msg.attachments.is_empty() || msg.embeds.iter().any(|e| show_embed(&e));
-    let mut content = if has_accessories { before_accessories.child(content) } else { before_accessories };
+    let mut content = if has_accessories { before_accessories.push(content) } else { before_accessories };
     phoenix_base::prefs::set_harm_context(phoenix_base::prefs::HarmContext::Own);
     if has_media {
         phoenix_media::set_current_author(None);
     }
     if let Some(f) = &msg.forward {
-        content = div().flex().flex_col().min_w_0().text_size(fz(16.)).text_color(c(Palette::TEXT_NORMAL)).child(crate::forward::wrap(app, f, content));
+        content = Content::new().push(crate::forward::wrap(app, f, content.finish()));
     }
     phoenix_base::prefs::set_harm_context(app.mv_harm_context(msg));
-    content = content.children(crate::components_view::render(app, entity, msg, cx));
+    content = content.extend(crate::components_view::render(app, entity, msg, cx));
     phoenix_base::prefs::set_harm_context(phoenix_base::prefs::HarmContext::Own);
-    content = content.children(crate::poll_view::render_poll(app, entity, msg));
+    content = content.extend(crate::poll_view::render_poll(app, entity, msg));
     if edited_after_embeds {
-        content = content.child(div().mt(z(4.)).h(z(20.)).flex().items_center().child(edited_marker(edited_at)));
+        content = content.push(div().mt(z(4.)).h(z(20.)).flex().items_center().child(edited_marker(edited_at)));
     }
     if !msg.reactions.is_empty() && app.synced().flag("reactions") {
         let after_accessory = !msg.attachments.is_empty() || msg.embeds.iter().any(|e| show_embed(&e)) || msg.forward.is_some();
-        content = content.child(app.mv_reactions(entity, msg, after_accessory));
+        content = content.push(app.mv_reactions(entity, msg, after_accessory));
     }
     if let Some(t) = &msg.thread {
-        content = content.child(app.mv_thread_chip(entity, t));
+        content = content.push(app.mv_thread_chip(entity, t));
     }
-    content = content.children(app.mv_command_status(entity, msg));
+    content = content.extend(app.mv_command_status(entity, msg));
     if msg.flags & phoenix_model::FLAG_EPHEMERAL != 0 {
-        content = content.child(H::mv_ephemeral_footer(entity, msg));
+        content = content.push(H::mv_ephemeral_footer(entity, msg));
     }
     let content = match app.mv_edit_box(entity, msg, cx) {
         Some(b) => b,
-        None => content,
+        None => content.finish(),
     };
     let content = if msg.send_state == phoenix_model::SendState::Sending && msg.interaction.is_none() { content.opacity(0.5) } else { content };
     let content = match app.mv_upload_card(entity, msg) {
@@ -660,6 +660,50 @@ pub fn message<H: ChatViewHost>(
         .when(new_marker && r.day_divider.is_none(), |d| d.child(H::mv_new_divider(r.group_start)))
         .child(body.mt(z(gap)))
         .into_any_element()
+}
+
+struct Content {
+    div: Div,
+    text: Option<Div>,
+    shared: bool,
+}
+
+impl Content {
+    fn new() -> Self {
+        Self { div: div().flex().flex_col().min_w_0().text_size(fz(16.)).text_color(c(Palette::TEXT_NORMAL)), text: None, shared: false }
+    }
+
+    fn text(self, text: Div) -> Self {
+        Self { text: Some(text), ..self }
+    }
+
+    fn push(self, el: impl IntoElement) -> Self {
+        let div = match self.text {
+            Some(t) => self.div.child(t),
+            None => self.div,
+        };
+        Self { div: div.child(el), text: None, shared: true }
+    }
+
+    fn extend(self, els: impl IntoIterator<Item = AnyElement>) -> Self {
+        let mut els = els.into_iter().peekable();
+        if els.peek().is_none() {
+            return self;
+        }
+        let div = match self.text {
+            Some(t) => self.div.child(t),
+            None => self.div,
+        };
+        Self { div: div.children(els), text: None, shared: true }
+    }
+
+    fn finish(self) -> Div {
+        match self.text {
+            Some(t) if !self.shared => t.text_size(fz(16.)).text_color(c(Palette::TEXT_NORMAL)),
+            Some(t) => self.div.child(t),
+            None => self.div,
+        }
+    }
 }
 
 fn system_row<H: ChatViewHost>(app: &H, entity: &Entity<H>, msg: &Message, sys: AnyElement) -> AnyElement {
