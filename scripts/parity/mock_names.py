@@ -12,6 +12,7 @@ ADMINISTRATOR = 8
 MANA_MENU = "2025-11-mana-context-menu"
 TWELVE_DAYS = "2026-10-shop-twelve-days-promo"
 NOTIFY_STATUS = "2026-11-notify-friends-on-custom-status-update"
+SINGLE_SKU_HEADER = "2026-10-slayer-storefront-single-sku-wide-header"
 COLLECTIBLES_APP = "1096190356233670716"
 DAY = 86400
 EMOJI_DATA = Path(__file__).resolve().parents[2] / "crates/phoenix-text/src/emoji_data.rs"
@@ -95,6 +96,8 @@ def experiments():
         out[TWELVE_DAYS] = 1
     if any(cls_has(n, "label_VhFsFg") and (n.get("text") or "").startswith("Partager quand je mets mon statut personnalisé") for n in nodes("vanilla-settings-13-Confidentialit.json")):
         out[NOTIFY_STATUS] = 1
+    if any(cls_has(n, "cardFullWidth_RGwqSL") or cls_has(n, "backgroundImageHero_TgTH47") for n in nodes("vanilla-game-shop.json")):
+        out[SINGLE_SKU_HEADER] = 1
     return out
 
 

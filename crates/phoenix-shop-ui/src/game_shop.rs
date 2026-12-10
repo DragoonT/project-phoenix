@@ -25,6 +25,8 @@ pub const TITLE_GRID_TOP: f32 = 12.;
 pub const BG_MAX_H: f32 = 550.;
 pub const BG_FADE: f32 = 485.;
 pub const HEADER_GAP: f32 = 24.;
+pub const FULL_RATIO: f32 = 516. / 1056.;
+pub const HERO_H: f32 = 350.;
 
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct Item {
@@ -33,6 +35,7 @@ pub struct Item {
     pub price: Option<(i64, u32, String)>,
     pub card_image: Option<u64>,
     pub card_background: Option<u64>,
+    pub icon: Option<u64>,
     pub exclusive: bool,
 }
 
@@ -64,6 +67,7 @@ pub struct Storefront {
 pub enum Variant {
     Small,
     Medium,
+    Full,
 }
 
 thread_local! {
@@ -71,6 +75,7 @@ thread_local! {
     static FRONTS: RefCell<HashMap<u64, Option<Rc<Storefront>>>> = RefCell::new(HashMap::new());
     static MENU: Cell<bool> = const { Cell::new(false) };
     static TRIGGER: Cell<Option<gpui::Bounds<gpui::Pixels>>> = const { Cell::new(None) };
+    static WIDE: Cell<Option<bool>> = const { Cell::new(None) };
 }
 
 fn id_of(v: &Value) -> Option<u64> {
@@ -95,6 +100,7 @@ pub fn parse_item(v: &Value) -> Option<Item> {
         price,
         card_image,
         card_background: meta.and_then(|m| m.get("card_background_image_asset_id")).and_then(id_of),
+        icon: meta.and_then(|m| m.pointer("/carousel_items/0/label_icon_asset_id")).and_then(id_of),
         exclusive: sku.get("exclusive").and_then(Value::as_bool).unwrap_or(false),
     })
 }
@@ -231,7 +237,12 @@ fn ensure<H: ShopHost>(app: &H, id: u64, cx: &mut Context<H>) -> Option<Rc<Store
     }
     FRONTS.with(|f| f.borrow_mut().insert(id, None));
     let fut = app.backend().game_storefront(id);
+    let exps = WIDE.with(Cell::get).is_none().then(|| app.backend().user_experiments());
     cx.spawn(async move |this, cx| {
+        if let Some(exps) = exps {
+            let on = exps.await.is_ok_and(|l| phoenix_api::rest::experiments::bucket(&l, phoenix_api::rest::experiments::SINGLE_SKU_WIDE_HEADER) == 1);
+            WIDE.with(|w| w.set(Some(on)));
+        }
         let v = fut.await.ok().and_then(|v| parse_storefront(&v)).map(Rc::new);
         FRONTS.with(|f| f.borrow_mut().insert(id, v));
         let _ = this.update(cx, |_, cx| cx.notify());
@@ -375,24 +386,49 @@ fn header<H: ShopHost>(front: &Storefront, page: usize, window_w: f32, shops: &[
         .into_any_element()
 }
 
+fn band(top: f32, h: f32, from: f32, to: f32) -> gpui::Div {
+    let black = gpui::black();
+    div().absolute().left_0().right_0().top(gpui::relative(top)).h(gpui::relative(h)).bg(gpui::linear_gradient(0., gpui::linear_color_stop(black.opacity(from), 0.), gpui::linear_color_stop(black.opacity(to), 1.)))
+}
+
+fn card_gradient(variant: Variant) -> gpui::Div {
+    let shade = div().absolute().inset_0();
+    match variant {
+        Variant::Full => shade.child(band(0.9, 0.1, 0.9, 0.9)).child(band(0.6, 0.3, 0.9, 0.6)).child(band(0.1, 0.5, 0.6, 0.)),
+        _ => shade.bg(gpui::linear_gradient(0., gpui::linear_color_stop(gpui::black().opacity(0.9), 0.3), gpui::linear_color_stop(gpui::black().opacity(0.), 0.8))),
+    }
+}
+
+fn shaded(full: bool, d: gpui::Div) -> gpui::Div {
+    d.when(full, |d| d.bg(tk(idx::OPACITY_BLACK_28)).rounded(z(4.)))
+}
+
 fn card(front: &Storefront, sku: u64, variant: Variant, w: f32, n: usize) -> Option<AnyElement> {
     let it = front.items.get(&sku)?;
+    let full = variant == Variant::Full;
     let h = match variant {
         Variant::Small => SMALL_H,
         Variant::Medium => MEDIUM_H,
+        Variant::Full => (w * FULL_RATIO).max(SMALL_H),
     };
+    let (iw, ih) = (w - 4., h - 4.);
     let group: SharedString = format!("game-shop-card-{n}-{sku}").into();
-    let (bg_size, fg_size) = (1024, 512);
+    let (bg_size, fg_size) = if full { (2048, 2048) } else { (1024, 512) };
     let price = it.price.as_ref().map(|p| format_price(p.0, p.1, &p.2));
     let buy: SharedString = match &price {
         Some(p) => phoenix_i18n::t!("shop.buy_for", price = p.clone()),
         None => phoenix_i18n::t!("shop.buy"),
     };
+    let hair = phoenix_ui_kit::viewport::hairline_css();
+    let btn_h = 38. + hair * 2.;
+    let dark = !phoenix_theme::is_light();
+    let tag = move |part: &'static str| move || format!("game-shop-card-{n}{part}");
+    let text = |t: SharedString, weight: FontWeight| div().min_w_0().truncate().text_size(z(16.)).line_height(z(20.)).font_weight(weight).text_color(tk(idx::TEXT_OVERLAY_LIGHT)).child(t);
     Some(
         div()
             .id(group.clone())
             .group(group.clone())
-            .node_opt("card", phoenix_ui_kit::tag::seq("game-shop-card"))
+            .node("card", tag(""))
             .w(z(w))
             .h(z(h))
             .flex_none()
@@ -401,54 +437,124 @@ fn card(front: &Storefront, sku: u64, variant: Variant, w: f32, n: usize) -> Opt
             .rounded(z(8.))
             .border_2()
             .border_color(tk(idx::BORDER_SUBTLE))
-            .bg(tk(idx::BACKGROUND_BASE_LOW))
+            .bg(tk(if dark { idx::BACKGROUND_SURFACE_HIGH } else { idx::BACKGROUND_BASE_LOW }))
+            .when(dark, |d| d.hover(|s| s.shadow(vec![gpui::BoxShadow { color: tk(idx::PRIMARY_700), offset: gpui::point(z(0.), z(0.)), blur_radius: z(15.), spread_radius: z(1.), inset: false }])))
             .cursor_pointer()
             .flex()
             .flex_col()
             .justify_end()
-            .children(it.card_background.map(|a| img(store_asset(front.app, a, bg_size)).absolute().inset_0().size_full().object_fit(gpui::ObjectFit::Cover)))
-            .children(it.card_image.map(|a| img(store_asset(front.app, a, fg_size)).absolute().inset_0().size_full().object_fit(gpui::ObjectFit::Cover)))
-            .child(
+            .children(it.card_background.map(|a| {
+                div()
+                    .absolute()
+                    .left(z(-0.05 * iw))
+                    .top(z(-0.05 * ih))
+                    .w(z(1.1 * iw))
+                    .h(z(1.1 * ih))
+                    .group_hover(group.clone(), |s| s.left(z(0.)).top(z(0.)).w(z(iw)).h(z(ih)))
+                    .child(img(store_asset(front.app, a, bg_size)).size_full().object_fit(gpui::ObjectFit::Cover))
+            }))
+            .children(it.card_image.map(|a| {
                 div()
                     .absolute()
                     .left_0()
-                    .right_0()
-                    .bottom(z(-0.25 * h))
-                    .h(z(h))
-                    .bg(gpui::linear_gradient(0., gpui::linear_color_stop(gpui::black().opacity(0.9), 0.3), gpui::linear_color_stop(gpui::black().opacity(0.), 0.8))),
+                    .top_0()
+                    .w(z(iw))
+                    .h(z(ih))
+                    .group_hover(group.clone(), |s| s.left(z(-0.025 * iw)).top(z(-0.025 * ih)).w(z(1.05 * iw)).h(z(1.05 * ih)))
+                    .child(img(store_asset(front.app, a, fg_size)).size_full().object_fit(gpui::ObjectFit::Cover))
+            }))
+            .child(
+                card_gradient(variant)
+                    .top(z(0.25 * ih))
+                    .bottom(z(-0.25 * ih))
+                    .group_hover(group.clone(), |s| s.top(z(0.1 * ih)).bottom(z(-0.1 * ih))),
+            )
+            .child(
+                div()
+                    .absolute()
+                    .top(z(8.))
+                    .right(z(8.))
+                    .child(
+                        div()
+                            .id(SharedString::from(format!("game-shop-wish-{n}-{sku}")))
+                            .node("button", tag("-wishlist"))
+                            .size(z(40.))
+                            .rounded(z(8.))
+                            .border(z(hair))
+                            .border_color(tk(idx::BORDER_MUTED))
+                            .bg(tk(idx::CONTROL_OVERLAY_SECONDARY_BACKGROUND_DEFAULT))
+                            .hover(|s| s.bg(tk(idx::CONTROL_OVERLAY_SECONDARY_BACKGROUND_HOVER)))
+                            .flex()
+                            .items_center()
+                            .justify_center()
+                            .opacity(0.)
+                            .group_hover(group.clone(), |s| s.opacity(1.))
+                            .child(glyph("heart", 20., tk(idx::ICON_STRONG))),
+                    ),
             )
             .child(
                 div()
                     .relative()
+                    .node("group", tag("-details"))
                     .p(z(16.))
                     .flex()
                     .flex_col()
                     .gap(z(4.))
+                    .when(full, |d| d.group_hover(group.clone(), |s| s.pb(z(68.)).gap(z(0.))))
                     .child(
                         div()
+                            .relative()
                             .flex()
                             .gap(z(4.))
-                            .group_hover(group.clone(), |s| s.opacity(0.))
-                            .child(div().min_w_0().truncate().text_size(z(16.)).line_height(z(20.)).font_weight(FontWeight::MEDIUM).text_color(tk(idx::TEXT_OVERLAY_LIGHT)).child(it.name.clone())),
+                            .when(!full, |d| d.group_hover(group.clone(), |s| s.top(z(-20.))))
+                            .child(
+                                div().absolute().left_0().bottom(gpui::relative(1.)).pb(z(4.)).child(
+                                    shaded(full, div().node("label", tag("-label")).flex().items_center().gap(z(4.)))
+                                        .text_size(z(14.))
+                                        .line_height(z(18.))
+                                        .font_weight(FontWeight::MEDIUM)
+                                        .text_color(tk(idx::TEXT_OVERLAY_LIGHT))
+                                        .whitespace_nowrap()
+                                        .child(phoenix_i18n::t!("game_shop.in_game_item")),
+                                ),
+                            )
+                            .children(it.icon.map(|a| img(store_asset(front.app, a, 512)).size(z(20.)).flex_none().object_fit(gpui::ObjectFit::Contain)))
+                            .child(shaded(full, text(it.name.clone(), FontWeight::MEDIUM).node("text", tag("-name")))),
                     )
-                    .child(
+                    .children(price.map(|p| {
                         div()
+                            .relative()
                             .flex()
                             .items_center()
                             .gap(z(4.))
-                            .group_hover(group.clone(), |s| s.opacity(0.))
-                            .children(price.map(|p| div().truncate().text_size(z(16.)).line_height(z(20.)).font_weight(FontWeight::SEMIBOLD).text_color(tk(idx::TEXT_OVERLAY_LIGHT)).child(p))),
-                    ),
+                            .h(z(20.))
+                            .group_hover(group.clone(), move |s| if full { s.h(z(0.)).opacity(0.) } else { s.opacity(0.).top(z(10.)) })
+                            .child(text(p.into(), FontWeight::SEMIBOLD).node("text", tag("-price")))
+                    })),
             )
             .child(
                 div()
                     .absolute()
                     .left(z(16.))
-                    .right(z(16.))
-                    .bottom(z(16.))
-                    .opacity(0.)
-                    .group_hover(group, |s| s.opacity(1.))
-                    .child(phoenix_ui_kit::controls::button(SharedString::from(format!("game-shop-buy-{n}-{sku}")), buy, phoenix_ui_kit::controls::BtnKind::Primary).w_full().h(z(40.))),
+                    .when(!full, |d| d.right(z(16.)))
+                    .bottom(z(16. - 1.5 * btn_h))
+                    .group_hover(group, |s| s.bottom(z(16.)))
+                    .node("group", tag("-buttons"))
+                    .flex()
+                    .gap(z(8.))
+                    .when(full, |d| d.min_w(z(210.)).max_w(z(480.)))
+                    .child(
+                        phoenix_ui_kit::controls::button(SharedString::from(format!("game-shop-buy-{n}-{sku}")), buy, phoenix_ui_kit::controls::BtnKind::Primary)
+                            .min_w(z(0.))
+                            .when(!full, |d| d.flex_1()),
+                    )
+                    .child(
+                        phoenix_ui_kit::controls::button(SharedString::from(format!("game-shop-gift-{n}-{sku}")), SharedString::default(), phoenix_ui_kit::controls::BtnKind::Primary)
+                            .min_w(z(0.))
+                            .px(z(0.))
+                            .w(z(btn_h))
+                            .child(glyph("gift", 20., gpui::white())),
+                    ),
             )
             .into_any_element(),
     )
@@ -458,6 +564,7 @@ fn grid(front: &Storefront, skus: &[u64], variant: Variant, inner: f32, top: f32
     let (cols, w) = match variant {
         Variant::Small => small_columns(inner),
         Variant::Medium => medium_columns(inner, skus.len()),
+        Variant::Full => (1, inner),
     };
     let shown: Vec<u64> = skus.iter().copied().filter(|s| front.items.contains_key(s)).collect();
     let mut col = div().w_full().mt(z(top)).flex().flex_col().items_center().gap(z(GRID_GAP));
@@ -472,6 +579,10 @@ fn grid(front: &Storefront, skus: &[u64], variant: Variant, inner: f32, top: f32
 }
 
 fn section(front: &Storefront, title: &SharedString, skus: &[u64], variant: Variant, inner: f32, base: usize) -> Option<AnyElement> {
+    section_with(front, title, skus, variant, inner, base, true)
+}
+
+fn section_with(front: &Storefront, title: &SharedString, skus: &[u64], variant: Variant, inner: f32, base: usize, top_margin: bool) -> Option<AnyElement> {
     if skus.is_empty() {
         return None;
     }
@@ -491,7 +602,7 @@ fn section(front: &Storefront, title: &SharedString, skus: &[u64], variant: Vari
                         .child(title.clone()),
                 )
             })
-            .child(grid(front, skus, variant, inner, if titled { TITLE_GRID_TOP } else { GRID_GAP }, base))
+            .child(grid(front, skus, variant, inner, if titled { TITLE_GRID_TOP } else if top_margin { GRID_GAP } else { 0. }, base))
             .into_any_element(),
     )
 }
@@ -520,20 +631,42 @@ pub fn render<H: ShopHost>(app: &mut H, shops: &[GameShop], orbs: Option<u64>, w
     };
     let content_w = (width - 16.).min(CONTENT_MAX_W);
     let inner = content_w - 2. * CONTENT_PAD;
-    let (featured, rest) = split_featured(&p.skus, content_w, p.leaderboard);
+    let wide = WIDE.with(Cell::get).unwrap_or(false) && p.skus.len() == 1;
     let mut body = div().relative().mx_auto().w(z(content_w)).p(z(CONTENT_PAD)).flex().flex_col();
     let empty = SharedString::default();
     let mut base = 0;
-    body = body.children(section(&front, &empty, &featured, Variant::Medium, inner, base));
-    base += featured.len();
-    body = body.children(section(&front, &empty, &rest, Variant::Small, inner, base));
-    base += rest.len();
+    if wide {
+        body = body.children(section_with(&front, &empty, &p.skus, Variant::Full, inner, base, false));
+        base += p.skus.len();
+    } else {
+        let (featured, rest) = split_featured(&p.skus, content_w, p.leaderboard);
+        body = body.children(section(&front, &empty, &featured, Variant::Medium, inner, base));
+        base += featured.len();
+        body = body.children(section(&front, &empty, &rest, Variant::Small, inner, base));
+        base += rest.len();
+    }
     for s in &p.sections {
         body = body.children(section(&front, &s.title, &s.skus, Variant::Small, inner, base));
         base += s.skus.len();
     }
     let bg_color = tk(idx::BACKGROUND_BASE_LOWEST);
-    let background = p.background.map(|a| {
+    let hero = wide.then_some(p.background).flatten().map(|a| {
+        let fade = |top: f32, h: f32, from: f32, to: f32| {
+            div().absolute().left_0().right_0().top(z(top * HERO_H)).h(z(h * HERO_H)).bg(gpui::linear_gradient(180., gpui::linear_color_stop(bg_color.opacity(from), 0.), gpui::linear_color_stop(bg_color.opacity(to), 1.)))
+        };
+        div()
+            .absolute()
+            .top_0()
+            .left_0()
+            .right_0()
+            .h(z(HERO_H))
+            .node("image", || "game-shop-background".into())
+            .child(img(store_asset(front.app, a, 2048)).absolute().inset_0().size_full().object_fit(gpui::ObjectFit::Cover))
+            .child(fade(0., 0.6, 0.4, 0.4))
+            .child(fade(0.6, 0.2, 0.4, 0.6))
+            .child(fade(0.8, 0.2, 0.6, 1.))
+    });
+    let background = hero.or_else(|| (!wide).then_some(p.background).flatten().map(|a| {
         div()
             .absolute()
             .top_0()
@@ -543,7 +676,7 @@ pub fn render<H: ShopHost>(app: &mut H, shops: &[GameShop], orbs: Option<u64>, w
             .child(img(store_asset(front.app, a, 2048)).absolute().inset_0().size_full().object_fit(gpui::ObjectFit::Cover).opacity(0.5))
             .child(div().absolute().top_0().left_0().right_0().h(z(BG_FADE)).bg(gpui::linear_gradient(180., gpui::linear_color_stop(bg_color.opacity(0.), 0.), gpui::linear_color_stop(bg_color, 1.))))
             .child(div().absolute().top(z(BG_FADE)).left_0().right_0().bottom_0().bg(bg_color))
-    });
+    }));
     let handle = phoenix_ui_kit::scrollbar::handle("game-shop-scroll");
     Some(
         div()
