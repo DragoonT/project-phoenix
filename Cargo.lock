@@ -7437,6 +7437,7 @@ dependencies = [
 name = "phoenix-automation"
 version = "0.1.0-beta.3.3"
 dependencies = [
+ "futures",
  "gpui-pre",
  "phoenix-api",
  "phoenix-ui-kit",

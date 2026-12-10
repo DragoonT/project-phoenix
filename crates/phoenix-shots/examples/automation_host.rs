@@ -181,7 +181,7 @@ mod imp {
             })?;
             pump(&mut cx, win, 30);
         }
-        let server = match private {
+        let mut server = match private {
             Some(path) => transport::start_at(path)?,
             None => transport::start(&name)?,
         };

@@ -113,7 +113,7 @@ pub fn serve<H: AutomationHost>(win: gpui::AnyWindowHandle, app: Entity<H>, cx: 
     if SERVING.swap(true, Ordering::Relaxed) {
         return;
     }
-    let server = match transport::start(&format!("phoenix-{}", std::process::id())) {
+    let mut server = match transport::start(&format!("phoenix-{}", std::process::id())) {
         Ok(s) => s,
         Err(e) => {
             tracing::warn!("automation server not started: {e}");
@@ -123,12 +123,7 @@ pub fn serve<H: AutomationHost>(win: gpui::AnyWindowHandle, app: Entity<H>, cx: 
     };
     let ctx = tools::Ctx { win, app, offline: false };
     cx.spawn(async move |cx| {
-        loop {
-            let Some(req) = server.try_next() else {
-                let tick = std::time::Duration::from_millis(if allowed() { 25 } else { 250 });
-                cx.background_executor().timer(tick).await;
-                continue;
-            };
+        while let Some(req) = server.next().await {
             phoenix_api::rest::guard::mark_automation_action();
             let plan = cx.update(|cx| tools::plan(&ctx, &req.tool, &req.args, cx));
             match plan {
