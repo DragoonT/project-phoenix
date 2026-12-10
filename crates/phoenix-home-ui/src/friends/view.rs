@@ -850,7 +850,7 @@ fn add_friend<H: FriendsHost>(app: &H, window: &Window, cx: &mut Context<H>) -> 
                     ),
                 ),
         );
-    let explore_label: SharedString = phoenix_i18n::t!("friends.explore_discovery").into();
+    let explore_label: SharedString = phoenix_i18n::t!("friends.explore_discovery");
     let explore_w = {
         let mut font = window.text_style().font();
         font.weight = FontWeight::MEDIUM;
