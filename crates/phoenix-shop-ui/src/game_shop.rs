@@ -500,6 +500,7 @@ fn card(front: &Storefront, sku: u64, variant: Variant, w: f32, n: usize) -> Opt
     let hair = phoenix_ui_kit::viewport::hairline_css();
     let btn_h = 38. + hair * 2.;
     let dark = !phoenix_theme::is_light();
+    let wished = crate::page::wished(sku).is_some();
     let tag = move |part: &'static str| move || format!("game-shop-card-{n}{part}");
     let text = |t: SharedString, weight: FontWeight| div().min_w_0().truncate().text_size(z(16.)).line_height(z(20.)).font_weight(weight).text_color(tk(idx::TEXT_OVERLAY_LIGHT)).child(t);
     Some(
@@ -565,9 +566,8 @@ fn card(front: &Storefront, sku: u64, variant: Variant, w: f32, n: usize) -> Opt
                             .flex()
                             .items_center()
                             .justify_center()
-                            .opacity(0.)
-                            .group_hover(group.clone(), |s| s.opacity(1.))
-                            .child(glyph("heart", 20., tk(idx::ICON_STRONG))),
+                            .when(!wished, |d| d.opacity(0.).group_hover(group.clone(), |s| s.opacity(1.)))
+                            .child(if wished { glyph("heart", 20., gpui::rgb(crate::model::WISH_PINK).into()) } else { glyph("heart-outline", 20., tk(idx::ICON_STRONG)) }),
                     ),
             )
             .child(
