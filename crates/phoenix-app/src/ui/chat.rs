@@ -157,8 +157,6 @@ pub fn render(app: &PhoenixApp, window: &mut Window, cx: &mut Context<PhoenixApp
                             Some(r) => r.composer(),
                             None => composer::render(app, window, cx),
                         })
-                        .children(crate::ui::join_flow::nsfw_gate(app, cx))
-                        .children(crate::ui::join_flow::spoiler_gate(app, cx))
                         .children(panels::drop_overlay(app, file_drop::Zone::Chat, app.sel.channel, cx))
                         .children(crate::ui::forum::render(app, cx))
                         .children(crate::ui::join_flow::nsfw_gate(app, cx))
