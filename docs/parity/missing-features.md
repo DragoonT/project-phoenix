@@ -44,6 +44,8 @@ Legend: ✅ added and checked, ❌ still missing.
 | 17 | View Main Profile / View Per-server Profile | full profile overflow menu of someone with a server profile | ❌ | Phoenix merges the server and main profile into one record, so showing the main one alone needs a second profile fetch |
 | 18 | Share Profile | profile overflow menu | ❌ | behind an experiment in the client, opens a share sheet; rarely seen |
 | 19 | Ring / Stop Ringing a call participant | DM call tiles | ❌ | call writes are blocked for test builds, so it cannot be verified safely |
+| 20 | Replace Emoji / Remove Emoji on a poll answer | Create a Poll modal, clicking an answer emoji that is already set | ✅ | the button opens the same two item menu as the client instead of going straight to the picker |
+| 21 | Clear Channel Status | voice channel menu, for members with Manage Channels when they are not in the channel and a status is set | ✅ | same conditions as the client; sends an empty status through the guarded voice status write |
 
 ## Already present (checked, nothing to do)
 

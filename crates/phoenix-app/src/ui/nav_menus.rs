@@ -110,6 +110,14 @@ impl NavBuildHost for PhoenixApp {
         cx.notify();
     }
 
+    fn voice_status_set(&self, channel: Id) -> bool {
+        crate::voice::start_time::status(channel.0).is_some_and(|s| !s.trim().is_empty())
+    }
+
+    fn clear_voice_status(&mut self, channel: Id, cx: &mut Context<Self>) {
+        self.clear_voice_channel_status(channel, cx);
+    }
+
     fn guild_tag_chip(&self, guild: Id) -> Option<AnyElement> {
         let (tag, badge) = crate::ui::modals::guild_tag::tag_of(self, guild)?;
         let chip = crate::ui::modals::guild_tag::chip(guild, &tag, badge.as_deref(), &crate::ui::modals::guild_tag::MENU_CHIP);

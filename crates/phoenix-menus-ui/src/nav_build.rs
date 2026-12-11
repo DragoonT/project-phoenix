@@ -26,6 +26,8 @@ pub trait NavBuildHost: NavMenusHost + MenusHost + UiSlices + FavoritesHost {
     fn has_entrance_sound(&self, channel: Id) -> bool;
     fn spoiler_revealed(&self, channel: Id) -> bool;
     fn rehide_spoiler(&mut self, channel: Id, cx: &mut Context<Self>);
+    fn voice_status_set(&self, channel: Id) -> bool;
+    fn clear_voice_status(&mut self, channel: Id, cx: &mut Context<Self>);
     fn guild_tag_chip(&self, guild: Id) -> Option<AnyElement>;
     fn server_settings_visible(&self, guild: Id, key: &str) -> bool;
     fn server_settings_section(&self, key: &str) -> usize;
@@ -312,6 +314,8 @@ fn channel_items<H: NavBuildHost>(app: &H, e: &Entity<H>, id: Id, dev: bool, ite
             }
             if app.voice_channel() == Some(id) {
                 items.push(act(e, t!("menu.set_voice_status"), move |a, _, cx| a.open_voice_status(id, cx)));
+            } else if manage && app.voice_status_set(id) {
+                items.push(act(e, t!("menu.clear_voice_status"), move |a, _, cx| a.clear_voice_status(id, cx)));
             }
             let hidden = app.voice_names_hidden(id);
             let e2 = e.clone();
