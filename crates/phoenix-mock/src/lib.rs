@@ -74,6 +74,7 @@ struct Inner {
     sink: Option<EventSink>,
     next_id: u64,
     last_live: u64,
+    reminders: Vec<(Id, Id)>,
     history: HashMap<Id, Vec<Message>>,
     users: Vec<User>,
     guilds: Vec<Guild>,
@@ -393,6 +394,7 @@ impl MockBackend {
                 sink: None,
                 next_id: 10_000_000,
                 last_live: 0,
+                reminders: Vec::new(),
                 history: HashMap::new(),
                 users,
                 guilds,
@@ -2020,6 +2022,19 @@ impl Backend for MockBackend {
                 }
             }
         }
+        match &req {
+            phoenix_backend::types::actions::ActionRequest::Remind { channel, msg, .. } => {
+                let mut i = self.inner.lock().unwrap();
+                i.reminders.retain(|&(_, m)| m != *msg);
+                i.reminders.push((*channel, *msg));
+            }
+            phoenix_backend::types::actions::ActionRequest::Reminders => {
+                let i = self.inner.lock().unwrap();
+                let msgs = i.reminders.iter().filter_map(|(c, m)| i.history.get(c).and_then(|h| h.iter().find(|x| x.id == *m)).cloned()).collect();
+                return Box::pin(async move { Ok(phoenix_backend::types::actions::ActionReply::Messages(msgs)) });
+            }
+            _ => {}
+        }
         if let phoenix_backend::types::actions::ActionRequest::Forward { from, msg, guild, to, comment } = &req {
             let mut created = Vec::new();
             let mut i = self.inner.lock().unwrap();
@@ -2268,6 +2283,9 @@ impl Backend for MockBackend {
             ParityRequest::SetSaved { channel, message, saved } => {
                 let Ok(mut i) = self.inner.lock() else { return Box::pin(async { Err(BackendError("poisoned".into())) }) };
                 i.saved.retain(|&(_, m)| m != message);
+                if !saved {
+                    i.reminders.retain(|&(_, m)| m != message);
+                }
                 if saved {
                     i.saved.insert(0, (channel, message));
                 }
