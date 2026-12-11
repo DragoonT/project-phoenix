@@ -763,7 +763,7 @@ fn suppress_wrap<H: ChatViewHost>(entity: &Entity<H>, channel: Id, id: Id, index
         .child(el)
         .child(
             div()
-                .id(("embed-suppress", id.0 as usize * 64 + index))
+                .id(("embed-suppress", (id.0 as usize).wrapping_mul(64).wrapping_add(index)))
                 .absolute()
                 .top(z(4.))
                 .right(z(-28.))
