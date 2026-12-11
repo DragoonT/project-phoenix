@@ -13,7 +13,7 @@ use crate::header::ChatHeaderHost;
 use crate::invite_embed::InviteHost;
 use crate::history::ChannelMessages;
 use crate::message_bits::{edited_marker, time_tooltip};
-use crate::row::{compact_header_measured, compact_header_overflow, compact_header_probe, dated_divider, day_divider, flash_overlay, indent_rich_cached, msg_avatar, msg_left, new_member_badge, role_icon, row_wrapper, server_tag_chip};
+use crate::row::{compact_header_measured, compact_header_overflow, compact_header_probe, dated_divider, day_divider, flash_overlay, indent_rich_cached, msg_avatar, msg_left, new_member_badge, role_icon, row_wrapper, server_tag_chip, silent_badge};
 use crate::state::ChatState;
 use crate::{safety_notice, selection, tk};
 
@@ -492,6 +492,7 @@ pub fn message<H: ChatViewHost>(
             .when(app.chat().flash == Some(id), |d| d.child(flash_overlay(id)))
         });
 
+    let silent = msg.flags & phoenix_model::SUPPRESS_NOTIFICATIONS != 0;
     let body = if compact {
         base.pl(fz(80.))
             .py(fz(2.))
@@ -547,6 +548,7 @@ pub fn message<H: ChatViewHost>(
                     .when(app.mv_is_new_member(msg.author), |d| d.child(new_member_badge(msg.id)))
                     .when(is_bot, |d| d.child(H::mv_bot_tag(author)))
                     .when(app.mv_is_op(msg.channel, msg.author), |d| d.child(H::mv_op_tag()))
+                    .when(silent, |d| d.child(silent_badge(id)))
                     .child(compact_header_probe(id)),
             )
             .child(content)
@@ -629,7 +631,8 @@ pub fn message<H: ChatViewHost>(
                                     gpui::Font { family: H::mv_ui_font().into(), weight: FontWeight::MEDIUM, ..Default::default() },
                                     tk(idx::CHAT_TEXT_MUTED),
                                 )),
-                        ),
+                        )
+                        .when(silent, |d| d.child(silent_badge(id))),
                 )
             })
             .when(!r.group_start, |d| {

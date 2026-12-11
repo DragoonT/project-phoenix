@@ -31,6 +31,7 @@ pub mod slash;
 pub mod voice_flags;
 pub mod voice_start_time;
 pub mod sidebar_rules;
+pub mod silent;
 
 pub mod types {
     pub mod account;

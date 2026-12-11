@@ -324,6 +324,7 @@ impl ThreadInfo {
 }
 
 pub const SUPPRESS_EMBEDS: u64 = 1 << 2;
+pub const SUPPRESS_NOTIFICATIONS: u64 = 1 << 12;
 
 #[derive(Clone, Debug, Default)]
 pub struct Message {

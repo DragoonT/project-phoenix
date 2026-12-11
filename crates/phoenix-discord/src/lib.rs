@@ -1469,6 +1469,9 @@ impl Backend for DiscordBackend {
                 msg.content.clear();
                 msg.flags = Some(phoenix_api::rest::uploads::FLAG_IS_COMPONENTS_V2);
             }
+            if phoenix_backend::silent::is_marked(nonce) {
+                msg.flags = Some(msg.flags.unwrap_or(0) | phoenix_model::SUPPRESS_NOTIFICATIONS);
+            }
             let attachments = if files.is_empty() {
                 Vec::new()
             } else {

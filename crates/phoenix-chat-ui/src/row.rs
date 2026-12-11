@@ -186,6 +186,16 @@ pub fn new_member_badge(id: Id) -> gpui::Stateful<gpui::Div> {
         .tip(phoenix_i18n::t!("chat.new_member"))
 }
 
+pub fn silent_badge(id: Id) -> gpui::Stateful<gpui::Div> {
+    div()
+        .id(("silent-message", id.0))
+        .flex_none()
+        .size(z(16.))
+        .ml(z(4.))
+        .child(gpui::svg().path(phoenix_theme::icons::path("bell-z")).size_full().text_color(tk(idx::TEXT_MUTED)))
+        .tip(phoenix_i18n::t!("chat.silent_message"))
+}
+
 pub fn row_wrapper() -> gpui::Div {
     div().w_full().flex().flex_col()
 }

@@ -221,6 +221,7 @@ pub fn svg(path: &str) -> Option<&'static str> {
         "icons/ribbon.svg" => s!(r#"<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>"#),
         "icons/orbs.svg" => s!(r#"<circle cx="12" cy="12" r="9"/><path d="M12 6l4 6-4 6-4-6z"/>"#),
         "icons/user-circle.svg" => s!(r#"<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.5"/><path d="M6 18.5a8 6 0 0 1 12 0"/>"#),
+        "icons/bell-z.svg" => s!(r#"<path d="M6 16v-5a6 6 0 0 1 8-5.7M18 11v5l2 2H4l2-2M10 21h4"/><path d="M16 2h5l-5 6h5"/>"#),
         "icons/bell-slash.svg" => s!(r#"<path d="M6 16V11a6 6 0 0 1 9.5-4.9M18 11v5l2 2H6M10 21h4M3 3l18 18"/>"#),
         "icons/forum/book-check.svg" => s!(r#"<path d="M5 4a2 2 0 0 1 2-2h12v16H7a2 2 0 0 0-2 2zM5 20a2 2 0 0 0 2 2h12v-4M9 9l2 2 4-4"/>"#),
         "icons/settings/puzzle.svg" => s!(r#"<path d="M5 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4H5z"/>"#),

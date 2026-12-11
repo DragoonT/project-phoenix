@@ -188,6 +188,7 @@ pub const MAP: &[(&str, &[&str])] = &[
     ("orbs", &["OrbsIcon"]),
     ("user-circle", &["UserCircleIcon"]),
     ("bell-slash", &["BellSlashIcon"]),
+    ("bell-z", &["BellZIcon"]),
     ("camera", &["CameraIcon"]),
     ("call/camera-off", &["VideoSlashIcon"]),
     ("call/popout", &["WindowLaunchIcon"]),

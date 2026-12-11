@@ -1874,10 +1874,14 @@ impl Backend for MockBackend {
             let mut m = fut.await?;
             m.attachments = atts;
             m.nonce = Some(nonce);
+            if phoenix_backend::silent::is_marked(nonce) {
+                m.flags |= phoenix_model::SUPPRESS_NOTIFICATIONS;
+            }
             if let Ok(mut i) = inner.lock()
                 && let Some(h) = i.history.get_mut(&channel).and_then(|h| h.iter_mut().find(|x| x.id == m.id))
             {
                 h.attachments = m.attachments.clone();
+                h.flags = m.flags;
             }
             Ok(m)
         })

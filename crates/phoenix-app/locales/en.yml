@@ -6690,3 +6690,4 @@ notif.spoiler_attachments: "Sent a message with attachments in a spoiler channel
 poll.emoji_replace: "Replace Emoji"
 poll.emoji_remove: "Remove Emoji"
 menu.clear_voice_status: "Clear Channel Status"
+chat.silent_message: "This is a @silent message."
