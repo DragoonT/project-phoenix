@@ -272,3 +272,29 @@ Details and numbers: `docs/optimization/2026-12-10-release-cpu.md`.
 What is left of the UI cost per event is the redraw itself (about 8,000
 allocations for a full window redraw in the bench), which belongs to the
 frame time work.
+
+## Scrolling and frame time (10/12 night)
+
+Details, method and pixel checks: `docs/optimization/2026-12-10-scroll.md`. GPUI side:
+`docs/gpui-patches.md` sections 30 and 31.
+
+Dev build of `frames 2000`, cached scenarios (the realistic ones: only what changed is drawn
+again), before the night → after the three batches:
+
+| Scenario | CPU ms / frame | Allocations / frame |
+|---|---|---|
+| `scroll_chat_wheel_cached` | 36.1 → 13 to 19 | 11 681 → about 4 770 |
+| `scroll_members_cached` | 23.0 → 13.0 | 8 042 → 3 820 |
+| `scroll_channels_cached` | 20.2 → about 11 | 7 068 → about 3 400 |
+| `scroll_rail_cached` | 6.9 → 5.5 | 2 293 → 1 722 |
+
+What changed: nested cached views are replayed when clean, the chat rows, the channel header,
+the composer, the user panel and the title bar are their own cached regions, cached views can
+take their height from their content (`cached_fit`), list heights are read in one pass, glyph
+raster bounds are bounded, and the channel list scroll no longer redraws the whole app.
+
+Left: every visible row of the list being scrolled is still rebuilt each frame (40 to 50 % of a
+scroll frame). Replaying rows at a new offset would need GPUI to move primitives, hitboxes and
+the bounds captured by listeners, and hover would need per-row views notified with the
+messages region. Glyph tiles in the sprite atlas are never freed; freeing them safely needs the
+tiles replayed by cached views to count as used.
