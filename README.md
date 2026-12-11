@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **Discord Phoenix is no longer actively maintained.**
+> Discord released its own official native desktop client this month, so I'm no longer working on this project.
+> Pull requests are still welcome and will be reviewed. The code stays here and free to use, in case it helps someone.
+
 <p align="center">
   <img src="packaging/icons/discord-phoenix.png" width="128" height="128" alt="Discord Phoenix icon">
 </p>
