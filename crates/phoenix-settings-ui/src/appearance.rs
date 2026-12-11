@@ -136,7 +136,7 @@ fn app_icon_tile(i: usize, url: String) -> gpui::Stateful<Div> {
 
 pub fn theme_banner<H: SettingsHost>(_: &H, _: &mut Context<H>) -> AnyElement {
     div()
-        .mt(z(30.))
+        .mt(z(phoenix_theme::space::md() + phoenix_theme::space::xs()))
         .min_h(z(104.))
         .flex()
         .items_center()
@@ -165,7 +165,7 @@ pub fn limited_theme<H: SettingsHost>(app: &H, cx: &mut Context<H>) -> AnyElemen
     let end = if app.backend().premium_tier2() { LIMITED_THEME_END_NITRO } else { LIMITED_THEME_END_ALL };
     let left = limited_time_left(chrono::Utc::now().timestamp_millis(), end).map(time_left_label);
     div()
-        .mt(z(39.))
+        .mt(z(phoenix_theme::space::md() + phoenix_theme::space::xs()))
         .flex()
         .flex_col()
         .gap(z(4.))
@@ -349,7 +349,7 @@ pub fn nitro_themes<H: SettingsHost>(app: &H, cx: &mut Context<H>) -> AnyElement
     div()
         .flex()
         .flex_col()
-        .pt(z(30.))
+        .pt(z(phoenix_theme::space::md() + phoenix_theme::space::xs()))
         .child(
             div()
                 .flex()
