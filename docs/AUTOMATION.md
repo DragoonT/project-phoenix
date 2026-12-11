@@ -18,6 +18,8 @@ There are two pieces:
 
 One offscreen instance runs as a user service and is restarted by the integrator after every merge, so it always runs the latest `int-bin/automation_host`. Agents use it instead of launching `real_shots`, `views` or `screenshot` renders, which each cost a full process and a lot of memory.
 
+The host runs on GPUI's test dispatcher, whose clock only moves when told to. It advances that clock by the real elapsed time before every settle, so timers (submenu hover delays, toasts, deferred selections, typing indicators) fire as they do in the windowed client.
+
 ```sh
 cp scripts/automation/phoenix-automation.service ~/.config/systemd/user/
 systemctl --user daemon-reload

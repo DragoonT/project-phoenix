@@ -48,8 +48,19 @@ mod imp {
         Duration::from_secs(std::env::var("PHX_QA_IDLE").ok().and_then(|v| v.parse().ok()).unwrap_or(600))
     }
 
+    thread_local! {
+        static CLOCK: std::cell::Cell<Option<std::time::Instant>> = const { std::cell::Cell::new(None) };
+    }
+
+    fn sync_clock(cx: &HeadlessAppContext) {
+        let now = std::time::Instant::now();
+        let prev = CLOCK.with(|c| c.replace(Some(now))).unwrap_or(now);
+        cx.advance_clock(now - prev);
+    }
+
     fn settle(cx: &mut HeadlessAppContext, budget: Duration) {
         let t0 = std::time::Instant::now();
+        sync_clock(cx);
         cx.run_until_parked();
         while cx.background_executor().tick() && t0.elapsed() < budget {}
     }
@@ -195,6 +206,7 @@ mod imp {
                     return Ok(());
                 }
                 std::thread::sleep(Duration::from_millis(15));
+                sync_clock(&cx);
                 cx.run_until_parked();
                 continue;
             };
