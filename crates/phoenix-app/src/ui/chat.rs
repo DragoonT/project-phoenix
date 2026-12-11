@@ -160,7 +160,9 @@ pub fn render(app: &PhoenixApp, window: &mut Window, cx: &mut Context<PhoenixApp
                         .children(crate::ui::join_flow::nsfw_gate(app, cx))
                         .children(crate::ui::join_flow::spoiler_gate(app, cx))
                         .children(panels::drop_overlay(app, file_drop::Zone::Chat, app.sel.channel, cx))
-                        .children(crate::ui::forum::render(app, cx)),
+                        .children(crate::ui::forum::render(app, cx))
+                        .children(crate::ui::join_flow::nsfw_gate(app, cx))
+                        .children(crate::ui::join_flow::spoiler_gate(app, cx)),
                 )
                 .when(search_results && !has_split, |d| d.child(div().flex_none().w(search_width)))
                 .when(show_members && !search_results, |d| match app.regions.as_ref() {

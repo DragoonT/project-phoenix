@@ -166,11 +166,14 @@ pub fn full_size_avatar(url: &str) -> String {
 }
 
 pub fn view_avatar(i: &Info) -> Option<impl Fn(&gpui::ClickEvent, &mut Window, &mut gpui::App) + 'static> {
-    let url = i.user.as_deref().and_then(|u| match &u.avatar {
-        ImageRef::Url(url) => Some(url.clone()),
-        ImageRef::Default(_) => None,
-    })?;
-    let name = i.display.clone();
+    avatar_viewer(i.user.as_deref()?, i.display.clone())
+}
+
+pub fn avatar_viewer(user: &phoenix_model::User, name: SharedString) -> Option<impl Fn(&gpui::ClickEvent, &mut Window, &mut gpui::App) + 'static> {
+    let url = match &user.avatar {
+        ImageRef::Url(url) => url.clone(),
+        ImageRef::Default(_) => return None,
+    };
     Some(move |_: &gpui::ClickEvent, _: &mut Window, cx: &mut gpui::App| {
         cx.stop_propagation();
         let full = SharedString::from(full_size_avatar(&url));

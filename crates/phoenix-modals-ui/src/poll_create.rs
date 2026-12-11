@@ -104,7 +104,7 @@ fn emoji_menu<H: PollHost>(at: (usize, gpui::Point<gpui::Pixels>), cx: &mut Cont
     let replace = cx.entity();
     let remove = cx.entity();
     let close = cx.entity();
-    context_menu::render_anchored(
+    context_menu::render_anchored_at(
         pos,
         gpui::Anchor::TopLeft,
         vec![
@@ -121,6 +121,7 @@ fn emoji_menu<H: PollHost>(at: (usize, gpui::Point<gpui::Pixels>), cx: &mut Cont
             update(|s| s.emoji_menu = None);
             close.update(cx, |_, cx| cx.notify());
         }),
+        40,
     )
 }
 
