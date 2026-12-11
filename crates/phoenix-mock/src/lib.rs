@@ -2319,7 +2319,7 @@ impl Backend for MockBackend {
                 let m = Message { id: i.live_id(), channel, author: ME, timestamp: now(), ..Default::default() };
                 i.history.entry(channel).or_default().push(m.clone());
                 drop(i);
-                let answers = answers.into_iter().enumerate().map(|(n, (text, _))| PollAnswer { id: n as u32 + 1, text, emoji: None, count: 0, me: false }).collect();
+                let answers = answers.into_iter().enumerate().map(|(n, (text, emoji))| PollAnswer { id: n as u32 + 1, text, emoji: emoji.map(|(id, name)| store::Emoji { name, id: id.map(|i| i.0), animated: false }), count: 0, me: false }).collect();
                 let poll = PollView { question, answers, multi, expiry: Some(now() + i64::from(hours) * 3600), finalized: false };
                 store::insert(m.id, Parts { app: Id(0), flags: 0, components: vec![], poll: Some(poll) });
                 let out = m.clone();

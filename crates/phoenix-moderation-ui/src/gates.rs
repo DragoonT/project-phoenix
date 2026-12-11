@@ -58,6 +58,7 @@ impl RenderOnce for NsfwGate {
             .id(if spoiler { "spoiler-channel-gate" } else { "nsfw-age-gate" })
             .absolute()
             .inset_0()
+            .occlude()
             .bg(c(Palette::BG_PRIMARY))
             .flex()
             .flex_col()

@@ -136,8 +136,6 @@ pub fn render(app: &PhoenixApp, window: &mut Window, cx: &mut Context<PhoenixApp
                         .children(thread_banner::render(app, cx))
                         .children(crate::ui::join_flow::verification_banner(app, cx))
                         .children(phoenix_chat_ui::header::discovery_notice(app, cx))
-                        .children(crate::ui::join_flow::nsfw_gate(app, cx))
-                        .children(crate::ui::join_flow::spoiler_gate(app, cx))
                         .child(
                             crate::ui::a11y::named(div().id("chat-messages"), gpui::Role::List, || crate::t!("a11y.messages_in", name = a11y_channel()))
                                 .flex_1()
@@ -159,6 +157,8 @@ pub fn render(app: &PhoenixApp, window: &mut Window, cx: &mut Context<PhoenixApp
                             Some(r) => r.composer(),
                             None => composer::render(app, window, cx),
                         })
+                        .children(crate::ui::join_flow::nsfw_gate(app, cx))
+                        .children(crate::ui::join_flow::spoiler_gate(app, cx))
                         .children(panels::drop_overlay(app, file_drop::Zone::Chat, app.sel.channel, cx))
                         .children(crate::ui::forum::render(app, cx)),
                 )
