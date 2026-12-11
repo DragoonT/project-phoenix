@@ -115,12 +115,7 @@ impl PhoenixApp {
 
     pub fn message_user(&mut self, user: Id, cx: &mut Context<Self>) {
         self.people.close_overlays();
-        let fut = self.backend.open_dm(user);
-        cx.spawn(async move |this, cx| {
-            let Ok(ch) = fut.await else { return };
-            let _ = this.update(cx, |a, cx| a.select_channel(ch, cx));
-        })
-        .detach();
+        self.open_dm_with(user, cx);
         cx.notify();
     }
 }
