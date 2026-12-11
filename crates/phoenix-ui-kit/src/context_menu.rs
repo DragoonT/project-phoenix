@@ -1019,6 +1019,47 @@ mod tests {
         reset_state();
     }
 
+    struct HoverMenu;
+
+    impl gpui::Render for HoverMenu {
+        fn render(&mut self, _: &mut Window, _: &mut gpui::Context<Self>) -> impl IntoElement {
+            let leaf = || MenuItem::action("Leaf", None, |_, _, _| {});
+            let items = vec![
+                MenuItem::submenu("First", vec![leaf(), leaf()]),
+                MenuItem::action("Plain", None, |_, _, _| {}),
+                MenuItem::submenu("Second", vec![leaf(), leaf()]),
+            ];
+            div().size_full().child(render(gpui::point(gpui::px(40.), gpui::px(40.)), items, Rc::new(|_, _| {})))
+        }
+    }
+
+    #[gpui::test]
+    fn hovering_another_root_item_switches_the_open_submenu(cx: &mut gpui::TestAppContext) {
+        crate::tag::set_enabled(|| true);
+        reset_state();
+        let (_, cx) = cx.add_window_view(|_, _| HoverMenu);
+        let center = |cx: &mut gpui::VisualTestContext, id: &str| {
+            crate::tag::clear();
+            cx.update(|w, _| w.refresh());
+            cx.run_until_parked();
+            crate::tag::nodes().into_iter().rev().find(|n| n.id == id).map(|n| n.bounds.center()).unwrap_or_else(|| panic!("no {id}"))
+        };
+        let first = center(cx, "menu-item-menu-sub-0");
+        cx.simulate_mouse_move(first, None, gpui::Modifiers::default());
+        assert_eq!(OPEN_SUB.with(std::cell::Cell::get), Some(0));
+        let second = center(cx, "menu-item-menu-sub-2");
+        cx.simulate_mouse_move(second, None, gpui::Modifiers::default());
+        cx.executor().advance_clock(std::time::Duration::from_millis(400));
+        cx.run_until_parked();
+        assert_eq!(OPEN_SUB.with(std::cell::Cell::get), Some(2));
+        let plain = center(cx, "menu-item-menu-item-1");
+        cx.simulate_mouse_move(plain, None, gpui::Modifiers::default());
+        cx.executor().advance_clock(std::time::Duration::from_millis(400));
+        cx.run_until_parked();
+        assert_eq!(OPEN_SUB.with(std::cell::Cell::get), None);
+        reset_state();
+    }
+
     #[gpui::test]
     fn switching_submenus_back_and_forth_does_not_reset_the_flip_cap(cx: &mut gpui::TestAppContext) {
         let window = cx.add_window(|_, _| TestMenu);
