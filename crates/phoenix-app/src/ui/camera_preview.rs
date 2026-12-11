@@ -41,9 +41,6 @@ fn turn_on(app: &mut PhoenixApp, cx: &mut Context<PhoenixApp>) {
 }
 
 pub fn render(app: &PhoenixApp, cx: &mut Context<PhoenixApp>) -> AnyElement {
-    if let Some(f) = crate::voice::call::take_video_test_failure() {
-        crate::ui::voice_panel::media_failure_modal(&f, false);
-    }
     let running = crate::voice::call::video_test_running();
     let frame = running.then(crate::voice::call::video_test_frame).flatten();
     let image = crate::ui::call_view::mirrored_image(frame);
