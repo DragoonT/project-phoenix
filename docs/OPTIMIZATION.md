@@ -298,3 +298,27 @@ scroll frame). Replaying rows at a new offset would need GPUI to move primitives
 the bounds captured by listeners, and hover would need per-row views notified with the
 messages region. Glyph tiles in the sprite atlas are never freed; freeing them safely needs the
 tiles replayed by cached views to count as used.
+## Only what is on screen stays in memory (10/12 and 11/12)
+
+Details, inventory and method: `docs/optimization/2026-12-10-ram-visible.md`.
+
+Dev `real_shots` soak on the real account, read only: 30 channel
+switches, then one minute idle, jemalloc heap profile at the end. Before is
+main at 16:31 on 10/12 (no change of this series), after is main with the
+first two batches.
+
+| Item | Before | After |
+|---|---|---|
+| RSS after 30 switches | 591 MB | 571 MB |
+| RSS after one minute idle | 584 MB | 560 MB |
+| Live heap after 30 switches | 194 MB | 186 MB |
+| Channels with history kept by the app | 32 (610 messages) | 2 (2 messages) |
+| Nameplate masks | 14.9 MiB | 2.1 MiB |
+| serde_json trees (lottie icons and the rest) | 15.6 MiB | 8.6 MiB |
+| Copies of messages in backend pages | 5.8 MiB | 0 |
+| REST requests on hover | one page per hovered server or channel | 0 |
+
+Taffy and the GPUI element arena grew by 27 MiB between the two builds
+of main; that comes from GPUI changes merged in between, not from this
+series, and hides part of the gain in the RSS line.
+

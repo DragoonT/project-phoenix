@@ -68,6 +68,40 @@ request and no blank frame (fresh backend page, scroll position inside
 that page, nothing pending or local only). The channel left last stays
 whole, so going back and forth between two channels costs nothing.
 
+| Route list images through the image cache | avatars, icons and emojis laid out inside lists (member list, channel list, DMs, messages) skipped the chat image cache, because lists lay out their rows during prepaint and only layout and paint set the cache: they went to GPUI's global asset cache instead. Regions now set the cache during prepaint too, so these images are unloaded when off screen like the rest |
+
+## Measurements
+
+Dev `real_shots` soak, real account, read only: 30 channel switches then
+one minute idle, jemalloc heap profile of the live heap at the end.
+Before: main at 16:31 on 10/12. After: main with the first two batches
+(`7fc577ff4`).
+
+| | before | after |
+|---|---|---|
+| RSS, 30 switches | 591 MB | 571 MB |
+| RSS, one minute idle | 584 MB | 560 MB |
+| live heap, 30 switches | 194 MB | 186 MB |
+| channels kept by the app | 32, 610 messages | 2, 2 messages |
+| decoded chat images, open channel / others / packed | not measured | 8.7 / 5.1 / 20.3 MiB |
+
+Heap by category, live heap after the idle minute:
+
+| category | before | after |
+|---|---|---|
+| decoded images | 66.8 MiB | 61.4 MiB |
+| nameplate masks | 14.9 MiB | 2.1 MiB |
+| serde_json trees | 15.6 MiB | 8.6 MiB |
+| backend page copies | 5.8 MiB | 0 |
+| member list rows (gateway copies) | 1.6 MiB | 0 |
+| taffy | 10.4 MiB | 25.6 MiB |
+| GPUI element arena | 6.1 MiB | 18.3 MiB |
+
+Taffy and the arena are GPUI's and grew with changes merged between the
+two builds; they are not touched here. Most decoded images were not in
+the chat image cache at all (14 MiB there out of 61): that is what the
+list images change above goes after.
+
 ## Not done here
 
 - Member lists of guilds left while active: they stay subscribed until the
