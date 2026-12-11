@@ -516,11 +516,15 @@ impl MockBackend {
             .unwrap_or(120 + (rng.next() % 200) as usize);
         let mut ts = now() - n as i64 * 150 - 86_400;
         let mut out: Vec<Message> = Vec::with_capacity(n);
-        let mut author = Id(2);
+        let peer = (900..907).contains(&channel.0).then(|| Id(channel.0 - 898));
+        let mut author = peer.unwrap_or(Id(2));
         for i in 0..n {
             ts += (rng.next() % 300) as i64 + 5;
             if rng.next().is_multiple_of(3) {
-                author = rng.pick(&inner.users).id;
+                author = match peer {
+                    Some(p) => if rng.next().is_multiple_of(2) { ME } else { p },
+                    None => rng.pick(&inner.users).id,
+                };
             }
             inner.next_id += 1;
             let mut m = Message {
