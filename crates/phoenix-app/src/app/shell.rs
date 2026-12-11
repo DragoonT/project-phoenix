@@ -64,11 +64,17 @@ impl PhoenixApp {
         if let Some(sw) = self.switcher.as_ref() {
             v.push(ui::switcher::render(self, sw, cx).into_any_element());
         }
-        push(&mut v, ui::image_viewer::render(window, cx));
+        let viewer_on_profile = self.people.modal.is_some();
+        if !viewer_on_profile {
+            push(&mut v, ui::image_viewer::render(window, cx));
+        }
         push(&mut v, ui::autocomplete::render_for_edit(self, window, cx));
         push(&mut v, ui::pickers::render_overlays(self, window, cx));
         push(&mut v, ui::chat::app_launcher::render(self, window, cx));
         push(&mut v, ui::profile::overlays(self, window, cx));
+        if viewer_on_profile {
+            push(&mut v, ui::image_viewer::render(window, cx));
+        }
         push(&mut v, ui::tag_popout::render(self, window, cx));
         push(&mut v, ui::components::overlays(self, window, cx));
         push(&mut v, ui::voice_panel::overlays(self, window, cx));

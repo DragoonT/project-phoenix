@@ -256,7 +256,8 @@ impl AppHost for PhoenixApp {
     }
 
     fn remind_message(&mut self, channel: Id, msg: Id, due_unix: u64, cx: &mut Context<Self>) {
-        phoenix_actions::message::remind_message(self, channel, msg, due_unix, cx);
+        let found = phoenix_chat_ui::actions::ChatActionsHost::find_msg(self, channel, msg).cloned();
+        phoenix_actions::message::remind_message(self, channel, msg, due_unix, found, cx);
     }
 
     fn report_message(&mut self, channel: Id, msg: Id, cx: &mut Context<Self>) {
