@@ -913,7 +913,7 @@ fn demo_gifs() -> Vec<phoenix_backend::types::pickers::GifItem> {
     };
     DEMO_EMOJIS
         .iter()
-        .map(|(id, _)| item(format!("{}/emojis/{id}.gif?size=160", phoenix_api::models::CDN_BASE)))
+        .map(|(id, _)| item(format!("{}/emojis/{id}.webp?size=160&animated=true", phoenix_api::models::CDN_BASE)))
         .chain(NAMES.iter().filter(|p| p.avatar.1.starts_with("a_")).map(|p| item(p.avatar_url())))
         .collect()
 }
