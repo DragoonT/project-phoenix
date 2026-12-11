@@ -417,6 +417,7 @@ const SUB_MAX_H: f32 = 360.;
 
 thread_local! {
     static VIEW_H: std::cell::Cell<f32> = const { std::cell::Cell::new(700.) };
+    static VIEWPORT: std::cell::Cell<Option<gpui::Size<Pixels>>> = const { std::cell::Cell::new(None) };
     static HAIRLINE: std::cell::Cell<f32> = const { std::cell::Cell::new(1.) };
     static PLACED: std::cell::RefCell<std::collections::HashMap<&'static str, Placed>> = std::cell::RefCell::new(std::collections::HashMap::new());
     static FLIP_REFRESHES: std::cell::RefCell<Vec<(Option<usize>, u8)>> = const { std::cell::RefCell::new(Vec::new()) };
@@ -927,6 +928,7 @@ fn place_at(pos: Point<Pixels>, corner: gpui::Anchor, items: Vec<MenuItem>, dism
         |_, _, _| (),
         move |_, _, w, _| {
             VIEW_H.with(|v| v.set(f32::from(w.viewport_size().height) / f32::from(z(1.))));
+            VIEWPORT.with(|v| v.set(Some(w.viewport_size())));
             HAIRLINE.with(|h| h.set(1. / w.scale_factor().max(1.)));
             ACTIVE.with(|a| *a.borrow_mut() = Some((nav, pos, kd)));
             ACTIVE_VIEW.set(Some(w.current_view()));
@@ -936,27 +938,29 @@ fn place_at(pos: Point<Pixels>, corner: gpui::Anchor, items: Vec<MenuItem>, dism
     .size_0();
     let d1 = dismiss.clone();
     let d2 = dismiss.clone();
-    phoenix_media::lru::deferred_full(
-        div()
-            .id("context-menu-backdrop")
-            .absolute()
-            .top_0()
-            .left_0()
-            .size_full()
-            .occlude()
-            .on_mouse_down(MouseButton::Left, move |_, w, cx| d1(w, cx))
-            .on_mouse_down(MouseButton::Right, move |_, w, cx| d2(w, cx))
-            .child(keys)
-            .child(
-                anchored()
-                    .anchor(corner)
-                    .position(pos)
-                    .snap_to_window_with_margin(z(VIEWPORT_PAD))
-                    .child(panel("context-menu", items, dismiss).tag(|| "menu".into())),
-            ),
-    )
-    .with_priority(priority)
-    .into_any_element()
+    let viewport = VIEWPORT.with(|v| v.get());
+    let backdrop = div().id("context-menu-backdrop");
+    let backdrop = match viewport {
+        Some(vp) => backdrop.w(vp.width).h(vp.height),
+        None => backdrop.absolute().top_0().left_0().size_full(),
+    };
+    let backdrop = backdrop
+        .occlude()
+        .on_mouse_down(MouseButton::Left, move |_, w, cx| d1(w, cx))
+        .on_mouse_down(MouseButton::Right, move |_, w, cx| d2(w, cx))
+        .child(keys)
+        .child(
+            anchored()
+                .anchor(corner)
+                .position(pos)
+                .snap_to_window_with_margin(z(VIEWPORT_PAD))
+                .child(panel("context-menu", items, dismiss).tag(|| "menu".into())),
+        );
+    let layer = match viewport {
+        Some(_) => anchored().position(gpui::point(Pixels::ZERO, Pixels::ZERO)).child(backdrop).into_any_element(),
+        None => backdrop.into_any_element(),
+    };
+    phoenix_media::lru::deferred_full(layer).with_priority(priority).into_any_element()
 }
 
 #[cfg(test)]
@@ -1057,6 +1061,32 @@ mod tests {
         cx.executor().advance_clock(std::time::Duration::from_millis(400));
         cx.run_until_parked();
         assert_eq!(OPEN_SUB.with(std::cell::Cell::get), None);
+        reset_state();
+    }
+
+    thread_local! {
+        static NESTED_DISMISSED: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    }
+
+    struct NestedMenu;
+
+    impl gpui::Render for NestedMenu {
+        fn render(&mut self, _: &mut Window, _: &mut gpui::Context<Self>) -> impl IntoElement {
+            let items = vec![MenuItem::action("Plain", None, |_, _, _| {})];
+            let dismiss: Dismiss = Rc::new(|_, _| NESTED_DISMISSED.with(|d| d.set(true)));
+            div().size_full().child(div().relative().w(gpui::px(60.)).h(gpui::px(40.)).child(render(gpui::point(gpui::px(40.), gpui::px(40.)), items, dismiss)))
+        }
+    }
+
+    #[gpui::test]
+    fn a_menu_rendered_in_a_small_container_closes_on_a_click_anywhere_in_the_window(cx: &mut gpui::TestAppContext) {
+        reset_state();
+        NESTED_DISMISSED.with(|d| d.set(false));
+        let (_, cx) = cx.add_window_view(|_, _| NestedMenu);
+        cx.update(|w, _| w.refresh());
+        cx.run_until_parked();
+        cx.simulate_click(gpui::point(gpui::px(300.), gpui::px(300.)), gpui::Modifiers::default());
+        assert!(NESTED_DISMISSED.with(std::cell::Cell::get));
         reset_state();
     }
 
