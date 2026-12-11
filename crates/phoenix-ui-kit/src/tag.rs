@@ -27,6 +27,8 @@ pub struct Node {
     pub style: NodeStyle,
 }
 
+pub const LAYERS: &str = "root-layers";
+
 pub fn set_enabled(f: fn() -> bool) {
     let _ = ENABLED.set(f);
 }

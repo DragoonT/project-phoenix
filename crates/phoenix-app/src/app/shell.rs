@@ -57,6 +57,10 @@ impl PhoenixApp {
 
     pub(super) fn root_layers(&mut self, boot: Option<gpui::AnyElement>, window: &mut Window, cx: &mut Context<Self>) -> Vec<gpui::AnyElement> {
         let mut v = Vec::new();
+        if phoenix_ui_kit::tag::enabled() {
+            use phoenix_ui_kit::tag::Tag as _;
+            v.push(div().absolute().size_0().tag(|| phoenix_ui_kit::tag::LAYERS.into()).into_any_element());
+        }
         push(&mut v, ui::settings::render(self, window, cx));
         push(&mut v, ui::boost_layer::render(self, window, cx).map(|e| if crate::actions::with_modal(|m| m.is_some()) { gpui::deferred(e).with_priority(27).into_any_element() } else { e }));
         push(&mut v, ui::chat::panels::overlays(self, cx));

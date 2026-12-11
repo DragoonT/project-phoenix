@@ -105,9 +105,10 @@ pub fn tree<H: AutomationHost>(cx: &Ctx<H>, app: &mut App) -> Result<Vec<Element
     let side_thread = a.side_thread();
     let chat_view = out.iter().find(|e| e.id == "chat").map(|e| e.bounds);
     let mut extra = Vec::new();
-    for node in tagged.into_iter().rev() {
+    let layers = if covered { tagged.iter().rposition(|n| n.id == phoenix_ui_kit::tag::LAYERS).unwrap_or(0) } else { 0 };
+    for node in tagged.into_iter().skip(layers).rev() {
         let (id, b) = (node.id, scaled(node.bounds));
-        if !visible(&b) || !seen.insert(id.clone()) {
+        if !visible(&b) || !seen.insert(id.clone()) || id == phoenix_ui_kit::tag::LAYERS {
             continue;
         }
         if covered && is_main_nav(&id) {
