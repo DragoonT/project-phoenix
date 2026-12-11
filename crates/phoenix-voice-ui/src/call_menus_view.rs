@@ -113,6 +113,7 @@ fn refresh<H: CallMenusHost>(e: &gpui::Entity<H>, cx: &mut App) {
 fn more_items<H: CallMenusHost>(app: &H, channel: Id, cx: &mut Context<H>) -> Vec<MenuItem> {
     use MoreEntry as M;
     let e = cx.entity();
+    let app_me = app.me().id;
     let guild = app.channel(channel).and_then(|c| c.guild);
     if guild.is_none() {
         ensure_regions(app, cx);
@@ -142,9 +143,12 @@ fn more_items<H: CallMenusHost>(app: &H, channel: Id, cx: &mut Context<H>) -> Ve
                     })
                 }
                 M::ShowMyStream => {
-                    let on = !self_stream_hidden();
+                    let on = !self_stream_hidden(channel);
                     MenuItem::check(t!("call.show_my_stream"), on, move |_, _, cx: &mut App| {
-                        set_self_stream_hidden(on);
+                        set_self_stream_hidden(channel, on);
+                        if on && matches!(crate::call::focus(), crate::call::Focus::Tile(u, true) if u == app_me) {
+                            crate::call::set_focus(crate::call::Focus::Auto);
+                        }
                         refresh(&e, cx);
                     })
                 }

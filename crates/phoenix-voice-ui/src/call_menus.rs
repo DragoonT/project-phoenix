@@ -17,7 +17,7 @@ thread_local! {
     pub static NO_VIDEO_HIDDEN: RefCell<HashSet<u64>> = RefCell::new(HashSet::new());
     pub static TOASTS_OFF: RefCell<HashSet<u64>> = RefCell::new(HashSet::new());
     pub static SELF_VIDEO_HIDDEN: Cell<bool> = const { Cell::new(false) };
-    pub static SELF_STREAM_HIDDEN: Cell<bool> = const { Cell::new(false) };
+    pub static SELF_STREAM_HIDDEN: RefCell<HashSet<u64>> = RefCell::new(HashSet::new());
     pub static REGIONS: RefCell<Option<Vec<(gpui::SharedString, gpui::SharedString)>>> = const { RefCell::new(None) };
     pub static REGIONS_LOADING: Cell<bool> = const { Cell::new(false) };
 }
@@ -94,12 +94,19 @@ pub fn set_self_video_hidden(hidden: bool) {
     SELF_VIDEO_HIDDEN.with(|c| c.set(hidden));
 }
 
-pub fn self_stream_hidden() -> bool {
-    SELF_STREAM_HIDDEN.with(Cell::get)
+pub fn self_stream_hidden(channel: Id) -> bool {
+    SELF_STREAM_HIDDEN.with(|s| s.borrow().contains(&channel.0))
 }
 
-pub fn set_self_stream_hidden(hidden: bool) {
-    SELF_STREAM_HIDDEN.with(|c| c.set(hidden));
+pub fn set_self_stream_hidden(channel: Id, hidden: bool) {
+    SELF_STREAM_HIDDEN.with(|s| {
+        let mut s = s.borrow_mut();
+        if hidden {
+            s.insert(channel.0);
+        } else {
+            s.remove(&channel.0);
+        }
+    });
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]

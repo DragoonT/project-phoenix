@@ -8,6 +8,21 @@ use crate::app::PhoenixApp;
 use crate::model::{ChannelKind, Id, Presence};
 use crate::voice::VoiceStatus;
 
+fn voice_activities(channel: Option<Id>, guild: Option<Id>) -> Vec<(u64, Vec<u64>)> {
+    let (Some(channel), Some(guild)) = (channel, guild) else { return Vec::new() };
+    let mut out: Vec<(u64, Vec<u64>)> = phoenix_model::guild_live::get(guild.0)
+        .activities
+        .into_iter()
+        .filter(|(_, a)| a.channel == Some(channel.0) && !a.users.is_empty())
+        .map(|((_, app_id), mut a)| {
+            a.users.sort_unstable();
+            (app_id, a.users)
+        })
+        .collect();
+    out.sort_unstable();
+    out
+}
+
 impl DesktopHost for PhoenixApp {
     fn voice_view(&self) -> VoiceView {
         let app = self;
@@ -40,6 +55,7 @@ impl DesktopHost for PhoenixApp {
                 me: app.me.id,
                 incoming: app.parity.incoming_call.is_some(),
                 outgoing: false,
+                activities: voice_activities(channel, ch.and_then(|c| c.guild)),
             },
             dm_alone: ch.is_some_and(|x| x.guild.is_none()) && in_call.len() < 2,
             selected: app.sel.channel.map(|i| i.0),

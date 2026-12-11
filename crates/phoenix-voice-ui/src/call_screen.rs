@@ -306,7 +306,7 @@ fn popped_out<H: CallRoomHost>(cx: &mut Context<H>) -> gpui::Stateful<gpui::Div>
 fn call_tiles<H: CallRoomHost>(app: &H, ch_id: Id, users: &[Id]) -> Vec<Tile> {
     let mut tiles = Vec::new();
     let hide_no_video = crate::call_menus::no_video_hidden(ch_id);
-    let hide_own_stream = crate::call_menus::self_stream_hidden();
+    let hide_own_stream = crate::call_menus::self_stream_hidden(ch_id);
     let me = app.me().id;
     let mut keyed = Vec::new();
     for &u in users {

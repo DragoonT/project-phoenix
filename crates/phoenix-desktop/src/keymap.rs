@@ -190,6 +190,10 @@ pub fn history_step(back: bool) -> Option<Id> {
     with(|s| if back { s.history.back() } else { s.history.forward() })
 }
 
+pub fn history_can(back: bool) -> bool {
+    with(|s| if back { !s.history.past.is_empty() } else { !s.history.future.is_empty() })
+}
+
 pub fn last_guild() -> Option<Id> {
     with(|s| s.last_guild)
 }

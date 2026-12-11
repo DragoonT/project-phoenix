@@ -39,7 +39,7 @@ Legend: ✅ added and checked, ❌ still missing.
 | 12 | Spoiler channel gate | opening a channel flagged as a spoiler channel | ✅ | same screen as the age gate with the channel name, topic, Continue and Go Back; Re-hide Spoiler Channel in the channel menu; the demo flags #memes when `PHX_MOCK_SPOILER=1` |
 | 13 | Spoiler channel notifications | desktop notifications from a spoiler channel | ✅ | the body becomes "Sent a message / an image / a GIF / a video / a message with attachments in a spoiler channel" |
 | 14 | Unfocus This Person | call tile menu of the focused participant | ✅ | the entry flips to Unfocus and goes back to the grid |
-| 15 | Show My Screen Share | call "more" menu while you stream | ✅ | hides your own stream tile like the camera toggle; unit test on the menu layout |
+| 15 | Show My Screen Share | call "more" menu while you stream, and the menu of your own stream tile | ✅ | module 666328 `self-stream-hide` (`aol7iW`) sits in both menus; checked = !`isSelfStreamHidden(channel)`, kept per voice channel like the client; hiding removes your stream tile and unfocuses it if it was focused (`STREAM_UPDATE_SELF_HIDDEN`); unit test on the menu layout. The hide confirmation alert is not shown |
 | 16 | Duplicate Channel label | channel menu | ✅ | the 2026 client renamed Clone Channel; mapped to its string |
 | 17 | View Main Profile / View Per-server Profile | full profile overflow menu of someone with a server profile | ❌ | Phoenix merges the server and main profile into one record, so showing the main one alone needs a second profile fetch |
 | 18 | Share Profile | profile overflow menu | ❌ | behind an experiment in the client, opens a share sheet; rarely seen |

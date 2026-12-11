@@ -56,3 +56,5 @@ No search was run in the client and no `…/search/tabs` request was sent for th
 | Element | Client | Phoenix | State |
 |---|---|---|---|
 | group header of a hit in a thread | `SEARCH_MESSAGES_SUCCESS` carries `threads: body.threads ?? []` (classic reply) or `tab.threads` (tabs reply), chunk `fb74ed8e7dc14b59.js`; the channel store then knows archived threads too | `SearchResponse.threads` (lenient parse), `SearchPage.threads`, `search::adopt_threads` adds them to `app.channels`; a hit whose channel is still unknown gets one `GET /channels/{id}` (at most 5 per page); the header falls back to `nav.find_thread` | ✅ unit test `replies_keep_the_threads_of_their_hits`; was `# inconnu` before (QA 27/11) |
+
+- (11/12) Searches are kept per scope like the client's SearchStore (one search per guild, per DM, and one for the cross-DM search): leaving a channel parks the open search (`scope::Kept`, at most 16) and coming back restores the query, filters and results; a reply that lands while its search is parked updates it. Logout and account switch drop them (`scope::forget_all`). Test `search_scope_matches_guild_dm_and_cross_dm`.

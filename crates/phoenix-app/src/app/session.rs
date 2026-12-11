@@ -114,6 +114,7 @@ impl PhoenixApp {
 
     pub fn logout(&mut self, cx: &mut Context<Self>) {
         crate::ui::game_overlay::close(cx);
+        crate::ui::search::forget_all(cx);
         self.persist_chat_position();
         let fut = self.backend.logout();
         cx.spawn(async move |_, _| {
@@ -148,6 +149,7 @@ impl PhoenixApp {
             return;
         }
         crate::ui::game_overlay::close(cx);
+        crate::ui::search::forget_all(cx);
         self.persist_chat_position();
         let fut = self.backend.switch_account(id);
         cx.spawn(async move |this, cx| {

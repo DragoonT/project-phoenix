@@ -61,6 +61,8 @@ pub fn is_focused(window: &Window, cx: &App) -> bool {
         .is_some_and(|s| gpui::Focusable::focus_handle(s.input.read(cx), cx).is_focused(window))
 }
 
+static SEQ: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+
 pub fn close<H: AppHost>(app: &mut H, window: &mut Window, cx: &mut Context<H>) {
     if cx.has_global::<Search>() {
         cx.global_mut::<Search>().0 = None;
@@ -75,7 +77,7 @@ pub fn run<H: AppHost>(app: &mut H, req: SearchRequest, cx: &mut Context<H>) {
 
 fn run_attempt<H: AppHost>(app: &mut H, req: SearchRequest, attempts: u32, cx: &mut Context<H>) {
     let Some(s) = cx.global_mut::<Search>().0.as_mut() else { return };
-    s.seq += 1;
+    s.seq = SEQ.fetch_add(1, std::sync::atomic::Ordering::Relaxed);
     let seq = s.seq;
     s.loading = attempts == 0;
     s.error = None;
@@ -89,10 +91,8 @@ fn run_attempt<H: AppHost>(app: &mut H, req: SearchRequest, attempts: u32, cx: &
                 if let Ok(p) = &res {
                     app.adopt_search_threads(p, cx);
                 }
-                let s = cx.global_mut::<Search>().0.as_mut()?;
-                if s.seq != seq {
-                    return None;
-                }
+                let live = cx.global::<Search>().0.as_ref().is_some_and(|s| s.seq == seq);
+                let s = if live { cx.global_mut::<Search>().0.as_mut()? } else { crate::scope::kept_state_mut(cx, seq)? };
                 s.loading = false;
                 let mut retry = None;
                 match res {
