@@ -91,6 +91,13 @@ struct Inner {
     settings: phoenix_backend::types::synced::SyncedSettings,
 }
 
+impl Inner {
+    fn live_id(&mut self) -> Id {
+        self.next_id = (self.next_id + 1).max(forum_mock::snowflake(now()));
+        Id(self.next_id)
+    }
+}
+
 #[derive(Clone)]
 pub struct MockBackend {
     inner: Arc<Mutex<Inner>>,
@@ -424,9 +431,8 @@ impl MockBackend {
             let Ok(mut i) = inner.lock() else {
                 return Box::pin(async { Err(BackendError("poisoned".into())) });
             };
-            i.next_id += 1;
             let m = Message {
-                id: Id(i.next_id),
+                id: i.live_id(),
                 channel,
                 author: ME,
                 timestamp: now(),
@@ -446,12 +452,9 @@ impl MockBackend {
             let inner2 = self.inner.clone();
             let reply_to = msg.id;
             self.emit_later(Duration::from_millis(2600), move || {
-                let id = inner2.lock().map(|mut i| {
-                    i.next_id += 1;
-                    i.next_id
-                });
+                let id = inner2.lock().map(|mut i| i.live_id());
                 AppEvent::MessageCreate(Message {
-                    id: Id(id.unwrap_or(1)),
+                    id: id.unwrap_or(Id(1)),
                     channel,
                     author: Id(2),
                     timestamp: now(),
@@ -2303,8 +2306,7 @@ impl Backend for MockBackend {
             ParityRequest::CreatePoll { channel, question, answers, hours, multi } => {
                 use phoenix_discord::message_store::{self as store, Parts, PollAnswer, PollView};
                 let Ok(mut i) = self.inner.lock() else { return Box::pin(async { Err(BackendError("poisoned".into())) }) };
-                i.next_id += 1;
-                let m = Message { id: Id(i.next_id), channel, author: ME, timestamp: now(), ..Default::default() };
+                let m = Message { id: i.live_id(), channel, author: ME, timestamp: now(), ..Default::default() };
                 i.history.entry(channel).or_default().push(m.clone());
                 drop(i);
                 let answers = answers.into_iter().enumerate().map(|(n, (text, _))| PollAnswer { id: n as u32 + 1, text, emoji: None, count: 0, me: false }).collect();
