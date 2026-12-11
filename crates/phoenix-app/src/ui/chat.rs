@@ -63,6 +63,18 @@ pub(crate) use phoenix_chat_ui::tk;
 pub use phoenix_chat_ui::row::*;
 pub use phoenix_chat_ui::message_bits::{discovery_notice_text, edited_marker, edited_overlay, embed_player, format_time_tooltip, time_tooltip};
 
+const MIN_CHAT_W: f32 = 320.;
+
+static MEMBERS_FIT: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
+
+pub fn members_fit() -> bool {
+    MEMBERS_FIT.load(std::sync::atomic::Ordering::Relaxed)
+}
+
+fn members_fit_in(chat_w: gpui::Pixels) -> bool {
+    chat_w - z(crate::theme::m::member_list_w()) >= z(MIN_CHAT_W)
+}
+
 pub fn render(app: &PhoenixApp, window: &mut Window, cx: &mut Context<PhoenixApp>, in_voice_panel: bool) -> impl IntoElement {
     let entity = cx.entity();
     skeleton::set_window_height(f32::from(window.viewport_size().height));
@@ -81,6 +93,9 @@ pub fn render(app: &PhoenixApp, window: &mut Window, cx: &mut Context<PhoenixApp
     let mod_view = crate::ui::mod_view::render(app, window, cx);
     let search_width = crate::ui::search::results_width();
     let chat_w = crate::ui::search::chat_width(window);
+    let members_fit = members_fit_in(chat_w);
+    MEMBERS_FIT.store(members_fit, std::sync::atomic::Ordering::Relaxed);
+    let show_members = show_members && members_fit;
     let (thread_width, thread_floating) = phoenix_forum_ui::thread_resize::sidebar_layout(in_voice_panel, chat_w, crate::ui::thread_resize::saved());
     let thread_max = chat_w - z(THREAD_SIDEBAR_RESERVED_W);
     let thread_sidebar = if search_results {

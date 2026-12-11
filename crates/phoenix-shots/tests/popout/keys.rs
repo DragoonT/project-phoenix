@@ -108,6 +108,19 @@ fn escape_works_after_the_focused_field_goes_away(cx: &mut TestAppContext) {
 }
 
 #[gpui::test]
+fn escape_closes_the_shortcuts_modal_over_an_open_inbox(cx: &mut TestAppContext) {
+    let mut h = keyed(cx);
+    h.act(|a, _, cx| {
+        a.parity.inbox.open = false;
+        a.toggle_inbox(cx);
+    });
+    h.keys("ctrl-/");
+    assert!(phoenix_app::shortcuts::help_open());
+    h.keys("escape");
+    assert!(!phoenix_app::shortcuts::help_open(), "Esc closed the hidden inbox instead of the shortcuts modal");
+}
+
+#[gpui::test]
 fn shift_escape_only_acks_an_unread_server(cx: &mut TestAppContext) {
     let mut h = keyed(cx);
     h.act(|a, _, _| {

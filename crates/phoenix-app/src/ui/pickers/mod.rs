@@ -239,6 +239,8 @@ impl phoenix_pickers_ui::host::PickerHost for PhoenixApp {
             0.
         } else if crate::ui::dm_profile_panel::peer(self).is_some() {
             320.
+        } else if self.sel.guild.is_some() && !crate::ui::chat::members_fit() {
+            0.
         } else if self.sel.guild.is_some() || self.sel.channel.is_some_and(|c| crate::ui::dm_profile_panel::is_group_dm(self, c)) {
             crate::theme::m::member_list_w()
         } else {

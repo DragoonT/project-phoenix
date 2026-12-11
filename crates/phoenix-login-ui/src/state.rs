@@ -111,6 +111,7 @@ pub struct LoginUi {
     pub reveal_password: bool,
     pub adding: bool,
     pub clear_fields: bool,
+    pub logged_out: bool,
     pub register: Option<crate::register::RegisterForm>,
 }
 

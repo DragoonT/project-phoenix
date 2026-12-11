@@ -27,7 +27,7 @@ pub(super) fn wire(
     subs.extend(ui::pickers::install(composer, window, cx));
     subs.push(cx.subscribe_in(composer, window, |this, _, ev: &InputEvent, window, cx| {
         match ev {
-            InputEvent::PressEnter { shift: false, .. } if ui::chat::announce::enter_inserts_newline(this) => {
+            InputEvent::PressEnter { shift: false, .. } if ui::chat::announce::enter_inserts_newline(this, cx) => {
                 this.composer.update(cx, |s, cx| s.insert("\n", window, cx));
             }
             InputEvent::PressEnter { shift: false, .. } => this.submit_composer(window, cx),

@@ -128,6 +128,7 @@ impl PhoenixApp {
         self.login.mfa_step = false;
         self.login_ui.mfa = Default::default();
         self.login.error = None;
+        self.login_ui.logged_out = true;
         self.screen = Screen::Login;
         cx.notify();
     }
