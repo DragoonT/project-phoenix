@@ -11,7 +11,7 @@ pub fn parse(text: &str) -> Option<TextCommand> {
     let (from, rest) = segment(text.strip_prefix("s/")?)?;
     let (to, flags) = segment(rest?)?;
     let flags = flags.unwrap_or_default();
-    flags.chars().all(|c| c == 'g').then(|| TextCommand::Replace { from, to, all: !flags.is_empty() })
+    flags.chars().all(|c| c == 'g').then_some(TextCommand::Replace { from, to, all: !flags.is_empty() })
 }
 
 fn quick_react(text: &str) -> Option<String> {
