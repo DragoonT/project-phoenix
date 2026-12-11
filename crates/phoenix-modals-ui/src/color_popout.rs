@@ -122,6 +122,45 @@ fn finish(window: &mut Window, cx: &mut App) {
     }
 }
 
+fn set_picked(rgb: [u8; 3], window: &mut Window, cx: &mut App) {
+    let got = POP.with_borrow_mut(|p| {
+        let p = p.as_mut()?;
+        p.hsv = rgb_to_hsv(rgb);
+        Some((p.on_pick.clone(), p.hex.clone()))
+    });
+    if let Some((f, hex)) = got {
+        let v = from_rgb(rgb);
+        hex.update(cx, |st, cx| st.set_value(hex_text(v), window, cx));
+        f(v, cx);
+        window.refresh();
+    }
+}
+
+fn dropper() -> AnyElement {
+    div()
+        .id("color-pop-dropper")
+        .flex_none()
+        .size(z(16.))
+        .flex()
+        .items_center()
+        .justify_center()
+        .cursor_pointer()
+        .child(gpui::svg().path(phoenix_theme::icons::path("server/dropper")).size(z(16.)).text_color(c(tok(idx::INTERACTIVE_ICON_DEFAULT))))
+        .tooltip(phoenix_ui_kit::tooltip::tip(phoenix_i18n::t!("color.pick_screen")))
+        .on_click(|_, window, cx| {
+            cx.stop_propagation();
+            let handle = window.window_handle();
+            let job = cx.background_executor().spawn(async move { phoenix_ui_kit::color::pick_screen_color() });
+            cx.spawn(async move |cx| {
+                if let Some(rgb) = job.await {
+                    let _ = cx.update_window(handle, |_, window, cx| set_picked(rgb, window, cx));
+                }
+            })
+            .detach();
+        })
+        .into_any_element()
+}
+
 fn probe(part: Part) -> impl IntoElement {
     canvas(
         move |b: Bounds<Pixels>, _, _| {
@@ -260,7 +299,8 @@ pub fn render(key: &'static str, trigger: (f32, f32)) -> Option<AnyElement> {
         .gap(z(4.))
         .text_size(z(14.))
         .child(div().text_color(c(tok(idx::TEXT_MUTED))).child("#"))
-        .child(div().flex_1().min_w_0().child(Input::new(&hex).appearance(false).bordered(false).px(z(0.)).text_size(z(14.)).line_height(z(18.))));
+        .child(div().flex_1().min_w_0().child(Input::new(&hex).appearance(false).bordered(false).px(z(0.)).text_size(z(14.)).line_height(z(18.))))
+        .child(dropper());
     let pop = div()
         .id("color-popout")
         .occlude()

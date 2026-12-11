@@ -633,7 +633,6 @@ pub fn card_sized<H: ShopHost>(app: &H, k: &ShopCard, width: f32, height: f32, s
         .rounded(z(8.))
         .border_2()
         .border_color(tk(idx::BORDER_MUTED))
-        .hover(|s| s.border_color(tk(idx::BORDER_SUBTLE)))
         .node_opt("card", phoenix_ui_kit::tag::seq("shop-card"))
         .bg(tk(idx::BACKGROUND_BASE_LOW))
         .cursor_pointer()
@@ -775,51 +774,48 @@ pub fn card_sized<H: ShopHost>(app: &H, k: &ShopCard, width: f32, height: f32, s
                         .text_color(tk(idx::TEXT_STRONG))
                         .child(div().min_w_0().overflow_hidden().text_ellipsis().child(bundle_title(k.items, &name))),
                 )
-                .child(
-                    div()
-                        .relative()
-                        .h(z(24.))
-                        .group_hover(group.clone(), |s| s.h(z(46.)))
+                .child({
+                    let fade = |el: gpui::Div, f: fn(gpui::Div, f32) -> gpui::Div| phoenix_ui_kit::hover::eased_fade(card_key, 250, phoenix_ui_kit::hover::EASE, el, f);
+                    let price = div().absolute().top(z(4.)).text_size(z(16.)).line_height(z(20.)).children(shown.as_ref().map(price_label));
+                    let buttons = div()
+                        .absolute()
+                        .left_0()
+                        .right_0()
+                        .flex()
+                        .gap(z(8.))
                         .child(
-                            div()
-                                .absolute()
-                                .top(z(4.))
-                                .text_size(z(16.))
-                                .line_height(z(20.))
-                                .group_hover(group.clone(), |s| s.opacity(0.))
-                                .children(shown.as_ref().map(price_label)),
+                            phoenix_ui_kit::controls::button(buy_id, buy, phoenix_ui_kit::controls::BtnKind::Primary)
+                                .flex_1()
+                                .h(z(40.))
+                                .on_click(cx.listener(move |a, _, _, cx| {
+                                    cx.stop_propagation();
+                                    a.open_shop_purchase(look_of(&buy_card), false, cx);
+                                })),
                         )
                         .child(
-                            div()
-                                .absolute()
-                                .top(z(6.))
-                                .left_0()
-                                .right_0()
-                                .flex()
-                                .gap(z(8.))
-                                .opacity(0.)
-                                .group_hover(group, |s| s.opacity(1.))
-                                .child(
-                                    phoenix_ui_kit::controls::button(buy_id, buy, phoenix_ui_kit::controls::BtnKind::Primary)
-                                        .flex_1()
-                                        .h(z(40.))
-                                        .on_click(cx.listener(move |a, _, _, cx| {
-                                            cx.stop_propagation();
-                                            a.open_shop_purchase(look_of(&buy_card), false, cx);
-                                        })),
-                                )
-                                .child(
-                                    phoenix_ui_kit::controls::button(gift_id, SharedString::default(), phoenix_ui_kit::controls::BtnKind::Primary)
-                                        .size(z(40.))
-                                        .child(glyph("gift", 20., gpui::white()))
-                                        .on_click(cx.listener(move |a, _, _, cx| {
-                                            cx.stop_propagation();
-                                            a.open_shop_purchase(look_of(&gift_card), true, cx);
-                                        })),
-                                ),
-                        ),
-                ),
+                            phoenix_ui_kit::controls::button(gift_id, SharedString::default(), phoenix_ui_kit::controls::BtnKind::Primary)
+                                .size(z(40.))
+                                .child(glyph("gift", 20., gpui::white()))
+                                .on_click(cx.listener(move |a, _, _, cx| {
+                                    cx.stop_propagation();
+                                    a.open_shop_purchase(look_of(&gift_card), true, cx);
+                                })),
+                        );
+                    let row = div()
+                        .relative()
+                        .w_full()
+                        .child(fade(price, |d, t| d.opacity(1. - t)))
+                        .child(fade(buttons, |d, t| d.top(z(6. + 8. * (1. - t))).opacity(t)));
+                    fade(row, |d, t| d.h(z(24. + 22. * t)))
+                }),
         )
+        .child(phoenix_ui_kit::hover::eased_fade(
+            card_key,
+            200,
+            phoenix_ui_kit::hover::EASE,
+            div().absolute().top(z(-2.)).left(z(-2.)).right(z(-2.)).bottom(z(-2.)).rounded(z(8.)).border_2().border_color(tk(idx::BORDER_SUBTLE)),
+            |d, t| d.opacity(t),
+        ))
         .into_any_element()
 }
 

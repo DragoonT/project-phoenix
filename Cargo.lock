@@ -7971,7 +7971,6 @@ dependencies = [
  "phoenix-ui-kit",
  "phoenix-voice",
  "serde_json",
- "zbus 5.19.0",
 ]
 
 [[package]]
@@ -8141,6 +8140,7 @@ dependencies = [
  "serde_json",
  "unicode-bidi",
  "unicode-segmentation",
+ "zbus 5.19.0",
 ]
 
 [[package]]

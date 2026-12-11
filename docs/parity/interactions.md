@@ -52,7 +52,7 @@ GIF après (démo, rendu hors écran à ~18 i/s) au changelog du dashboard le 29
 | Onglet de la boîte de réception sélectionné `selected_6zZYhF` | `default` (désactivé en haut : `not-allowed`) | `default` quand l'onglet est actif (`inbox::tab_bar`) | ✅ corrigé |
 | Case à cocher désactivée `checkboxOption_vTUVyc[data-disabled]` | `not-allowed`, opacité .5 | — | ❌ non vérifié |
 | Ancien curseur à poignée `grabber_p3RiOL` | `ew-resize` | le curseur Mana de Phoenix (`marker_slider`) est un rond, `pointer` | ➖ autre composant |
-| Carte produit de la boutique `productCardContainer_UGbKo5` | `pointer` ; `.hovered` : aperçu translateY(-6px) .25s ease, bordure `--border-subtle` .2s, pied (prix ↔ boutons) .25s | aperçu : `states::eased_fade` 250 ms `EASE` (était instantané) ; bordure et pied encore instantanés | ✅ aperçu, ❌ bordure et pied |
+| Carte produit de la boutique `productCardContainer_UGbKo5` | `pointer` ; `.hovered` : aperçu translateY(-6px) .25s ease, bordure `--border-subtle` .2s, pied (prix ↔ boutons) .25s | aperçu : `states::eased_fade` 250 ms `EASE` ; bordure `--border-subtle` en fondu 200 ms ; pied : hauteur 24 → 46, prix en fondu, boutons opacité et translateY(20 % → 0) en 250 ms (`shop-ui page.rs card_sized`) | ✅ |
 | Carte de la boutique `shopCard_lmQhFf` | `pointer`, `.shopCardAnimation:hover` top -4px (1s), box-shadow .5s | ancienne carte, non utilisée par la page Boutique 2026 de Phoenix | ➖ |
 | Tuile d'appel `tile_7NOr2f` | `pointer`, `inherit` quand inactive | non vérifié | ❌ |
 

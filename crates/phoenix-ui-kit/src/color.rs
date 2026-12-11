@@ -89,6 +89,56 @@ pub fn parse_hex_input(v: &str) -> Option<[u8; 3]> {
 }
 
 
+pub fn portal_rgb(color: (f64, f64, f64)) -> [u8; 3] {
+    let ch = |v: f64| (v.clamp(0., 1.) * 255.).round() as u8;
+    [ch(color.0), ch(color.1), ch(color.2)]
+}
+
+#[cfg(target_os = "linux")]
+async fn pick_screen_color_async() -> Option<[u8; 3]> {
+    use futures::StreamExt;
+    use zbus::zvariant::Value;
+    const PORTAL: &str = "org.freedesktop.portal.Desktop";
+    let conn = zbus::Connection::session().await.ok()?;
+    let token = format!("phoenix_pick_{}", std::process::id());
+    let sender = conn.unique_name()?.as_str().trim_start_matches(':').replace('.', "_");
+    let path = format!("/org/freedesktop/portal/desktop/request/{sender}/{token}");
+    let request = zbus::Proxy::new(&conn, PORTAL, path.as_str(), "org.freedesktop.portal.Request").await.ok()?;
+    let mut responses = request.receive_signal("Response").await.ok()?;
+    let screenshot = zbus::Proxy::new(&conn, PORTAL, "/org/freedesktop/portal/desktop", "org.freedesktop.portal.Screenshot").await.ok()?;
+    let mut options: std::collections::HashMap<&str, Value<'_>> = std::collections::HashMap::new();
+    options.insert("handle_token", Value::from(token.as_str()));
+    let _: zbus::zvariant::OwnedObjectPath = screenshot.call("PickColor", &("", options)).await.ok()?;
+    let msg = responses.next().await?;
+    let body = msg.body();
+    let (code, results): (u32, std::collections::HashMap<String, Value<'_>>) = body.deserialize().ok()?;
+    if code != 0 {
+        return None;
+    }
+    let Some(Value::Structure(s)) = results.get("color") else { return None };
+    let f: Vec<f64> = s.fields().iter().filter_map(|v| if let Value::F64(x) = v { Some(*x) } else { None }).collect();
+    (f.len() == 3).then(|| portal_rgb((f[0], f[1], f[2])))
+}
+
+#[cfg(not(target_os = "linux"))]
+async fn pick_screen_color_async() -> Option<[u8; 3]> {
+    None
+}
+
+#[cfg(target_os = "linux")]
+fn block_on<F: std::future::Future>(f: F) -> F::Output {
+    zbus::block_on(f)
+}
+
+#[cfg(not(target_os = "linux"))]
+fn block_on<F: std::future::Future>(f: F) -> F::Output {
+    futures::executor::block_on(f)
+}
+
+pub fn pick_screen_color() -> Option<[u8; 3]> {
+    block_on(pick_screen_color_async())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
