@@ -816,10 +816,16 @@ fn main() -> anyhow::Result<()> {
     if scene.starts_with("gs-tag-") {
         let v = view.borrow().clone().expect("view");
         pump(&mut cx, 10);
-        cx.update_window(win.into(), |_, _, cx| {
+        cx.update_window(win.into(), |_, window, cx| {
             v.update(cx, |_, cx| {
                 match scene.as_str() {
                     "gs-tag-enter" => phoenix_app::ui::server_pages::tag::set_badge(phoenix_app::model::Id(100), 3),
+                    "gs-tag-changed" => {
+                        let key = (phoenix_app::model::Id(100), "tag".to_owned());
+                        if let Some(e) = phoenix_app::ui::server_pages::with(|s| s.inputs.get(&key).cloned()) {
+                            e.update(cx, |s, cx| s.set_value("RUST", window, cx));
+                        }
+                    }
                     "gs-tag-emph" => {
                         phoenix_app::ui::unsaved::block();
                     }
