@@ -362,7 +362,7 @@ fn density_from_proto(v: i32) -> Option<Density> {
     match v {
         1 => Some(Density::Compact),
         2 => Some(Density::Cozy),
-        3 | 4 => Some(Density::Default),
+        0 | 3 | 4 => Some(Density::Default),
         _ => None,
     }
 }
@@ -555,6 +555,21 @@ pub fn parse_guild_affinities(v: &serde_json::Value) -> Vec<phoenix_model::Id> {
         .and_then(serde_json::Value::as_array)
         .map(|a| a.iter().filter_map(|e| e.get("guild_id")?.as_str()?.parse().ok().map(phoenix_model::Id)).collect())
         .unwrap_or_default()
+}
+
+#[cfg(test)]
+mod density_tests {
+    use super::*;
+
+    #[test]
+    fn an_unset_density_reads_as_default_like_the_client() {
+        assert_eq!(density_from_proto(0), Some(Density::Default));
+        assert_eq!(density_from_proto(1), Some(Density::Compact));
+        assert_eq!(density_from_proto(2), Some(Density::Cozy));
+        assert_eq!(density_from_proto(3), Some(Density::Default));
+        assert_eq!(density_from_proto(4), Some(Density::Default));
+        assert_eq!(density_from_proto(9), None);
+    }
 }
 
 #[cfg(test)]
