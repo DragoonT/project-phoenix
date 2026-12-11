@@ -211,6 +211,7 @@ mod imp {
                 continue;
             };
             last = std::time::Instant::now();
+            frame(&mut cx, win);
             if req.tool == "restart" {
                 req.reply(Ok(json!({ "restarting": true })));
                 std::thread::sleep(Duration::from_millis(100));
