@@ -116,7 +116,9 @@ impl Element for Tracked {
     }
 
     fn prepaint(&mut self, _: Option<&GlobalElementId>, _: Option<&InspectorElementId>, _: Bounds<Pixels>, _: &mut (), window: &mut Window, cx: &mut App) {
-        within(self.region, || self.child.prepaint(window, cx));
+        let region = self.region;
+        let child = &mut self.child;
+        window.with_image_cache(chat().map(gpui::AnyImageCache::from), |window| within(region, || child.prepaint(window, cx)));
     }
 
     fn paint(&mut self, _: Option<&GlobalElementId>, _: Option<&InspectorElementId>, _: Bounds<Pixels>, _: &mut (), _: &mut (), window: &mut Window, cx: &mut App) {
