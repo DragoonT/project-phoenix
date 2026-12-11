@@ -75,8 +75,9 @@ pub fn tree<H: AutomationHost>(cx: &Ctx<H>, app: &mut App) -> Result<Vec<Element
     let visible = |b: &Bounds<Pixels>| b.size.width > px(0.) && b.size.height > px(0.) && b.origin.y < vp.height * zoom && b.origin.y + b.size.height > px(0.);
     let tagged = phoenix_ui_kit::tag::nodes();
     let a = cx.app.read(app);
+    let covered = a.main_covered();
     let mut out = vec![Element { id: "window".into(), role: "window", text: None, bounds: Bounds { origin: point(px(0.), px(0.)), size: vp }, style: None }];
-    for view in a.lists() {
+    for view in a.lists().into_iter().filter(|_| !covered) {
         let (name, role, list) = (view.name, view.role, view.state);
         let view = scaled(list.viewport_bounds());
         if !visible(&view) {
@@ -103,6 +104,9 @@ pub fn tree<H: AutomationHost>(cx: &Ctx<H>, app: &mut App) -> Result<Vec<Element
         if !visible(&b) || !seen.insert(id.clone()) {
             continue;
         }
+        if covered && is_main_nav(&id) {
+            continue;
+        }
         if !has_chat_rows
             && let Some(mid) = id.strip_prefix("chat-messages-").and_then(|r| r.rsplit('-').next()).and_then(|m| m.parse::<u64>().ok())
             && let Some(ix) = a.message_index(mid)
@@ -126,6 +130,10 @@ pub fn tree<H: AutomationHost>(cx: &Ctx<H>, app: &mut App) -> Result<Vec<Element
         }
     }
     Ok(out)
+}
+
+pub fn is_main_nav(id: &str) -> bool {
+    ["channels___", "private-channels___", "guildsnav___"].iter().any(|p| id.starts_with(p))
 }
 
 pub fn thread_message_of(tag: &str, thread: u64) -> Option<u64> {

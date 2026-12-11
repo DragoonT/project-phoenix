@@ -60,6 +60,9 @@ pub trait AutomationHost: Sized + 'static {
         None
     }
     fn settings_bounds(&self) -> Option<Bounds<Pixels>>;
+    fn main_covered(&self) -> bool {
+        false
+    }
     fn channel_allows_writes(&self) -> bool;
     fn enter_is_read_only(_this: &Entity<Self>, _window: &Window, _cx: &App) -> bool {
         false

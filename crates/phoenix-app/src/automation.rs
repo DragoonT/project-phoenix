@@ -69,6 +69,16 @@ impl AutomationHost for PhoenixApp {
         self.settings.as_ref().map(|s| s.scroll.bounds())
     }
 
+    fn main_covered(&self) -> bool {
+        self.settings.is_some()
+            || crate::actions::with_modal(|m| m.is_some())
+            || crate::ui::modals::add_account::is_open()
+            || self.people.modal.is_some()
+            || self.chat.confirm_delete.is_some()
+            || self.chat.confirm_pin.is_some()
+            || self.chat.confirm_suppress.is_some()
+    }
+
     fn channel_allows_writes(&self) -> bool {
         self.sel.channel.is_some_and(|c| c.0 == SANDBOX || c.0 == VOICE)
     }
@@ -178,6 +188,8 @@ impl AutomationHost for PhoenixApp {
             "channel": channel.map(|c| json!({ "id": c.id.0.to_string(), "name": c.name.to_string() })),
             "messages": a.message_count(),
             "modal": crate::actions::with_modal(|m| m.is_some()) || a.chat.confirm_delete.is_some() || a.chat.confirm_pin.is_some() || a.chat.confirm_suppress.is_some(),
+            "covered": a.main_covered(),
+            "settings_page": a.settings.as_ref().map(|s| s.page.label().to_string()),
             "menus": {
                 "message": a.chat.menu.is_some(),
                 "nav": crate::ui::nav_menus::is_open(),
