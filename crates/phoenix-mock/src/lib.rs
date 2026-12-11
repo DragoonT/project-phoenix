@@ -125,6 +125,16 @@ fn mock_unreads() -> bool {
 
 pub use phoenix_i18n::stamps::fixed_now;
 
+fn with_reply_preview(history: &[Message], id: Id) -> Option<Message> {
+    let mut m = history.iter().find(|x| x.id == id)?.clone();
+    if m.reply_preview.is_none()
+        && let Some(r) = m.reply_to.and_then(|r| history.iter().find(|x| x.id == r))
+    {
+        m.reply_preview = Some((r.author, r.author_nick.clone(), r.content.clone()));
+    }
+    Some(m)
+}
+
 pub fn now() -> i64 {
     fixed_now().unwrap_or_else(|| SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs() as i64).unwrap_or(0))
 }
@@ -2030,7 +2040,7 @@ impl Backend for MockBackend {
             }
             phoenix_backend::types::actions::ActionRequest::Reminders => {
                 let i = self.inner.lock().unwrap();
-                let msgs = i.reminders.iter().filter_map(|(c, m)| i.history.get(c).and_then(|h| h.iter().find(|x| x.id == *m)).cloned()).collect();
+                let msgs = i.reminders.iter().filter_map(|(c, m)| i.history.get(c).and_then(|h| with_reply_preview(h, *m))).collect();
                 return Box::pin(async move { Ok(phoenix_backend::types::actions::ActionReply::Messages(msgs)) });
             }
             _ => {}
@@ -2295,7 +2305,7 @@ impl Backend for MockBackend {
                 let inner = self.inner.clone();
                 self.delayed(move || {
                     let Ok(i) = inner.lock() else { return ParityReply::Messages(vec![]) };
-                    let msgs = i.saved.iter().filter_map(|(c, m)| i.history.get(c).and_then(|h| h.iter().find(|x| x.id == *m)).cloned()).collect();
+                    let msgs = i.saved.iter().filter_map(|(c, m)| i.history.get(c).and_then(|h| with_reply_preview(h, *m))).collect();
                     ParityReply::Messages(msgs)
                 })
             }
