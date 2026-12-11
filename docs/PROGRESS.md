@@ -1,6 +1,6 @@
 # Real progress
 
-Audit of 27/11/2026 on origin/main `8c7b358b`. This document replaces the share of ✅ rows as the measure of progress. It is maintained by hand: every state below must cite a proof, and a state only moves up one step on new real proof.
+Audit of 27/11/2026 on origin/main `8c7b358b`, last recount on 02/12. The states and the score below were not recounted after 02/12: work merged since then (December optimisation nights, 1:1 batches, 0.1.0-beta.3.3) is not reflected until a real proof moves a row. This document replaces the share of ✅ rows as the measure of progress. It is maintained by hand: every state below must cite a proof, and a state only moves up one step on new real proof.
 
 Thread QA of 02/12 (#phoenix `1576039645127385188`, REST, 31 s between writes, checked with GET): thread `[Test Phoenix] thread QA` (`1577803478124855426`, type 11, parent #phoenix) created, message `1577803611197407243` posted in it, `message_count` 1. Demo fix: the mock returned the parent channel id for a new thread; a thread from a message now gets the message id and a standalone thread a fresh id (test `created_threads_get_their_own_id`).
 
@@ -119,17 +119,16 @@ The user's build at audit time (`766fa7ba`) contains neither the scrolling fixes
 
 ## The heaviest gaps
 
-Sorted by impact (weight × distance to "verified for real"):
+Sorted by impact (weight × distance to "verified for real"), from the table below:
 
-1. Voice: hearing others (broken)
-2. Voice: switching channel (broken)
-3. Own status visible to others (fix never verified)
-4. Stability: memory leak (fix not remeasured)
-5. Spellcheck (present, not verified)
-6. Noise suppression and echo cancellation (missing)
-7. Stage channels, activities, `discord://` links, screen reader (missing)
+1. Voice: switching channel (known broken, fix unproven)
+2. Own status visible to others (fix never verified from another account)
+3. Long-session stability (the 10-hour soak was not run again; see row 118)
+4. Interactive login (email, QR, 2FA) and sending a DM: critical flows never traced
+5. Activities (missing: no web view), screen reader (missing), camera backgrounds (missing)
+6. Mute and deafen, camera, screen share viewers, DM calls: present, never seen working for real
 
-Then the critical flows never proven: joining and speaking in voice, replying, sending a DM, older history, unreads and badges, interactive login. The work backlog drawn from this list is kept outside the repository.
+The work backlog drawn from this list is kept outside the repository.
 
 ## The 122 features
 
@@ -324,8 +323,8 @@ Then the critical flows never proven: joining and speaking in voice, replying, s
 | 115 | Automatic updates | important | present, not verified | `updater.rs`, never seen running for real |
 | 116 | System tray, autostart | detail | present, not verified | `tray.rs`, `autostart.rs` |
 | 117 | discord:// links and invites opened from the browser | important | verified for real | 27/11: `xdg-open discord://-/channels/…/#phoenix` in an isolated XDG environment; the second instance passes the link through the socket and the running instance (Xvfb, real account) goes from #général to #phoenix in 80 ms; invites and message links: unit tests only (docs/parity/links.md) |
-| 118 | Long-session stability (memory, crashes) | critical | known broken | leak measured: RSS from 423 to 875 MiB (perf.md); fix 9bc58282 not remeasured; 2 panics on 26/11 |
-| 119 | Performance and startup | important | present, not verified | idle CPU of 0.45% in release (25/11); no compared startup measurement |
+| 118 | Long-session stability (memory, crashes) | critical | known broken | leak measured: RSS from 423 to 875 MiB (perf.md); fix 9bc58282 not remeasured over a long session; 2 panics on 26/11; 10/12: 30-switch soaks on the real account (dev build) in [optimization/2026-12-10-memory.md](optimization/2026-12-10-memory.md) and [optimization/2026-12-10-ram-visible.md](optimization/2026-12-10-ram-visible.md), no 10-hour run |
+| 119 | Performance and startup | important | present, not verified | idle CPU of 0.45% in release (25/11); no compared startup measurement; 10/12: idle wakeups, frame cost, gateway event cost and start-up path measured in [optimization/](optimization/) (mostly dev builds under load) |
 | 120 | Screen reader | important | missing | no AT-SPI or accesskit integration |
 | 121 | Keyboard shortcuts | important | verified for real | input QA of 28/11 on the new #phoenix (`1576039645127385188`, int-bin `6d24e386`/`eb489280`), checked with GET: Ctrl+I, Ctrl+P, Ctrl+U, Ctrl+/, Ctrl+S, Alt+up/down, Alt+left/right, Ctrl+Alt+up/down, Ctrl+K, Ctrl+= and Ctrl+0 (isolated config); Ctrl+E and Ctrl+G open the pickers since `863eaa6b` (two interceptors opened then closed the picker) |
 | 122 | Text to speech (/tts) | detail | present, not verified | `tts.rs` |
@@ -340,26 +339,6 @@ Then the critical flows never proven: joining and speaking in voice, replying, s
 - Does not match: at 940 px, opening search with a thread open shrinks the chat and the thread to a few dozen pixels (text cut letter by letter). Client behaviour still to measure.
 - Off-focus profile effects: not testable off screen. The headless window is never active (`is_active` returns false), so since b4a4cd77 the effects stay frozen in real_shots. Resume and reduced motion to check in the app.
 - Row 46 (history refresh): still not reproduced.
-| 115 | Mise à jour automatique | important | présente, non vérifiée | `updater.rs`, jamais vue passer en réel |
-| 116 | Zone de notification, démarrage automatique | détail | présente, non vérifiée | `tray.rs`, `autostart.rs` |
-| 117 | Liens discord:// et invitations ouvertes depuis le navigateur | important | vérifiée en vrai | 27/11 : `xdg-open discord://-/channels/…/#phoenix` dans un environnement XDG isolé ; la 2e instance transmet le lien par le socket et l'instance déjà lancée (Xvfb, vrai compte) passe de #général à #phoenix en 80 ms ; invitations et liens de message : tests unitaires seulement (docs/parity/links.md) |
-| 118 | Stabilité en usage long (mémoire, plantages) | critique | cassée connue | fuite mesurée : RSS de 423 à 875 Mio (perf.md) ; correctif 9bc58282 non remesuré ; 2 paniques le 26/11 |
-| 119 | Performance et démarrage | important | présente, non vérifiée | CPU au repos de 0,45 % en release (25/11) ; pas de mesure de démarrage comparée |
-| 120 | Lecteur d'écran | important | absente | aucune intégration AT-SPI ou accesskit |
-| 121 | Raccourcis clavier | important | vérifiée en vrai | QA d'entrées du 28/11 sur le nouveau #phoenix (`1576039645127385188`, int-bin `6d24e386`/`eb489280`), vérifié en GET : Ctrl+I, Ctrl+P, Ctrl+U, Ctrl+/, Ctrl+S, Alt+haut/bas, Alt+gauche/droite, Ctrl+Alt+haut/bas, Ctrl+K, Ctrl+= et Ctrl+0 (config isolée) ; Ctrl+E et Ctrl+G ouvrent les sélecteurs depuis `863eaa6b` (deux intercepteurs ouvraient puis refermaient le sélecteur) |
-| 122 | Synthèse vocale (/tts) | détail | présente, non vérifiée | `tts.rs` |
-
-## QA du 28/11 au soir sur d1dd79a5 (real_shots hors écran, vrai compte, #phoenix)
-
-- Infobulles : « Modifier » sur la barre d'actions de trois réponses compactes identiques, puis un cran de molette sans bouger le pointeur. L'infobulle suit son ancre pendant la première image puis disparaît ; aucune infobulle orpheline sur 30 images. Conforme.
-- Lien de message au chargement à froid : « # 〢💬 · phoenix › 💬 », plus de « # inconnu » (ligne 57 fermée, corrigée par 92fb36f7).
-- Message vocal de 10 s (1576191696453116087) : lecture de 0,23 à 9,99 s puis fin normale (ligne 55 fermée).
-- Menu + puis sous-menu « Programmer un message » ouvert 6 s : pas de gel. La boucle de la ligne 50 est bornée depuis 92fb36f7 (placement par menu, deux rafraîchissements au plus par changement de sous-menu). Non reproduite.
-- Fils à 940 px : ouverture depuis l'aperçu, Échap ferme la recherche, puis le fil, et rend le focus au compositeur du salon ; changement de salon sans fil résiduel. Conforme.
-- Non conforme : à 940 px, la recherche ouverte avec un fil réduit le chat et le fil à quelques dizaines de pixels (texte coupé lettre par lettre). Comportement du client à mesurer.
-- Effets de profil hors focus : non testables hors écran. La fenêtre headless n'est jamais active (`is_active` renvoie false), donc depuis b4a4cd77 les effets restent figés dans real_shots. Reprise et mouvement réduit à vérifier dans l'application.
-- Ligne 46 (rafraîchissement d'historique) : toujours non reproduite.
-
 ## Read-only QA (2026-12-02)
 
 The account is flagged, so this pass made no write at all. Only the chat layout could be compared, on the route the user already had open in the official client. No feature changes state: #23 was already verified. New layout gaps (rail +8 px, member list +4 px) are listed in [chat.md](parity/chat.md#read-only-layout-check-2026-12-02). Inbox, settings, popouts, search and the viewer were not compared because the user was not on those views and navigating there in the official client is not allowed.
