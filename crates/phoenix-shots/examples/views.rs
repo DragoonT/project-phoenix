@@ -816,16 +816,10 @@ fn main() -> anyhow::Result<()> {
     if scene.starts_with("gs-tag-") {
         let v = view.borrow().clone().expect("view");
         pump(&mut cx, 10);
-        cx.update_window(win.into(), |_, window, cx| {
+        cx.update_window(win.into(), |_, _, cx| {
             v.update(cx, |_, cx| {
                 match scene.as_str() {
                     "gs-tag-enter" => phoenix_app::ui::server_pages::tag::set_badge(phoenix_app::model::Id(100), 3),
-                    "gs-tag-changed" => {
-                        let key = (phoenix_app::model::Id(100), "tag".to_owned());
-                        if let Some(e) = phoenix_app::ui::server_pages::with(|s| s.inputs.get(&key).cloned()) {
-                            e.update(cx, |s, cx| s.set_value("RUST", window, cx));
-                        }
-                    }
                     "gs-tag-emph" => {
                         phoenix_app::ui::unsaved::block();
                     }
@@ -838,6 +832,19 @@ fn main() -> anyhow::Result<()> {
         std::thread::sleep(Duration::from_millis(delay));
         cx.update_window(win.into(), |_, window, _| window.refresh())?;
         pump(&mut cx, 1);
+        if scene == "gs-tag-changed" {
+            let key = (phoenix_app::model::Id(100), "tag".to_owned());
+            for _ in 0..20 {
+                if let Some(e) = phoenix_app::ui::server_pages::with(|s| s.inputs.get(&key).cloned()) {
+                    cx.update_window(win.into(), |_, window, cx| e.update(cx, |s, cx| s.set_value("RUST", window, cx)))?;
+                    break;
+                }
+                pump(&mut cx, 5);
+            }
+            pump(&mut cx, 5);
+            cx.update_window(win.into(), |_, window, _| window.refresh())?;
+            pump(&mut cx, 1);
+        }
     }
     if scene.starts_with("gs-role-") {
         use phoenix_app::ui::modals::server_settings as ss;
