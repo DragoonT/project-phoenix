@@ -48,7 +48,7 @@ No search was run in the client and no `…/search/tabs` request was sent for th
 |---|---|---|---|
 | server, channel and DM search | `MS` fetcher: `GET …/messages/search`, no tabs in the results panel | same | ✅ |
 | search all DMs | `DX` fetcher: `POST /users/@me/messages/search/tabs` with the single `messages` tab, limit 25 | same | ✅ |
-| tab filters (module 768570 `B7`/`su`) | `messages {}`, `media {has:[image,video]}`, `links {has:[link]}`, `files {has:[file]}`, `pins {pinned:true}`, `us = {sort_by:"timestamp", sort_order:"desc"}`; on desktop only used by the Mod View member panel (counts of messages, links and media through `POST /guilds/{id}/messages/search/tabs`) | the results panel has no tabs, like the client; the Mod View counts are not built (a GET `…/messages/search?author_id=…&has=link` gives the same totals) | ⚠ |
+| tab filters (module 768570 `B7`/`su`) | `messages {}`, `media {has:[image,video]}`, `links {has:[link]}`, `files {has:[file]}`, `pins {pinned:true}`, `us = {sort_by:"timestamp", sort_order:"desc"}`; on desktop only used by the Mod View member panel (counts of messages, links and media through `POST /guilds/{id}/messages/search/tabs`) | the results panel has no tabs, like the client; the Mod View counts are built with the GET `…/messages/search?author_id=…&has=link` search, which gives the same totals | ✅ |
 
 
 ## Results in threads

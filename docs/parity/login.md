@@ -142,7 +142,7 @@ the MockBackend and unit tests only, no real login request.
 | Network | request failure | `login.network_error` | ✅ |
 | Disabled (20013) / scheduled for deletion (20011) | `i1`: card 480, title `j3rC+U` / `ZFWofo`, subtitle `6eNTWe` / `pCBti+`, full-width « Return to Login » (`JhDw5o`, `loginReset` clears both fields), « Change your mind? Restore Account » (`js2rr5`) that replays the login with `undelete: true`; QR column not shown | `AccountStatus`, `ui::login::account_status`, `restore_account` sends `undelete: true`, `return_to_login` clears the fields, QR socket closed meanwhile | ✅ (margins title 8 / subtitle 20 / link 4 from the `cWXVcV` margin helpers, inferred) |
 | Phone IP authorization (70007) | `PHONE_IP_AUTHORIZATION`: form `952116` (see below), `verifyPhone` + `authorizeIPAddress` then the same login again | `ui::login_gate::phone_form`, `auth::gate` | ✅ (30/11, see below) |
-| Suspended user (`suspended_user_token`) | `LOGIN_SUSPENDED_USER` → route `/account-standing`, `SuspendedUserSafetyHubPage` | `ui::login_gate::suspended_page` | ✅ (30/11, see below; appeal modal ❌) |
+| Suspended user (`suspended_user_token`) | `LOGIN_SUSPENDED_USER` → route `/account-standing`, `SuspendedUserSafetyHubPage` | `ui::login_gate::suspended_page` | ✅ (30/11, see below; appeal modal ✅, see « Appeal » below) |
 | QR expiry | server closes the socket (`timeout_ms` only logged), client reconnects with backoff 1.5 s → 30 s; `cancel` restarts | same | ✅ |
 
 Demo: `views out.png dark login-disabled|login-deletion` (`disabled@phoenix.demo`, `deleted@phoenix.demo`; « Restore Account » logs in).
