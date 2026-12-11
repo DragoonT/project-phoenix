@@ -71,6 +71,8 @@ impl AutomationHost for PhoenixApp {
 
     fn main_covered(&self) -> bool {
         self.settings.is_some()
+            || self.switcher.is_some()
+            || crate::ui::boost_layer::is_open()
             || crate::actions::with_modal(|m| m.is_some())
             || crate::ui::modals::add_account::is_open()
             || self.people.modal.is_some()

@@ -76,6 +76,9 @@ pub fn tree<H: AutomationHost>(cx: &Ctx<H>, app: &mut App) -> Result<Vec<Element
     let tagged = phoenix_ui_kit::tag::nodes();
     let a = cx.app.read(app);
     let covered = a.main_covered();
+    let chat_tagged = tagged.iter().any(|n| {
+        n.id.strip_prefix("chat-messages-").and_then(|r| r.rsplit('-').next()).and_then(|m| m.parse::<u64>().ok()).is_some_and(|m| a.message_index(m).is_some())
+    });
     let mut out = vec![Element { id: "window".into(), role: "window", text: None, bounds: Bounds { origin: point(px(0.), px(0.)), size: vp }, style: None }];
     for view in a.lists().into_iter().filter(|_| !covered) {
         let (name, role, list) = (view.name, view.role, view.state);
@@ -84,6 +87,9 @@ pub fn tree<H: AutomationHost>(cx: &Ctx<H>, app: &mut App) -> Result<Vec<Element
             continue;
         }
         out.push(Element { id: name.into(), role: "list", text: None, bounds: view, style: None });
+        if name == "chat" && chat_tagged {
+            continue;
+        }
         let n = list.item_count();
         for ix in 0..n {
             let Some(b) = list.bounds_for_item(ix).map(scaled).filter(visible) else { continue };
