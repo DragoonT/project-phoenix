@@ -73,6 +73,7 @@ const LINES: &[&str] = &[
 struct Inner {
     sink: Option<EventSink>,
     next_id: u64,
+    last_live: u64,
     history: HashMap<Id, Vec<Message>>,
     users: Vec<User>,
     guilds: Vec<Guild>,
@@ -93,8 +94,8 @@ struct Inner {
 
 impl Inner {
     fn live_id(&mut self) -> Id {
-        self.next_id = (self.next_id + 1).max(forum_mock::snowflake(now()));
-        Id(self.next_id)
+        self.last_live = (self.last_live + 1).max(forum_mock::snowflake(now()));
+        Id(self.last_live)
     }
 }
 
@@ -391,6 +392,7 @@ impl MockBackend {
             inner: Arc::new(Mutex::new(Inner {
                 sink: None,
                 next_id: 10_000_000,
+                last_live: 0,
                 history: HashMap::new(),
                 users,
                 guilds,
