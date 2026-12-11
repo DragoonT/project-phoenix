@@ -2020,6 +2020,36 @@ impl Backend for MockBackend {
                 }
             }
         }
+        if let phoenix_backend::types::actions::ActionRequest::Forward { from, msg, guild, to, comment } = &req {
+            let mut created = Vec::new();
+            let mut i = self.inner.lock().unwrap();
+            let source = i.history.get(from).and_then(|h| h.iter().find(|m| m.id == *msg)).cloned();
+            if let Some(src) = source {
+                for &channel in to {
+                    Self::history(&mut i, channel);
+                    let mut sent = vec![Message {
+                        id: i.live_id(),
+                        channel,
+                        author: ME,
+                        timestamp: now(),
+                        content: src.content.clone(),
+                        embeds: src.embeds.clone(),
+                        attachments: src.attachments.clone(),
+                        forward: Some(Forward { guild: *guild, channel: *from, timestamp: src.timestamp }),
+                        ..Default::default()
+                    }];
+                    if !comment.trim().is_empty() {
+                        sent.push(Message { id: i.live_id(), channel, author: ME, timestamp: now(), content: comment.trim().to_string().into(), ..Default::default() });
+                    }
+                    i.history.entry(channel).or_default().extend(sent.iter().cloned());
+                    created.extend(sent);
+                }
+            }
+            drop(i);
+            for m in created {
+                self.emit_later(Duration::from_millis(30), move || AppEvent::MessageCreate(m));
+            }
+        }
         let (users, guild_name) = {
             use phoenix_api::rest::guild_manage::AdminCall as C;
             use phoenix_backend::types::actions::ActionRequest as R;
