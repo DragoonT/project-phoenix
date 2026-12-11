@@ -11,6 +11,18 @@ pub fn format_time_full(ts: i64) -> SharedString {
     crate::calendar(dt, now)
 }
 
+pub fn recent(ts: i64) -> SharedString {
+    use chrono::Datelike;
+    let Some(dt) = Local.timestamp_opt(ts, 0).single() else { return "".into() };
+    let now = fixed_now().and_then(|t| Local.timestamp_opt(t, 0).single()).unwrap_or_else(Local::now);
+    match (now.date_naive() - dt.date_naive()).num_days() {
+        0 => crate::clock(dt).into(),
+        1 => crate::t!("time.yesterday_at", time = crate::clock(dt)),
+        2..=6 => crate::intl::weekday_name(crate::locale(), dt.weekday().num_days_from_monday()).to_string().into(),
+        _ => crate::short_date(dt).into(),
+    }
+}
+
 pub fn format_time_short(ts: i64) -> SharedString {
     Local
         .timestamp_opt(ts, 0)

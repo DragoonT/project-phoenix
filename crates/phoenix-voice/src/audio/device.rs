@@ -82,11 +82,11 @@ fn find_device(input: bool, name: Option<&str>) -> Option<Device> {
 }
 
 fn pick_config(dev: &Device, input: bool) -> Option<SupportedStreamConfig> {
-    let ranges: Vec<_> = if input {
-        dev.supported_input_configs().ok()?.collect()
-    } else {
-        dev.supported_output_configs().ok()?.collect()
-    };
+    let listed = if input { dev.supported_input_configs().map(|r| r.collect::<Vec<_>>()) } else { dev.supported_output_configs().map(|r| r.collect::<Vec<_>>()) };
+    let ranges = listed.unwrap_or_else(|e| {
+        tracing::warn!(input, error = %e, "audio device formats unavailable");
+        Vec::new()
+    });
     let ok_fmt = |f: SampleFormat| matches!(f, SampleFormat::F32 | SampleFormat::I16);
     let mut best = None;
     for r in &ranges {
@@ -100,8 +100,23 @@ fn pick_config(dev: &Device, input: bool) -> Option<SupportedStreamConfig> {
     if let Some((_, c)) = best {
         return Some(c);
     }
-    let d = if input { dev.default_input_config().ok()? } else { dev.default_output_config().ok()? };
-    ok_fmt(d.sample_format()).then_some(d)
+    let d = if input { dev.default_input_config().ok() } else { dev.default_output_config().ok() };
+    if let Some(d) = d.filter(|d| ok_fmt(d.sample_format())) {
+        return Some(d);
+    }
+    let want = if input { 1 } else { 2 };
+    let mut any: Option<(u8, SupportedStreamConfig)> = None;
+    for r in ranges.iter().filter(|r| ok_fmt(r.sample_format())) {
+        let pref = (r.sample_format() == SampleFormat::F32) as u8 * 2 + (r.channels() == want) as u8;
+        if any.as_ref().is_none_or(|(p, _)| pref > *p) {
+            any = Some((pref, (*r).with_sample_rate(RATE.clamp(r.min_sample_rate(), r.max_sample_rate()))));
+        }
+    }
+    if any.is_none() {
+        let seen: Vec<String> = ranges.iter().map(|r| format!("{:?} {}ch {}-{}", r.sample_format(), r.channels(), r.min_sample_rate(), r.max_sample_rate())).collect();
+        tracing::warn!(input, ranges = ?seen, "no usable audio format on this device");
+    }
+    any.map(|(_, c)| c)
 }
 
 #[derive(Clone)]
@@ -323,6 +338,37 @@ fn build_input(dev: &Device, tx: std_mpsc::Sender<Vec<f32>>) -> Option<(InputStr
     let stream = stream.map_err(|e| tracing::warn!(error = %e, "open microphone")).ok()?;
     stream.play().map_err(|e| tracing::warn!(error = %e, "start microphone")).ok()?;
     Some((Box::new(stream) as InputStream, (cfg.sample_rate, ch)))
+}
+
+pub fn open_loopback(tx: std_mpsc::Sender<Vec<f32>>) -> Option<(Stream, u32)> {
+    let dev = host().default_output_device()?;
+    let sc = dev.default_output_config().ok()?;
+    let fmt = sc.sample_format();
+    let cfg: StreamConfig = sc.into();
+    let ch = cfg.channels as usize;
+    let err = |e| tracing::warn!(error = %e, "loopback stream error");
+    let stream = match fmt {
+        SampleFormat::F32 => dev.build_input_stream(
+            cfg,
+            move |d: &[f32], _: &_| {
+                let _ = tx.send(convert_channels(d, ch, 2));
+            },
+            err,
+            None,
+        ),
+        _ => dev.build_input_stream(
+            cfg,
+            move |d: &[i16], _: &_| {
+                let f: Vec<f32> = d.iter().map(|s| *s as f32 / 32768.0).collect();
+                let _ = tx.send(convert_channels(&f, ch, 2));
+            },
+            err,
+            None,
+        ),
+    };
+    let stream = stream.map_err(|e| tracing::warn!(error = %e, "open the output loopback")).ok()?;
+    stream.play().map_err(|e| tracing::warn!(error = %e, "start the output loopback")).ok()?;
+    Some((stream, cfg.sample_rate))
 }
 
 fn open_output(name: Option<&str>, q: Arc<Mutex<VecDeque<f32>>>) -> Option<(Stream, (u32, usize))> {
